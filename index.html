@@ -1365,6 +1365,47 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
   .att-tbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
   #iepStudioOverlay .iep-main{grid-template-columns:1fr}
 }
+
+/* ============================================================
+   校內考試、LAMK 3.0 評估與 Excel 支援紀錄冊 UI
+   ============================================================ */
+#stCodes .senrow[data-row="SLI"] .exwrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px}
+.ex-tbl{width:100%;border-collapse:collapse;font-size:var(--fs-2);margin-bottom:10px}
+.ex-tbl th,.ex-tbl td{border:1px solid var(--line);padding:5px 6px;text-align:center;vertical-align:middle}
+.ex-tbl th{background:#f2f6f4;color:var(--pine-d);font-weight:700;font-size:12px}
+.ex-tbl td:first-child{font-weight:700;color:var(--ink-2);background:#f9fbfa;white-space:nowrap}
+.ex-tbl input{width:100%;min-width:52px;padding:5px 6px;border:1px solid #c3d0cc;border-radius:5px;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
+.ex-tbl input:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 2px rgba(20,108,92,.14)}
+details.fsec>summary.fsec-h{cursor:pointer;list-style:none;user-select:none}
+details.fsec>summary.fsec-h::-webkit-details-marker{display:none}
+details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.lamk-live{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:8px}
+.lamk-subj-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:600px){.lamk-subj-row{grid-template-columns:1fr}}
+.lamk-subj-card{border:1px solid var(--line-2);border-radius:7px;padding:7px 9px;background:#fafcfb}
+.lamk-subj-card .nm{font-size:12px;font-weight:700;color:var(--ink-3);margin-bottom:2px}
+.lamk-subj-card .val{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.lamk-bk0{background:var(--pine-l);color:var(--pine-d);border-color:#bfe0d3}
+.lamk-bk1{background:var(--amber-l);color:var(--amber);border-color:#ecd195}
+.lamk-bk2{background:var(--rust-l);color:var(--rust);border-color:#e8c2be}
+.sc-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sc-tabs{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;flex-wrap:wrap}
+.sc-tabs button{border:0;background:transparent;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;color:var(--ink-2);cursor:pointer}
+.sc-tabs button.on{background:var(--pine);color:#fff}
+.sc-tbl{width:100%;border-collapse:collapse;font-size:13px}
+.sc-tbl th,.sc-tbl td{border:1px solid var(--line);padding:6px 7px;text-align:center;vertical-align:middle}
+.sc-tbl thead th{background:#f1f6f4;color:var(--pine-d);font-weight:700;white-space:nowrap}
+.sc-tbl thead tr.sc-grp th{background:#e4efe9;font-size:12px}
+.sc-tbl th.sc-sticky,.sc-tbl td.sc-sticky{position:sticky;left:0;z-index:2;background:#fff;text-align:left;min-width:132px;box-shadow:2px 0 6px rgba(18,36,31,.05)}
+.sc-tbl thead th.sc-sticky{background:#e4efe9;z-index:3}
+.sc-inp{width:64px;padding:5px 6px;border:1px solid #bdcbc7;border-radius:5px;text-align:center;background:#fff;font-variant-numeric:tabular-nums}
+.sc-inp.wide{width:100%;min-width:190px;text-align:left}
+.sc-sel{padding:5px 6px;border:1px solid #bdcbc7;border-radius:5px;background:#fff;font-size:13px}
+.sc-inp:focus,.sc-sel:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 2px rgba(20,108,92,.14)}
+.sc-savebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#f7faf8;border-top:1px solid var(--line)}
+.sc-savebar.dirty{background:#fff8eb;border-top-color:#ebd49c}
+.lamk-status-box{background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-bottom:12px;font-size:13px;line-height:1.6}
+@media(max-width:700px){.sc-inp{width:56px;min-height:38px}.sc-sel{min-height:38px}}
 </style>
 <style id="swansDemoCss">
 html.demo-embed #demoStudioBar,
@@ -1606,6 +1647,9 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
       <button data-view="iep">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5M15 16l2 2 4-4"/></svg>
         <span>IEP 中心</span><span class="ct" id="ctIep">0</span></button>
+      <button data-view="scores">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3z"/><path d="M3 10h18M9 5v14M15 5v14"/></svg>
+        <span>成績與 LAMK</span></button>
       <button data-view="yearend"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5"/></svg>個別年終檢討</button>
       <div class="lbl" id="navVaultLbl">檔案櫃</div>
       <button data-view="users" id="navUsers">
@@ -1652,6 +1696,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
             <h2>名冊</h2>
             <span class="hint" id="listCount">—</span>
             <div class="grow"></div>
+            <button class="btn sm ghost" id="btnStuExportXlsx" type="button" title="匯出三工作表 Excel（含總表、支援記錄冊與 LAMK 換算表）">匯出支援紀錄冊 (.xlsx)</button>
+            <button class="btn sm ghost" id="btnStuExportCsv" type="button" title="匯出完整平面 CSV 名冊">CSV</button>
             <div class="seg" role="group" aria-label="顯示方式">
               <button id="segGrid" class="on" title="卡片" aria-label="卡片檢視">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
@@ -1681,6 +1727,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 
       <section class="view" id="v-summary"><div id="sumWrap"></div></section>
       <section class="view" id="v-iep"><div id="iepWrap"></div></section>
+      <section class="view" id="v-scores"><div id="scoresWrap"></div></section>
       <section class="view" id="v-yearend"><div id="yeWrap"></div></section>
 
       <section class="view" id="v-users">
@@ -1738,6 +1785,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
               <div class="row" style="margin-bottom:14px">
                 <button class="btn" id="btnExportVault">匯出加密檔案櫃</button>
                 <button class="btn ghost" id="btnImportMerge">匯入／合併 (.kvault)</button>
+                <button class="btn ghost" id="btnExportXlsx">匯出支援紀錄冊 (.xlsx)</button>
+                <button class="btn ghost" id="btnExportLamkXlsx">單獨匯出 LAMK (.xlsx)</button>
                 <button class="btn ghost" id="btnExportCsv">匯出名冊 CSV（完整欄位）</button>
               </div>
               <ol class="steps">
@@ -1749,6 +1798,31 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
               </ol>
               <div class="call info" style="margin-top:10px">教師問卷：每位老師的每份問卷各有獨立金鑰，金鑰只存在檔案櫃內。未匯出備份而換機或重裝，該批回覆便無法匯入。</div>
               <div class="call" style="margin-top:10px">匯出檔以你的密碼加密。若全部使用者同時忘記密碼，資料無法復原。</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="lamkCfgCard">
+          <div class="card-h"><h3>校內考試次數與 LAMK 3.0 換算表設定</h3><span class="hint">每年 EDB 更新換算表時可離線上載</span></div>
+          <div class="card-b">
+            <div class="grid2" style="align-items:start">
+              <div>
+                <div class="f"><label for="setExamTerms">每年校內考試次數（支援紀錄冊／批量輸入）</label>
+                  <select id="setExamTerms">
+                    <option value="3">3 次（第一次／第二次／第三次考試）</option>
+                    <option value="2">2 次（上學期／下學期考試）</option>
+                  </select>
+                  <p class="hint">匯出 Excel《SEN學生支援紀錄總表》及「成績與 LAMK」表格會自動按此設定調整欄位數量；切換設定不會刪除已填的第三次成績。</p>
+                </div>
+              </div>
+              <div>
+                <div class="lamk-status-box" id="lamkTableStatus">載入中…</div>
+                <input id="inpLamkXlsx" type="file" accept=".xlsx" hidden>
+                <div class="row" style="gap:8px;flex-wrap:wrap">
+                  <button class="btn sm" type="button" id="btnUploadLamkXlsx">上載新版 EDB LAMK 換算表 (.xlsx)</button>
+                  <button class="btn sm ghost" type="button" id="btnResetLamkTable">還原預設 (2026年8月)</button>
+                </div>
+                <p class="hint" style="margin-top:6px">全離線在瀏覽器解析 EDB 官方「學習程度測量卷積分換算表 (.xlsx)」，自動讀取 <span class="mono">LAMK_Conv_Score</span>、<span class="mono">BK1Level</span>、<span class="mono">BK2Level</span> 並加密存入檔案櫃。</p>
+              </div>
             </div>
           </div>
         </div>
@@ -1949,7 +2023,7 @@ const SEN_TABLE = [
     extra: ['需使用放大器', '為視障學童提供的支援計劃'] },
   { code: 'HI',   zh: '聽力障礙', tag: 'HI',   deg: ['正常', '輕度', '中度', '中度嚴重', '嚴重'], side: 1,
     extra: ['有配戴耳機', '聽障學生增強支援服務'] },
-  { code: 'SLI',  zh: '言語障礙', tag: 'SLI',  deg: ['輕度', '中度', '嚴重'] },
+  { code: 'SLI',  zh: '言語障礙', tag: 'SLI',  deg: ['輕度', '中度', '嚴重'], extra: ['語言', '發音', '流暢', '聲線'] },
   { code: 'ALA',  zh: '成績稍遜', tag: 'ALA',  deg: [], multi: 1 },
   { code: 'OTHER', zh: '其他', tag: '其他', deg: [], detail: '請註明' }
 ];
@@ -1975,9 +2049,16 @@ function senTagOf(code, v){
   const d = senDegText(c, v);
   if (c.wait) return c.tag + (d === '懷疑' ? '（懷疑）' : '');
   if (c.tagMap) return c.tagMap[d] || c.tag;
+  if (c.code === 'SLI') {
+    const ex = Array.isArray(v && v.extra) ? v.extra.map(senText).filter(Boolean) : [];
+    if (ex.length) return c.tag + '（' + (d && d !== '確診' ? d + '｜' : '') + ex.join('、') + '）';
+  }
   return c.tag + (d && d !== '確診' ? '（' + d + '）' : '');
 }
 function displayCat(s){ return senLines(s).join('、') || senText(s.cat); }
+const stuEname = s => String((s && (s.ename || s.en)) || '').trim();
+const examTermsCount = () => (S.data && S.data.settings && Number(S.data.settings.examTerms) === 2) ? 2 : 3;
+const followStatusLabel = v => v === 'need' ? '仍需支援' : v === 'none' ? '無需跟進' : '';
 function senStatus(sen){
   const obj = sen || {};
   const sus = ['ASD', 'ADHD', 'MI'].some(k => (obj[k]?.v || obj[k]) === '懷疑');
@@ -2006,6 +2087,7 @@ const VIEW_META = {
   p1: ['小一銜接', '資料收悉 · 家長同意 · 支援概要 · EII'],
   summary: ['列印支援摘要', '個別／全班／全級／全校'],
   iep: ['IEP 中心（第三層支援）', 'T3 個別學習計劃管理 · 問卷目標庫 · SMART 診斷 · Word／PDF 匯出'],
+  scores: ['成績與 LAMK', '批量輸入校內試成績、LAMK 3.0 評估換算、非學業表現及跟進結論'],
   users: ['使用者與權限', '角色 + 可查看班別'],
   settings: ['設定與備份', '每週匯出與交收'],
   audit: ['存取記錄', '誰在何時做過甚麼']
@@ -2135,7 +2217,7 @@ function sevOf(s) {
     const c = SEN_MAP[k]; if (!c || !c.deg.length) return;
     const v = o[k];
     if (c.side && v && typeof v === 'object') { m = Math.max(m, SEV_RANK[v.L] || 0, SEV_RANK[v.R] || 0); }
-    else m = Math.max(m, SEV_RANK[v] || 0);
+    else m = Math.max(m, SEV_RANK[(v && typeof v === 'object') ? v.v : v] || 0);
   });
   return m;
 }
@@ -2533,9 +2615,12 @@ function applyRole() {
   show('#btnAddStudent', editor && canEdit('stu')); show('#btnAddGroup', editor && canEdit('act'));
   show('#btnAddUser', admin); show('#btnExportVault', admin);
   show('#btnImportMerge', admin); show('#btnExportCsv', editor && canSee('exp'));
+  show('#btnExportXlsx', editor && canSee('exp')); show('#btnExportLamkXlsx', editor && canSee('exp'));
+  show('#btnStuExportXlsx', editor && canSee('exp')); show('#btnStuExportCsv', editor && canSee('exp'));
   show('#btnAddHandover', editor); show('#btnAuditCsv', admin);
-  ['setLiveYear', 'setSchool', 'setOrg', 'setKeep'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
+  ['setLiveYear', 'setSchool', 'setOrg', 'setKeep', 'setExamTerms'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
   show('#btnSaveSettings', admin);
+  show('#btnUploadLamkXlsx', admin); show('#btnResetLamkTable', admin);
   try { renderMobBar(); } catch (e) {}
 }
 function lock(reason) {
@@ -2548,6 +2633,7 @@ function lock(reason) {
   $('#schoolStats').replaceChildren();
   $('#grpWrap').replaceChildren(); $('#printRoot').replaceChildren();
   const iw = $('#iepWrap'); if (iw) iw.replaceChildren();
+  const sw = $('#scoresWrap'); if (sw) sw.replaceChildren();
   const mb = $('#mobBar'); if (mb) mb.replaceChildren();
   renderGate(); if (reason) gMsg(reason, 'info');
 }
@@ -2586,6 +2672,7 @@ function go(view) {
   if (view === 'p1') renderP1();
   if (view === 'summary') renderSum();
   if (view === 'iep' && typeof renderIepHub === 'function') renderIepHub();
+  if (view === 'scores' && typeof renderScores === 'function') renderScores();
   if (view === 'yearend') renderYearEnd();
   if (view === 'users') renderUsers();
   if (view === 'settings') renderSettings();
@@ -2631,6 +2718,7 @@ function renderAll() {
   renderFilters(); renderStudents(); renderOnboarding();
   if (S.view === 'profile') renderSchoolProfile();
   if (S.view === 'iep' && typeof renderIepHub === 'function') renderIepHub();
+  if (S.view === 'scores' && typeof renderScores === 'function') renderScores();
   if (S.view === 'yearend') renderYearEnd();
   if (S.view === 'p1') renderP1();
   if (S.view === 'summary') renderSum();
@@ -3242,7 +3330,7 @@ function openDrawer(id) {
       <div class="dsec"><div class="h">基本</div>
         <dl class="kv">
           <dt>檔案編號</dt><dd class="mono" style="font-weight:600">${esc(refOf(s))}</dd>
-          ${s.ename ? `<dt>英文姓名</dt><dd>${esc(s.ename)}</dd>` : ''}
+          ${stuEname(s) ? `<dt>英文姓名</dt><dd>${esc(stuEname(s))}</dd>` : ''}
           ${s.strn ? `<dt>STRN</dt><dd class="mono small">${esc(s.strn)}</dd>` : ''}
           <dt>性別／出生日期</dt><dd>${esc(s.sex || '—')}${s.dob ? '　·　' + esc(s.dob) : ''}</dd>
           <dt>程度</dt><dd>${esc(levelLabel(s.level))}</dd>
@@ -3277,6 +3365,7 @@ function openDrawer(id) {
         <div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:4px">默書調適</div>${blk(A.dict)}</div>
         <div><div class="small muted" style="margin-bottom:4px">測考調適</div>${blk(A.exam)}</div>
       </div>
+      <div class="dsec"><div class="h">學業成績、LAMK 與跟進結論</div>${drawerScoresHTML(s)}</div>
       <div class="dsec"><div class="h">備註</div>${blk(s.notes)}</div>
       ${hist.length > 1 ? `<div class="dsec"><div class="h">歷年記錄</div>
         <div class="tw"><table class="t"><thead><tr><th>學年</th><th>班別</th><th>類別</th><th>程度</th></tr></thead><tbody>
@@ -3407,6 +3496,7 @@ function studentForm(rec) {
   if (!canEdit('stu') && !canEdit('sup')) { denyEdit('stu', '學生基本資料'); return; }
   const s0 = rec || { name: '', cls: '', no: '', sen: {}, codes: [], tier: '', edb: {}, review: '', status: '確診', year: S.year, notes: '', adapt: {} };
   const A = s0.adapt || {}, sen = s0.sen || {}, edb = s0.edb || {};
+  const canEditScores = canEdit('stu') || canEdit('sup');
   const rows = SEN_TABLE.map(c => {
     const on = Object.prototype.hasOwnProperty.call(sen, c.code);
     const isO = c.code === 'OTHER';
@@ -3421,7 +3511,7 @@ function studentForm(rec) {
       <div class="fsec-h"><span>一、基本資料</span><span class="small muted" style="font-weight:400">灰底虛線為系統自動編配 · <span class="req">*</span> 為必填</span></div>
       <div class="grid3">
         <div class="f"><label>中文姓名<span class="req">*</span></label><input id="stName" maxlength="24" value="${esc(s0.name)}" placeholder="例：陳小明"></div>
-        <div class="f"><label>英文姓名</label><input id="stEname" maxlength="40" value="${esc(s0.ename || '')}" placeholder="CHAN Tai Man"></div>
+        <div class="f"><label>英文姓名</label><input id="stEname" maxlength="40" value="${esc(stuEname(s0))}" placeholder="CHAN Tai Man"></div>
         <div class="f"><label>STRN（學生紀錄編號）</label><input id="stStrn" maxlength="20" value="${esc(s0.strn || '')}" placeholder="例：A1234567"></div>
       </div>
       <div class="grid3">
@@ -3453,11 +3543,12 @@ function studentForm(rec) {
         <div class="f" style="margin-bottom:0"><label>EDB 呈報</label><select id="stEdbState">${EDB_STATE.map(e => `<option value="${e[0]}"${edb.s === e[0] ? ' selected' : ''}>${esc(e[1])}</option>`).join('')}</select></div>
       </div>
     </div>
-    <div class="fsec" style="margin-bottom:0">
+    <div class="fsec">
       <div class="fsec-h"><span>三、調適安排與備註</span></div>
       <div class="f"><label>調適安排</label><div class="hint">點選適用項目；如需填寫次數、數量或百分比，選中後會顯示數字欄。</div>${adaptPickerHTML(A)}</div>
       <div class="f" style="margin-bottom:0"><label>備註</label><textarea id="stNotes" rows="2" maxlength="400" placeholder="選填：其他教學或生活照料須注意細節">${esc(s0.notes || '')}</textarea></div>
     </div>
+    ${studentScoreSecHTML(s0, canEditScores)}
   </div>
   <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${rec ? '儲存' : '新增'}</button></div>`, async () => {
     const name = ($('#stName').value || '').trim();
@@ -3465,6 +3556,7 @@ function studentForm(rec) {
     if (canEdit('sup') && !adCheckOtherSubjects(A)) return;
     const obj2 = senFromForm();
     const picks = Object.keys(obj2);
+    const exData = studentScoresFromForm(s0);
     const obj = {
       sid: s0.sid || s0.id || uid(), year: s0.year || S.year, name,
       cls: $('#stCls').value.trim(), no: $('#stNo').value.trim(),
@@ -3477,14 +3569,21 @@ function studentForm(rec) {
       mh: !!($('#stMh') && $('#stMh').checked), ncs: !!($('#stNcs') && $('#stNcs').checked),
       edb: { ...edb, s: $('#stEdbState').value },
       adapt: adaptFromForm(s0),
+      exams: exData.exams,
+      lamk: exData.lamk,
+      nonAcademic: exData.nonAcademic,
+      followStatus: exData.followStatus,
       notes: $('#stNotes').value.trim(), updatedAt: nowStr(), updatedBy: S.me.u
     };
     if (rec) {
       if (!canEdit('stu')) {
-        ['name', 'cls', 'no', 'ename', 'strn', 'sex', 'dob', 'sen', 'codes', 'catNote', 'tier', 'status', 'rep', 'mh', 'ncs', 'edb', 'review', 'notes', 'p1', 'p1d'].forEach(k => { obj[k] = rec[k]; });
+        ['name', 'cls', 'no', 'ename', 'en', 'strn', 'sex', 'dob', 'sen', 'codes', 'catNote', 'tier', 'status', 'rep', 'mh', 'ncs', 'edb', 'review', 'notes', 'p1', 'p1d'].forEach(k => { if (rec[k] !== undefined) obj[k] = rec[k]; });
         obj.cat = rec.cat;
       }
       if (!canEdit('sup')) obj.adapt = rec.adapt || {};
+      if (!canEditScores) {
+        obj.exams = rec.exams; obj.lamk = rec.lamk; obj.nonAcademic = rec.nonAcademic; obj.followStatus = rec.followStatus;
+      }
     }
     obj.cat = picks.map(k => senTagOf(k, obj2[k])).join(' / ') || obj.catNote;
     obj.id = obj.sid + '@' + obj.year;
@@ -3529,6 +3628,7 @@ function studentForm(rec) {
       updateScheduleFields();
     });
   });
+  bindStudentScoreSec(s0, canEditScores);
 }
 function csvPaste() {
   if (!can('editor')) return;
@@ -5720,6 +5820,8 @@ function renderSettings() {
   $('#setSchool').value = st.school || S.vault.school || '';
   $('#setOrg').value = st.org || '';
   $('#setKeep').value = st.keepYears || 7;
+  if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !can('admin'); }
+  if (typeof renderLamkSettings === 'function') renderLamkSettings();
   const lg = $('#logoPrev'), lgi = $('#setLogo'), lgc = $('#btnLogoClear');
   if (lg) lg.innerHTML = st.logo ? `<img src="${esc(st.logo)}" alt="校徽預覽">` : '未上載';
   if (lgc) lgc.disabled = !st.logo || !can('admin');
@@ -5783,6 +5885,7 @@ $('#btnSaveSettings').addEventListener('click', async e => {
   btn.disabled = true;
   st.school = $('#setSchool').value.trim(); st.org = $('#setOrg').value.trim();
   st.keepYears = Math.max(1, Math.min(20, +$('#setKeep').value || 7));
+  if ($('#setExamTerms')) st.examTerms = Number($('#setExamTerms').value) === 2 ? 2 : 3;
   st.liveYear = year;
   S.vault.school = st.school; $('#railSchool').textContent = st.school;
   if (changed) {
@@ -5860,14 +5963,28 @@ function rosterCsv() {
   const st=(S.vault&&S.vault.staff)||[];
   const homeTeacher = cls => { const hit=st.find(r=>r.homeroom&&staffClassKey(r.homeroom)===cls); return hit?String(hit.name||'').trim():''; };
   const clean = v => String(v==null?'':v).replace(/\r?\n/g,' ').replace(/\t/g,' ').trim();
+  const nTerms = examTermsCount();
+  const termCols = [];
+  for (let i = 1; i <= nTerms; i++) {
+    const tk = 't' + i, lbl = '第' + i + '次';
+    termCols.push(
+      [lbl + '中文', s => s.exams?.[tk]?.c || ''],
+      [lbl + '英文', s => s.exams?.[tk]?.e || ''],
+      [lbl + '數學', s => s.exams?.[tk]?.m || ''],
+      [lbl + '級名次', s => s.exams?.[tk]?.rank || '']
+    );
+  }
   const cols = [
     ['學年', s => s.year],
+    ['檔案編號', s => refOf(s)],
     ['班別', s => s.cls],
     ['學號', s => s.no],
     ['姓名', s => s.name],
-    ['英文姓名', s => s.en],
+    ['英文姓名', s => stuEname(s)],
     ['需要類別', s => senLines(s).join(' / ')],
     ['類別代碼', s => Object.keys(s.sen || {}).concat(s.codes || []).filter((v,i,a)=>a.indexOf(v)===i).join('/')],
+    ['言語問題程度', s => s.sen?.SLI ? senDegText(SEN_MAP.SLI, s.sen.SLI) : ''],
+    ['言語障礙類別', s => Array.isArray(s.sen?.SLI?.extra) ? s.sen.SLI.extra.join('、') : ''],
     ['支援層級', s => (s.tier ? 'T' + s.tier : '')],
     ['狀況', s => s.status],
     ['EDB 呈報', s => ((s.edb || {}).s === 'done' ? '已呈交' : (s.edb || {}).s === 'pending' ? '需提交／待核實' : '')],
@@ -5880,27 +5997,44 @@ function rosterCsv() {
     ['檢討狀態', s => { const d = s.annualReview && s.annualReview.year === s.year ? s.annualReview : null; return d && d.fields ? (d.fields.status === '已覆核' ? '已覆核' : '草稿') : '未開始'; }],
     ['支援期', s => { const d = s.adapt && s.adapt.summary || {}; const f = x => /^\d{4}-\d{2}$/.test(x || '') ? x.slice(0,4) + '年' + Number(x.slice(5)) + '月' : ''; return d.from || d.to ? (f(d.from) || '—') + ' 至 ' + (f(d.to) || '—') : ''; }],
     ...SUM_TITLES.map((title, i) => ['支援摘要－' + title.replace(/（.*$/, ''), s => sumFlat((summaryContent(s).sections[i] || []))]),
+    ...termCols,
+    ['LAMK 卷號', s => (s.lamk && s.lamk.paper) ? String(s.lamk.paper).toLowerCase() : ''],
+    ['LAMK 中文程度尺', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.C.conv !== '' ? r.C.conv : ''; }],
+    ['LAMK 英文程度尺', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.E.conv !== '' ? r.E.conv : ''; }],
+    ['LAMK 數學程度尺', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.M.conv !== '' ? r.M.conv : ''; }],
+    ['LAMK 落後≥2級科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.bk2Count !== '' ? r.bk2Count : ''; }],
+    ['LAMK 只落後1級科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.bk1Count !== '' ? r.bk1Count : ''; }],
+    ['校內試≤40分科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.examLe40 !== '' ? r.examLe40 : ''; }],
+    ['校內試41-50分科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.exam41to50 !== '' ? r.exam41to50 : ''; }],
+    ['非學業表現', s => s.nonAcademic || ''],
+    ['總結／跟進', s => followStatusLabel(s.followStatus)],
     ['備註', s => s.notes],
     ['最後更新', s => s.updatedAt || '']
   ];
-  const want = cols.filter(x => ['學年','班別','學號','姓名','需要類別','類別代碼','支援層級','覆診／檢視','小組','班主任','家長意見書','教師問卷','檢討狀態','支援期'].indexOf(x[0]) > -1
-    || x[0].indexOf('支援摘要－') === 0
-    || (x[0] === '英文姓名' && (S.data.students || []).some(v => v.en))
-    || (x[0] === '狀況' && c.status) || (x[0] === '備註' && c.notes));
+  const want = cols.filter(x => (x[0] === '英文姓名' ? (S.data.students || []).some(v => stuEname(v))
+    : x[0] === '狀況' ? !!c.status
+    : x[0] === '備註' ? !!c.notes
+    : !['EDB 呈報', 'EDB 年月', '最後更新'].includes(x[0])));
   const head = want.map(x => x[0]);
   const rows = yearRows().slice().sort(byClsName).map(s => want.map(x => clean(x[1](s))));
   const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
   const csv = '\ufeff' + [head].concat(rows).map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
   return { head, rows, csv };
 }
-$('#btnExportCsv').addEventListener('click', () => {
-  if (!can('editor')) return;
+function triggerCsvDownload() {
+  if (!can('editor') || !canSee('exp')) return toast('沒有匯出名冊權限。');
   const { head, rows, csv } = rosterCsv();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
   a.download = 'keep-roster-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   audit('匯出名冊 CSV', rows.length + ' 筆 · ' + head.length + ' 欄');
-  toast('已匯出名冊 CSV：' + rows.length + ' 位學生 · ' + head.length + ' 欄（' + head.join('、') + '）。Excel 開啟時欄寬需自行調整。', 8000);
-});
+  toast('已匯出名冊 CSV：' + rows.length + ' 位學生 · ' + head.length + ' 欄。', 6000);
+}
+$('#btnExportCsv').addEventListener('click', triggerCsvDownload);
+const _stuCsvBtn = $('#btnStuExportCsv'); if (_stuCsvBtn) _stuCsvBtn.addEventListener('click', triggerCsvDownload);
+const _xlsxBtn = $('#btnExportXlsx'); if (_xlsxBtn) _xlsxBtn.addEventListener('click', () => typeof exportRosterXlsx === 'function' && exportRosterXlsx());
+const _stuXlsxBtn = $('#btnStuExportXlsx'); if (_stuXlsxBtn) _stuXlsxBtn.addEventListener('click', () => typeof exportRosterXlsx === 'function' && exportRosterXlsx());
+const _lamkXlsxBtn = $('#btnExportLamkXlsx'); if (_lamkXlsxBtn) _lamkXlsxBtn.addEventListener('click', () => typeof exportLamkXlsx === 'function' && exportLamkXlsx());
 $('#btnImportMerge').addEventListener('click', () => {
   if (!can('admin')) return;
   const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.kvault,.swansvault,.json,application/json';
@@ -7314,7 +7448,7 @@ const PERM_MODS = [
   ['sum','個別支援摘要與年終檢討'],
   ['exp','匯出資料與列印報表'],
   ['cfg','系統設定、備份與檔案櫃']];
-const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', yearend:'sum', settings:'cfg' };
+const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', scores:'stu', yearend:'sum', settings:'cfg' };
 const PERM_INHERIT = { p1:'stu', p6:'stu', sum:'stu' };
 const TPL_NAME = { principal:'校長', vp:'副校長', head:'科主任', teacher:'一般科任',
   support:'支援老師', ta:'教學助理', senco:'統籌主任' };
@@ -9488,6 +9622,1492 @@ function yeReviewPaper(s){
     <p>家長對整體支援的評價：${YE_PARENT.map(x=>yeTick(r.parentRating===x)+' '+x).join('　')}</p><p>有否以家長意見書表達意見：${txt('parentReceived')}</p><p class="ye-answer">家長對下學年支援計劃的意見：${txt('parentNext')}</p>
     <h3>乙部：下學年的教育計劃</h3>${grid(['範疇','會','不會','原因'],YE_PLAN.map((x,i)=>[esc(x),yeTick(r['plan'+i]==='會'),yeTick(r['plan'+i]==='不會'),`<span class="ye-answer">${txt('why'+i)}</span>`]))}
     <div class="ye-docsign">教師姓名：${txt('staff')}　職位：${txt('role')}　日期：${txt('signDate')}</div></div></article>`;
+}
+
+/* ============================================================
+   校內考試成績、跟進結論、LAMK 3.0 換算引擎、成績批量頁 & 純離線 Excel (.xlsx) 讀寫
+   ============================================================ */
+const DEFAULT_LAMK_TABLE = {"title":"學習程度測量卷 3.0 積分換算表 (2026年8月更新)","version":"2026-08","updatedAt":"2026-08","source":"builtin","conv":{"C_P1":[0,10,20,30,40,50,55,60,65,70,75,80,85,90,100,112,125,137,150,162,175,187,200,225,250,275,300,320,340,360,380,400,430,460,500,600,700,800,900],"C_P2":[8,15,30,50,60,70,80,100,117,134,150,166,183,200,233,266,300,316,333,350,366,383,400,420,440,460,480,500,533,600,650,700,750,800,830,860,900,950,1000],"C_P3":[20,50,60,80,100,120,140,160,180,200,225,250,275,300,316,333,350,366,383,400,420,440,460,480,500,533,600,650,700,750,800,830,860,900,930,960,1000,1030,1060],"C_P4":[50,70,90,100,150,183,200,250,300,320,340,360,380,400,420,440,460,480,500,533,566,600,650,700,750,775,800,820,840,860,880,900,925,950,975,1000,1020,1040,1060],"C_P5":[60,80,100,140,175,200,250,300,320,340,360,380,400,425,450,475,500,522,566,600,633,666,700,750,800,820,840,860,880,900,930,960,980,1000,1020,1040,1070,1100,1120],"C_P6":[70,100,163,200,250,300,320,340,360,400,430,460,500,533,566,600,633,666,700,750,800,810,820,840,860,880,900,920,940,960,980,1000,1020,1040,1060,1080,1100,1120,1140],"E_P1":[0,7,24,37,50,55,60,70,80,90,100,120,140,160,180,200,230,260,300,330,360,400,430,460,500,550,600,650,700,750,800,850,900],"E_P2":[5,24,40,50,62,75,88,100,112,125,140,170,200,230,260,300,325,350,375,400,430,460,500,550,600,630,660,700,750,800,850,900],"E_P3":[7,30,50,62,72,82,100,125,150,175,200,230,260,300,330,360,400,430,460,500,550,600,630,660,700,730,760,800,850,900,950,1000],"E_P4":[10,50,66,80,92,100,150,200,250,300,325,350,375,400,433,450,500,530,560,600,630,660,700,730,760,800,830,860,900,930,970,1020],"E_P5":[50,75,100,150,200,250,300,350,400,430,460,500,530,560,600,630,660,700,730,760,800,830,860,900,920,940,960,980,1000,1020,1040,1060,1080],"E_P6":[60,100,150,200,250,300,330,360,400,466,500,550,600,630,660,700,725,750,775,800,830,860,900,920,940,960,980,1000,1020,1040,1060,1080],"M_P1":[0,13,22,27,31,34,37,39,41,43,45,47,48,50,57,64,70,76,83,88,94,100,108,116,123,131,138,145,154,161,169,176,184,192,200,208,218,226,235,245,255,266,277,290,300,320,339,362,400,444,530],"M_P2":[5,23,34,41,46,50,58,65,71,77,82,87,92,96,100,119,135,153,168,185,200,206,212,219,224,231,236,243,248,255,261,267,273,280,286,294,300,308,315,323,331,340,349,360,371,384,400,419,444,485,555],"M_P3":[10,26,50,65,76,85,93,100,112,124,134,143,152,162,169,177,185,192,200,213,226,238,251,263,276,288,300,309,319,328,337,347,357,367,378,388,400,412,423,437,450,465,481,500,518,540,566,600,642,712,825],"M_P4":[20,50,100,132,154,172,187,200,214,228,240,251,262,272,281,291,300,315,330,344,359,373,386,400,409,418,426,434,443,452,462,471,480,490,500,512,522,534,546,559,573,588,600,622,642,664,692,725,769,839,950],"M_P5":[30,64,130,170,200,232,259,281,300,314,326,338,348,358,367,376,384,393,400,426,451,477,500,511,523,534,545,555,567,578,589,600,611,623,636,648,660,675,687,700,717,733,750,768,788,811,837,871,914,984,1100],"M_P6":[80,154,200,229,251,270,285,300,313,325,337,348,360,370,380,390,400,425,451,476,500,515,529,544,558,572,586,600,612,624,637,649,662,674,687,700,716,733,750,768,786,805,826,849,872,900,931,970,1023,1106,1240]},"bk1":{"C_P1":{"raw":14,"conv":100},"C_P2":{"raw":13,"conv":200},"C_P3":{"raw":13,"conv":300},"C_P4":{"raw":13,"conv":400},"C_P5":{"raw":16,"conv":500},"C_P6":{"raw":15,"conv":600},"E_P1":{"raw":10,"conv":100},"E_P2":{"raw":12,"conv":200},"E_P3":{"raw":13,"conv":300},"E_P4":{"raw":13,"conv":400},"E_P5":{"raw":11,"conv":500},"E_P6":{"raw":12,"conv":600},"M_P1":{"raw":21,"conv":100},"M_P2":{"raw":20,"conv":200},"M_P3":{"raw":26,"conv":300},"M_P4":{"raw":23,"conv":400},"M_P5":{"raw":22,"conv":500},"M_P6":{"raw":27,"conv":600}},"bk2":{"C_P1":{"raw":5,"conv":50},"C_P2":{"raw":7,"conv":100},"C_P3":{"raw":9,"conv":200},"C_P4":{"raw":8,"conv":300},"C_P5":{"raw":12,"conv":400},"C_P6":{"raw":12,"conv":500},"E_P1":{"raw":4,"conv":50},"E_P2":{"raw":7,"conv":100},"E_P3":{"raw":10,"conv":200},"E_P4":{"raw":9,"conv":300},"E_P5":{"raw":8,"conv":400},"E_P6":{"raw":10,"conv":500},"M_P1":{"raw":13,"conv":50},"M_P2":{"raw":14,"conv":100},"M_P3":{"raw":18,"conv":200},"M_P4":{"raw":16,"conv":300},"M_P5":{"raw":18,"conv":400},"M_P6":{"raw":20,"conv":500}}};
+const LAMK_PAPERS = [['a','a（P1 小一）'],['b','b（P2 小二）'],['c','c（P3 小三）'],['d','d（P4 小四）'],['e','e（P5 小五）'],['f','f（P6 小六）']];
+const LAMK_SUBJS = [['C','中文'],['E','英文'],['M','數學']];
+const FOLLOW_OPTS = [['','— 未設定'],['need','仍需支援'],['none','無需跟進']];
+
+function getLamkTable() {
+  const custom = S.data && S.data.settings && S.data.settings.lamkTable;
+  if (custom && custom.conv && custom.bk1 && custom.bk2) return custom;
+  return DEFAULT_LAMK_TABLE;
+}
+function paperForClass(cls) {
+  const lv = clsLevel(cls);
+  return (lv >= 1 && lv <= 6) ? String.fromCharCode(96 + lv) : '';
+}
+function paperToLevel(p) {
+  const idx = 'abcdef'.indexOf(String(p || '').trim().toLowerCase());
+  return idx >= 0 ? 'P' + (idx + 1) : '';
+}
+function cleanNumStr(v) { return String(v == null ? '' : v).trim(); }
+function parseScoreNum(v) {
+  const t = cleanNumStr(v);
+  if (!t) return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+function resolveLamkExamScores(s, overrideSrc) {
+  const lk = (s && s.lamk) || {};
+  const ex = (s && s.exams) || {};
+  const src = overrideSrc || lk.examSrc || 'auto';
+  const nTerms = examTermsCount();
+  if (src === 'manual') {
+    return { sc: cleanNumStr(lk.sc), se: cleanNumStr(lk.se), sm: cleanNumStr(lk.sm), usedTerm: 'manual' };
+  }
+  if (src === 't1' || src === 't2' || src === 't3') {
+    const r = ex[src] || {};
+    return { sc: cleanNumStr(r.c), se: cleanNumStr(r.e), sm: cleanNumStr(r.m), usedTerm: src };
+  }
+  const order = nTerms === 2 ? ['t2', 't1'] : ['t3', 't2', 't1'];
+  for (const tk of order) {
+    const r = ex[tk];
+    if (r && (cleanNumStr(r.c) !== '' || cleanNumStr(r.e) !== '' || cleanNumStr(r.m) !== '')) {
+      return { sc: cleanNumStr(r.c), se: cleanNumStr(r.e), sm: cleanNumStr(r.m), usedTerm: tk };
+    }
+  }
+  return { sc: '', se: '', sm: '', usedTerm: '' };
+}
+function evalLamk(s, opts = {}) {
+  const tbl = getLamkTable();
+  const lk = (s && s.lamk) || {};
+  const paper = String(opts.paper !== undefined ? opts.paper : (lk.paper || '')).trim().toLowerCase();
+  const level = paperToLevel(paper);
+  const evalSubj = (code, rawVal) => {
+    const key = level ? (code + '_' + level) : '';
+    const arr = (key && tbl.conv && tbl.conv[key]) || null;
+    const max = arr ? (arr.length - 1) : (code === 'C' ? 38 : code === 'E' ? 32 : 50);
+    const rawStr = cleanNumStr(rawVal);
+    if (rawStr === '') return { rawStr: '', rawNum: null, conv: '', bk: '', err: false, max };
+    if (!paper || !level || !arr) return { rawStr, rawNum: parseScoreNum(rawStr), conv: 'Error', bk: 0, err: true, max };
+    const n = Number(rawStr);
+    if (!Number.isInteger(n) || n < 0 || n >= arr.length) {
+      return { rawStr, rawNum: Number.isFinite(n) ? n : null, conv: 'Error', bk: 0, err: true, max };
+    }
+    const conv = arr[n];
+    const b1 = tbl.bk1 && tbl.bk1[key] ? tbl.bk1[key].raw : null;
+    const b2 = tbl.bk2 && tbl.bk2[key] ? tbl.bk2[key].raw : null;
+    const bk = (b1 != null && n >= b1) ? 0 : (b2 != null && n >= b2) ? 1 : 2;
+    return { rawStr, rawNum: n, conv, bk, err: false, max };
+  };
+  const C = evalSubj('C', lk.c);
+  const E = evalSubj('E', lk.e);
+  const M = evalSubj('M', lk.m);
+  const hasLamkRaw = [C.rawStr, E.rawStr, M.rawStr].some(Boolean);
+  const bk2Count = hasLamkRaw ? [C, E, M].filter(x => x.bk === 2).length : '';
+  const bk1Count = hasLamkRaw ? [C, E, M].filter(x => x.bk === 1).length : '';
+  const examScores = resolveLamkExamScores(s, opts.examSrc);
+  const exNums = [examScores.sc, examScores.se, examScores.sm].map(parseScoreNum).filter(v => v !== null);
+  const hasAnyExam = exNums.length > 0;
+  const examLe40 = hasAnyExam ? exNums.filter(v => v >= 0 && v <= 40).length : '';
+  const exam41to50 = hasAnyExam ? exNums.filter(v => v >= 41 && v <= 50).length : '';
+  return { paper, level, C, E, M, bk2Count, bk1Count, examScores, examLe40, exam41to50, hasLamkRaw, hasAnyExam };
+}
+function lamkBkBadge(bk, err) {
+  if (err) return '<span class="b sen">輸入有誤</span>';
+  if (bk === 2) return '<span class="b lamk-bk2">落後 ≥2 年級</span>';
+  if (bk === 1) return '<span class="b lamk-bk1">落後 1 年級</span>';
+  if (bk === 0) return '<span class="b lamk-bk0">達同級</span>';
+  return '<span class="small muted">—</span>';
+}
+function termLabelZh(tk) {
+  if (tk === 'manual') return '手動指定校內試';
+  const m = /^t(\d)$/.exec(tk || '');
+  return m ? '第 ' + m[1] + ' 次校內試' : '未填校內試';
+}
+function renderLamkPreviewHTML(res) {
+  if (!res) return '';
+  const cards = LAMK_SUBJS.map(([code, nm]) => {
+    const x = res[code];
+    const convTxt = x.rawStr === '' ? '<span class="small muted">未填原始分</span>'
+      : x.err ? `<span class="small" style="color:var(--rust)">Error（有效 0–${x.max}）</span>`
+      : `程度尺 <b>${x.conv}</b>`;
+    return `<div class="lamk-subj-card"><div class="nm">${nm}（${x.rawStr !== '' ? '原始 ' + esc(x.rawStr) : '上限 ' + x.max}）</div><div class="val"><span>${convTxt}</span>${x.rawStr !== '' || x.err ? lamkBkBadge(x.bk, x.err) : ''}</div></div>`;
+  }).join('');
+  const exSrcInfo = res.hasAnyExam ? `依${termLabelZh(res.examScores.usedTerm)}（中 ${res.examScores.sc || '—'} / 英 ${res.examScores.se || '—'} / 數 ${res.examScores.sm || '—'}）` : '尚未有校內試分數';
+  return `<div class="lamk-live">
+    <div class="lamk-subj-row">${cards}</div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;justify-content:space-between">
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <span class="b ${res.bk2Count > 0 ? 'lamk-bk2' : 'plain'}">LAMK 落後≥2級：${res.bk2Count === '' ? '—' : res.bk2Count + ' 科'}</span>
+        <span class="b ${res.bk1Count > 0 ? 'lamk-bk1' : 'plain'}">LAMK 只落後1級：${res.bk1Count === '' ? '—' : res.bk1Count + ' 科'}</span>
+        <span class="b ${res.examLe40 > 0 ? 'lamk-bk2' : 'plain'}">校內試 ≤40分：${res.examLe40 === '' ? '—' : res.examLe40 + ' 科'}</span>
+        <span class="b ${res.exam41to50 > 0 ? 'lamk-bk1' : 'plain'}">校內試 41–50分：${res.exam41to50 === '' ? '—' : res.exam41to50 + ' 科'}</span>
+      </div>
+      <span class="small muted">${esc(exSrcInfo)}</span>
+    </div>
+  </div>`;
+}
+function studentScoreSecHTML(s0, editable) {
+  const nTerms = examTermsCount();
+  const ex = (s0 && s0.exams) || {};
+  const lk = (s0 && s0.lamk) || {};
+  const dis = editable ? '' : ' disabled';
+  const examRows = [];
+  for (let i = 1; i <= nTerms; i++) {
+    const tk = 't' + i, r = ex[tk] || {};
+    examRows.push(`<tr>
+      <td>第 ${i} 次考試</td>
+      <td><input class="ex-inp" data-term="${tk}" data-k="c" inputmode="decimal" maxlength="6" placeholder="0–100" value="${esc(r.c || '')}"${dis}></td>
+      <td><input class="ex-inp" data-term="${tk}" data-k="e" inputmode="decimal" maxlength="6" placeholder="0–100" value="${esc(r.e || '')}"${dis}></td>
+      <td><input class="ex-inp" data-term="${tk}" data-k="m" inputmode="decimal" maxlength="6" placeholder="0–100" value="${esc(r.m || '')}"${dis}></td>
+      <td><input class="ex-inp" data-term="${tk}" data-k="rank" maxlength="14" placeholder="如 15/120" value="${esc(r.rank || '')}"${dis}></td>
+    </tr>`);
+  }
+  const suggestP = paperForClass(s0.cls);
+  const hasLamk = !!(lk.paper || cleanNumStr(lk.c) || cleanNumStr(lk.e) || cleanNumStr(lk.m) || lk.examSrc === 'manual');
+  const srcOpts = [
+    ['auto', '自動帶入最新一次已填校內試'],
+    ['t1', '帶入第 1 次考試'],
+    ['t2', '帶入第 2 次考試'],
+    ...(nTerms === 3 ? [['t3', '帶入第 3 次考試']] : []),
+    ['manual', '手動輸入 LAMK 對應校內試分數']
+  ];
+  const res = evalLamk(s0);
+  return `
+    <div class="fsec" id="stExamSec">
+      <div class="fsec-h"><span>四、校內考試成績、非學業表現與跟進結論</span><span class="small muted" style="font-weight:400">支援匯出 Excel 紀錄冊（目前設定：每年 ${nTerms} 次考試）</span></div>
+      <div class="tw"><table class="ex-tbl">
+        <thead><tr><th style="width:92px">考試次數</th><th>中文</th><th>英文</th><th>數學</th><th>級名次</th></tr></thead>
+        <tbody>${examRows.join('')}</tbody>
+      </table></div>
+      <div class="grid2" style="margin-bottom:0">
+        <div class="f" style="margin-bottom:0"><label for="stNonAcad">非學業表現／學業以外成就</label>
+          <textarea id="stNonAcad" rows="2" maxlength="300" placeholder="例：校園小提琴隊成員、担任風紀表現盡責"${dis}>${esc(s0.nonAcademic || '')}</textarea></div>
+        <div class="f" style="margin-bottom:0"><label for="stFollowStatus">總結／跟進結論</label>
+          <select id="stFollowStatus"${dis}>${FOLLOW_OPTS.map(([k, lb]) => `<option value="${k}"${(s0.followStatus || '') === k ? ' selected' : ''}>${esc(lb)}</option>`).join('')}</select>
+          <div class="hint">匯出官方「學生支援記錄冊」時將自動勾選「仍需支援／無需跟進」。</div></div>
+      </div>
+    </div>
+    <details class="fsec" id="stLamkSec"${hasLamk ? ' open' : ''} style="margin-bottom:0">
+      <summary class="fsec-h"><span>五、LAMK 3.0 學習程度評估（選填 · 展開填寫／檢視）</span><span class="b ${hasLamk ? 'ok' : 'plain'}" id="stLamkBadge">${hasLamk ? '已填' : '選填'}</span></summary>
+      <div style="padding-top:10px">
+        <div class="grid2">
+          <div class="f"><label for="stLamkPaper">LAMK 卷號</label>
+            <div class="row" style="gap:6px;flex-wrap:nowrap">
+              <select id="stLamkPaper"${dis}><option value="">— 未填</option>${LAMK_PAPERS.map(([k, lb]) => `<option value="${k}"${String(lk.paper || '').toLowerCase() === k ? ' selected' : ''}>${esc(lb)}</option>`).join('')}</select>
+              ${editable ? `<button type="button" class="btn sm ghost" id="stLamkAutoP" title="按學生班別自動填入對應卷號">${suggestP ? '建議：' + suggestP : '按班別建議'}</button>` : ''}
+            </div>
+          </div>
+          <div class="f"><label for="stLamkExamSrc">校內試分數對照來源</label>
+            <select id="stLamkExamSrc"${dis}>${srcOpts.map(([k, lb]) => `<option value="${k}"${(lk.examSrc || 'auto') === k ? ' selected' : ''}>${esc(lb)}</option>`).join('')}</select>
+          </div>
+        </div>
+        <div class="grid3">
+          <div class="f"><label for="stLamkC">中文 LAMK 原始分 <span class="small muted" id="stLamkMaxC">(0–${res.C.max})</span></label><input id="stLamkC" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.c))}" placeholder="原始分"${dis}></div>
+          <div class="f"><label for="stLamkE">英文 LAMK 原始分 <span class="small muted" id="stLamkMaxE">(0–${res.E.max})</span></label><input id="stLamkE" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.e))}" placeholder="原始分"${dis}></div>
+          <div class="f"><label for="stLamkM">數學 LAMK 原始分 <span class="small muted" id="stLamkMaxM">(0–${res.M.max})</span></label><input id="stLamkM" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.m))}" placeholder="原始分"${dis}></div>
+        </div>
+        <div class="grid3" id="stLamkManualRow" style="display:${(lk.examSrc || 'auto') === 'manual' ? '' : 'none'}">
+          <div class="f"><label for="stLamkSc">手動校內中文分</label><input id="stLamkSc" inputmode="decimal" maxlength="6" value="${esc(cleanNumStr(lk.sc))}"${dis}></div>
+          <div class="f"><label for="stLamkSe">手動校內英文分</label><input id="stLamkSe" inputmode="decimal" maxlength="6" value="${esc(cleanNumStr(lk.se))}"${dis}></div>
+          <div class="f"><label for="stLamkSm">手動校內數學分</label><input id="stLamkSm" inputmode="decimal" maxlength="6" value="${esc(cleanNumStr(lk.sm))}"${dis}></div>
+        </div>
+        <div id="stLamkLive">${renderLamkPreviewHTML(res)}</div>
+      </div>
+    </details>`;
+}
+function studentScoresFromForm(s0) {
+  const prevEx = (s0 && s0.exams) || {};
+  const exams = {};
+  ['t1', 't2', 't3'].forEach(tk => { if (prevEx[tk]) exams[tk] = Object.assign({}, prevEx[tk]); });
+  $$('#stExamSec .ex-inp').forEach(inp => {
+    const tk = inp.dataset.term, k = inp.dataset.k;
+    if (!tk || !k) return;
+    exams[tk] = exams[tk] || {};
+    exams[tk][k] = inp.value.trim();
+  });
+  Object.keys(exams).forEach(tk => {
+    const r = exams[tk];
+    if (!cleanNumStr(r.c) && !cleanNumStr(r.e) && !cleanNumStr(r.m) && !cleanNumStr(r.rank)) delete exams[tk];
+  });
+  const lamk = {
+    paper: ($('#stLamkPaper')?.value || '').trim().toLowerCase(),
+    c: ($('#stLamkC')?.value || '').trim(),
+    e: ($('#stLamkE')?.value || '').trim(),
+    m: ($('#stLamkM')?.value || '').trim(),
+    examSrc: ($('#stLamkExamSrc')?.value || 'auto'),
+    sc: ($('#stLamkSc')?.value || '').trim(),
+    se: ($('#stLamkSe')?.value || '').trim(),
+    sm: ($('#stLamkSm')?.value || '').trim()
+  };
+  if (!lamk.paper && !lamk.c && !lamk.e && !lamk.m && lamk.examSrc === 'auto' && !lamk.sc && !lamk.se && !lamk.sm) {
+    // store clean empty object or omit blank properties cleanly
+  }
+  const hasExams = Object.keys(exams).length > 0;
+  const hasLamk = !!(lamk.paper || lamk.c || lamk.e || lamk.m || lamk.examSrc !== 'auto' || lamk.sc || lamk.se || lamk.sm);
+  return {
+    exams: hasExams ? exams : undefined,
+    lamk: hasLamk ? lamk : undefined,
+    nonAcademic: ($('#stNonAcad')?.value || '').trim(),
+    followStatus: $('#stFollowStatus')?.value || ''
+  };
+}
+function bindStudentScoreSec(s0, editable) {
+  const refresh = () => {
+    const data = studentScoresFromForm(s0);
+    const fakeStu = { cls: $('#stCls')?.value || s0.cls || '', exams: data.exams || {}, lamk: data.lamk || {} };
+    const r = evalLamk(fakeStu);
+    if ($('#stLamkManualRow')) $('#stLamkManualRow').style.display = (fakeStu.lamk.examSrc === 'manual') ? '' : 'none';
+    if ($('#stLamkMaxC')) $('#stLamkMaxC').textContent = `(0–${r.C.max})`;
+    if ($('#stLamkMaxE')) $('#stLamkMaxE').textContent = `(0–${r.E.max})`;
+    if ($('#stLamkMaxM')) $('#stLamkMaxM').textContent = `(0–${r.M.max})`;
+    if ($('#stLamkLive')) $('#stLamkLive').innerHTML = renderLamkPreviewHTML(r);
+    const hasL = !!(fakeStu.lamk.paper || fakeStu.lamk.c || fakeStu.lamk.e || fakeStu.lamk.m);
+    const bdg = $('#stLamkBadge');
+    if (bdg) { bdg.textContent = hasL ? '已填' : '選填'; bdg.className = 'b ' + (hasL ? 'ok' : 'plain'); }
+    const autoBtn = $('#stLamkAutoP');
+    if (autoBtn) { const sp = paperForClass(fakeStu.cls); autoBtn.textContent = sp ? '建議：' + sp : '按班別建議'; }
+  };
+  const autoBtn = $('#stLamkAutoP');
+  if (autoBtn && editable) {
+    autoBtn.addEventListener('click', () => {
+      const sp = paperForClass($('#stCls')?.value || s0.cls || '');
+      if (!sp) return toast('班別未以 1–6 開頭，請手動選擇卷號。');
+      if ($('#stLamkPaper')) $('#stLamkPaper').value = sp;
+      refresh();
+    });
+  }
+  ['#stExamSec', '#stLamkSec'].forEach(sel => {
+    const el = $(sel);
+    if (el) { el.addEventListener('input', refresh); el.addEventListener('change', refresh); }
+  });
+  const clsEl = $('#stCls'); if (clsEl) clsEl.addEventListener('input', refresh);
+}
+function drawerScoresHTML(s) {
+  const fl = followStatusLabel(s.followStatus);
+  const flBadge = s.followStatus === 'need' ? '<span class="b sus">仍需支援</span>' : s.followStatus === 'none' ? '<span class="b ok">無需跟進</span>' : '<span class="small muted">未設定</span>';
+  const ex = s.exams || {};
+  const nTerms = examTermsCount();
+  const termRows = [];
+  for (let i = 1; i <= nTerms; i++) {
+    const tk = 't' + i, r = ex[tk];
+    if (r && (cleanNumStr(r.c) || cleanNumStr(r.e) || cleanNumStr(r.m) || cleanNumStr(r.rank))) {
+      termRows.push(`<tr><td>第 ${i} 次</td><td class="mono">${esc(r.c || '—')}</td><td class="mono">${esc(r.e || '—')}</td><td class="mono">${esc(r.m || '—')}</td><td class="mono">${esc(r.rank || '—')}</td></tr>`);
+    }
+  }
+  const exHtml = termRows.length ? `<div class="tw" style="margin:6px 0"><table class="t"><thead><tr><th>次數</th><th>中</th><th>英</th><th>數</th><th>級名次</th></tr></thead><tbody>${termRows.join('')}</tbody></table></div>` : '<div class="small muted">未填寫校內考試成績。</div>';
+  const lk = s.lamk || {};
+  const hasLamk = !!(lk.paper || cleanNumStr(lk.c) || cleanNumStr(lk.e) || cleanNumStr(lk.m));
+  const lamkHtml = hasLamk ? `<div style="margin-top:8px"><div class="small muted" style="margin-bottom:4px">LAMK 3.0 評估（卷 ${esc((lk.paper || '—').toLowerCase())}）</div>${renderLamkPreviewHTML(evalLamk(s))}</div>` : '';
+  return `<dl class="kv" style="margin-bottom:8px">
+    <dt>總結／跟進</dt><dd>${flBadge}</dd>
+    <dt>非學業表現</dt><dd>${s.nonAcademic ? esc(s.nonAcademic) : '<span class="muted">未填寫</span>'}</dd>
+  </dl>${exHtml}${lamkHtml}`;
+}
+
+/* ============================================================
+   「成績與 LAMK」批量輸入工作台 (#v-scores)
+   ============================================================ */
+function scEnsureState() {
+  if (!S.sc || S.sc.year !== S.year) S.sc = { year: S.year, cls: '', tab: 'exams', term: 'all', examSrc: 'auto', drafts: {} };
+  return S.sc;
+}
+function scDraft(s) {
+  const st = scEnsureState();
+  const d = st.drafts[s.id];
+  if (!d) return s;
+  return {
+    ...s,
+    exams: d.exams !== undefined ? d.exams : s.exams,
+    lamk: d.lamk !== undefined ? d.lamk : s.lamk,
+    nonAcademic: d.nonAcademic !== undefined ? d.nonAcademic : s.nonAcademic,
+    followStatus: d.followStatus !== undefined ? d.followStatus : s.followStatus
+  };
+}
+function scTouchDraft(s) {
+  const st = scEnsureState();
+  if (!st.drafts[s.id]) {
+    st.drafts[s.id] = {
+      exams: JSON.parse(JSON.stringify(s.exams || {})),
+      lamk: JSON.parse(JSON.stringify(s.lamk || {})),
+      nonAcademic: s.nonAcademic || '',
+      followStatus: s.followStatus || ''
+    };
+  }
+  return st.drafts[s.id];
+}
+function scSetDirtyUI() {
+  const st = scEnsureState();
+  const n = Object.keys(st.drafts).length;
+  const bar = $('#scSaveBar'), btn = $('#btnSaveScores'), txt = $('#scDirtyTxt');
+  if (bar) bar.classList.toggle('dirty', n > 0);
+  if (btn) btn.disabled = !n || !(canEdit('stu') || canEdit('sup')) || !yearWritable(S.year);
+  if (txt) txt.textContent = n ? `尚有 ${n} 位學生的未儲存變更` : '全部成績與評估已儲存';
+}
+function scUpdateLamkRowDOM(tr, s) {
+  if (!tr) return;
+  const ds = scDraft(s);
+  const res = evalLamk(ds);
+  const setCell = (sel, html) => { const el = tr.querySelector(sel); if (el) el.innerHTML = html; };
+  setCell('[data-lres="ex"]', `${esc(res.examScores.sc || '—')} / ${esc(res.examScores.se || '—')} / ${esc(res.examScores.sm || '—')}<div class="small muted">${esc(termLabelZh(res.examScores.usedTerm))}</div>`);
+  LAMK_SUBJS.forEach(([code]) => {
+    const x = res[code];
+    const html = x.rawStr === '' ? '<span class="muted">—</span>'
+      : x.err ? `<span class="b sen">Err (0–${x.max})</span>`
+      : `<b>${x.conv}</b> ${lamkBkBadge(x.bk, false)}`;
+    setCell(`[data-lres="${code}"]`, html);
+  });
+  setCell('[data-lres="bk2"]', res.bk2Count === '' ? '—' : `<span class="b ${res.bk2Count > 0 ? 'lamk-bk2' : 'plain'}">${res.bk2Count}</span>`);
+  setCell('[data-lres="bk1"]', res.bk1Count === '' ? '—' : `<span class="b ${res.bk1Count > 0 ? 'lamk-bk1' : 'plain'}">${res.bk1Count}</span>`);
+  setCell('[data-lres="le40"]', res.examLe40 === '' ? '—' : `<span class="b ${res.examLe40 > 0 ? 'lamk-bk2' : 'plain'}">${res.examLe40}</span>`);
+  setCell('[data-lres="b41"]', res.exam41to50 === '' ? '—' : `<span class="b ${res.exam41to50 > 0 ? 'lamk-bk1' : 'plain'}">${res.exam41to50}</span>`);
+}
+function renderScores() {
+  const wrap = $('#scoresWrap');
+  if (!wrap || !S.data || !canSee('stu')) return;
+  const st = scEnsureState();
+  const all = yearRows().slice().sort(byClsName);
+  const clsList = [...new Set(all.map(s => s.cls).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-HK', { numeric: true }));
+  if (st.cls && !clsList.includes(st.cls)) st.cls = '';
+  const list = st.cls ? all.filter(s => s.cls === st.cls) : all;
+  const editable = (canEdit('stu') || canEdit('sup')) && yearWritable(S.year);
+  const canExp = can('editor') && canSee('exp');
+  const nTerms = examTermsCount();
+  const tbl = getLamkTable();
+  const dis = editable ? '' : ' disabled';
+
+  let tableHTML = '';
+  if (!list.length) {
+    tableHTML = `<div class="empty"><h3>${esc(S.year)} 暫未有可編輯學生</h3><p>請先於「學生檔案」新增學生或調整上方班別篩選。</p></div>`;
+  } else if (st.tab === 'exams') {
+    const terms = st.term === 't1' ? [1] : st.term === 't2' ? [2] : (st.term === 't3' && nTerms === 3 ? [3] : (nTerms === 2 ? [1, 2] : [1, 2, 3]));
+    const grpHeads = terms.map(t => `<th colspan="4">第 ${t} 次校內考試成績</th>`).join('');
+    const subHeads = terms.map(() => `<th>中文</th><th>英文</th><th>數學</th><th>級名次</th>`).join('');
+    const rows = list.map((orig, rIdx) => {
+      const s = scDraft(orig), ex = s.exams || {};
+      const cells = terms.map(t => {
+        const tk = 't' + t, r = ex[tk] || {};
+        return ['c', 'e', 'm', 'rank'].map(k => `<td><input class="sc-inp" data-sid="${esc(orig.id)}" data-term="${tk}" data-k="${k}" data-col="${tk}-${k}" data-row="${rIdx}" inputmode="${k === 'rank' ? 'text' : 'decimal'}" maxlength="${k === 'rank' ? 14 : 6}" value="${esc(r[k] || '')}"${dis}></td>`).join('');
+      }).join('');
+      return `<tr><td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>${cells}</tr>`;
+    }).join('');
+    tableHTML = `
+      <div class="sc-bar" style="margin-bottom:10px">
+        <span class="small muted">顯示考試次數：</span>
+        <select id="scTermFilter" class="sc-sel">
+          <option value="all"${st.term === 'all' ? ' selected' : ''}>全部（${nTerms} 次）</option>
+          <option value="t1"${st.term === 't1' ? ' selected' : ''}>只看第 1 次</option>
+          <option value="t2"${st.term === 't2' ? ' selected' : ''}>只看第 2 次</option>
+          ${nTerms === 3 ? `<option value="t3"${st.term === 't3' ? ' selected' : ''}>只看第 3 次</option>` : ''}
+        </select>
+        ${can('admin') ? `<span class="small muted" style="margin-left:8px">全校考試次數：</span><select id="scExamTermsSel" class="sc-sel"><option value="3"${nTerms===3?' selected':''}>每年 3 次</option><option value="2"${nTerms===2?' selected':''}>每年 2 次</option></select>` : ''}
+        <span class="small muted">提示：輸入後按 <kbd>Enter</kbd> 自動跳至下一位同學同欄。</span>
+      </div>
+      <div class="tw"><table class="sc-tbl"><thead>
+        <tr class="sc-grp"><th class="sc-sticky" rowspan="2">班別／學生</th>${grpHeads}</tr>
+        <tr>${subHeads}</tr>
+      </thead><tbody>${rows}</tbody></table></div>`;
+  } else if (st.tab === 'lamk') {
+    const rows = list.map((orig, rIdx) => {
+      const s = scDraft(orig), lk = s.lamk || {}, res = evalLamk(s);
+      const pVal = String(lk.paper || '').toLowerCase();
+      return `<tr data-lrow="${esc(orig.id)}">
+        <td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
+        <td><select class="sc-sel" data-sid="${esc(orig.id)}" data-lk="paper"${dis}><option value="">—</option>${'abcdef'.split('').map(p => `<option value="${p}"${pVal === p ? ' selected' : ''}>${p} (${paperToLevel(p)})</option>`).join('')}</select></td>
+        <td><input class="sc-inp" data-sid="${esc(orig.id)}" data-lk="c" data-col="lk-c" data-row="${rIdx}" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.c))}"${dis}></td>
+        <td><input class="sc-inp" data-sid="${esc(orig.id)}" data-lk="e" data-col="lk-e" data-row="${rIdx}" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.e))}"${dis}></td>
+        <td><input class="sc-inp" data-sid="${esc(orig.id)}" data-lk="m" data-col="lk-m" data-row="${rIdx}" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.m))}"${dis}></td>
+        <td data-lres="ex">${esc(res.examScores.sc || '—')} / ${esc(res.examScores.se || '—')} / ${esc(res.examScores.sm || '—')}<div class="small muted">${esc(termLabelZh(res.examScores.usedTerm))}</div></td>
+        <td data-lres="C">${res.C.rawStr === '' ? '<span class="muted">—</span>' : res.C.err ? `<span class="b sen">Err (0–${res.C.max})</span>` : `<b>${res.C.conv}</b> ${lamkBkBadge(res.C.bk, false)}`}</td>
+        <td data-lres="E">${res.E.rawStr === '' ? '<span class="muted">—</span>' : res.E.err ? `<span class="b sen">Err (0–${res.E.max})</span>` : `<b>${res.E.conv}</b> ${lamkBkBadge(res.E.bk, false)}`}</td>
+        <td data-lres="M">${res.M.rawStr === '' ? '<span class="muted">—</span>' : res.M.err ? `<span class="b sen">Err (0–${res.M.max})</span>` : `<b>${res.M.conv}</b> ${lamkBkBadge(res.M.bk, false)}`}</td>
+        <td data-lres="bk2">${res.bk2Count === '' ? '—' : `<span class="b ${res.bk2Count > 0 ? 'lamk-bk2' : 'plain'}">${res.bk2Count}</span>`}</td>
+        <td data-lres="bk1">${res.bk1Count === '' ? '—' : `<span class="b ${res.bk1Count > 0 ? 'lamk-bk1' : 'plain'}">${res.bk1Count}</span>`}</td>
+        <td data-lres="le40">${res.examLe40 === '' ? '—' : `<span class="b ${res.examLe40 > 0 ? 'lamk-bk2' : 'plain'}">${res.examLe40}</span>`}</td>
+        <td data-lres="b41">${res.exam41to50 === '' ? '—' : `<span class="b ${res.exam41to50 > 0 ? 'lamk-bk1' : 'plain'}">${res.exam41to50}</span>`}</td>
+      </tr>`;
+    }).join('');
+    tableHTML = `
+      <div class="sc-bar" style="margin-bottom:10px">
+        ${editable ? `<button type="button" class="btn sm ghost" id="btnScAutoPaper">按班別自動填入空白卷號</button>` : ''}
+        <span class="small muted">套用換算表：<b>${esc(tbl.title || '2026年8月版')}</b>${tbl.source && tbl.source !== 'builtin' ? '（自訂檔：' + esc(tbl.source) + '）' : '（預設 EDB 官方表）'}</span>
+      </div>
+      <div class="tw"><table class="sc-tbl"><thead>
+        <tr class="sc-grp"><th class="sc-sticky" rowspan="2">班別／學生</th><th colspan="4">LAMK 輸入（原始分）</th><th rowspan="2">帶入校內試<br><span class="small muted">中 / 英 / 數</span></th><th colspan="3">程度尺積分與等級水平</th><th colspan="2">LAMK 落後科數</th><th colspan="2">校內試統計</th></tr>
+        <tr><th>卷號</th><th>中文</th><th>英文</th><th>數學</th><th>中文</th><th>英文</th><th>數學</th><th>≥2 年級</th><th>僅 1 年級</th><th>≤40分</th><th>41–50</th></tr>
+      </thead><tbody>${rows}</tbody></table></div>`;
+  } else {
+    const rows = list.map((orig, rIdx) => {
+      const s = scDraft(orig);
+      return `<tr>
+        <td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
+        <td>${tierBadge(orig) || '<span class="muted">—</span>'}</td>
+        <td><select class="sc-sel" data-sid="${esc(orig.id)}" data-fl="followStatus"${dis}>${FOLLOW_OPTS.map(([k, lb]) => `<option value="${k}"${(s.followStatus || '') === k ? ' selected' : ''}>${esc(lb)}</option>`).join('')}</select></td>
+        <td><input class="sc-inp wide" data-sid="${esc(orig.id)}" data-fl="nonAcademic" data-col="nonAcad" data-row="${rIdx}" maxlength="300" placeholder="選填：體藝獎項、服務、校隊或非學業強項" value="${esc(s.nonAcademic || '')}"${dis}></td>
+      </tr>`;
+    }).join('');
+    tableHTML = `<div class="tw"><table class="sc-tbl"><thead>
+      <tr><th class="sc-sticky">班別／學生</th><th style="width:70px">層級</th><th style="width:140px">總結／跟進</th><th>非學業表現／學業以外成就</th></tr>
+    </thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  wrap.innerHTML = `<div class="card">
+    <div class="card-h" style="flex-wrap:wrap">
+      <div class="sc-tabs" role="tablist">
+        <button type="button" data-sctab="exams" class="${st.tab === 'exams' ? 'on' : ''}">校內考試成績</button>
+        <button type="button" data-sctab="lamk" class="${st.tab === 'lamk' ? 'on' : ''}">LAMK 3.0 評估換算</button>
+        <button type="button" data-sctab="follow" class="${st.tab === 'follow' ? 'on' : ''}">非學業與跟進結論</button>
+      </div>
+      <select id="scClassFilter" class="sc-sel" aria-label="篩選班別">
+        <option value="">全部有權查看班別（${all.length} 人）</option>
+        ${clsList.map(c => `<option value="${esc(c)}"${st.cls === c ? ' selected' : ''}>${esc(c)}</option>`).join('')}
+      </select>
+      <div class="grow"></div>
+      ${canExp ? `<button type="button" class="btn sm ghost" id="btnScExportXlsx">匯出支援紀錄冊 (.xlsx)</button>
+        <button type="button" class="btn sm ghost" id="btnScExportLamk">單獨匯出 LAMK (.xlsx)</button>
+        <button type="button" class="btn sm ghost" id="btnScExportCsv">匯出 CSV</button>` : ''}
+    </div>
+    ${!editable ? `<div class="card-b tight"><div class="call info">目前帳戶或所選學年只可查閱，不能修改成績或結論。</div></div>` : ''}
+    <div class="card-b tight">${tableHTML}</div>
+    <div class="sc-savebar" id="scSaveBar">
+      <span class="small" id="scDirtyTxt">全部成績與評估已儲存</span>
+      <div class="row" style="gap:8px">
+        <button type="button" class="btn sm ghost" id="btnDiscardScores"${Object.keys(st.drafts).length ? '' : ' style="display:none"'}>捨棄未儲存變更</button>
+        <button type="button" class="btn sm" id="btnSaveScores">儲存本頁變更</button>
+      </div>
+    </div>
+  </div>`;
+
+  scSetDirtyUI();
+
+  $$('[data-sctab]', wrap).forEach(b => b.addEventListener('click', () => { st.tab = b.dataset.sctab; renderScores(); }));
+  $('#scClassFilter')?.addEventListener('change', e => { st.cls = e.target.value; renderScores(); });
+  $('#scTermFilter')?.addEventListener('change', e => { st.term = e.target.value; renderScores(); });
+  $('#scExamTermsSel')?.addEventListener('change', async e => {
+    if (!can('admin')) return;
+    S.data.settings.examTerms = Number(e.target.value) === 2 ? 2 : 3;
+    await audit('更改校內考試次數', S.data.settings.examTerms + ' 次', true);
+    renderSettings(); renderScores();
+    toast(`已設定每年為 ${S.data.settings.examTerms} 次校內考試。`);
+  });
+
+  $('#btnScExportXlsx')?.addEventListener('click', () => exportRosterXlsx());
+  $('#btnScExportLamk')?.addEventListener('click', () => exportLamkXlsx());
+  $('#btnScExportCsv')?.addEventListener('click', triggerCsvDownload);
+
+  $('#btnScAutoPaper')?.addEventListener('click', () => {
+    let n = 0;
+    list.forEach(orig => {
+      const ds = scDraft(orig);
+      if (ds.lamk && ds.lamk.paper) return;
+      const sp = paperForClass(orig.cls);
+      if (!sp) return;
+      const d = scTouchDraft(orig);
+      d.lamk = d.lamk || {};
+      d.lamk.paper = sp;
+      n++;
+    });
+    if (!n) return toast('全部所選學生的卷號均已填寫（或班別非 1–6 級）。');
+    renderScores();
+    toast(`已為 ${n} 位學生依班別填入 LAMK 卷號，記得按「儲存本頁變更」。`);
+  });
+
+  const stuMap = new Map(list.map(x => [x.id, x]));
+  const onCellEdit = e => {
+    const t = e.target;
+    if (!t || !t.dataset || !t.dataset.sid) return;
+    const orig = stuMap.get(t.dataset.sid);
+    if (!orig) return;
+    const d = scTouchDraft(orig);
+    if (t.dataset.term && t.dataset.k) {
+      d.exams = d.exams || {};
+      d.exams[t.dataset.term] = d.exams[t.dataset.term] || {};
+      d.exams[t.dataset.term][t.dataset.k] = t.value.trim();
+    } else if (t.dataset.lk) {
+      d.lamk = d.lamk || {};
+      d.lamk[t.dataset.lk] = t.value.trim();
+      scUpdateLamkRowDOM(t.closest('tr'), orig);
+    } else if (t.dataset.fl) {
+      d[t.dataset.fl] = t.value;
+    }
+    const discardBtn = $('#btnDiscardScores'); if (discardBtn) discardBtn.style.display = '';
+    scSetDirtyUI();
+  };
+  wrap.addEventListener('input', onCellEdit);
+  wrap.addEventListener('change', e => {
+    if (e.target && e.target.dataset && e.target.dataset.sid) onCellEdit(e);
+  });
+  wrap.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    const t = e.target;
+    if (!t || !t.classList || !t.classList.contains('sc-inp')) return;
+    const nextRow = Number(t.dataset.row) + 1;
+    const nextInp = wrap.querySelector(`.sc-inp[data-col="${CSS.escape(t.dataset.col || '')}"][data-row="${nextRow}"]`);
+    if (nextInp) { e.preventDefault(); nextInp.focus(); nextInp.select?.(); }
+  });
+
+  $('#btnDiscardScores')?.addEventListener('click', () => {
+    st.drafts = {};
+    renderScores();
+    toast('已捨棄未儲存的變更。');
+  });
+  $('#btnSaveScores')?.addEventListener('click', async () => {
+    if (!editable) return;
+    const ids = Object.keys(st.drafts);
+    if (!ids.length) return;
+    let savedN = 0;
+    ids.forEach(id => {
+      const stu = S.data.students.find(x => x.id === id);
+      const d = st.drafts[id];
+      if (!stu || !d) return;
+      const cleanEx = {};
+      Object.keys(d.exams || {}).forEach(tk => {
+        const r = d.exams[tk];
+        if (cleanNumStr(r?.c) || cleanNumStr(r?.e) || cleanNumStr(r?.m) || cleanNumStr(r?.rank)) {
+          cleanEx[tk] = { c: cleanNumStr(r.c), e: cleanNumStr(r.e), m: cleanNumStr(r.m), rank: cleanNumStr(r.rank) };
+        }
+      });
+      if (Object.keys(cleanEx).length) stu.exams = cleanEx; else delete stu.exams;
+      const lk = d.lamk || {};
+      const cleanLk = {
+        paper: String(lk.paper || '').trim().toLowerCase(),
+        c: cleanNumStr(lk.c), e: cleanNumStr(lk.e), m: cleanNumStr(lk.m),
+        examSrc: lk.examSrc || 'auto', sc: cleanNumStr(lk.sc), se: cleanNumStr(lk.se), sm: cleanNumStr(lk.sm)
+      };
+      if (cleanLk.paper || cleanLk.c || cleanLk.e || cleanLk.m || cleanLk.examSrc !== 'auto' || cleanLk.sc || cleanLk.se || cleanLk.sm) stu.lamk = cleanLk;
+      else delete stu.lamk;
+      stu.nonAcademic = String(d.nonAcademic || '').trim();
+      stu.followStatus = d.followStatus || '';
+      stu.updatedAt = nowStr();
+      stu.updatedBy = S.me.u;
+      savedN++;
+    });
+    st.drafts = {};
+    audit('批量更新成績與 LAMK', savedN + ' 名學生');
+    await save();
+    renderAll();
+    toast(`已儲存 ${savedN} 位學生的成績與評估。`);
+  });
+}
+
+/* ============================================================
+   純離線 ZIP / XLSX 讀寫與 EDB LAMK 換算表年度更新
+   ============================================================ */
+function xlsxZipWrite(entries) {
+  const parts = [], dir = [], te = new TextEncoder();
+  let offset = 0, dirLen = 0;
+  const crc = bytes => { let n = -1; for (let i = 0; i < bytes.length; i++) { n ^= bytes[i]; for (let b = 0; b < 8; b++) n = (n >>> 1) ^ ((n & 1) ? 0xedb88320 : 0); } return (n ^ -1) >>> 0; };
+  for (const [path, body] of entries) {
+    const name = te.encode(path);
+    const data = (body instanceof Uint8Array) ? body : te.encode(String(body));
+    const sum = crc(data);
+    const h = new Uint8Array(30 + name.length), c = new Uint8Array(46 + name.length);
+    const hv = new DataView(h.buffer), cv = new DataView(c.buffer);
+    hv.setUint32(0, 0x04034b50, true); hv.setUint16(4, 20, true); hv.setUint16(6, 0x800, true);
+    hv.setUint16(10, 0, true); hv.setUint32(14, sum, true); hv.setUint32(18, data.length, true);
+    hv.setUint32(22, data.length, true); hv.setUint16(26, name.length, true);
+    h.set(name, 30);
+    cv.setUint32(0, 0x02014b50, true); cv.setUint16(4, 20, true); cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x800, true); cv.setUint32(16, sum, true); cv.setUint32(20, data.length, true);
+    cv.setUint32(24, data.length, true); cv.setUint16(28, name.length, true); cv.setUint32(42, offset, true);
+    c.set(name, 46);
+    parts.push(h, data); dir.push(c);
+    offset += h.length + data.length; dirLen += c.length;
+  }
+  const end = new Uint8Array(22), ev = new DataView(end.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(8, entries.length, true); ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, dirLen, true); ev.setUint32(16, offset, true);
+  return new Blob([...parts, ...dir, end], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+}
+
+async function xlsxZipRead(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  let eocd = -1;
+  const minPos = Math.max(0, bytes.length - 65558);
+  for (let i = bytes.length - 22; i >= minPos; i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('不是有效的 .xlsx ZIP 檔案');
+  const total = dv.getUint16(eocd + 10, true);
+  const cdOffset = dv.getUint32(eocd + 16, true);
+  const td = new TextDecoder('utf-8');
+  const map = new Map();
+  let p = cdOffset;
+  for (let i = 0; i < total; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) throw new Error('ZIP 中央目錄損壞');
+    const method = dv.getUint16(p + 10, true);
+    const compSize = dv.getUint32(p + 20, true);
+    const nameLen = dv.getUint16(p + 28, true);
+    const exLen = dv.getUint16(p + 30, true);
+    const cmLen = dv.getUint16(p + 32, true);
+    const locOff = dv.getUint32(p + 42, true);
+    const fname = td.decode(bytes.subarray(p + 46, p + 46 + nameLen));
+    p += 46 + nameLen + exLen + cmLen;
+    if (fname.endsWith('/')) continue;
+    if (dv.getUint32(locOff, true) !== 0x04034b50) throw new Error('ZIP 檔頭損壞：' + fname);
+    const lfNameLen = dv.getUint16(locOff + 26, true);
+    const lfExLen = dv.getUint16(locOff + 28, true);
+    const dataStart = locOff + 30 + lfNameLen + lfExLen;
+    const comp = bytes.subarray(dataStart, dataStart + compSize);
+    if (method === 0) {
+      map.set(fname, comp);
+    } else if (method === 8) {
+      if (typeof DecompressionStream !== 'function') throw new Error('此瀏覽器版本不支援內置解壓縮，請更新 Chrome／Edge／Safari');
+      const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+      const outBuf = await new Response(stream).arrayBuffer();
+      map.set(fname, new Uint8Array(outBuf));
+    } else {
+      throw new Error('不支援的 ZIP 壓縮格式 (' + method + ')');
+    }
+  }
+  return map;
+}
+
+function xlsxParseXml(bytes) {
+  const txt = new TextDecoder('utf-8').decode(bytes);
+  const doc = new DOMParser().parseFromString(txt, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('XML 解析失敗');
+  return doc;
+}
+function xlsxReadSharedStrings(doc) {
+  if (!doc) return [];
+  const sis = doc.getElementsByTagNameNS('*', 'si');
+  const out = [];
+  for (let i = 0; i < sis.length; i++) {
+    const ts = sis[i].getElementsByTagNameNS('*', 't');
+    let s = '';
+    for (let j = 0; j < ts.length; j++) s += ts[j].textContent || '';
+    out.push(s);
+  }
+  return out;
+}
+function xlsxReadSheetRows(doc, ss) {
+  const rows = doc.getElementsByTagNameNS('*', 'row');
+  const out = [];
+  for (let i = 0; i < rows.length; i++) {
+    const rObj = {};
+    const cells = rows[i].getElementsByTagNameNS('*', 'c');
+    for (let j = 0; j < cells.length; j++) {
+      const c = cells[j];
+      const ref = c.getAttribute('r') || '';
+      const col = ref.replace(/\d+$/, '');
+      if (!col) continue;
+      const t = c.getAttribute('t') || '';
+      let val = '';
+      if (t === 's') {
+        const vEl = c.getElementsByTagNameNS('*', 'v')[0];
+        if (vEl) val = ss[Number(vEl.textContent)] ?? '';
+      } else if (t === 'inlineStr') {
+        const ts = c.getElementsByTagNameNS('*', 't');
+        for (let k = 0; k < ts.length; k++) val += ts[k].textContent || '';
+      } else {
+        const vEl = c.getElementsByTagNameNS('*', 'v')[0];
+        if (vEl) val = vEl.textContent ?? '';
+      }
+      rObj[col] = val;
+    }
+    out.push(rObj);
+  }
+  return out;
+}
+async function parseLamkXlsx(arrayBuffer, fileName) {
+  const files = await xlsxZipRead(arrayBuffer);
+  const wbBytes = files.get('xl/workbook.xml');
+  const relBytes = files.get('xl/_rels/workbook.xml.rels');
+  if (!wbBytes || !relBytes) throw new Error('找不到活頁簿結構，請上載官方 EDB LAMK 換算表 (.xlsx)');
+  const wbDoc = xlsxParseXml(wbBytes);
+  const relDoc = xlsxParseXml(relBytes);
+  const ssDoc = files.has('xl/sharedStrings.xml') ? xlsxParseXml(files.get('xl/sharedStrings.xml')) : null;
+  const ss = xlsxReadSharedStrings(ssDoc);
+
+  const relMap = new Map();
+  const rels = relDoc.getElementsByTagName('Relationship');
+  for (let i = 0; i < rels.length; i++) {
+    const el = rels[i];
+    const id = el.getAttribute('Id'), tgt = el.getAttribute('Target') || '';
+    if (id && tgt) relMap.set(id, tgt.startsWith('xl/') ? tgt : ('xl/' + tgt.replace(/^\/+/, '')));
+  }
+  const sheetEntries = [];
+  const shEls = wbDoc.getElementsByTagNameNS('*', 'sheet');
+  for (let i = 0; i < shEls.length; i++) {
+    const sh = shEls[i];
+    const name = sh.getAttribute('name') || '';
+    const rId = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || '';
+    const path = relMap.get(rId);
+    if (name && path && files.has(path)) sheetEntries.push({ name, path });
+  }
+  const findSheet = target => sheetEntries.find(x => x.name.trim().toLowerCase() === target.toLowerCase());
+  const shConv = findSheet('LAMK_Conv_Score');
+  const shBk1 = findSheet('LAMK_Score_BK1Level');
+  const shBk2 = findSheet('LAMK_Score_BK2Level');
+  if (!shConv || !shBk1) throw new Error('此 Excel 缺少 LAMK_Conv_Score 或 LAMK_Score_BK1Level 工作表，請確認是否為 EDB LAMK 換算表');
+
+  let title = (fileName || 'EDB LAMK 換算表').replace(/\.xlsx$/i, '');
+  if (sheetEntries.length) {
+    const firstRows = xlsxReadSheetRows(xlsxParseXml(files.get(sheetEntries[0].path)), ss);
+    if (firstRows[0] && String(firstRows[0].A || '').trim()) title = String(firstRows[0].A).trim();
+  }
+
+  const convRows = xlsxReadSheetRows(xlsxParseXml(files.get(shConv.path)), ss).slice(1);
+  const convMap = {};
+  convRows.forEach(r => {
+    const subj = String(r.B || '').trim().toUpperCase();
+    const cls = String(r.C || '').trim().toUpperCase();
+    const raw = parseInt(r.E, 10), cval = parseInt(r.H, 10);
+    if (!subj || !cls || Number.isNaN(raw) || Number.isNaN(cval)) return;
+    const key = subj + '_' + cls;
+    convMap[key] = convMap[key] || {};
+    convMap[key][raw] = cval;
+  });
+  const conv = {};
+  const expectedKeys = [];
+  ['C', 'E', 'M'].forEach(s => ['P1','P2','P3','P4','P5','P6'].forEach(p => expectedKeys.push(s + '_' + p)));
+  for (const key of expectedKeys) {
+    const mp = convMap[key];
+    if (!mp) throw new Error('換算表缺少科目年級資料：' + key);
+    const max = Math.max(...Object.keys(mp).map(Number));
+    const arr = [];
+    for (let i = 0; i <= max; i++) {
+      if (mp[i] === undefined) throw new Error(`換算表 ${key} 缺少原始分 ${i}`);
+      arr.push(mp[i]);
+    }
+    conv[key] = arr;
+  }
+
+  const bk1Rows = xlsxReadSheetRows(xlsxParseXml(files.get(shBk1.path)), ss).slice(1);
+  const bk1 = {}, bk2 = {};
+  bk1Rows.forEach(r => {
+    const key = String(r.D || '').trim();
+    const b1Raw = parseInt(r.E, 10), b1Conv = parseInt(r.F, 10);
+    const b2Raw = parseInt(r.G, 10), b2Conv = parseInt(r.H, 10);
+    if (key && !Number.isNaN(b1Raw) && !Number.isNaN(b2Raw)) {
+      bk1[key] = { raw: b1Raw, conv: Number.isNaN(b1Conv) ? 0 : b1Conv };
+      bk2[key] = { raw: b2Raw, conv: Number.isNaN(b2Conv) ? 0 : b2Conv };
+    }
+  });
+  if (shBk2 && Object.keys(bk2).length < expectedKeys.length) {
+    xlsxReadSheetRows(xlsxParseXml(files.get(shBk2.path)), ss).slice(1).forEach(r => {
+      const key = String(r.D || '').trim();
+      const b2Raw = parseInt(r.E, 10), b2Conv = parseInt(r.F, 10);
+      if (key && !Number.isNaN(b2Raw)) bk2[key] = { raw: b2Raw, conv: Number.isNaN(b2Conv) ? 0 : b2Conv };
+    });
+  }
+  for (const key of expectedKeys) {
+    if (!bk1[key] || !bk2[key]) throw new Error('換算表缺少落後年級臨界分數：' + key);
+  }
+  return { title, version: nowStr().slice(0, 10), updatedAt: nowStr(), source: fileName || 'uploaded.xlsx', conv, bk1, bk2 };
+}
+
+function renderLamkSettings() {
+  const box = $('#lamkTableStatus');
+  if (!box || !S.data) return;
+  const custom = S.data.settings && S.data.settings.lamkTable;
+  const tbl = getLamkTable();
+  const count = Object.values(tbl.conv || {}).reduce((acc, a) => acc + (Array.isArray(a) ? a.length : 0), 0);
+  const isCustom = !!(custom && custom.conv);
+  box.innerHTML = `<div><b>目前換算表：</b>${esc(tbl.title || 'EDB LAMK 3.0')}</div>
+    <div class="small muted">來源：${isCustom ? '已上載新版檔案（<span class="mono">' + esc(tbl.source || '自訂.xlsx') + '</span> · 更新於 ' + esc(tbl.updatedAt || '—') + '）' : '系統預設（2026年8月 EDB 官方版本）'} · 共 ${count} 項換算規則</div>`;
+  const rb = $('#btnResetLamkTable');
+  if (rb) rb.disabled = !can('admin') || !isCustom;
+}
+
+if ($('#setExamTerms')) {
+  $('#setExamTerms').addEventListener('change', async () => {
+    if (!can('admin') || !S.data) return;
+    S.data.settings.examTerms = Number($('#setExamTerms').value) === 2 ? 2 : 3;
+    await audit('更改校內考試次數', S.data.settings.examTerms + ' 次', true);
+    renderAll();
+    toast(`已設定每年為 ${S.data.settings.examTerms} 次校內考試。`);
+  });
+}
+if ($('#btnUploadLamkXlsx') && $('#inpLamkXlsx')) {
+  $('#btnUploadLamkXlsx').addEventListener('click', () => { if (can('admin')) $('#inpLamkXlsx').click(); });
+  $('#inpLamkXlsx').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    try {
+      if (!can('admin')) return;
+      const tbl = await parseLamkXlsx(await f.arrayBuffer(), f.name);
+      S.data.settings.lamkTable = tbl;
+      delete S.data.settings.lamkTableResetAt;
+      await audit('更新 LAMK 換算表', `${f.name} · ${tbl.title}`, true);
+      renderSettings();
+      if (S.view === 'scores') renderScores();
+      toast(`已離線更新 LAMK 換算表：${tbl.title}`);
+    } catch (err) {
+      toast('更新失敗：' + (err && err.message ? err.message : '無法解析該 Excel 檔案'), 6000);
+    } finally {
+      e.target.value = '';
+    }
+  });
+}
+if ($('#btnResetLamkTable')) {
+  $('#btnResetLamkTable').addEventListener('click', async () => {
+    if (!can('admin') || !S.data || !S.data.settings.lamkTable) return;
+    delete S.data.settings.lamkTable;
+    S.data.settings.lamkTableResetAt = nowStr();
+    await audit('還原預設 LAMK 換算表', '2026年8月版', true);
+    renderSettings();
+    if (S.view === 'scores') renderScores();
+    toast('已還原為系統預設（2026年8月 EDB 官方版本）。');
+  });
+}
+
+/* ---------- 純 JS OOXML 多工作表試算表建置器 (.xlsx) ---------- */
+const xmlEsc = v => String(v == null ? '' : v)
+  .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, '')
+  .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+function xlsxColName(n) {
+  let s = '';
+  while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
+  return s;
+}
+function parseRangeBounds(ref) {
+  const m = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(ref);
+  if (!m) return null;
+  const c2n = c => { let r = 0; for (let i = 0; i < c.length; i++) r = r * 26 + (c.charCodeAt(i) - 64); return r; };
+  return { c1: c2n(m[1]), r1: +m[2], c2: c2n(m[3]), r2: +m[4] };
+}
+function buildXlsxStylesXml() {
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <fonts count="8">
+    <font><sz val="10"/><color rgb="FF14221F"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="13"/><color rgb="FFFFFFFF"/><name val="Microsoft JhengHei"/></font>
+    <font><sz val="10"/><color rgb="FF3C4F49"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="10"/><color rgb="FFFFFFFF"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="10"/><color rgb="FF14221F"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="10"/><color rgb="FF0E5246"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="10"/><color rgb="FF9A5B08"/><name val="Microsoft JhengHei"/></font>
+    <font><b/><sz val="10"/><color rgb="FFB8322C"/><name val="Microsoft JhengHei"/></font>
+  </fonts>
+  <fills count="9">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF146C5C"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEBF5F2"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFD6EAE3"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFEDF4F1"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE6F4F0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF4E0"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFDECEA"/></patternFill></fill>
+  </fills>
+  <borders count="2">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFB8C7C2"/></left>
+      <right style="thin"><color rgb="FFB8C7C2"/></right>
+      <top style="thin"><color rgb="FFB8C7C2"/></top>
+      <bottom style="thin"><color rgb="FFB8C7C2"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>
+  <cellXfs count="15">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="4" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="5" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+  </cellXfs>
+</styleSheet>`;
+}
+function serializeXlsxSheet(cfg, addSharedStr) {
+  const cellMap = new Map(); // r -> Map(c -> cellXml)
+  const setCellObj = (r, c, spec) => {
+    let rm = cellMap.get(r);
+    if (!rm) { rm = new Map(); cellMap.set(r, rm); }
+    rm.set(c, spec);
+  };
+  (cfg.cells || []).forEach(it => setCellObj(it.r, it.c, it));
+  (cfg.merges || []).forEach(ref => {
+    const b = parseRangeBounds(ref);
+    if (!b) return;
+    const top = cellMap.get(b.r1)?.get(b.c1);
+    const s = top ? (top.s || 0) : 0;
+    for (let r = b.r1; r <= b.r2; r++) {
+      for (let c = b.c1; c <= b.c2; c++) {
+        if (!cellMap.get(r)?.has(c)) setCellObj(r, c, { r, c, v: '', s, emptyMerged: true });
+      }
+    }
+  });
+  const colsXml = (cfg.cols && cfg.cols.length) ? '<cols>' + cfg.cols.map(col => `<col min="${col.min}" max="${col.max}" width="${col.w}" customWidth="1"${col.hidden ? ' hidden="1"' : ''}/>`).join('') + '</cols>' : '';
+  const freezeXml = cfg.freezeRow ? `<sheetViews><sheetView workbookViewId="0"${cfg.tabSelected ? ' tabSelected="1"' : ''}><pane ySplit="${cfg.freezeRow}" topLeftCell="A${cfg.freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : '';
+  const rowNums = [...cellMap.keys()].sort((a, b) => a - b);
+  const rowsXml = rowNums.map(r => {
+    const rm = cellMap.get(r);
+    const ht = (cfg.rowHeights && cfg.rowHeights[r]) ? ` ht="${cfg.rowHeights[r]}" customHeight="1"` : '';
+    const cols = [...rm.keys()].sort((a, b) => a - b);
+    const cs = cols.map(c => {
+      const it = rm.get(c);
+      const ref = xlsxColName(c) + r;
+      const sa = it.s ? ` s="${it.s}"` : '';
+      if (it.emptyMerged) return `<c r="${ref}"${sa}/>`;
+      if (it.f != null) {
+        const fXml = `<f>${xmlEsc(it.f)}</f>`;
+        if (typeof it.v === 'number' && Number.isFinite(it.v)) return `<c r="${ref}"${sa}>${fXml}<v>${it.v}</v></c>`;
+        const sv = String(it.v == null ? '' : it.v);
+        return `<c r="${ref}"${sa} t="str">${fXml}<v>${xmlEsc(sv)}</v></c>`;
+      }
+      if (typeof it.v === 'number' && Number.isFinite(it.v)) {
+        return `<c r="${ref}"${sa}><v>${it.v}</v></c>`;
+      }
+      const str = String(it.v == null ? '' : it.v);
+      if (str === '') return `<c r="${ref}"${sa}/>`;
+      const idx = addSharedStr(str);
+      return `<c r="${ref}"${sa} t="s"><v>${idx}</v></c>`;
+    }).join('');
+    return `<row r="${r}"${ht}>${cs}</row>`;
+  }).join('');
+  const mergesXml = (cfg.merges && cfg.merges.length) ? `<mergeCells count="${cfg.merges.length}">` + cfg.merges.map(m => `<mergeCell ref="${m}"/>`).join('') + '</mergeCells>' : '';
+  return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  ${freezeXml}
+  <sheetFormatPr defaultRowHeight="19"/>
+  ${colsXml}
+  <sheetData>${rowsXml}</sheetData>
+  ${mergesXml}
+  <pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>
+</worksheet>`;
+}
+function assembleXlsxWorkbook(sheetConfigs) {
+  const ssList = [], ssMap = new Map();
+  const addSS = str => {
+    const s = String(str);
+    if (ssMap.has(s)) return ssMap.get(s);
+    const id = ssList.length;
+    ssList.push(s); ssMap.set(s, id);
+    return id;
+  };
+  const entries = [];
+  entries.push(['_rels/.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`]);
+
+  const sheetXmls = sheetConfigs.map((cfg, idx) => serializeXlsxSheet(cfg, addSS));
+  sheetXmls.forEach((xml, idx) => entries.push([`xl/worksheets/sheet${idx + 1}.xml`, xml]));
+
+  const ssXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="${ssList.length}" uniqueCount="${ssList.length}">`
+    + ssList.map(s => {
+      const esc = xmlEsc(s);
+      const pres = (/^\s|\s$|\n/.test(s)) ? ' xml:space="preserve"' : '';
+      return `<si><t${pres}>${esc}</t></si>`;
+    }).join('') + `</sst>`;
+
+  entries.push(['xl/styles.xml', buildXlsxStylesXml()]);
+  entries.push(['xl/sharedStrings.xml', ssXml]);
+
+  const wbSheets = sheetConfigs.map((cfg, i) => `<sheet name="${xmlEsc(cfg.name)}" sheetId="${i + 1}"${cfg.hidden ? ' state="hidden"' : ''} r:id="rId${i + 1}"/>`).join('');
+  entries.push(['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>${wbSheets}</sheets>
+  <calcPr calcId="191029" fullCalcOnLoad="1"/>
+</workbook>`]);
+
+  const rels = sheetConfigs.map((_, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`);
+  const stId = sheetConfigs.length + 1, ssId = sheetConfigs.length + 2;
+  rels.push(`<Relationship Id="rId${stId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>`);
+  rels.push(`<Relationship Id="rId${ssId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>`);
+  entries.push(['xl/_rels/workbook.xml.rels', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join('')}</Relationships>`]);
+
+  const ovs = sheetConfigs.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`);
+  entries.push(['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.workbook.main+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+  <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
+  ${ovs.join('')}
+</Types>`]);
+
+  return xlsxZipWrite(entries);
+}
+
+/* ---------- 工作表欄位資料對照 ---------- */
+function supportColumnsForStudent(s) {
+  const gs = groupsOf(s.id).filter(g => !g.year || g.year === s.year);
+  const sum = s.adapt?.summary || {};
+  const study = [], social = [], schoolBased = [], subjectHelp = [];
+  gs.forEach(g => {
+    const svc = String(svcOf(g)), nm = String(g.name || '');
+    if (svc === '4' || svc === '3' || /學習|讀寫|專注|執行/.test(nm)) study.push(nm);
+    else if (svc === '2' || /社交|情緒/.test(nm)) social.push(nm);
+    else if (svc === '10' || /輔導班|功課|科組|課後/.test(nm)) subjectHelp.push(nm);
+    else schoolBased.push(nm + (SVC_LABEL[svc] ? `（${SVC_LABEL[svc]}）` : ''));
+  });
+  (sum.out || []).forEach(x => {
+    if (x) schoolBased.push(x);
+  });
+  if (sum.epService) schoolBased.push('EP：' + sum.epService);
+  if (sum.cpService) schoolBased.push('CP：' + sum.cpService);
+  if (sum.outText) schoolBased.push(sum.outText);
+  (sum.groups || []).filter(g => !g.link && g.name).forEach(g => {
+    const k = String(g.kind || '');
+    if (/學習|讀寫|執行/.test(k + g.name)) study.push(g.name);
+    else if (/社交/.test(k + g.name)) social.push(g.name);
+    else if (/輔導|學科/.test(k + g.name)) subjectHelp.push(g.name);
+    else schoolBased.push(g.name);
+  });
+  return {
+    study: [...new Set(study)].join('\n'),
+    social: [...new Set(social)].join('\n'),
+    schoolBased: [...new Set(schoolBased)].join('\n'),
+    subjectHelp: [...new Set(subjectHelp)].join('\n')
+  };
+}
+function parentContactDatesOf(s) {
+  const dates = new Set();
+  sidLogs(s.sid).filter(l => /家長/.test(l.type || '')).forEach(l => { if (l.date) dates.add(l.date); });
+  if (s.p1d?.consent?.date) dates.add(s.p1d.consent.date);
+  if (s.p1d?.brief?.date) dates.add(s.p1d.brief.date);
+  return [...dates].sort((a, b) => b.localeCompare(a)).join('、');
+}
+function yeGradeLetter(rate) {
+  return ({ '一向良好': 'A', '有顯著進步': 'B', '有少許進步': 'C', '沒有明顯改變': 'D' })[rate] || '';
+}
+function collectAllExamAdaptTexts(s) {
+  const A = s.adapt || {}, out = [];
+  Object.keys(A.ep || {}).forEach(k => {
+    (A.ep[k] || []).filter(x => x !== '不適用').forEach(x => out.push(`${adSubject(k, A.examSubjectOther)}：${examOptionLabel(x)}`));
+  });
+  ((A.summary && A.summary.exam) || []).forEach(x => out.push(examOptionLabel(x)));
+  if (A.summary?.examText) out.push(A.summary.examText);
+  if (A.examOther) out.push(A.examOther);
+  const leg = adaptLegacy(A, 'exam'); if (leg) out.push(leg);
+  return out;
+}
+
+/* ---------- Sheet 1: SEN學生支援紀錄總表 ---------- */
+function buildSheet1TeachersExpanded(list, school, year) {
+  const nTerms = examTermsCount();
+  const cells = [], merges = [], cols = [];
+  const put = (r, c, v, s = 6) => cells.push({ r, c, v, s });
+  const totalCols = 22 + (nTerms * 4) + 8; // Fixed: A..V (22) + exams (8 or 12) + LAMK (4) + tail (4)
+  put(1, 1, `${school || 'KEEP 學校'}　${year || ''} 學年 SEN 學生支援紀錄總表（匯出日期：${today()}）`, 1);
+  merges.push(`A1:${xlsxColName(totalCols)}1`);
+
+  // Row 2 group headers
+  const grpSpecs = [
+    [1, 9, '一、學生基本資料與 SEN 類別', 3],
+    [10, 13, '二、家長同意書及「小一及早識別」(EII)', 4],
+    [14, 17, '三、支援形式／實際服務項目名稱', 3],
+    [18, 22, '四、功課與測考調適', 4]
+  ];
+  let curCol = 23;
+  for (let i = 1; i <= nTerms; i++) {
+    grpSpecs.push([curCol, curCol + 3, `五、校內考試成績（第 ${i} 次）`, 3]);
+    curCol += 4;
+  }
+  grpSpecs.push([curCol, curCol + 3, '六、LAMK 3.0 評估換算摘要', 14]); curCol += 4;
+  grpSpecs.push([curCol, curCol + 3, '七、非學業表現、家校合作與跟進總結', 4]);
+  grpSpecs.forEach(([c1, c2, lbl, st]) => {
+    put(2, c1, lbl, st);
+    merges.push(`${xlsxColName(c1)}2:${xlsxColName(c2)}2`);
+  });
+
+  const subHeads = [
+    '編號','班別','學號','學生姓名','特殊教育需要類別','SEN 備註欄','支援層次','言語問題（輕/中/嚴重）','言語障礙類別',
+    '家長同意書','學前報告／第一層支援','EII 結果','小一關注範疇',
+    '(1) 學習技巧訓練','(2) 社交技巧訓練','(3) 校本支援服務','(4) 學科輔導',
+    '功課調適','功課調適（默書）','功課／課堂調適備註','考試調適','考試調適備註'
+  ];
+  for (let i = 1; i <= nTerms; i++) subHeads.push('中', '英', '數', '級名次');
+  subHeads.push('LAMK 卷號／年級', '程度尺積分 (中/英/數)', 'LAMK 落後≥2級科數', 'LAMK 只落後1級科數');
+  subHeads.push('非學業表現', '家校合作／家長教育及聯絡', '總結／跟進', '備註');
+  subHeads.forEach((h, i) => put(3, i + 1, h, 5));
+
+  const widths = [11, 7, 7, 11, 22, 22, 9, 13, 15, 13, 20, 15, 16, 22, 22, 24, 20, 26, 20, 22, 26, 20];
+  for (let i = 1; i <= nTerms; i++) widths.push(7, 7, 7, 10);
+  widths.push(14, 18, 12, 12, 22, 24, 13, 24);
+  widths.forEach((w, i) => cols.push({ min: i + 1, max: i + 1, w }));
+
+  const rowHeights = { 1: 28, 2: 24, 3: 32 };
+  list.forEach((s, idx) => {
+    const r = idx + 4;
+    const A = s.adapt || {}, sen = s.sen || {};
+    const sliDeg = sen.SLI ? senDegText(SEN_MAP.SLI, sen.SLI) : '';
+    const sliExtra = Array.isArray(sen.SLI?.extra) ? sen.SLI.extra.join('、') : '';
+    const senCats = senLines(s).map(t => t.replace(/^SLI（.*）$/, 'SLI')).join('、');
+    const details = [
+      s.catNote,
+      sen.MI?.detail && 'MI：' + sen.MI.detail,
+      sen.PD?.detail && 'PD：' + sen.PD.detail,
+      typeof sen.OTHER === 'string' && sen.OTHER ? '其他：' + sen.OTHER : '',
+      s.edb?.s === 'done' ? '已交EDB' + (s.edb.ym ? '(' + s.edb.ym + ')' : '') : (s.edb?.s === 'pending' ? '待呈報EDB' : '')
+    ].filter(Boolean).join('；');
+
+    const p1d = s.p1d || {}, p6 = s.p6d || {};
+    const consentTxt = p1d.consent?.state === 'agree' ? '同意輸入SEMIS' : p1d.consent?.state === 'disagree' ? '不同意輸入SEMIS' : (p6.intent === 'yes' ? '升中同意轉交' : p6.intent === 'no' ? '升中不同意' : '');
+    const preT1Txt = [p1d.pre?.got ? '✓ 學前報告' : '', p1d.t1?.got ? ('✓ 第一層' + (p1d.t1.from ? '（' + p1d.t1.from + '）' : '')) : ''].filter(Boolean).join('\n');
+    const eiiTxt = p1d.eii?.result || (p1d.eii?.state === 'done' ? '已完成' : p1d.eii?.state === 'pending' ? '待完成' : '');
+    const p1FocusTxt = (p1d.pre?.cats || []).join('、');
+    const supp = supportColumnsForStudent(s);
+
+    const hwSummary = [sumFlat((summaryContent(s).sections[2] || [])), A.hw].filter(Boolean)[0] || '';
+    const dictSummary = ['中文', '英文'].map(sub => {
+      const t = [adReadableList(A.dp?.[sub]), A.dictOther?.[sub]].filter(Boolean).join('；');
+      return t ? `${sub}：${t}` : '';
+    }).filter(Boolean).join('\n') || A.dict || '';
+    const hwRemark = [A.classOther ? '課堂：' + A.classOther : '', A.summary?.hw, adaptLegacy(A, 'hw')].filter(Boolean).join('；');
+    const examSummary = collectAllExamAdaptTexts(s).join('\n') || A.exam || '';
+    const examRemark = [A.examOther, A.summary?.examText].filter(Boolean).join('；');
+
+    const rowVals = [
+      [refOf(s), 7], [s.cls, 7], [s.no, 7], [s.name, 7], [senCats, 6], [details, 6], [s.tier || '', 7], [sliDeg, 7], [sliExtra, 6],
+      [consentTxt, 7], [preT1Txt, 6], [eiiTxt, 7], [p1FocusTxt, 6],
+      [supp.study, 6], [supp.social, 6], [supp.schoolBased, 6], [supp.subjectHelp, 6],
+      [hwSummary, 6], [dictSummary, 6], [hwRemark, 6], [examSummary, 6], [examRemark, 6]
+    ];
+    for (let t = 1; t <= nTerms; t++) {
+      const er = s.exams?.['t' + t] || {};
+      const numOrStr = x => { const n = parseScoreNum(x); return n !== null ? n : ''; };
+      rowVals.push([numOrStr(er.c), 8], [numOrStr(er.e), 8], [numOrStr(er.m), 8], [er.rank || '', 7]);
+    }
+    const lr = evalLamk(s);
+    const lamkConvs = lr.hasLamkRaw ? `${lr.C.conv !== '' ? lr.C.conv : '—'} / ${lr.E.conv !== '' ? lr.E.conv : '—'} / ${lr.M.conv !== '' ? lr.M.conv : '—'}` : '';
+    rowVals.push(
+      [lr.paper ? `${lr.paper} (${lr.level})` : '', 7],
+      [lamkConvs, 7],
+      [lr.bk2Count === '' ? '' : lr.bk2Count, lr.bk2Count > 0 ? 12 : 8],
+      [lr.bk1Count === '' ? '' : lr.bk1Count, lr.bk1Count > 0 ? 11 : 8]
+    );
+    const ye = s.annualReview?.year === s.year ? s.annualReview.fields : null;
+    const homeAct = [
+      ye ? YE_HOME.filter((_, hi) => ye['home' + hi]).join('、') : '',
+      ye?.homeOther,
+      (A.summary?.parent || []).join('、'),
+      parentContactDatesOf(s) ? '聯絡：' + parentContactDatesOf(s) : ''
+    ].filter(Boolean).join('\n');
+    const fl = followStatusLabel(s.followStatus);
+    rowVals.push(
+      [s.nonAcademic || ye?.performanceNote || '', 6],
+      [homeAct, 6],
+      [fl, s.followStatus === 'need' ? 11 : s.followStatus === 'none' ? 10 : 7],
+      [s.notes || '', 6]
+    );
+    rowVals.forEach(([v, st], ci) => put(r, ci + 1, v, st));
+  });
+
+  return { name: 'SEN學生支援紀錄總表', tabSelected: true, freezeRow: 3, cols, merges, rowHeights, cells };
+}
+
+/* ---------- Sheet 2: 學生支援記錄冊 (官方 41 欄 A-AO 版) ---------- */
+function buildSheet2OfficialRecord(list, school, year) {
+  const cells = [];
+  const put = (r, c, v, s = 7) => cells.push({ r, c, v, s });
+  const merges = [
+    'A1:AO1', 'A2:A4', 'B2:B4', 'C2:C4', 'D2:D4', 'E2:N3', 'O2:O3', 'P2:V3',
+    'W2:AE3', 'AF2:AK2', 'AF3:AH3', 'AI3:AK3', 'AL2:AL4', 'AM2:AN3', 'AO2:AO4'
+  ];
+  put(1, 1, `\n${school || 'XXX學校'}\n${year || '20__/____'}年度\n學生支援記錄冊\n`, 1);
+  put(2, 1, '序號', 4); put(2, 2, '班別', 4); put(2, 3, '學生\n姓名', 4); put(2, 4, '性別', 4);
+  put(2, 5, '特殊教育需要', 3);
+  put(2, 15, '支援層級', 4);
+  put(2, 16, '支援形式', 3);
+  put(2, 23, '測考調適', 4);
+  put(2, 32, '校內考試成績\n(註一)', 3);
+  put(3, 32, '上學期', 5); put(3, 35, '下學期', 5);
+  put(2, 38, '其他\n(包括學業以外的成就)', 4);
+  put(2, 39, '總結/跟進', 4);
+  put(2, 41, '與家長會面/聯絡日期', 4);
+
+  const row4Heads = {
+    5:'智障', 6:'自閉症', 7:'注意力不足/過度活躍症', 8:'精神病', 9:'特殊學習困難', 10:'肢體\n傷殘', 11:'視障', 12:'聽障', 13:'言語障礙', 14:'其他',
+    15:'I/ II/ III',
+    16:'學科輔導', 17:'學習\n技巧\n訓練\n小組', 18:'社交\n技巧\n訓練\n小組', 19:'言語\n治療', 20:'心理輔導', 21:'朋輩支援', 22:'其他',
+    23:'加時', 24:'提示專注作答', 25:'放大試卷', 26:'點字試卷', 27:'獨立考室', 28:'語音轉換文字', 29:'讀卷/使用讀屏', 30:'豁免\n(科目)', 31:'其他',
+    32:'中', 33:'英', 34:'數', 35:'中', 36:'英', 37:'數',
+    39:'仍需支援', 40:'無需跟進'
+  };
+  Object.keys(row4Heads).forEach(ci => put(4, Number(ci), row4Heads[ci], 5));
+
+  const cols = [
+    {min:1,max:1,w:6},{min:2,max:2,w:7},{min:3,max:3,w:10},{min:4,max:4,w:6},
+    {min:5,max:6,w:8},{min:7,max:7,w:13},{min:8,max:8,w:8},{min:9,max:9,w:12},{min:10,max:12,w:8},{min:13,max:13,w:12},{min:14,max:14,w:10},
+    {min:15,max:15,w:9},{min:16,max:22,w:10},{min:23,max:23,w:8},{min:24,max:24,w:12},{min:25,max:27,w:9},{min:28,max:30,w:12},{min:31,max:31,w:9},
+    {min:32,max:37,w:6},{min:38,max:38,w:20},{min:39,max:40,w:9},{min:41,max:41,w:20}
+  ];
+  const senCols = ['IDD','ASD','ADHD','MI','SPLD','PD','VI','HI','SLI'];
+  const rowHeights = { 1: 58, 2: 24, 3: 22, 4: 48 };
+
+  list.forEach((s, idx) => {
+    const r = idx + 5, sen = s.sen || {}, codes = new Set([...Object.keys(sen), ...(s.codes || [])]);
+    put(r, 1, idx + 1, 8); put(r, 2, s.cls || '', 7); put(r, 3, s.name || '', 7); put(r, 4, s.sex || '', 7);
+
+    const markSen = code => {
+      if (!codes.has(code)) return '';
+      const dg = SEN_MAP[code] ? senDegText(SEN_MAP[code], sen[code]) : '';
+      const ex = (code === 'SLI' && Array.isArray(sen.SLI?.extra) && sen.SLI.extra.length) ? sen.SLI.extra.join('、') : '';
+      const tag = [dg, ex].filter(Boolean).join('·');
+      return tag ? `✓\n(${tag})` : '✓';
+    };
+    senCols.forEach((code, ci) => put(r, 5 + ci, markSen(code), 9));
+    const otherTxt = codes.has('OTHER') ? ('✓' + (typeof sen.OTHER === 'string' && sen.OTHER ? '\n(' + sen.OTHER + ')' : ''))
+      : codes.has('ALA') ? '✓\n(' + (senDegText(SEN_MAP.ALA, sen.ALA) || '成績稍遜') + ')' : '';
+    put(r, 14, otherTxt, 9);
+
+    put(r, 15, s.tier === '1' ? 'I' : s.tier === '2' ? 'II' : s.tier === '3' ? 'III' : '', 9);
+
+    const gs = groupsOf(s.id).filter(g => !g.year || g.year === s.year);
+    const sum = s.adapt?.summary || {}, supp = supportColumnsForStudent(s);
+    const hasSvc = (svcs, rx) => gs.some(g => svcs.includes(String(svcOf(g))) || rx.test(g.name || ''));
+    const subjTutorNames = gs.filter(g => String(svcOf(g)) === '10' || /輔導|功課|中文|英文|數學/.test(g.name || '')).map(g => g.name).join('、');
+    const ye = s.annualReview?.year === s.year ? s.annualReview.fields : null;
+    put(r, 16, subjTutorNames || (ye && [0,1,2,3].some(j => ye['support2-' + j]) ? '✓' : ''), 9);
+    put(r, 17, (supp.study || hasSvc(['3','4'], /學習|讀寫|專注/)) ? '✓' : '', 9);
+    put(r, 18, (supp.social || hasSvc(['2'], /社交/)) ? '✓' : '', 9);
+    put(r, 19, hasSvc(['1'], /言語/) ? '✓' : '', 9);
+    put(r, 20, (hasSvc(['6'], /輔導|心理/) || (sum.out || []).some(x => /心理/.test(x)) || sum.epService || sum.cpService) ? '✓' : '', 9);
+    put(r, 21, (ye?.more0 || (A_txt(s) && /朋輩/.test(A_txt(s)))) ? '✓' : '', 9);
+    put(r, 22, (hasSvc(['5','7','8','9'], /個別|外購|ESS|RSP/) || ye?.more2 || ye?.more3) ? '✓' : '', 9);
+
+    const exTexts = collectAllExamAdaptTexts(s);
+    const exJoined = exTexts.join('；');
+    put(r, 23, /加時|延長作答/.test(exJoined) ? '✓' : '', 9);
+    put(r, 24, /專注作答|提醒|重覆口頭/.test(exJoined) ? '✓' : '', 9);
+    put(r, 25, /放大試卷/.test(exJoined) ? '✓' : '', 9);
+    put(r, 26, /點字/.test(exJoined) ? '✓' : '', 9);
+    put(r, 27, /獨立房間|獨立考室|抽離考試|搬往其他課室/.test(exJoined) ? '✓' : '', 9);
+    put(r, 28, /語音轉換文字/.test(exJoined) ? '✓' : '', 9);
+    put(r, 29, /讀卷|讀屏/.test(exJoined) ? '✓' : '', 9);
+    const exemptMatches = exTexts.filter(t => /豁免/.test(t));
+    put(r, 30, exemptMatches.length ? exemptMatches.map(x => x.replace(/^[^：]*：/, '')).join('、') : '', 9);
+    put(r, 31, /問字|單面|坐近|特別作答|休息時間/.test(exJoined) || s.adapt?.examOther ? '✓' : '', 9);
+
+    const nTerms = examTermsCount();
+    const tSem1 = s.exams?.t1 || {};
+    const tSem2 = (nTerms === 3 && s.exams?.t3 && (s.exams.t3.c || s.exams.t3.e || s.exams.t3.m)) ? s.exams.t3 : (s.exams?.t2 || {});
+    const scoreOrRate = (raw, rateIdx) => {
+      const n = parseScoreNum(raw);
+      if (n !== null) return n;
+      return ye ? yeGradeLetter(ye['rate' + rateIdx]) : '';
+    };
+    put(r, 32, scoreOrRate(tSem1.c, -1), 8); put(r, 33, scoreOrRate(tSem1.e, -1), 8); put(r, 34, scoreOrRate(tSem1.m, -1), 8);
+    put(r, 35, scoreOrRate(tSem2.c, 4), 8); put(r, 36, scoreOrRate(tSem2.e, 5), 8); put(r, 37, scoreOrRate(tSem2.m, 6), 8);
+
+    put(r, 38, s.nonAcademic || ye?.performanceNote || '', 6);
+    put(r, 39, s.followStatus === 'need' ? '✓' : '', 9);
+    put(r, 40, s.followStatus === 'none' ? '✓' : '', 9);
+    put(r, 41, parentContactDatesOf(s), 6);
+  });
+
+  const footR = list.length + 7;
+  put(footR, 4, '註一  :  請按下列分類填寫英文字母', 13);
+  put(footR + 1, 4, '(A) 一向表現良好          (B) 顯著改善          (C) 稍有改善          (D) 沒有改善', 13);
+  merges.push(`D${footR}:AC${footR}`, `D${footR + 1}:AE${footR + 1}`);
+
+  return { name: '學生支援記錄冊', freezeRow: 4, cols, merges, rowHeights, cells };
+}
+function A_txt(s) { const a = s.adapt || {}; return [a.class, a.hw, a.dict, a.exam, (a.cp || []).join('、')].filter(Boolean).join('；'); }
+
+/* ---------- Sheet 3 + 5 隱藏換算工作表（完全配合 EDB 公式規格） ---------- */
+function buildLamkSheetConfigs(list) {
+  const tbl = getLamkTable();
+  const keys = Object.keys(tbl.conv || {}).sort();
+  // 1. LAMK_Conv_Score
+  const convCells = [];
+  ['No.','Subject','Class Level','Paper','Raw Score','Subject_Class_Raw','Result Description','Converted Score'].forEach((h, i) => convCells.push({ r: 1, c: i + 1, v: h, s: 5 }));
+  let rowIdx = 2, seq = 1;
+  keys.forEach(key => {
+    const [subj, lvl] = key.split('_');
+    const paper = subj + String.fromCharCode(96 + Number(lvl.slice(1)));
+    const arr = tbl.conv[key] || [];
+    for (let raw = 0; raw < arr.length; raw++) {
+      convCells.push({ r: rowIdx, c: 1, v: seq++, s: 8 });
+      convCells.push({ r: rowIdx, c: 2, v: subj, s: 7 });
+      convCells.push({ r: rowIdx, c: 3, v: lvl, s: 7 });
+      convCells.push({ r: rowIdx, c: 4, v: paper, s: 7 });
+      convCells.push({ r: rowIdx, c: 5, v: raw, s: 8 });
+      convCells.push({ r: rowIdx, c: 6, v: `${subj}_${lvl}_${raw}`, f: `CONCATENATE(B${rowIdx},"_",C${rowIdx},"_",E${rowIdx})`, s: 7 });
+      convCells.push({ r: rowIdx, c: 8, v: arr[raw], s: 8 });
+      rowIdx++;
+    }
+  });
+  const convMaxRow = rowIdx - 1;
+
+  // 2. LAMK_Score_BK2Level & 3. LAMK_Score_BK1Level
+  const bk2Cells = [], bk1Cells = [];
+  ['Subject','Paper','Class Level','Subject_Class','Score Backward 2 Level (Raw Score)','Score Backward 2 Level (Converted Score)'].forEach((h, i) => bk2Cells.push({ r: 1, c: i + 1, v: h, s: 5 }));
+  ['Subject','Paper','Class Level','Subject_Class','Score Backward 1 Level(Raw Score)','Score Backward 1 Level(Converted Score)','Score Backward 2 Levels(Raw Score)','Score Backward 2 Levels(Converted Score)'].forEach((h, i) => bk1Cells.push({ r: 1, c: i + 1, v: h, s: 5 }));
+  let bRow = 2;
+  keys.forEach(key => {
+    const [subj, lvl] = key.split('_');
+    const paper = subj + String.fromCharCode(96 + Number(lvl.slice(1)));
+    const b1 = (tbl.bk1 && tbl.bk1[key]) || { raw: 0, conv: 0 };
+    const b2 = (tbl.bk2 && tbl.bk2[key]) || { raw: 0, conv: 0 };
+    bk2Cells.push({ r: bRow, c: 1, v: subj, s: 7 }, { r: bRow, c: 2, v: paper, s: 7 }, { r: bRow, c: 3, v: lvl, s: 7 },
+      { r: bRow, c: 4, v: key, f: `CONCATENATE(A${bRow},"_",C${bRow})`, s: 7 }, { r: bRow, c: 5, v: b2.raw, s: 8 }, { r: bRow, c: 6, v: b2.conv, s: 8 });
+    bk1Cells.push({ r: bRow, c: 1, v: subj, s: 7 }, { r: bRow, c: 2, v: paper, s: 7 }, { r: bRow, c: 3, v: lvl, s: 7 },
+      { r: bRow, c: 4, v: key, f: `CONCATENATE(A${bRow},"_",C${bRow})`, s: 7 }, { r: bRow, c: 5, v: b1.raw, s: 8 }, { r: bRow, c: 6, v: b1.conv, s: 8 },
+      { r: bRow, c: 7, v: b2.raw, s: 8 }, { r: bRow, c: 8, v: b2.conv, s: 8 });
+    bRow++;
+  });
+  const bkMaxRow = bRow - 1;
+
+  // 4. Class Level values
+  const lvlCells = [{ r: 1, c: 1, v: 'Class Level values', s: 5 }];
+  for (let i = 1; i <= 6; i++) lvlCells.push({ r: i + 1, c: 1, v: 'P' + i, s: 7 });
+
+  // 5. Paper & Class Mapping
+  const mapCells = [{ r: 1, c: 1, v: 'paper', s: 5 }, { r: 1, c: 2, v: 'class level', s: 5 }];
+  ['a','b','c','d','e','f','A','B','C','D','E','F'].forEach((ch, idx) => {
+    mapCells.push({ r: idx + 2, c: 1, v: ch, s: 7 }, { r: idx + 2, c: 2, v: 'P' + ((idx % 6) + 1), s: 7 });
+  });
+
+  // Main LAMK Sheet (EDB Sheet 1 exact cols A..AF, with live Excel formulas & cached results)
+  const cells = [];
+  const put = (r, c, v, s = 7, f = null) => cells.push(f != null ? { r, c, v, s, f } : { r, c, v, s });
+  const merges = [
+    'A1:AF1','A2:AF2','A4:A6','B4:E4','B5:C5','D5:D6','E5:E6','F4:F6',
+    'G4:M4','G5:J5','K5:M5','N4:V4','N5:P5','Q5:S5','T5:V5','AC4:AF4','AC5:AD5','AE5:AF5'
+  ];
+  put(1, 1, tbl.title || '學習程度測量卷 3.0 積分換算表', 1);
+  put(2, 1, `請注意：此試算表於 ${today()} 由 KEEP 系統匯出（公式於 Excel 開啟可即時重算）。`, 2);
+  put(4, 1, '參考編號', 4);
+  put(4, 2, '學生資料\n[由學校輸入 (選擇性輸入)]', 4);
+  put(4, 6, '學習程度\n測量卷\n(LAMK)\n年級', 4);
+  put(4, 7, '分數\n[由學校輸入 (必需輸入)]', 3);
+  put(4, 14, 'LAMK 的等級水平', 4);
+  put(4, 29, '成績總結', 14);
+  put(5, 2, '學生名稱', 5); put(5, 4, '班級學號', 5); put(5, 5, '班別名稱', 5);
+  put(5, 7, 'LAMK 原始分', 3); put(5, 11, '校內試', 3);
+  put(5, 14, '中文', 5); put(5, 17, '英文', 5); put(5, 20, '數學', 5);
+  put(5, 29, 'LAMK 的\n學科數目', 14); put(5, 31, '校內試的\n學科數目', 14);
+  const r6 = {
+    2:'英文', 3:'中文', 7:'卷號', 8:'中文', 9:'英文', 10:'數學', 11:'中文', 12:'英文', 13:'數學',
+    14:'程度尺積分', 15:'等級\n水平', 16:'落後多\n少年級',
+    17:'程度尺積分', 18:'等級\n水平', 19:'落後多\n少年級',
+    20:'程度尺積分', 21:'等級\n水平', 22:'落後多\n少年級',
+    23:'hidden field (chinese backward 2 levels or more)',
+    24:'hidden field (english backward 2 levels or more)',
+    25:'hidden field (maths backward 2 levels or more)',
+    26:'hidden field (chinese backward 1 level only)',
+    27:'hidden field (english backward 1 level only)',
+    28:'hidden field (maths backward 1 level only)',
+    29:'低於兩個年級或更多', 30:'只低於一個年級', 31:'40分或\n以下', 32:'41至50分之間'
+  };
+  Object.keys(r6).forEach(ci => put(6, Number(ci), r6[ci], 5));
+
+  const sampleRow = {
+    ref: 'E.g.', ename: 'Chan Tai Man', name: '陳大文', no: '1', cls: '2A',
+    lamk: { paper: 'b', c: '5', e: '10', m: '15', examSrc: 'manual', sc: '20', se: '25', sm: '30' }
+  };
+  const allRows = [sampleRow].concat(list);
+  const numOrBlank = v => { const n = parseScoreNum(v); return n !== null ? n : ''; };
+
+  allRows.forEach((s, idx) => {
+    const r = idx + 7;
+    const res = evalLamk(s);
+    const lk = s.lamk || {};
+    put(r, 1, idx === 0 ? 'E.g.' : idx, 8);
+    put(r, 2, stuEname(s), 7);
+    put(r, 3, s.name || '', 7);
+    put(r, 4, s.no || '', 7);
+    put(r, 5, s.cls || '', 7);
+    put(r, 6, res.paper && !res.level ? 'Error' : (res.level || ''), 8,
+      `IF(G${r}<>"",IF(ISNA(VLOOKUP(G${r},'Paper & Class Mapping'!$A$1:$B$13,2,FALSE)),"Error",VLOOKUP(G${r},'Paper & Class Mapping'!$A$1:$B$13,2,FALSE)),"")`);
+    put(r, 7, lk.paper || '', 7);
+    put(r, 8, numOrBlank(lk.c), 8);
+    put(r, 9, numOrBlank(lk.e), 8);
+    put(r, 10, numOrBlank(lk.m), 8);
+    put(r, 11, numOrBlank(res.examScores.sc), 8);
+    put(r, 12, numOrBlank(res.examScores.se), 8);
+    put(r, 13, numOrBlank(res.examScores.sm), 8);
+
+    const emitSubjFormulas = (subjCode, inpCol, baseC, xObj) => {
+      const fConv = `IF(AND($G${r}<>"",${inpCol}${r}<>""),IF(ISNA(VLOOKUP(CONCATENATE("${subjCode}_",TRIM($F${r}),"_",TRIM(${inpCol}${r})),LAMK_Conv_Score!$F$2:$H$${convMaxRow},3,FALSE)),"Error",VLOOKUP(CONCATENATE("${subjCode}_",TRIM($F${r}),"_",TRIM(${inpCol}${r})),LAMK_Conv_Score!$F$2:$H$${convMaxRow},3,FALSE)),"")`;
+      const fLvl = `IF(AND($G${r}<>"",${inpCol}${r}<>""),IF(ISNA(VLOOKUP(CONCATENATE("${subjCode}_",TRIM($F${r}),"_",TRIM(${inpCol}${r})),LAMK_Conv_Score!$F$2:$G$${convMaxRow},2,FALSE)),"Error",VLOOKUP(CONCATENATE("${subjCode}_",TRIM($F${r}),"_",TRIM(${inpCol}${r})),LAMK_Conv_Score!$F$2:$G$${convMaxRow},2,FALSE)),"")`;
+      const convCol = xlsxColName(baseC);
+      const lvlCol = xlsxColName(baseC + 1);
+      const fBk = `IF(${convCol}${r}="Error",0,IF(OR(F${r}="",${inpCol}${r}=""),"",IF(VLOOKUP(CONCATENATE("${subjCode}_",F${r}),LAMK_Score_BK1Level!$D$2:$E$${bkMaxRow},2,FALSE)<=${inpCol}${r},0,IF(VLOOKUP(CONCATENATE("${subjCode}_",F${r}),LAMK_Score_BK2Level!$D$2:$E$${bkMaxRow},2,FALSE)<=${inpCol}${r},1,2))))`;
+      put(r, baseC, xObj.rawStr === '' ? '' : (xObj.err ? 'Error' : xObj.conv), xObj.err ? 12 : 8, fConv);
+      put(r, baseC + 1, xObj.rawStr === '' ? '' : (xObj.err ? 'Error' : 0), 8, fLvl);
+      put(r, baseC + 2, xObj.bk === '' ? '' : xObj.bk, xObj.bk === 2 ? 12 : xObj.bk === 1 ? 11 : xObj.bk === 0 ? 10 : 8, fBk);
+    };
+    emitSubjFormulas('C', 'H', 14, res.C);
+    emitSubjFormulas('E', 'I', 17, res.E);
+    emitSubjFormulas('M', 'J', 20, res.M);
+
+    put(r, 23, res.C.bk === 2 ? 1 : 0, 8, `IF(P${r}=2,1,0)`);
+    put(r, 24, res.E.bk === 2 ? 1 : 0, 8, `IF(S${r}=2,1,0)`);
+    put(r, 25, res.M.bk === 2 ? 1 : 0, 8, `IF(V${r}=2,1,0)`);
+    put(r, 26, res.C.bk === 1 ? 1 : 0, 8, `IF(P${r}=1,1,0)`);
+    put(r, 27, res.E.bk === 1 ? 1 : 0, 8, `IF(S${r}=1,1,0)`);
+    put(r, 28, res.M.bk === 1 ? 1 : 0, 8, `IF(V${r}=1,1,0)`);
+
+    put(r, 29, res.bk2Count, res.bk2Count > 0 ? 12 : 8, `IF(AND(H${r}="",I${r}="",J${r}=""),"",SUM(W${r}:Y${r}))`);
+    put(r, 30, res.bk1Count, res.bk1Count > 0 ? 11 : 8, `IF(AND(H${r}="",I${r}="",J${r}=""),"",SUM(Z${r}:AB${r}))`);
+    put(r, 31, res.examLe40, res.examLe40 > 0 ? 12 : 8, `IF(AND(K${r}="",L${r}="",M${r}=""),"",SUMPRODUCT((K${r}:M${r}>=0)*(K${r}:M${r}<=40)*(K${r}:M${r}<>"")))`);
+    put(r, 32, res.exam41to50, res.exam41to50 > 0 ? 11 : 8, `IF(AND(K${r}="",L${r}="",M${r}=""),"",SUMPRODUCT((K${r}:M${r}>=41)*(K${r}:M${r}<=50)*(K${r}:M${r}<>"")))`);
+  });
+
+  const cols = [
+    {min:1,max:1,w:8},{min:2,max:2,w:15},{min:3,max:3,w:11},{min:4,max:5,w:8},{min:6,max:6,w:13},
+    {min:7,max:13,w:7},{min:14,max:14,w:10},{min:15,max:15,w:10,hidden:1},{min:16,max:17,w:11},
+    {min:18,max:18,w:10,hidden:1},{min:19,max:20,w:11},{min:21,max:21,w:10,hidden:1},{min:22,max:22,w:11},
+    {min:23,max:28,w:10,hidden:1},{min:29,max:32,w:13}
+  ];
+  const rowHeights = { 1: 26, 2: 20, 4: 40, 5: 28, 6: 28 };
+  return {
+    main: { name: 'LAMK成績換算', freezeRow: 6, cols, merges, rowHeights, cells },
+    hidden: [
+      { name: 'LAMK_Conv_Score', hidden: true, cols: [{min:1,max:8,w:14}], merges: [], cells: convCells },
+      { name: 'LAMK_Score_BK2Level', hidden: true, cols: [{min:1,max:6,w:14}], merges: [], cells: bk2Cells },
+      { name: 'LAMK_Score_BK1Level', hidden: true, cols: [{min:1,max:8,w:14}], merges: [], cells: bk1Cells },
+      { name: 'Class Level values', hidden: true, cols: [{min:1,max:1,w:14}], merges: [], cells: lvlCells },
+      { name: 'Paper & Class Mapping', hidden: true, cols: [{min:1,max:2,w:14}], merges: [], cells: mapCells }
+    ]
+  };
+}
+
+function buildRosterXlsxBlob() {
+  const list = yearRows().slice().sort(byClsName);
+  const school = (S.data && S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '';
+  const year = S.year || S.liveYear || '';
+  const sh1 = buildSheet1TeachersExpanded(list, school, year);
+  const sh2 = buildSheet2OfficialRecord(list, school, year);
+  const lamk = buildLamkSheetConfigs(list);
+  return { blob: assembleXlsxWorkbook([sh1, sh2, lamk.main, ...lamk.hidden]), count: list.length };
+}
+function buildLamkOnlyXlsxBlob() {
+  const list = yearRows().slice().sort(byClsName);
+  const lamk = buildLamkSheetConfigs(list);
+  lamk.main.tabSelected = true;
+  return { blob: assembleXlsxWorkbook([lamk.main, ...lamk.hidden]), count: list.length };
+}
+function triggerBlobDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+function exportRosterXlsx() {
+  if (!can('editor') || !canSee('exp')) return toast('沒有匯出Excel報表權限。');
+  const { blob, count } = buildRosterXlsxBlob();
+  const fn = `keep-支援紀錄冊-${keepYearStart(S.year || S.liveYear)}-${today()}.xlsx`;
+  triggerBlobDownload(blob, fn);
+  audit('匯出Excel支援紀錄冊', `${fn} · ${count} 名學生 · 3 張工作表`);
+  toast(`已匯出 Excel 支援紀錄冊（${count} 名學生，含總表、支援記錄冊與 LAMK 公式工作表）。`, 6000);
+}
+function exportLamkXlsx() {
+  if (!can('editor') || !canSee('exp')) return toast('沒有匯出 LAMK 報表權限。');
+  const { blob, count } = buildLamkOnlyXlsxBlob();
+  const fn = `keep-LAMK換算表-${keepYearStart(S.year || S.liveYear)}-${today()}.xlsx`;
+  triggerBlobDownload(blob, fn);
+  audit('匯出Excel LAMK換算表', `${fn} · ${count} 名學生`);
+  toast(`已匯出 LAMK 3.0 換算表 Excel（含 ${count} 名學生及即時公式）。`, 6000);
 }
 </script>
 <script id="swansIepStudio">
@@ -11670,6 +13290,14 @@ function mergeShared(remoteS, localS) {
   const a = remoteS || emptyShared(), b = localS || emptyShared();
   const out = Object.assign({}, a, b);
   out.settings = Object.assign({}, a.settings || {}, b.settings || {});
+  const ta = a.settings?.lamkTable, tb = b.settings?.lamkTable;
+  const resetMax = [a.settings?.lamkTableResetAt || '', b.settings?.lamkTableResetAt || ''].filter(Boolean).sort().pop() || '';
+  if (resetMax) out.settings.lamkTableResetAt = resetMax;
+  let winTbl = null;
+  if (ta && tb) winTbl = String(tb.updatedAt || '') >= String(ta.updatedAt || '') ? tb : ta;
+  else winTbl = tb || ta || null;
+  if (winTbl && (!resetMax || String(winTbl.updatedAt || '') > resetMax)) out.settings.lamkTable = winTbl;
+  else delete out.settings.lamkTable;
   const gMap = new Map();
   (a.groups || []).forEach(g => { if (g && g.id) gMap.set(g.id, Object.assign({}, g)); });
   (b.groups || []).forEach(g => {
@@ -12780,11 +14408,29 @@ const DemoServer = {
     const students = [
       {
         sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01', ref: '2701',
-        name: '陳小明', en: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
-        tier: '3', status: '確診', edb: { s: 'done', d: '2025-11' }, review: isoAdd(t0, 45),
+        name: '陳小明', ename: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
+        tier: '3', status: '確診', edb: { s: 'done', ym: '2025-11' }, review: isoAdd(t0, 45),
         codes: ['ASD', 'ADHD'], sen: { ASD: { v: '確診' }, ADHD: { v: '確診' } },
         notes: '需要明確視覺時間表及正向提示；課室坐前排近老師。',
-        adapt: { class: { seat: true, vis: true, cue: true }, exam: { ext: true, sep: true }, summary: { out: ['教育心理服務'], from: '2026-09', to: '2027-06' } },
+        nonAcademic: '喜歡積木建構與繪畫，任美術課堂小助手表現專注',
+        followStatus: 'need',
+        exams: {
+          t1: { c: '52', e: '45', m: '61', rank: '98/120' },
+          t2: { c: '56', e: '48', m: '64', rank: '92/120' },
+          t3: { c: '59', e: '50', m: '68', rank: '86/120' }
+        },
+        lamk: { paper: 'a', c: '13', e: '8', m: '22', examSrc: 'auto' },
+        adapt: {
+          cp: ['安排坐在較接近老師的座位', '視覺提示', '正向增強學生學習表現'],
+          hwp: { '中文': ['只抄 3 次，改正 2 次', '題目減量 20 %'], '英文': ['題目減量 20 %'] },
+          dp: { '中文': ['使用特別調適版默書', '提早派發默書答案版'] },
+          ep: { '該生所修讀的全部科目': ['延長作答時間 25 %'] },
+          class: '安排坐在較接近老師的座位、視覺提示、正面增強學生學習表現；採用視覺程序表及分段指令',
+          hw: '中文：只抄 3 次，改正 2 次、題目減量 20%；英文：題目減量 20%',
+          dict: '中文科：使用特別調適版默書、提早派發默書答案版',
+          exam: '所有科目：延長作答時間 25%',
+          summary: { out: ['教育心理服務'], exam: ['在獨立房間進行測驗', '提醒學生專心作答'], parent: ['使用視覺提示工具', '多鼓勵和讚賞子女的進步'], from: '2026-09', to: '2027-06' }
+        },
         summary: { classroom: '採用視覺程序表及分段指令。', parents: '家長每週與班主任溝通進度。' },
         log: [
           { id: 'log-demo-1', date: t0, type: '課室觀察', txt: '小組活動能配合輪候指示，但轉換活動時仍需視覺提示。', next: '下週三前更新視覺提示卡並通知中文科。', own: '陳主任', by: '陳主任', due: tNext1, status: 'open', at: t0 + ' 09:30' },
@@ -12795,21 +14441,38 @@ const DemoServer = {
         ],
         annualReview: {
           year: yr,
-          fields: { status: '進行中', summary: '課堂專注時間較學期初明顯延長，可繼續使用視覺時間表。' },
+          fields: { status: '草稿', summary: '課堂專注時間較學期初明顯延長，可繼續使用視覺時間表。' },
           tickets: [tChen1, tLee1],
           responses: [
             { ticket: tLee1.id, teacher: '李老師', subject: '中文', answers: { 0: '明顯改善', 1: '稍有進步', 2: '穩定' }, note: '參與小組朗讀時專注度提升。', date: tPrev1 }
           ]
         },
-        p1d: { pre: { got: true, cats: ['自閉症／發展遲緩'] }, t1: { got: true, from: '幼稚園到校支援' }, consent: { state: 'agreed', date: '2026-09-10' }, eii: { state: 'done', date: '2026-10-15' } }
+        p1d: { pre: { got: true, cats: ['自閉症／發展遲緩'] }, t1: { got: true, from: '幼稚園到校支援' }, consent: { state: 'agree', date: '2026-09-10' }, eii: { state: 'done', result: '有輕微學習困難', date: '2026-10-15' } }
       },
       {
         sid: 'stu-1a-02', id: 'stu-1a-02@' + yr, year: yr, cls: '1A', no: '02',
-        name: '王小美', en: 'WONG Siu Mei', sex: '女', dob: '2019-08-22', strn: 'D1002394',
-        tier: '2', status: '確診', edb: { s: 'done', d: '2026-02' },
+        name: '王小美', ename: 'WONG Siu Mei', sex: '女', dob: '2019-08-22', strn: 'D1002394',
+        tier: '2', status: '確診', edb: { s: 'done', ym: '2026-02' },
         codes: ['SPLD'], sen: { SPLD: { v: '讀寫障礙' } },
         notes: '默書減半及提供放大語文工作紙。',
-        adapt: { class: { hw: true }, exam: { ext: true, read: true } },
+        nonAcademic: '朗誦表現具自信，喜與組員合作完成視覺圖畫',
+        followStatus: 'need',
+        exams: {
+          t1: { c: '38', e: '36', m: '58', rank: '105/120' },
+          t2: { c: '44', e: '42', m: '62', rank: '98/120' },
+          t3: { c: '47', e: '45', m: '65', rank: '94/120' }
+        },
+        lamk: { paper: 'a', c: '5', e: '3', m: '19', examSrc: 'auto' },
+        adapt: {
+          cp: ['放大工作紙上的字體', '多感官教學'],
+          hwp: { '中文': ['減少功課量', '放大工作紙上的字體'], '英文': ['減少功課量'] },
+          dp: { '中文': ['減少可溫習的默書範圍', '使用特別調適版默書'], '英文': ['減少可溫習的默書範圍'] },
+          ep: { '中文': ['加時25%', '放大試卷', '讀卷'], '英文': ['加時25%', '放大試卷', '讀卷'] },
+          class: '放大工作紙上的字體、多感官教學',
+          hw: '中文：減少功課量、放大工作紙上的字體；英文：減少功課量',
+          dict: '中文科：減少可溫習的默書範圍、使用特別調適版默書；英文科：減少可溫習的默書範圍',
+          exam: '中文：加時25%、放大試卷、讀卷；英文：加時25%、放大試卷、讀卷'
+        },
         log: [
           { id: 'log-demo-3', date: tPrev3, type: '支援調適檢討', txt: '中文科讀寫調適推行順利，默書信心提高。', next: '月底核對期中試調適名單。', own: '李老師', by: '陳主任', due: tPrev1, status: 'open', at: tPrev3 + ' 11:20' }
         ],
@@ -12825,12 +14488,19 @@ const DemoServer = {
       },
       {
         sid: 'stu-1a-03', id: 'stu-1a-03@' + yr, year: yr, cls: '1A', no: '03',
-        name: '林樂天', en: 'LAM Lok Tin', sex: '男', dob: '2019-11-03', strn: 'D1002402',
-        tier: '1', status: '懷疑', edb: { s: 'pending', d: '' },
-        codes: ['SLI'], sen: { SLI: { v: '輕度' } },
+        name: '林樂天', ename: 'LAM Lok Tin', sex: '男', dob: '2019-11-03', strn: 'D1002402',
+        tier: '1', status: '懷疑', edb: { s: 'pending', ym: '' },
+        codes: ['SLI'], sen: { SLI: { v: '輕度', extra: ['語言', '發音'] } },
         notes: '小一新生，已安排言語治療評估觀察。',
+        nonAcademic: '體育田徑表現積極，樂於協助班務',
+        followStatus: 'need',
+        exams: {
+          t1: { c: '66', e: '61', m: '72', rank: '65/120' },
+          t2: { c: '69', e: '64', m: '75', rank: '58/120' }
+        },
+        lamk: { paper: 'a', c: '18', e: '14', m: '28', examSrc: 'auto' },
         p1: true,
-        p1d: { pre: { got: true, cats: ['言語障礙'] }, cac: { got: true, date: '2026-08-18' }, consent: { state: 'pending' }, eii: { state: 'todo' } },
+        p1d: { pre: { got: true, cats: ['言語障礙'] }, cac: { got: true, date: '2026-08-18' }, consent: { state: '' }, eii: { state: 'pending', note: '待言語治療評估後確認' } },
         visitMeetings: [
           { id: 'meet-demo-3', visit: 'vis-st-1', start: '14:00', end: '14:40', room: '言語治療室', teacher: '李老師', handoff: '言語治療基線評估' }
         ],
@@ -12838,29 +14508,63 @@ const DemoServer = {
       },
       {
         sid: 'stu-3b-01', id: 'stu-3b-01@' + yr, year: yr, cls: '3B', no: '05',
-        name: '張志豪', en: 'CHEUNG Chi Ho', sex: '男', dob: '2017-03-19', strn: 'B3001120',
-        tier: '3', status: '確診', edb: { s: 'done', d: '2024-10' },
+        name: '張志豪', ename: 'CHEUNG Chi Ho', sex: '男', dob: '2017-03-19', strn: 'B3001120',
+        tier: '3', status: '確診', edb: { s: 'done', ym: '2024-10' },
         codes: ['IDD', 'ASD'], sen: { IDD: { v: '輕度' }, ASD: { v: '確診' } },
         notes: '已訂定第三層個別學習計劃（IEP），著重生活技能及課堂社交輪候。',
-        adapt: { class: { vis: true, peer: true }, exam: { ext: true, sep: true, fmt: true } },
+        nonAcademic: '校園小農夫計劃積極參加者，愛護植物',
+        followStatus: 'need',
+        exams: {
+          t1: { c: '34', e: '31', m: '39', rank: '116/120' },
+          t2: { c: '37', e: '35', m: '42', rank: '114/120' },
+          t3: { c: '39', e: '38', m: '45', rank: '112/120' }
+        },
+        lamk: { paper: 'c', c: '8', e: '9', m: '16', examSrc: 'auto' },
+        adapt: {
+          cp: ['視覺提示', '朋輩支援', '提供分層課業／工作紙'],
+          hwp: { '該生所修讀的全部科目': ['減少功課量', '容許利用文字以外的方式表達答案'] },
+          ep: { '該生所修讀的全部科目': ['加時25%', '抽離考試', '讀卷'] },
+          class: '視覺提示、朋輩支援、提供分層課業／工作紙',
+          hw: '所有科目：減少功課量、容許利用文字以外的方式表達答案',
+          exam: '所有科目：加時25%、抽離考試、讀卷',
+          summary: { exam: ['在獨立房間進行測驗', '搬往其他課室進行考試'], from: '2026-09', to: '2027-06' }
+        },
         log: [
           { id: 'log-demo-4', date: tPrev1, type: 'IEP 會議', txt: '與張支援老師及家長檢視本學期目標達成度。', next: '下月安排校內個別練習。', own: '張支援', by: '陳主任', due: isoAdd(t0, 7), status: 'open', at: tPrev1 + ' 14:20' }
         ]
       },
       {
         sid: 'stu-3b-02', id: 'stu-3b-02@' + yr, year: yr, cls: '3B', no: '11',
-        name: '黃凱晴', en: 'WONG Hoi Ching', sex: '女', dob: '2017-09-07', strn: 'B3001148',
-        tier: '2', status: '確診', edb: { s: 'done', d: '2025-05' },
+        name: '黃凱晴', ename: 'WONG Hoi Ching', sex: '女', dob: '2017-09-07', strn: 'B3001148',
+        tier: '2', status: '確診', edb: { s: 'done', ym: '2025-05' },
         codes: ['ADHD'], sen: { ADHD: { v: '確診' } },
         notes: '安排課間小助手工作以舒緩專注疲勞。',
+        nonAcademic: '女子籃球校隊成員，課外服務熱心',
+        followStatus: 'none',
+        exams: {
+          t1: { c: '72', e: '68', m: '74', rank: '48/120' },
+          t2: { c: '75', e: '71', m: '78', rank: '42/120' }
+        },
+        lamk: { paper: 'c', c: '21', e: '18', m: '30', examSrc: 'auto' },
         log: []
       },
       {
         sid: 'stu-6a-01', id: 'stu-6a-01@' + yr, year: yr, cls: '6A', no: '04',
-        name: '周思朗', en: 'CHAU Sze Long', sex: '男', dob: '2014-07-12', strn: 'A6000811',
-        tier: '2', status: '確診', edb: { s: 'done', d: '2023-03' }, p6: true,
+        name: '周思朗', ename: 'CHAU Sze Long', sex: '男', dob: '2014-07-12', strn: 'A6000811',
+        tier: '2', status: '確診', edb: { s: 'done', ym: '2023-03' }, p6: true,
         codes: ['SPLD', 'MI'], sen: { SPLD: { v: '讀寫障礙' }, MI: { v: '確診', detail: '焦慮情緒適應' } },
         notes: '應屆升中學生，正準備升中轉交表格及家長同意書。',
+        nonAcademic: '資訊科技學會主席，協助校內簡報設計',
+        followStatus: 'need',
+        exams: {
+          t1: { c: '48', e: '43', m: '67', rank: '84/120' },
+          t2: { c: '52', e: '46', m: '70', rank: '78/120' }
+        },
+        lamk: { paper: 'f', c: '13', e: '11', m: '25', examSrc: 'auto' },
+        adapt: {
+          ep: { '中文': ['加時25%', '豁免中文科聆聽測驗'], '英文': ['加時25%', '放大試卷'] },
+          exam: '中文：加時25%、豁免中文科聆聽測驗；英文：加時25%、放大試卷'
+        },
         p6d: { school: '香城官立中學', intent: 'yes', cd: tPrev3, semis: 'done', hd: '', hdate: '', by: '陳主任', note: '已覆核電子資料，待收齊最新摘要。' },
         log: []
       }
@@ -12892,7 +14596,7 @@ const DemoServer = {
       }
     ];
 
-    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr } };
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr, examTerms: 3 } };
 
     // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
     if (window.__demoIep && window.__demoIep.normalizeIepV2) {
@@ -12931,7 +14635,7 @@ const DemoServer = {
     }
 
     const sharedObj = {
-      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3 },
+      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3, examTerms: 3 },
       groups,
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
@@ -13351,6 +15055,7 @@ function mountDemoChrome() {
       <option value="todayAtt">✅ 今日觸控點名</option>
       <option value="visits">👩‍⚕️ 專家到校面見日程</option>
       <option value="iep">📘 IEP 智能工作台</option>
+      <option value="scores">🧮 成績與 LAMK 換算</option>
       <option value="yearend">📝 個別年終檢討</option>
       <option value="follow">🔄 事件與跟進時間線</option>
       <option value="profile">📊 全校／班別概覽</option>
@@ -13384,6 +15089,7 @@ function mountDemoChrome() {
     <div class="ds-lbl">一按跳轉示範場景</div>
     <div class="ds-grid">
       <button type="button" class="ds-btn" data-djump="students">📋 學生名冊<small>檢視分級與個案抽屜</small></button>
+      <button type="button" class="ds-btn" data-djump="scores">🧮 成績與 LAMK<small>校內試、換算表與匯出 Excel</small></button>
       <button type="button" class="ds-btn" data-djump="todayAtt">✅ 今日觸控點名<small>大掣點名／全員出席</small></button>
       <button type="button" class="ds-btn" data-djump="visits">👩‍⚕️ 專家面見<small>EP／ST 到校日程</small></button>
       <button type="button" class="ds-btn" data-djump="yearend">📝 年終檢討<small>教師直填與管理雙分頁</small></button>
