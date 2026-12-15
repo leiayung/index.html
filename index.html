@@ -1732,7 +1732,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 
       <section class="view" id="v-users">
         <div class="call info" style="margin-bottom:16px">
-          <b>班別金鑰加密 ＋ 12 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」精細控制 12 個系統模組（含 IEP 中心、iPad 點名、專家面見、年終檢討及往年唯讀保護）。
+          <b>班別金鑰加密 ＋ 13 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」精細控制 13 個系統模組（含 IEP 中心、成績與 LAMK、iPad 點名、專家面見、年終檢討及往年唯讀保護）。
         </div>
         <div class="card">
           <div class="card-h"><h2>系統登入帳戶</h2><div class="grow"></div>
@@ -1746,7 +1746,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="card-b" id="staffList"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h3>三種系統角色與 12 項最新功能權限對照</h3></div>
+          <div class="card-h"><h3>三種系統角色與 13 項最新功能權限對照</h3></div>
           <div class="tw"><table class="t">
             <thead><tr><th style="width:155px">角色</th><th>可做（配合班別金鑰與欄位權限）</th><th>限制／不可做</th></tr></thead>
             <tbody>
@@ -1801,7 +1801,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
             </div>
           </div>
         </div>
-        <div class="card" id="lamkCfgCard">
+        <div class="card" id="lamkCfgCard" style="margin-top:16px">
           <div class="card-h"><h3>校內考試次數與 LAMK 3.0 換算表設定</h3><span class="hint">每年 EDB 更新換算表時可離線上載</span></div>
           <div class="card-b">
             <div class="grid2" style="align-items:start">
@@ -7446,21 +7446,22 @@ const PERM_MODS = [
   ['att','點名出席管理（含 iPad 點名）'],
   ['log','事件與跟進記錄'],
   ['sum','個別支援摘要與年終檢討'],
+  ['lamk','成績與 LAMK 3.0 換算'],
   ['exp','匯出資料與列印報表'],
   ['cfg','系統設定、備份與檔案櫃']];
-const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', scores:'stu', yearend:'sum', settings:'cfg' };
-const PERM_INHERIT = { p1:'stu', p6:'stu', sum:'stu' };
+const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', scores:'lamk', yearend:'sum', settings:'cfg' };
+const PERM_INHERIT = { p1:'stu', p6:'stu', sum:'stu', lamk:'stu' };
 const TPL_NAME = { principal:'校長', vp:'副校長', head:'科主任', teacher:'一般科任',
   support:'支援老師', ta:'教學助理', senco:'統籌主任' };
 const TPL_LABEL_FIX = 1;
 const TPL = t => ({
-  principal:{ stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'view', exp:'edit', cfg:'view' },
-  vp:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'edit', exp:'edit', cfg:'view' },
-  head:     { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'edit', visit:'none', att:'edit', log:'edit', sum:'edit', exp:'view', cfg:'none' },
-  teacher:  { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', exp:'none', cfg:'none' },
-  support:  { stu:'view', profile:'view', sup:'edit', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', exp:'view', cfg:'none' },
-  ta:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'none', act:'edit', visit:'none', att:'edit', log:'none', sum:'none', exp:'none', cfg:'none' },
-  senco:    { stu:'edit', profile:'view', sup:'edit', p1:'edit', p6:'edit', act:'edit', visit:'edit', att:'edit', log:'edit', sum:'edit', exp:'edit', cfg:'edit' }
+  principal:{ stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'view', lamk:'view', exp:'edit', cfg:'view' },
+  vp:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'edit', lamk:'view', exp:'edit', cfg:'view' },
+  head:     { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'edit', visit:'none', att:'edit', log:'edit', sum:'edit', lamk:'edit', exp:'view', cfg:'none' },
+  teacher:  { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', lamk:'view', exp:'none', cfg:'none' },
+  support:  { stu:'view', profile:'view', sup:'edit', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', lamk:'view', exp:'view', cfg:'none' },
+  ta:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'none', act:'edit', visit:'none', att:'edit', log:'none', sum:'none', lamk:'edit', exp:'none', cfg:'none' },
+  senco:    { stu:'edit', profile:'view', sup:'edit', p1:'edit', p6:'edit', act:'edit', visit:'edit', att:'edit', log:'edit', sum:'edit', lamk:'edit', exp:'edit', cfg:'edit' }
 }[t] || {});
 function meRec(){ return ((S.vault && S.vault.users) || []).find(x => x.u === (S.me && S.me.u)) || null; }
 function profilePermission(rec){
@@ -7542,7 +7543,7 @@ function permModal(u){
       <div class="row" style="gap:6px;flex-wrap:wrap">
         ${Object.keys(TPL_NAME).map(t => `<button type="button" class="btn sm ghost" data-tpl="${t}">${TPL_NAME[t]}</button>`).join('')}
       </div></div>` : ''}
-    <div class="tw"><table class="t" id="permMatrix"><thead><tr><th>系統模組（12 項）</th>
+    <div class="tw"><table class="t" id="permMatrix"><thead><tr><th>系統模組（13 項）</th>
       <th style="width:78px" class="c">不可見</th><th style="width:78px" class="c">只檢視</th><th style="width:78px" class="c">可修改</th></tr></thead><tbody>
       ${PERM_MODS.map(([k, label]) => `<tr><td><b>${esc(label)}</b></td>
         ${['none', 'view', 'edit'].map(v => {
@@ -9960,13 +9961,13 @@ function scUpdateLamkRowDOM(tr, s) {
 }
 function renderScores() {
   const wrap = $('#scoresWrap');
-  if (!wrap || !S.data || !canSee('stu')) return;
+  if (!wrap || !S.data || !canSee('lamk')) return;
   const st = scEnsureState();
   const all = yearRows().slice().sort(byClsName);
   const clsList = [...new Set(all.map(s => s.cls).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'zh-HK', { numeric: true }));
   if (st.cls && !clsList.includes(st.cls)) st.cls = '';
   const list = st.cls ? all.filter(s => s.cls === st.cls) : all;
-  const editable = (canEdit('stu') || canEdit('sup')) && yearWritable(S.year);
+  const editable = canEdit('lamk') && yearWritable(S.year);
   const canExp = can('editor') && canSee('exp');
   const nTerms = examTermsCount();
   const tbl = getLamkTable();
@@ -10518,6 +10519,9 @@ function buildXlsxStylesXml() {
     <xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>
     <xf numFmtId="0" fontId="6" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
   </cellXfs>
+  <cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles>
+  <dxfs count="0"/>
+  <tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/>
 </styleSheet>`;
 }
 function serializeXlsxSheet(cfg, addSharedStr) {
@@ -10540,7 +10544,9 @@ function serializeXlsxSheet(cfg, addSharedStr) {
     }
   });
   const colsXml = (cfg.cols && cfg.cols.length) ? '<cols>' + cfg.cols.map(col => `<col min="${col.min}" max="${col.max}" width="${col.w}" customWidth="1"${col.hidden ? ' hidden="1"' : ''}/>`).join('') + '</cols>' : '';
-  const freezeXml = cfg.freezeRow ? `<sheetViews><sheetView workbookViewId="0"${cfg.tabSelected ? ' tabSelected="1"' : ''}><pane ySplit="${cfg.freezeRow}" topLeftCell="A${cfg.freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>` : '';
+  const freezeXml = cfg.freezeRow
+    ? `<sheetViews><sheetView workbookViewId="0"${cfg.tabSelected ? ' tabSelected="1"' : ''}><pane ySplit="${cfg.freezeRow}" topLeftCell="A${cfg.freezeRow + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`
+    : `<sheetViews><sheetView workbookViewId="0"${cfg.tabSelected ? ' tabSelected="1"' : ''}/></sheetViews>`;
   const rowNums = [...cellMap.keys()].sort((a, b) => a - b);
   const rowsXml = rowNums.map(r => {
     const rm = cellMap.get(r);
@@ -10610,6 +10616,7 @@ function assembleXlsxWorkbook(sheetConfigs) {
   const wbSheets = sheetConfigs.map((cfg, i) => `<sheet name="${xmlEsc(cfg.name)}" sheetId="${i + 1}"${cfg.hidden ? ' state="hidden"' : ''} r:id="rId${i + 1}"/>`).join('');
   entries.push(['xl/workbook.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <bookViews><workbookView xWindow="0" yWindow="0" windowWidth="24000" windowHeight="15000"/></bookViews>
   <sheets>${wbSheets}</sheets>
   <calcPr calcId="191029" fullCalcOnLoad="1"/>
 </workbook>`]);
@@ -10626,7 +10633,7 @@ function assembleXlsxWorkbook(sheetConfigs) {
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-officedocument.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
-  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.workbook.main+xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
   <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
   <Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>
   ${ovs.join('')}
@@ -14304,6 +14311,11 @@ window.__swansBoot = async function() {
 /* SWANs Demo boot handled by #swansDemoRuntime */
 })();
 </script>
+</body>
+</html>
+}
+})();
+</script>
 <script id="swansDemoRuntime">
 (function(){
 'use strict';
@@ -14407,7 +14419,7 @@ const DemoServer = {
 
     const students = [
       {
-        sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01', ref: '2701',
+        sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01',
         name: '陳小明', ename: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
         tier: '3', status: '確診', edb: { s: 'done', ym: '2025-11' }, review: isoAdd(t0, 45),
         codes: ['ASD', 'ADHD'], sen: { ASD: { v: '確診' }, ADHD: { v: '確診' } },
