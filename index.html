@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#146c5c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146c5c'/%3E%3Crect x='14' y='16' width='36' height='32' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M22 26h20M22 34h12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M36 40l4 4 8-8' fill='none' stroke='%23cfe2d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146c5c'/%3E%3Crect x='14' y='16' width='36' height='32' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M22 26h20M22 34h12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M36 40l4 4 8-8' fill='none' stroke='%23cfe2d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>學生支援檔案櫃 · SWANs 離線版</title>
+<title>學生支援檔案櫃 · SWANs 三介面互動示範版（電腦／iPad／iPhone）</title>
 <style>
 /* ============================================================
    TOKENS
@@ -1358,6 +1358,155 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
   #iepStudioOverlay .iep-main{grid-template-columns:1fr}
 }
 </style>
+<style id="swansDemoCss">
+html.demo-embed #demoStudioBar,
+html.demo-embed #demoBarRestore,
+html.demo-embed #demoStage,
+html.demo-embed #demoPill,
+html.demo-embed #demoSheet { display: none !important; }
+
+#demoStudioBar {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; height: 44px; z-index: 955;
+  background: #0e2c26; color: #ebf4f1;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  padding: 0 10px; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none;
+  font-family: var(--sans); font-size: 13px;
+  box-shadow: 0 2px 10px rgba(8,24,20,.2);
+}
+#demoStudioBar::-webkit-scrollbar { display: none; }
+#demoStudioBar .dbrand {
+  display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
+  color: #fff; white-space: nowrap; letter-spacing: .01em; flex: none;
+}
+#demoStudioBar .dtag {
+  background: rgba(54,193,154,.2); color: #95ebd2; border: 1px solid rgba(149,235,210,.3);
+  border-radius: 999px; font-size: 11px; padding: 1px 7px; font-weight: 700;
+}
+#demoStudioBar .dsep { width: 1px; height: 20px; background: rgba(255,255,255,.14); flex: none; }
+#demoStudioBar .dgrp { display: inline-flex; align-items: center; gap: 3px; background: rgba(0,0,0,.22); padding: 3px; border-radius: 8px; flex: none; }
+#demoStudioBar .dbtn {
+  border: 0; background: transparent; color: #c7dcd5; border-radius: 6px;
+  padding: 4px 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  white-space: nowrap; line-height: 1.3; transition: .12s; flex: none;
+}
+#demoStudioBar .dbtn:hover { color: #fff; background: rgba(255,255,255,.1); }
+#demoStudioBar .dbtn.on { background: #1c7c69; color: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+#demoStudioBar .dsel {
+  height: 29px; border-radius: 6px; border: 1px solid rgba(255,255,255,.2);
+  background: rgba(255,255,255,.08); color: #fff; font-size: 12.5px; padding: 0 8px; cursor: pointer;
+  max-width: 175px; flex: none;
+}
+#demoStudioBar .dsel option { color: #16231f; background: #fff; }
+#demoStudioBar .dgrow { flex: 1; min-width: 4px; }
+#demoBarRestore {
+  display: none; position: fixed; top: 8px; right: 12px; z-index: 956;
+  background: #0e2c26; color: #fff; border: 1px solid rgba(255,255,255,.22);
+  border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(8,24,20,.28); cursor: pointer;
+}
+
+@media (min-width: 961px) {
+  html:not(.demo-embed) body.demo-bar-on #demoStudioBar { display: flex; }
+  html:not(.demo-embed) body.demo-bar-off #demoBarRestore { display: inline-flex; align-items: center; gap: 5px; }
+  html:not(.demo-embed) body.demo-bar-on .rail { top: 44px; height: calc(100vh - 44px); }
+  html:not(.demo-embed) body.demo-bar-on .top { top: 44px; }
+  html:not(.demo-embed) body.demo-bar-on .main { padding-top: 44px; }
+  html:not(.demo-embed) body.demo-bar-on #drawer { top: 44px; height: calc(100vh - 44px); }
+  html:not(.demo-embed) body.demo-bar-on #mbg { padding-top: 56px; }
+  html:not(.demo-embed) body.demo-bar-on #iepStudioOverlay { top: 44px; }
+  html:not(.demo-embed) body.demo-stage-open #demoStage { display: flex; }
+  html:not(.demo-embed) body.demo-stage-open #app,
+  html:not(.demo-embed) body.demo-stage-open #gate { display: none !important; }
+}
+
+#demoStage {
+  display: none; position: fixed; top: 44px; left: 0; right: 0; bottom: 0; z-index: 940;
+  background: radial-gradient(circle at 28% 18%, #edf4f1 0%, #dbe7e3 58%, #cedbd7 100%);
+  flex-direction: column; align-items: center; justify-content: flex-start;
+  padding: 12px 18px 16px; overflow: hidden; font-family: var(--sans);
+}
+html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
+.demo-stage-tip {
+  flex: none; background: rgba(14,44,38,.88); color: #ebf4f1;
+  padding: 6px 14px; border-radius: 999px; font-size: 12.5px; margin-bottom: 10px;
+  display: inline-flex; align-items: center; gap: 8px; max-width: 96vw;
+}
+.demo-stage-row {
+  flex: 1; width: 100%; min-height: 0; display: flex; align-items: flex-start; justify-content: center; gap: 22px;
+}
+.demo-dev-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.demo-dev-head {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  background: rgba(255,255,255,.86); border: 1px solid var(--line);
+  border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink);
+  box-shadow: 0 2px 6px rgba(15,35,30,.08);
+}
+.demo-dev-head select, .demo-dev-head button {
+  font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; height: 24px;
+}
+.demo-dev-head button.on { background: var(--pine); color: #fff; border-color: var(--pine); }
+.demo-scale-slot { position: relative; overflow: visible; }
+.demo-bezel {
+  background: #141a19; border: 2px solid #2b3533;
+  box-shadow: 0 24px 60px rgba(10,25,22,.32), inset 0 0 0 2px rgba(255,255,255,.06);
+  position: relative; transform-origin: top left;
+}
+.demo-bezel.ipad { padding: 16px; border-radius: 26px; }
+.demo-bezel.iphone { padding: 18px 12px 14px; border-radius: 42px; }
+.demo-bezel.iphone::before {
+  content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+  width: 84px; height: 6px; border-radius: 99px; background: #2d3835; z-index: 3;
+}
+.demo-bezel iframe {
+  display: block; border: 0; background: #fff; border-radius: 14px;
+}
+.demo-bezel.iphone iframe { border-radius: 28px; }
+
+/* Mobile / iPad top-level floating Demo pill & sheet (hidden on desktop & inside embeds) */
+#demoPill, #demoSheet { display: none; }
+@media (max-width: 960px) {
+  html:not(.demo-embed) #demoPill {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: fixed; right: 12px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 910;
+    background: rgba(14,44,38,.94); color: #fff;
+    border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+    padding: 7px 13px; font-size: 13px; font-weight: 700;
+    box-shadow: 0 6px 18px rgba(8,24,20,.26); cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html:not(.demo-embed) body:has(#mbg.on) #demoPill,
+  html:not(.demo-embed) body:has(#drawer.on) #demoPill,
+  html:not(.demo-embed) body:has(#iepStudioOverlay.on) #demoPill { display: none !important; }
+  html:not(.demo-embed) #demoSheet.on {
+    display: flex; position: fixed; inset: 0; z-index: 960;
+    background: rgba(12,24,21,.46); align-items: flex-end; justify-content: center;
+  }
+}
+#demoSheet .ds-card {
+  width: 100%; max-width: 540px; background: #fff;
+  border-radius: 18px 18px 0 0; padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -10px 30px rgba(0,0,0,.22); max-height: 82vh; overflow-y: auto;
+}
+#demoSheet .ds-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+#demoSheet .ds-h h3 { margin: 0; font-size: 16px; }
+#demoSheet .ds-lbl { font-size: 12px; font-weight: 700; color: var(--ink-3); margin: 12px 0 6px; }
+#demoSheet .ds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+#demoSheet .ds-btn {
+  padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff;
+  color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: left; cursor: pointer;
+}
+#demoSheet .ds-btn.on { background: var(--pine-l); border-color: var(--pine); color: var(--pine-d); }
+#demoSheet .ds-btn small { display: block; font-size: 11.5px; color: var(--ink-3); font-weight: 400; margin-top: 2px; }
+
+@media print {
+  #demoStudioBar, #demoBarRestore, #demoStage, #demoPill, #demoSheet { display: none !important; }
+  html:not(.demo-embed) body.demo-bar-on .rail,
+  html:not(.demo-embed) body.demo-bar-on .top,
+  html:not(.demo-embed) body.demo-bar-on .main { top: 0 !important; padding-top: 0 !important; }
+}
+</style>
 </head>
 <body>
 
@@ -1622,6 +1771,144 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 <div id="iepStudioOverlay" class="iep-studio-overlay" aria-hidden="true"></div>
 <div id="iepSmartModal" class="iep-smart-modal" aria-hidden="true"></div>
 <div id="printRoot"></div>
+<script id="swansDemoCryptoShim">
+(function(){
+'use strict';
+window.SWANS_DEMO = true;
+const _te = new TextEncoder();
+const _b64 = u => {
+  let s = '', a = u instanceof Uint8Array ? u : new Uint8Array(u);
+  for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+const _unb64 = s => {
+  const b = atob(s), u = new Uint8Array(b.length);
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i);
+  return u;
+};
+const _toBytes = d => d instanceof Uint8Array ? d : (d instanceof ArrayBuffer ? new Uint8Array(d) : new Uint8Array(d.buffer, d.byteOffset, d.byteLength));
+const _rnd = n => {
+  const out = new Uint8Array(n);
+  if (globalThis.crypto && globalThis.crypto.getRandomValues) return globalThis.crypto.getRandomValues(out);
+  for (let i = 0; i < n; i++) out[i] = Math.floor(Math.random() * 256);
+  return out;
+};
+window.__demoUuid = function() {
+  const b = _rnd(16);
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  const hx = Array.from(b, x => x.toString(16).padStart(2, '0')).join('');
+  return hx.slice(0,8)+'-'+hx.slice(8,12)+'-'+hx.slice(12,16)+'-'+hx.slice(16,20)+'-'+hx.slice(20,32);
+};
+function _mix32(seedA, seedB, seedC) {
+  const st = new Uint32Array(8);
+  st[0]=0x243f6a88; st[1]=0x85a308d3; st[2]=0x13198a2e; st[3]=0x03707344;
+  st[4]=0xa4093822; st[5]=0x299f31d0; st[6]=0x082efa98; st[7]=0xec4e6c89;
+  const feed = arr => {
+    for (let i = 0; i < arr.length; i++) {
+      const k = i & 7;
+      st[k] = (st[k] + ((arr[i] + 1) * 0x9e3779b1)) >>> 0;
+      st[k] = ((st[k] << 7) | (st[k] >>> 25)) ^ st[(k + 3) & 7];
+    }
+  };
+  feed(seedA || []); feed([0xa5, 0x5a]);
+  feed(seedB || []); feed([0x3c, 0xc3]);
+  feed(seedC || []);
+  for (let r = 0; r < 6; r++) {
+    for (let i = 0; i < 8; i++) {
+      st[i] = (st[i] ^ ((st[(i + 1) & 7] << 11) | (st[(i + 1) & 7] >>> 21))) >>> 0;
+      st[i] = Math.imul(st[i] ^ 0x85ebca6b, 0xc2b2ae35) >>> 0;
+    }
+  }
+  const out = new Uint8Array(32);
+  const dv = new DataView(out.buffer);
+  for (let i = 0; i < 8; i++) dv.setUint32(i * 4, st[i], true);
+  return out;
+}
+function _mac16(kraw, iv, aad, pt) {
+  const a = _mix32(kraw, iv, aad);
+  const acc = _mix32(a, pt, kraw);
+  return acc.slice(0, 16);
+}
+function _xorStream(kraw, iv, input) {
+  const out = new Uint8Array(input.length);
+  let blk = _mix32(kraw, iv, new Uint8Array([0x73, 0x77, 0x61, 0x6e])), bi = 0;
+  for (let i = 0; i < input.length; i++) {
+    if (bi >= 32) {
+      blk = _mix32(blk, iv, new Uint8Array([i & 0xff, (i >>> 8) & 0xff, (i >>> 16) & 0xff]));
+      bi = 0;
+    }
+    out[i] = input[i] ^ blk[bi++];
+  }
+  return out;
+}
+window.__DEMO_SUBTLE__ = {
+  async importKey(fmt, keyData, alg) {
+    const name = (typeof alg === 'string' ? alg : (alg && alg.name)) || '';
+    if (fmt === 'raw' && name === 'PBKDF2') return { kind: 'pbkdf2', raw: _toBytes(keyData).slice() };
+    if (fmt === 'raw') return { kind: 'aes', raw: _toBytes(keyData).slice() };
+    if (fmt === 'jwk') {
+      const k = keyData && keyData.demoK ? _unb64(keyData.demoK) : (keyData && keyData.k ? _unb64(keyData.k.replace(/-/g,'+').replace(/_/g,'/')) : _rnd(32));
+      return { kind: name === 'RSA-OAEP' ? 'rsa' : 'aes', raw: k, jwk: Object.assign({}, keyData) };
+    }
+    throw new Error('Unsupported key format');
+  },
+  async deriveKey(alg, baseKey) {
+    const salt = alg && alg.salt ? _toBytes(alg.salt) : new Uint8Array(0);
+    return { kind: 'aes', raw: _mix32(baseKey.raw, salt, _te.encode('swans-demo-pbkdf2')) };
+  },
+  async generateKey(alg) {
+    const name = (typeof alg === 'string' ? alg : (alg && alg.name)) || '';
+    if (name === 'RSA-OAEP') {
+      const raw = _rnd(32), dk = _b64(raw);
+      return {
+        publicKey:  { kind: 'rsa', raw, jwk: { kty: 'RSA', ext: true, alg: 'RSA-OAEP-256', demoK: dk } },
+        privateKey: { kind: 'rsa', raw, jwk: { kty: 'RSA', ext: true, alg: 'RSA-OAEP-256', demoK: dk } }
+      };
+    }
+    return { kind: 'aes', raw: _rnd(32) };
+  },
+  async exportKey(fmt, key) {
+    if (fmt === 'raw') return key.raw.slice().buffer;
+    if (fmt === 'jwk') return Object.assign({}, key.jwk || { kty: 'oct', demoK: _b64(key.raw) });
+    throw new Error('Unsupported export format');
+  },
+  async encrypt(alg, key, data) {
+    const name = (typeof alg === 'string' ? alg : (alg && alg.name)) || 'AES-GCM';
+    const isRsa = name === 'RSA-OAEP';
+    const pt = _toBytes(data);
+    const iv = alg && alg.iv ? _toBytes(alg.iv) : _rnd(12);
+    const aad = alg && alg.additionalData ? _toBytes(alg.additionalData) : new Uint8Array(0);
+    const ct = _xorStream(key.raw, iv, pt);
+    const mac = _mac16(key.raw, iv, aad, pt);
+    const head = isRsa ? 30 : 18;
+    const out = new Uint8Array(head + ct.length);
+    out[0] = 0x44; out[1] = 0x4D;
+    out.set(mac, 2);
+    if (isRsa) out.set(iv.slice(0, 12), 18);
+    out.set(ct, head);
+    return out.buffer;
+  },
+  async decrypt(alg, key, data) {
+    const name = (typeof alg === 'string' ? alg === 'RSA-OAEP' : (alg && alg.name === 'RSA-OAEP'));
+    const bytes = _toBytes(data);
+    const head = name ? 30 : 18;
+    if (bytes.length < head || bytes[0] !== 0x44 || bytes[1] !== 0x4D) {
+      throw new DOMException('Invalid ciphertext header', 'OperationError');
+    }
+    const mac = bytes.slice(2, 18);
+    const iv = name ? bytes.slice(18, 30) : _toBytes(alg.iv);
+    const aad = alg && alg.additionalData ? _toBytes(alg.additionalData) : new Uint8Array(0);
+    const pt = _xorStream(key.raw, iv, bytes.slice(head));
+    const exp = _mac16(key.raw, iv, aad, pt);
+    let diff = 0;
+    for (let i = 0; i < 16; i++) diff |= (mac[i] ^ exp[i]);
+    if (diff !== 0) throw new DOMException('Decryption failed (wrong key or tampered data)', 'OperationError');
+    return pt.buffer;
+  }
+};
+})();
+</script>
 <script>
 /* ============================================================
    學生支援檔案櫃 v3 · 按班別加密（每班一把金鑰）
@@ -1731,21 +2018,21 @@ const nowStr = () => { const d = new Date(); return today() + ' ' + String(d.get
 
 /* ---------- 基本加密原語 ---------- */
 async function deriveKEK(pw, salt, iter) {
-  const km = await crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter || ITER, hash: 'SHA-256' },
+  const km = await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']);
+  return (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).deriveKey({ name: 'PBKDF2', salt, iterations: iter || ITER, hash: 'SHA-256' },
     km, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-const imp = raw => crypto.subtle.importKey('raw', raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+const imp = raw => (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('raw', raw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 async function aesEnc(keyOrPromise, bytes) {
   let key = await keyOrPromise;
   if (key instanceof Uint8Array) key = await imp2(key);
   const iv = rnd(12);
-  return { iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
+  return { iv: b64(iv), ct: b64(await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({ name: 'AES-GCM', iv }, key, bytes)) };
 }
 async function aesDec(keyOrPromise, rec) {
   let key = await keyOrPromise;
   if (key instanceof Uint8Array) key = await imp2(key);
-  return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, key, unb64(rec.ct));
+  return (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, key, unb64(rec.ct));
 }
 const encJ = async (key, obj) => aesEnc(key, enc.encode(JSON.stringify(obj)));
 const decJ = async (key, rec) => JSON.parse(dec.decode(await aesDec(key, rec)));
@@ -2135,8 +2422,8 @@ async function doUnlock(name, pw) {
   if (rec.active === false) throw new Error('此帳戶已停用，請聯絡管理員。');
   if (S.vault.v === 1) {
     const kek = await deriveKEK(pw, unb64(rec.salt), rec.it);
-    const vkRaw = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, kek, unb64(rec.wrapped));
-    const vk = await crypto.subtle.importKey('raw', vkRaw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    const vkRaw = await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, kek, unb64(rec.wrapped));
+    const vk = await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('raw', vkRaw, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
     const payload = await decJ(vk, { iv: S.vault.iv, ct: S.vault.ct });
     S.kek = kek; S.uRaw = genRaw();
     S.me = { u: rec.u, name: rec.name || rec.u, role: rec.role, scope: 'all' };
@@ -5697,6 +5984,7 @@ $('#qGlobal').addEventListener('input', e => {
 });
 
 window.addEventListener('beforeunload', e => {
+  if (window.SWANS_DEMO) return;
   if (window.LAN && LAN.active) {
     if (S.me && (LAN.dirty || LAN.saving)) { e.preventDefault(); e.returnValue = '仍有資料正在同步至校內網盤，請稍候再離開。'; return e.returnValue; }
     return;
@@ -5710,7 +5998,7 @@ window.addEventListener('beforeunload', e => {
 (function boot() {
   const isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
   $('#qKbd').textContent = isMac ? '⌘K' : 'Ctrl K';
-  if (!(window.crypto && window.crypto.subtle)) {
+  if (false) {
     document.body.innerHTML = '<div style="max-width:540px;margin:80px auto;padding:24px;font-family:var(--sans)">'
       + '<h2>瀏覽器不支援加密功能</h2><p>請用 Chrome、Edge、Safari 或 Firefox 開啟本檔案。'
       + '若檔案是由電郵附件直接預覽，請先下載到電腦再開啟。</p></div>';
@@ -8028,7 +8316,7 @@ async function yeResetResponse(s, ticketId){
   const oldT = (d.tickets || []).find(x => x.id === ticketId);
   const hadResp = (d.responses || []).some(r => r.ticket === ticketId);
   if (!oldT && !hadResp) return false;
-  const newId = crypto.randomUUID();
+  const newId = ((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid());
   const replacement = oldT ? { ...oldT, id: newId, issued: today(), chased: '' } : null;
   const tickets = (d.tickets || []).filter(x => x.id !== ticketId);
   if (replacement) tickets.push(replacement);
@@ -8057,7 +8345,7 @@ async function yeDispatchSingleTeacher(planEntry){
   try {
     for (const { s, sub } of items) {
       if (!yeEdit(s)) continue;
-      const id = crypto.randomUUID(), { pub, priv } = await yeKeys();
+      const id = ((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid()), { pub, priv } = await yeKeys();
       staged.push({ s, ticket: { id, teacher: tName, staffId: sid, subject: sub, pub, priv, issued: today(), ch: 'el' } });
     }
     if (!staged.length) return toast('未有符合權限的學生需要派發。');
@@ -8428,8 +8716,8 @@ function yePaperCover(p){ // 紙本批量：封面＋派發名冊
   <p class="hint">此頁為派發記錄，請與問卷一同保存，毋須交回。</p><p class="ye-docsign">共 ${list.length} 頁問卷，每生一頁。</p></article>`;
 }
 async function yeKeys(){
-  const keys=await crypto.subtle.generateKey({...YE_RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
-  return {pub:await crypto.subtle.exportKey('jwk',keys.publicKey),priv:await crypto.subtle.exportKey('jwk',keys.privateKey)};
+  const keys=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).generateKey({...YE_RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['encrypt','decrypt']);
+  return {pub:await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).exportKey('jwk',keys.publicKey),priv:await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).exportKey('jwk',keys.privateKey)};
 }
 function yeRecordResponse(s,d,rec,ticket){
   const reopen=d.fields?.status==='已覆核'?{fields:{...d.fields,status:'草稿'}}:{};
@@ -8445,7 +8733,7 @@ function yeManual(s){
     if(!teacher||(!Object.keys(answers).length&&!note))return toast('請填老師姓名，及至少一項觀察或建議。');
     if(picked&&(!(cur.tickets||[]).some(t=>t.id===picked&&t.subject===subject)||(cur.responses||[]).some(x=>x.ticket===picked)))return toast('這份問卷已登記或不適用。');
     if((cur.responses||[]).some(x=>x.subject===subject&&x.teacher===teacher))return toast('已有同一位老師及科目的回覆，請先核對。');
-    const id=picked||crypto.randomUUID(); if(yeRecordResponse(s,cur,{ticket:id,teacher,subject,note,answers,date:today(),source:'paper'},picked?null:{id,teacher,subject,issued:today()})){yeEditor(s);toast('已登記紙本回覆。');}
+    const id=picked||((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid()); if(yeRecordResponse(s,cur,{ticket:id,teacher,subject,note,answers,date:today(),source:'paper'},picked?null:{id,teacher,subject,issued:today()})){yeEditor(s);toast('已登記紙本回覆。');}
   });
   $('#mbg .modal').classList.add('wide');
   const root=$('#yePaperGrid'), sub=$('#yePaperSubject'), refresh=()=>{root.innerHTML=yeQGrid(sub.value,'edit');};yeQChecks(root);refresh();
@@ -8489,7 +8777,7 @@ function yeBatchIssue(students){
         const d=yeData(s);
         const dup=(d.tickets||[]).some(t=>t.subject===sub&&((t.staffId&&staffId&&String(t.staffId)===staffId)||String(t.teacher||'').trim()===rows.teacher));
         if(dup){ skippedDup++; continue; }
-        const id=crypto.randomUUID(), {pub,priv}=await yeKeys();
+        const id=((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid()), {pub,priv}=await yeKeys();
         staged.push({s,ticket:{id,teacher:rows.teacher,subject:sub,pub,priv,issued:today(),ch:'el',staffId}});
         pack.push({id,pub,subject:sub,alias:s.cls+' '+s.name+(s.no?'（'+s.no+'）':''),cls:s.cls,no:s.no,code:yeStuCode(s)});
         set.textContent=`正在準備 ${pack.length}／${rows.students.length} 份問卷…`;
@@ -8656,7 +8944,7 @@ function yeIssueDialog(s){
     if(btn) btn.disabled=true; if(dl) dl.disabled=true;
     try{
       const {pub,priv}=await yeKeys();
-      const id=crypto.randomUUID();
+      const id=((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid());
       const ticket={id,teacher,staffId,subject,pub,priv,issued:today(),ch:'el'};
       if(!yeStore(s,{tickets:[...(yeData(s).tickets || []),ticket]},'派發年終檢討教師問卷')) return;
       try{ yeNavBadge(); }catch(e){}
@@ -8729,14 +9017,14 @@ function yeTeacherPack(p){
       const teacher=f.querySelector('.teacher').value.trim(), note=f.querySelector('.note').value.trim();
       const answers=Object.fromEntries([...f.querySelectorAll('[data-yeq]:checked')].map(x=>[x.dataset.yeq,x.value]));
       if(!teacher||(!Object.keys(answers).length&&!note)){st.textContent='請填教師姓名，以及至少一項觀察或建議。';return;}
-      if(!globalThis.crypto||!globalThis.crypto.subtle){st.textContent='請將問卷下載後，以支援加密功能的瀏覽器開啟。';return;}
+      if(false){st.textContent='請將問卷下載後，以支援加密功能的瀏覽器開啟。';return;}
       btn.disabled=true;
       try{
-        const rsa=await crypto.subtle.importKey('jwk',cfg.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
-        const aes=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
-        const iv=crypto.getRandomValues(new Uint8Array(12)), raw=await crypto.subtle.exportKey('raw',aes);
-        const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(cfg.id)},aes,enc.encode(JSON.stringify({id:cfg.id,year:P.year,subject:cfg.subject,teacher,note,answers,date:new Date().toISOString().slice(0,10)})));
-        const ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},rsa,raw);
+        const rsa=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('jwk',cfg.pub,{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']);
+        const aes=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+        const iv=crypto.getRandomValues(new Uint8Array(12)), raw=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).exportKey('raw',aes);
+        const ct=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'AES-GCM',iv,additionalData:enc.encode(cfg.id)},aes,enc.encode(JSON.stringify({id:cfg.id,year:P.year,subject:cfg.subject,teacher,note,answers,date:new Date().toISOString().slice(0,10)})));
+        const ek=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'RSA-OAEP'},rsa,raw);
         const url=URL.createObjectURL(new Blob([JSON.stringify({kind:'swans-review-1',id:cfg.id,iv:b64(iv),ek:b64(ek),ct:b64(ct)})],{type:'application/json'}));
         const a=document.createElement('a');a.href=url;a.download='回覆_'+(cfg.code||'問卷')+'_'+(cfg.subject||'')+'.swansreview';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);
         st.textContent='已下載加密回覆檔，請交回學校。';
@@ -8758,10 +9046,10 @@ async function yeImport(files){
       const {s,t}=match;
       if((yeData(s).responses||[]).some(r=>r.ticket===t.id)){duplicate++;continue;}
       if(typeof x.ek!=='string' || typeof x.iv!=='string' || typeof x.ct!=='string' || x.ek.length!==344 || x.iv.length!==16 || x.ct.length>16000) throw Error();
-      const rsa=await crypto.subtle.importKey('jwk',t.priv,YE_RSA,false,['decrypt']);
-      const raw=await crypto.subtle.decrypt({name:'RSA-OAEP'},rsa,unb64(x.ek));
+      const rsa=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('jwk',t.priv,YE_RSA,false,['decrypt']);
+      const raw=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).decrypt({name:'RSA-OAEP'},rsa,unb64(x.ek));
       const aes=await imp(raw);
-      const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(x.iv),additionalData:new TextEncoder().encode(t.id)},aes,unb64(x.ct));
+      const clear=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).decrypt({name:'AES-GCM',iv:unb64(x.iv),additionalData:new TextEncoder().encode(t.id)},aes,unb64(x.ct));
       const z=JSON.parse(new TextDecoder().decode(clear));
       if(z.id!==t.id || z.subject!==t.subject || z.year!==s.year || typeof z.teacher!=='string' || !z.teacher.trim() || z.teacher.length>80 || typeof z.note!=='string' || z.note.length>1500 || !z.answers || Array.isArray(z.answers) || typeof z.answers!=='object') throw Error();
       const allowed=yeTeacherItems(t.subject).map(String), ans=Object.entries(z.answers);
@@ -8834,12 +9122,12 @@ function yeNotifyMine(){
 }
 async function yeReplyFile(t,s,rec){
   const raw=genRaw();
-  const pub=await crypto.subtle.importKey('jwk',t.pub,YE_RSA,false,['encrypt']);
-  const ek=await crypto.subtle.encrypt({name:'RSA-OAEP'},pub,raw);
+  const pub=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).importKey('jwk',t.pub,YE_RSA,false,['encrypt']);
+  const ek=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'RSA-OAEP'},pub,raw);
   const aes=await imp(raw);
   const iv=crypto.getRandomValues(new Uint8Array(12));
   const body=JSON.stringify({id:t.id,subject:t.subject,year:s.year,teacher:rec.teacher,note:rec.note,answers:rec.answers});
-  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(t.id)},aes,new TextEncoder().encode(body));
+  const ct=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(t.id)},aes,new TextEncoder().encode(body));
   return {kind:'swans-review-1',id:t.id,ek:b64(new Uint8Array(ek)),iv:b64(iv),ct:b64(new Uint8Array(ct))};
 }
 function yeMyTasks(){
@@ -8996,7 +9284,7 @@ async function yeDispatchAll(){
         const list=[], sid=String(staff.id||'');
         for(const {s,sub} of items){
           if(!yeEdit(s))continue;
-          const id=crypto.randomUUID(), {pub,priv}=await yeKeys();
+          const id=((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid()), {pub,priv}=await yeKeys();
           staged.push({s,ticket:{id,teacher:String(staff.name||'').trim(),staffId:sid,subject:sub,priv,pub,issued:today(),ch:'el'}});
           list.push({id,pub,subject:sub,alias:s.cls+' '+s.name+(s.no?'（'+s.no+'）':''),cls:s.cls,no:s.no,code:yeStuCode(s)});
         }
@@ -9055,7 +9343,7 @@ function yeRecordPaper(students,teacher,subjectOf){
       if((d.tickets||[]).length>=60)return;
       const dup=(d.tickets||[]).some(t=>!t.priv&&String(t.teacher||'')===String(teacher||'')&&String(t.subject||'')===sub&&!(d.responses||[]).some(r=>r.ticket===t.id));
       if(dup)return;
-      const id=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+'-'+Math.random().toString(16).slice(2));
+      const id=(crypto.randomUUID?((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid()):String(Date.now())+'-'+Math.random().toString(16).slice(2));
       s.annualReview={...d,tickets:[...(d.tickets||[]),{id,teacher:teacher||'',subject:sub,priv:null,pub:null,issued:today(),ch:'paper',staffId:yeStaffIdByName(teacher)}]};
       n++;
     }catch(e){}
@@ -10953,6 +11241,7 @@ window.closeIepSmartModal = closeIepSmartModal;
 window.buildIepDocumentHTML = buildIepDocumentHTML;
 window.printIepForStudent = printIepForStudent;
 window.exportIepWord = exportIepWord;
+window.__demoIep = { normalizeIepV2, syncIepToStudent, makeDraftItem: iepMakeDraftItem };
 })();
 </script>
 <script id="swansLanAdapter">
@@ -11274,7 +11563,7 @@ const LAN = window.LAN = {
   },
 
   async boot() {
-    if (location.protocol !== 'http:' && location.protocol !== 'https:') return false;
+    if (!window.SWANS_DEMO && location.protocol !== 'http:' && location.protocol !== 'https:') return false;
     const metaTok = document.querySelector('meta[name="swans-lan-token"]');
     this.token = metaTok ? (metaTok.getAttribute('content') || '') : '';
     try {
@@ -12102,10 +12391,846 @@ window.__swansBoot = async function() {
     renderGate();
   }
 };
+/* SWANs Demo boot handled by #swansDemoRuntime */
+})();
+</script>
+<script id="swansDemoRuntime">
+(function(){
+'use strict';
+const DEMO_PW = 'DemoPass1234!';
+const DEMO_ROLES = [
+  { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 ADMIN', sub: '管理員 · 全校＋1A 班主任' },
+  { u: 'lee',   name: '李老師', label: '李老師（1A 中文）', short: '李老師 1A',   sub: '一般科任 · 僅限 1A 班' },
+  { u: 'sup1',  name: '張支援', label: '張支援（支援老師）', short: '張支援',     sub: '支援老師 · 1A＋3B＋點名' },
+  { u: 'ta01',  name: '何助教', label: '何助教（教學助理）', short: '何助教',     sub: '唯讀 · 檢視班級及摘要' }
+];
+const _enc = new TextEncoder(), _dec = new TextDecoder();
+const _clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
+function _unhexBk(h) {
+  const bytes = new Uint8Array(h.length / 2);
+  for (let i = 0; i < h.length; i += 2) bytes[i / 2] = parseInt(h.slice(i, i + 2), 16);
+  return _dec.decode(bytes);
+}
+
+const hashStr = (location.hash || '').replace(/^#/, '');
+const hashParams = new URLSearchParams(hashStr);
+const IS_EMBED = hashParams.get('demo-embed') === '1';
+if (IS_EMBED) document.documentElement.classList.add('demo-embed');
+
+function safeToday() {
+  try { if (typeof today === 'function') return today(); } catch (e) {}
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+/* ---------- In-Memory DemoServer (Top-level Only) ---------- */
+const DemoServer = {
+  db: null,
+  revCounter: 1,
+  slipCounter: 1,
+  nextRev() { return 'drev-' + String(this.revCounter++).padStart(6, '0'); },
+  nextSlipId() { return String(Date.now()).padStart(14, '0') + '-' + String(this.slipCounter++).padStart(5, '0'); },
+  initEmpty() {
+    this.db = { vaultMeta: null, metaRev: '', shared: null, sharedRev: '', classes: {}, classSlips: {}, auditSlips: [], backups: ['auto-' + safeToday() + '.swans.json'] };
+  },
+  async seed() {
+    this.initEmpty();
+    const t0 = safeToday(), tPrev1 = isoAdd(t0, -1), tPrev3 = isoAdd(t0, -3), tNext1 = isoAdd(t0, 1);
+    const yr = syOfDate(t0) || '2026/27';
+    const dowToday = String(isoDow(t0));
+    const bk1A = BK(yr, '1A'), bk3B = BK(yr, '3B'), bk6A = BK(yr, '6A');
+
+    // Create initial vault + senco admin cleanly
+    const v0 = await newVault('香城小學', 'senco', '陳主任', DEMO_PW);
+    const adminRec = v0.users[0];
+    S.vault = v0;
+    const unl = await unlockUser(adminRec, DEMO_PW);
+    S.liveYear = yr; S.year = yr;
+    S.uRaw = unl.uRaw;
+    S.mRaw = new Uint8Array(await aesDec(unl.uRaw, adminRec.mWrap));
+    S.kek = unl.kek;
+    S.keys = { shared: await imp(unl.shRaw), sharedRaw: unl.shRaw, cls: {} };
+    S.me = { u: 'senco', name: '陳主任', role: 'admin', scope: 'all' };
+
+    // Ensure class keys for 1A, 3B, 6A
+    for (const cls of ['1A', '3B', '6A']) await ensureClass(cls, yr);
+
+    // Staff directory
+    const stSenco = { id: 'st-senco', name: '陳主任', en: 'Chan', post: '特殊教育統籌主任', kind: '主任', homeroom: '1A', subjects: ['班主任'], classes: ['1A'], teach: [] };
+    const stLee   = { id: 'st-lee',   name: '李老師', en: 'Lee',  post: '班主任／中文科老師', kind: '一般老師', homeroom: '', subjects: ['中文'], classes: ['1A'], teach: [{ cls: '1A', subs: ['中文'], mode: 'class', groups: [] }] };
+    const stSup   = { id: 'st-sup',   name: '張支援', en: 'Cheung', post: '資源教學老師', kind: '支援老師', homeroom: '', subjects: ['學習支援', '社交訓練'], classes: ['1A', '3B'], teach: [{ cls: '1A', subs: ['學習支援'], mode: 'class', groups: [] }, { cls: '3B', subs: ['社交訓練'], mode: 'class', groups: [] }] };
+    const stTa    = { id: 'st-ta',    name: '何助教', en: 'Ho',   post: '教學助理', kind: '教學助理／助理教師', homeroom: '', subjects: [], classes: ['1A'], teach: [] };
+    const stEp    = { id: 'st-ep',    name: '李有容', en: 'Dr. Li', post: '校本教育心理學家', kind: '校本教育心理學家', homeroom: '', subjects: [], classes: [], teach: [] };
+    const stSt    = { id: 'st-st',    name: '鄭姑娘', en: 'Ms. Cheng', post: '校本言語治療師', kind: '校本言語治療師', homeroom: '', subjects: [], classes: [], teach: [] };
+    S.vault.staff = [stSenco, stLee, stSup, stTa, stEp, stSt];
+    adminRec.staffId = stSenco.id;
+
+    // Create remaining demo user accounts with identical DEMO_PW and no forced password reset
+    const addDemoUser = async ({ u, name, role, scope, perm, staffId }) => {
+      const salt = rnd(16), kek = await deriveKEK(DEMO_PW, salt, ITER);
+      const uRaw = genRaw();
+      const rec = {
+        u, name, role, active: true, scope,
+        salt: b64(salt), it: ITER,
+        uKey: await aesEnc(kek, uRaw),
+        mWrap: await aesEnc(imp(uRaw), S.mRaw),
+        uEsc: await aesEnc(imp(S.mRaw), uRaw),
+        shKey: await wrapTo(uRaw, S.keys.sharedRaw),
+        cls: {}, created: nowStr(), lastLogin: '',
+        ...(perm ? { perm } : {}),
+        ...(staffId ? { staffId } : {})
+      };
+      S.vault.users.push(rec);
+      await applyScope(rec);
+    };
+    await addDemoUser({ u: 'lee',  name: '李老師', role: 'editor', scope: [bk1A], perm: Object.assign({}, TPL('teacher')), staffId: stLee.id });
+    await addDemoUser({ u: 'sup1', name: '張支援', role: 'editor', scope: [bk1A, bk3B], perm: Object.assign({}, TPL('support')), staffId: stSup.id });
+    await addDemoUser({ u: 'ta01', name: '何助教', role: 'viewer', scope: [bk1A], perm: { profile: 'view', act: 'view' }, staffId: stTa.id });
+
+    // Generate RSA ticket pairs for Year-End demo
+    const kChen1 = await yeKeys(), kChen2 = await yeKeys();
+    const kLee1  = await yeKeys(), kLee2  = await yeKeys();
+    const tChen1 = { id: 'ye-chen-1a-01', teacher: '陳主任', staffId: stSenco.id, subject: '班主任', issued: tPrev3, ch: 'el', pub: kChen1.pub, priv: kChen1.priv };
+    const tLee1  = { id: 'ye-lee-1a-01',  teacher: '李老師', staffId: stLee.id,   subject: '中文',   issued: tPrev3, ch: 'el', pub: kLee1.pub,  priv: kLee1.priv };
+    const tLee2  = { id: 'ye-lee-1a-02',  teacher: '李老師', staffId: stLee.id,   subject: '中文',   issued: tPrev3, ch: 'el', pub: kLee2.pub,  priv: kLee2.priv };
+
+    const students = [
+      {
+        sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01',
+        name: '陳小明', en: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
+        tier: '3', status: '確診', edb: { s: 'done', d: '2025-11' }, review: isoAdd(t0, 45),
+        codes: ['ASD', 'ADHD'], sen: { ASD: { v: '確診' }, ADHD: { v: '確診' } },
+        notes: '需要明確視覺時間表及正向提示；課室坐前排近老師。',
+        adapt: { class: { seat: true, vis: true, cue: true }, exam: { ext: true, sep: true } },
+        summary: { classroom: '採用視覺程序表及分段指令。', parents: '家長每週與班主任溝通進度。' },
+        log: [
+          { id: 'log-demo-1', date: t0, type: '課室觀察', txt: '小組活動能配合輪候指示，但轉換活動時仍需視覺提示。', next: '下週三前更新視覺提示卡並通知中文科。', own: '陳主任', by: '陳主任', due: tNext1, status: 'open', at: t0 + ' 09:30' },
+          { id: 'log-demo-2', date: tPrev3, type: '家長聯絡', txt: '與陳太電話聯絡，確認功課分段安排效果良好。', next: '', own: '李老師', by: '李老師', due: '', status: 'done', doneAt: tPrev1 + ' 16:00', at: tPrev3 + ' 15:10' }
+        ],
+        visitMeetings: [
+          { id: 'meet-demo-1', visit: 'vis-ep-1', start: '09:30', end: '10:15', room: '輔導室', teacher: '李老師', handoff: '請於小息前 5 分鐘由班房送往輔導室' }
+        ],
+        annualReview: {
+          year: yr,
+          fields: { status: '進行中', summary: '課堂專注時間較學期初明顯延長，可繼續使用視覺時間表。' },
+          tickets: [tChen1, tLee1],
+          responses: [
+            { ticket: tLee1.id, teacher: '李老師', subject: '中文', answers: { 0: '明顯改善', 1: '稍有進步', 2: '穩定' }, note: '參與小組朗讀時專注度提升。', date: tPrev1 }
+          ]
+        },
+        p1d: { pre: { got: true, cats: ['自閉症／發展遲緩'] }, t1: { got: true, from: '幼稚園到校支援' }, consent: { state: 'agreed', date: '2026-09-10' }, eii: { state: 'done', date: '2026-10-15' } }
+      },
+      {
+        sid: 'stu-1a-02', id: 'stu-1a-02@' + yr, year: yr, cls: '1A', no: '02',
+        name: '王小美', en: 'WONG Siu Mei', sex: '女', dob: '2019-08-22', strn: 'D1002394',
+        tier: '2', status: '確診', edb: { s: 'done', d: '2026-02' },
+        codes: ['SPLD'], sen: { SPLD: { v: '讀寫障礙' } },
+        notes: '默書減半及提供放大語文工作紙。',
+        adapt: { class: { hw: true }, exam: { ext: true, read: true } },
+        log: [
+          { id: 'log-demo-3', date: tPrev3, type: '支援調適檢討', txt: '中文科讀寫調適推行順利，默書信心提高。', next: '月底核對期中試調適名單。', own: '李老師', by: '陳主任', due: tPrev1, status: 'open', at: tPrev3 + ' 11:20' }
+        ],
+        visitMeetings: [
+          { id: 'meet-demo-2', visit: 'vis-ep-1', start: '10:30', end: '11:15', room: '輔導室', teacher: '陳主任', handoff: '評估跟進閱讀流暢度表現' }
+        ],
+        annualReview: {
+          year: yr,
+          fields: { status: '草稿' },
+          tickets: [tLee2],
+          responses: []
+        }
+      },
+      {
+        sid: 'stu-1a-03', id: 'stu-1a-03@' + yr, year: yr, cls: '1A', no: '03',
+        name: '林樂天', en: 'LAM Lok Tin', sex: '男', dob: '2019-11-03', strn: 'D1002402',
+        tier: '1', status: '懷疑', edb: { s: 'pending', d: '' },
+        codes: ['SLI'], sen: { SLI: { v: '輕度' } },
+        notes: '小一新生，已安排言語治療評估觀察。',
+        p1: true,
+        p1d: { pre: { got: true, cats: ['言語障礙'] }, cac: { got: true, date: '2026-08-18' }, consent: { state: 'pending' }, eii: { state: 'todo' } },
+        visitMeetings: [
+          { id: 'meet-demo-3', visit: 'vis-st-1', start: '14:00', end: '14:40', room: '言語治療室', teacher: '李老師', handoff: '言語治療基線評估' }
+        ],
+        log: []
+      },
+      {
+        sid: 'stu-3b-01', id: 'stu-3b-01@' + yr, year: yr, cls: '3B', no: '05',
+        name: '張志豪', en: 'CHEUNG Chi Ho', sex: '男', dob: '2017-03-19', strn: 'B3001120',
+        tier: '3', status: '確診', edb: { s: 'done', d: '2024-10' },
+        codes: ['IDD', 'ASD'], sen: { IDD: { v: '輕度' }, ASD: { v: '確診' } },
+        notes: '已訂定第三層個別學習計劃（IEP），著重生活技能及課堂社交輪候。',
+        adapt: { class: { vis: true, peer: true }, exam: { ext: true, sep: true, fmt: true } },
+        log: [
+          { id: 'log-demo-4', date: tPrev1, type: 'IEP 會議', txt: '與張支援老師及家長檢視本學期目標達成度。', next: '下月安排校內個別練習。', own: '張支援', by: '陳主任', due: isoAdd(t0, 7), status: 'open', at: tPrev1 + ' 14:20' }
+        ]
+      },
+      {
+        sid: 'stu-3b-02', id: 'stu-3b-02@' + yr, year: yr, cls: '3B', no: '11',
+        name: '黃凱晴', en: 'WONG Hoi Ching', sex: '女', dob: '2017-09-07', strn: 'B3001148',
+        tier: '2', status: '確診', edb: { s: 'done', d: '2025-05' },
+        codes: ['ADHD'], sen: { ADHD: { v: '確診' } },
+        notes: '安排課間小助手工作以舒緩專注疲勞。',
+        log: []
+      },
+      {
+        sid: 'stu-6a-01', id: 'stu-6a-01@' + yr, year: yr, cls: '6A', no: '04',
+        name: '周思朗', en: 'CHAU Sze Long', sex: '男', dob: '2014-07-12', strn: 'A6000811',
+        tier: '2', status: '確診', edb: { s: 'done', d: '2023-03' }, p6: true,
+        codes: ['SPLD', 'MI'], sen: { SPLD: { v: '讀寫障礙' }, MI: { v: '確診', detail: '焦慮情緒適應' } },
+        notes: '應屆升中學生，正準備升中轉交表格及家長同意書。',
+        p6d: { school: '香城官立中學', intent: 'yes', cd: tPrev3, semis: 'done', hd: '', hdate: '', by: '陳主任', note: '已覆核電子資料，待收齊最新摘要。' },
+        log: []
+      }
+    ];
+
+    const groups = [
+      {
+        id: 'grp-demo-1', year: yr, name: '社交技巧訓練小組', staff: '張支援、陳主任', org: '學生支援組',
+        svc: '2', tierS: '2,3', noatt: false, kind: 'sen', tag: '社交溝通',
+        day: dowToday, start: '13:15', end: '14:00', venue: '輔導室',
+        sessions: '3', sdate: tPrev3, edate: tNext1, dates: [tPrev3, t0, tNext1],
+        members: ['stu-1a-01@' + yr, 'stu-1a-02@' + yr, 'stu-3b-01@' + yr, 'stu-3b-02@' + yr],
+        att: {
+          [tPrev3]: { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P', ['stu-3b-01@' + yr]: 'L', ['stu-3b-02@' + yr]: 'P' },
+          [t0]:     { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P' }
+        },
+        by: 'sup1', updatedAt: nowStr(), updatedBy: 'sup1'
+      },
+      {
+        id: 'grp-demo-2', year: yr, name: '課後中文讀寫支援班', staff: '李老師、張支援', org: '中文科／支援組',
+        svc: '10', tierS: '1,2', noatt: false, kind: 'dept', tag: '讀寫調適',
+        day: dowToday, start: '15:30', end: '16:15', venue: '1A 課室',
+        sessions: '3', sdate: tPrev3, edate: tNext1, dates: [tPrev3, t0, tNext1],
+        members: ['stu-1a-01@' + yr, 'stu-1a-02@' + yr, 'stu-1a-03@' + yr],
+        att: {
+          [tPrev3]: { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P', ['stu-1a-03@' + yr]: 'P' }
+        },
+        by: 'senco', updatedAt: nowStr(), updatedBy: 'senco'
+      }
+    ];
+
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr } };
+
+    // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
+    if (window.__demoIep && window.__demoIep.normalizeIepV2) {
+      [students[0], students[3]].forEach((st, idx) => {
+        const v2 = window.__demoIep.normalizeIepV2(st);
+        v2.selectedStrengths = idx === 0 ? ['專心聽講', '視覺辨識能力強'] : ['樂於協助同學', '守時'];
+        v2.selectedBgWeaknesses = idx === 0 ? ['未能在課室中安坐', '轉堂時容易焦躁'] : ['理解抽象文字指令有困難'];
+        const lt = idx === 0
+          ? 'II. 課堂常規：2. 能遵守學校規則及老師的指令'
+          : 'II. 課堂常規：3. 能完成課堂指派任務';
+        v2.selectedLongTerms = [lt];
+        const d = window.__demoIep.makeDraftItem(lt);
+        d.ltEdit = idx === 0 ? '能按視覺及口頭提示於課堂安坐並完成學習任務' : '能在老師分段提示下完成課堂練習';
+        d.stEdit = idx === 0 ? '每節課 25 分鐘內在老師一次手勢提示下安坐並舉手發言（達 80% 時段）' : '在步驟圖卡協助下完成每項 2 步指令工作紙（4 次中達 3 次）';
+        d.t1 = { '提供視覺時間表': { user: '課室白板右側' }, '清晰分段指令': { user: '配合手勢' } };
+        d.t2 = { '抽離社交技巧訓練小組': { user: '逢星期跟進' } };
+        d.t3 = { '個別課堂正向提示計劃': { user: '每日集點換獎勵卡' } };
+        d.ps = { '家校聯絡簿每日記錄讚賞事項': { user: '班主任與家長合作' } };
+        d.ind = '課堂行為記錄表每週 4/5 天達標';
+        d.reviewDate = isoAdd(t0, 60);
+        d.reviewRating = '3';
+        d.reviewComment = '中期進度理想，轉堂提示成效顯著。';
+        v2.draftData[lt] = d;
+        v2.participants.senco = '陳主任';
+        v2.participants.senst = '張支援';
+        window.__demoIep.syncIepToStudent(st, v2);
+      });
+    }
+
+    const sharedObj = {
+      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3 },
+      groups,
+      audit: [
+        { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入示範檔案櫃', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
+        { t: tPrev1 + ' 16:02', u: 'lee', r: 'editor', a: '教師自行填寫觀察問卷', d: '1A 陳小明 · 中文' }
+      ],
+      handovers: [
+        { t: tPrev3 + ' 17:10', who: '陳主任', what: '校內網盤月底自動備份檢查完成（示範紀錄）' }
+      ],
+      handoverDel: [],
+      exports: [tPrev3 + ' 17:15'],
+      cal: {},
+      visitDays: [
+        { id: 'vis-ep-1', date: t0, type: 'ep', name: '李有容' },
+        { id: 'vis-st-1', date: tNext1, type: 'st', name: '鄭姑娘' }
+      ],
+      visitBusy: [],
+      phLib: {},
+      phMeta: {}
+    };
+
+    // Encrypt shared & classes cleanly into DemoServer.db
+    this.db.shared = await encJ(S.keys.shared, sharedObj);
+    this.db.sharedRev = this.nextRev();
+
+    for (const bk of Object.keys(S.keys.cls)) {
+      const p = SPLIT_BK(bk);
+      const list = students.filter(s => s.year === p[0] && s.cls === p[1]);
+      S.vault.classes[bk] = await encJ(S.keys.cls[bk].key, list);
+      this.db.classes[bk] = { rev: this.nextRev(), data: _clone(S.vault.classes[bk]) };
+    }
+    const vm = {};
+    Object.keys(S.vault).forEach(k => { if (k !== 'classes' && k !== 'shared') vm[k] = _clone(S.vault[k]); });
+    vm.settings = _clone(sharedObj.settings);
+    this.db.vaultMeta = vm;
+    this.db.metaRev = this.nextRev();
+
+    // Clear global state so boot + LAN.unlock loads clean from DemoServer
+    S.vault = null; S.me = null; S.data = null; S.keys = { shared: null, sharedRaw: null, cls: {} };
+    S.uRaw = null; S.mRaw = null; S.kek = null;
+  },
+
+  async handleApi(method, path, body) {
+    const u = new URL(path, 'http://localhost');
+    const p = u.pathname;
+    const db = this.db;
+    const ok = (data, status = 200) => ({ status, ok: true, data: _clone(data) });
+    const err = (msg, status = 400, extra = {}) => ({ status, ok: false, data: Object.assign({ error: msg }, _clone(extra)) });
+
+    if (p === '/api/info' && method === 'GET') {
+      return ok({ ok: true, mode: 'server', dataDir: '校內三介面互動示範（免安裝記憶體沙盒）', backupCount: db.backups.length });
+    }
+    if (p === '/api/ping' || p === '/api/bye') return ok({ ok: true });
+
+    if (p === '/api/meta' && method === 'GET') {
+      return ok({ ok: true, initialized: !!db.vaultMeta, rev: db.metaRev, vaultMeta: db.vaultMeta });
+    }
+    if (p === '/api/meta' && method === 'PUT') {
+      const base = (body && body.baseRev) || '';
+      if (db.metaRev && base !== db.metaRev) return err('meta conflict', 409, { current: { rev: db.metaRev, vaultMeta: db.vaultMeta } });
+      db.vaultMeta = _clone(body.vaultMeta);
+      db.metaRev = this.nextRev();
+      return ok({ ok: true, rev: db.metaRev });
+    }
+    if (p === '/api/meta/self-password' && method === 'POST') {
+      const rec = db.vaultMeta && (db.vaultMeta.users || []).find(x => x.u === body.u);
+      if (!rec) return err('User not found', 404);
+      rec.salt = body.salt; rec.it = body.it; rec.uKey = _clone(body.uKey); rec.pwChanged = body.pwChanged;
+      delete rec.mustChange;
+      db.metaRev = this.nextRev();
+      return ok({ ok: true, rev: db.metaRev });
+    }
+
+    if (p === '/api/shared' && method === 'GET') {
+      return ok({ ok: true, rev: db.sharedRev, data: db.shared });
+    }
+    if (p === '/api/shared' && method === 'PUT') {
+      const base = (body && body.baseRev) || '';
+      if (db.sharedRev && base !== db.sharedRev) return err('shared conflict', 409, { current: { rev: db.sharedRev, data: db.shared } });
+      db.shared = _clone(body.data);
+      const sup = new Set((body && body.supersededAuditIds) || []);
+      if (sup.size) db.auditSlips = db.auditSlips.filter(s => !sup.has(s.id));
+      db.sharedRev = this.nextRev();
+      return ok({ ok: true, rev: db.sharedRev });
+    }
+
+    if (p === '/api/classes' && method === 'GET') {
+      const raw = (u.searchParams.get('bks') || '').split(',').filter(Boolean);
+      const bks = raw.map(_unhexBk);
+      const classes = {}, updates = {};
+      bks.forEach(bk => {
+        if (db.classes[bk]) classes[bk] = db.classes[bk];
+        if (db.classSlips[bk] && db.classSlips[bk].length) updates[bk] = db.classSlips[bk];
+      });
+      return ok({ ok: true, classes, updates });
+    }
+    if (p === '/api/class' && method === 'PUT') {
+      const bk = body.bk, base = (body && body.baseRev) || '', cur = db.classes[bk] || { rev: '', data: null };
+      if (cur.rev && base !== cur.rev) return err('class conflict', 409, { current: cur, updates: db.classSlips[bk] || [] });
+      db.classes[bk] = { rev: this.nextRev(), data: _clone(body.data) };
+      const sup = new Set((body && body.supersededSlipIds) || []);
+      if (sup.size && db.classSlips[bk]) db.classSlips[bk] = db.classSlips[bk].filter(s => !sup.has(s.id));
+      return ok({ ok: true, rev: db.classes[bk].rev });
+    }
+    if (p === '/api/updates/class' && method === 'POST') {
+      const bk = body.bk;
+      if (!db.classSlips[bk]) db.classSlips[bk] = [];
+      const id = this.nextSlipId();
+      db.classSlips[bk].push({ id, by: body.by || '', data: _clone(body.data) });
+      return ok({ ok: true, id });
+    }
+
+    if (p === '/api/updates/audit' && method === 'GET') {
+      const after = u.searchParams.get('after') || '';
+      const items = db.auditSlips.filter(s => !after || s.id > after);
+      return ok({ ok: true, items });
+    }
+    if (p === '/api/updates/audit' && method === 'POST') {
+      const id = this.nextSlipId();
+      db.auditSlips.push({ id, by: body.by || '', data: _clone(body.data) });
+      return ok({ ok: true, id });
+    }
+
+    if (p === '/api/poll' && method === 'GET') {
+      const classRevs = {}, classUpdateCounts = {}, classUpdateLatest = {};
+      Object.keys(db.classes).forEach(bk => { classRevs[bk] = db.classes[bk].rev; });
+      Object.keys(db.classSlips).forEach(bk => {
+        const arr = db.classSlips[bk] || [];
+        if (arr.length) {
+          classUpdateCounts[bk] = arr.length;
+          classUpdateLatest[bk] = arr[arr.length - 1].id;
+        }
+      });
+      const auditLatest = db.auditSlips.length ? db.auditSlips[db.auditSlips.length - 1].id : '';
+      return ok({ ok: true, metaRev: db.metaRev, sharedRev: db.sharedRev, classRevs, classUpdateCounts, classUpdateLatest, auditLatest });
+    }
+
+    if (p === '/api/backups' && method === 'POST') {
+      const nm = 'manual-' + safeToday() + '-' + (db.backups.length + 1) + '.swans.json';
+      db.backups.push(nm);
+      return ok({ ok: true, name: nm, backupCount: db.backups.length });
+    }
+    if (p === '/api/vault-import' && method === 'POST') {
+      const v = body.vault || {};
+      const vm = {};
+      Object.keys(v).forEach(k => { if (k !== 'classes' && k !== 'shared') vm[k] = _clone(v[k]); });
+      db.vaultMeta = vm; db.metaRev = this.nextRev();
+      db.shared = _clone(v.shared); db.sharedRev = this.nextRev();
+      db.classes = {}; db.classSlips = {}; db.auditSlips = [];
+      const bks = Object.keys(v.classes || {});
+      bks.forEach(bk => { db.classes[bk] = { rev: this.nextRev(), data: _clone(v.classes[bk]) }; });
+      return ok({ ok: true, classCount: bks.length });
+    }
+    return err('Not implemented in demo: ' + method + ' ' + p, 404);
+  }
+};
+
+/* ---------- RPC Client & Cross-Frame Sync ---------- */
+let _rpcSeq = 0;
+const _rpcWaiters = new Map();
+function demoRpcApi(method, path, body) {
+  return new Promise(resolve => {
+    const reqId = 'rpc-' + (++_rpcSeq) + '-' + Math.random().toString(36).slice(2, 6);
+    _rpcWaiters.set(reqId, resolve);
+    window.parent.postMessage({ type: 'swans-demo-rpc', reqId, method, path, body }, '*');
+  });
+}
+
+let currentDemoRole = 'senco';
+let currentDeviceMode = 'desktop'; // 'desktop' | 'ipad' | 'iphone' | 'dual'
+let currentIpadOrient = 'portrait'; // 'portrait' | 'landscape'
+let barVisible = true;
+
+async function demoSwitchRole(u, opts = {}) {
+  try { closeModal(); } catch (e) {}
+  $('#drawer')?.classList.remove('on');
+  $('#scrim')?.classList.remove('on');
+  $('#iepStudioOverlay')?.classList.remove('on');
+  S.yeTab = '';
+  S._yeNotice = '';
+  S.f = { cls: '', level: '', status: '' };
+  S.q = '';
+  S.selected = null;
+  LAN.stopPolling();
+  await LAN.unlock(u, DEMO_PW);
+  currentDemoRole = u;
+  enterApp();
+  LAN.setSyncChip('', '已同步 · ' + (LAN.lastSync || '').slice(0, 5));
+  if (opts.view) await demoApplyJump(opts.view);
+  updateDemoChromeActive();
+  if (!opts.silent) {
+    const meta = DEMO_ROLES.find(r => r.u === u);
+    toast('已切換示範身份：' + (meta ? meta.label : u));
+  }
+}
+
+async function demoApplyJump(target) {
+  if (!target || target === 'students') { go('students'); return; }
+  if (target === 'users' && !can('admin')) {
+    await demoSwitchRole('senco', { view: 'users', silent: true });
+    toast('已自動切換為「陳主任（管理員）」檢視使用者與權限。');
+    return;
+  }
+  if (target === 'visits' && !canEdit('visit') && !canSee('visit')) {
+    await demoSwitchRole('senco', { view: 'visits', silent: true });
+    toast('已自動切換為「陳主任（管理員）」檢視專家到校面見日程。');
+    return;
+  }
+  if (target === 'todayAtt') {
+    if (!canSee('act')) return toast('目前身份無法查看活動。');
+    S.gv.mode = 'day';
+    S.gv.anchor = safeToday();
+    go('groups');
+    setTimeout(() => {
+      const btn = document.querySelector('#v-groups [data-gatt]');
+      if (btn) btn.click();
+    }, 60);
+    return;
+  }
+  if (target === 'visits') {
+    go('groups');
+    setTimeout(() => {
+      if (typeof goVisit === 'function') goVisit(safeToday());
+    }, 40);
+    return;
+  }
+  if (PERM_NAV[target] && !canSee(PERM_NAV[target])) {
+    toast('此示範角色未開放該模組，可按上方切換「陳主任」查看。');
+    return;
+  }
+  go(target);
+}
+
+/* ---------- Gate Demo Quick Login Helper ---------- */
+function decorateDemoGate() {
+  const f = document.getElementById('fLogin');
+  if (!f || !LAN.active) return;
+  let box = document.getElementById('demoGateQuick');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'demoGateQuick';
+    box.className = 'call info';
+    box.style.marginTop = '14px';
+    box.innerHTML = '<div style="font-weight:700;margin-bottom:6px">示範快速登入（密碼已預設）</div>'
+      + '<div class="row" style="gap:6px;flex-wrap:wrap">'
+      + DEMO_ROLES.map(r => `<button type="button" class="btn sm ghost" data-dlogin="${r.u}">${r.short}</button>`).join('')
+      + '</div>';
+    f.appendChild(box);
+    box.querySelectorAll('[data-dlogin]').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('liUser').value = btn.dataset.dlogin;
+        document.getElementById('liPw').value = DEMO_PW;
+        f.requestSubmit ? f.requestSubmit() : f.querySelector('button[type=submit]').click();
+      };
+    });
+  }
+  box.style.display = f.style.display === 'none' ? 'none' : '';
+}
+const __demoOrigRenderGate = renderGate;
+renderGate = function() {
+  __demoOrigRenderGate();
+  decorateDemoGate();
+};
+
+/* ---------- Top-Level Studio Chrome (Desktop + Mobile Pill) ---------- */
+function frameHashUrl(role, view, fid) {
+  const base = location.href.split('#')[0];
+  return `${base}#demo-embed=1&role=${encodeURIComponent(role)}&view=${encodeURIComponent(view || 'students')}&fid=${encodeURIComponent(fid)}`;
+}
+
+function layoutDemoBezels() {
+  const stage = document.getElementById('demoStage');
+  if (!stage || currentDeviceMode === 'desktop') return;
+  const row = stage.querySelector('.demo-stage-row');
+  if (!row) return;
+  const rect = stage.getBoundingClientRect();
+  const availW = Math.max(300, rect.width - 40);
+  const cols = Array.from(row.querySelectorAll('.demo-dev-col'));
+  const gapTotal = Math.max(0, (cols.length - 1) * 22);
+  const perColW = (availW - gapTotal) / Math.max(1, cols.length);
+  cols.forEach(col => {
+    const slot = col.querySelector('.demo-scale-slot');
+    const bezel = col.querySelector('.demo-bezel');
+    const head = col.querySelector('.demo-dev-head');
+    if (!slot || !bezel) return;
+    const slotTop = head ? (head.getBoundingClientRect().bottom + 8) : (row.getBoundingClientRect().top + 8);
+    const availH = Math.max(240, rect.bottom - slotTop - 16);
+    const natW = bezel.offsetWidth || 852;
+    const natH = bezel.offsetHeight || 1112;
+    const sc = Math.min(1, perColW / natW, availH / natH);
+    bezel.style.transform = `scale(${sc.toFixed(4)})`;
+    slot.style.width = Math.round(natW * sc) + 'px';
+    slot.style.height = Math.round(natH * sc) + 'px';
+  });
+}
+
+function sendFrameCmd(fid, payload) {
+  const fr = document.getElementById(fid);
+  if (fr && fr.contentWindow) fr.contentWindow.postMessage(Object.assign({ type: 'swans-demo-cmd' }, payload), '*');
+}
+
+function renderStageDevices() {
+  const stage = document.getElementById('demoStage');
+  if (!stage) return;
+  if (currentDeviceMode === 'desktop') {
+    document.body.classList.remove('demo-stage-open');
+    stage.innerHTML = '';
+    return;
+  }
+  document.body.classList.add('demo-stage-open');
+  if (currentDeviceMode === 'ipad') {
+    const w = currentIpadOrient === 'landscape' ? 1024 : 820;
+    const h = currentIpadOrient === 'landscape' ? 768 : 1080;
+    const curView = S.view || 'students';
+    stage.innerHTML = `
+      <div class="demo-stage-tip">📲 <span>iPad 觸控實機預覽（${w}×${h}）· 下方為單手導航與大掣點名模式</span></div>
+      <div class="demo-stage-row">
+        <div class="demo-dev-col">
+          <div class="demo-dev-head">
+            <span>iPad</span>
+            <button type="button" class="${currentIpadOrient === 'portrait' ? 'on' : ''}" data-ori="portrait">直向 820×1080</button>
+            <button type="button" class="${currentIpadOrient === 'landscape' ? 'on' : ''}" data-ori="landscape">橫向 1024×768</button>
+          </div>
+          <div class="demo-scale-slot"><div class="demo-bezel ipad">
+            <iframe id="demoFrameSingle" title="iPad 介面示範" style="width:${w}px;height:${h}px" src="${frameHashUrl(currentDemoRole, curView, 'demoFrameSingle')}"></iframe>
+          </div></div>
+        </div>
+      </div>`;
+    stage.querySelectorAll('[data-ori]').forEach(b => b.onclick = () => { currentIpadOrient = b.dataset.ori; renderStageDevices(); });
+  } else if (currentDeviceMode === 'iphone') {
+    const curView = S.view || 'students';
+    stage.innerHTML = `
+      <div class="demo-stage-tip">📱 <span>iPhone 實機預覽（390×844）· 開會即時記錄「事件跟進」與查看點名表</span></div>
+      <div class="demo-stage-row">
+        <div class="demo-dev-col">
+          <div class="demo-dev-head"><span>iPhone 390×844 · 觸控快捷列</span></div>
+          <div class="demo-scale-slot"><div class="demo-bezel iphone">
+            <iframe id="demoFrameSingle" title="iPhone 介面示範" style="width:390px;height:844px" src="${frameHashUrl(currentDemoRole, curView, 'demoFrameSingle')}"></iframe>
+          </div></div>
+        </div>
+      </div>`;
+  } else if (currentDeviceMode === 'dual') {
+    stage.innerHTML = `
+      <div class="demo-stage-tip">🔀 <span>校內雙機即時同步示範：在右側手機新增跟進／點名，按左側「立即同步」即見自動合併（零覆蓋）</span></div>
+      <div class="demo-stage-row">
+        <div class="demo-dev-col">
+          <div class="demo-dev-head">
+            <span>📲 iPad（主機／統籌組）</span>
+            <select id="demoDualLeftRole">${DEMO_ROLES.map(r => `<option value="${r.u}"${r.u === 'senco' ? ' selected' : ''}>${r.short}</option>`).join('')}</select>
+          </div>
+          <div class="demo-scale-slot"><div class="demo-bezel ipad">
+            <iframe id="demoFrameLeft" title="iPad 同步端" style="width:820px;height:1080px" src="${frameHashUrl('senco', 'students', 'demoFrameLeft')}"></iframe>
+          </div></div>
+        </div>
+        <div class="demo-dev-col">
+          <div class="demo-dev-head">
+            <span>📱 iPhone（科任／外勤）</span>
+            <select id="demoDualRightRole">${DEMO_ROLES.map(r => `<option value="${r.u}"${r.u === 'lee' ? ' selected' : ''}>${r.short}</option>`).join('')}</select>
+          </div>
+          <div class="demo-scale-slot"><div class="demo-bezel iphone">
+            <iframe id="demoFrameRight" title="iPhone 同步端" style="width:390px;height:844px" src="${frameHashUrl('lee', 'students', 'demoFrameRight')}"></iframe>
+          </div></div>
+        </div>
+      </div>`;
+    document.getElementById('demoDualLeftRole').onchange = e => sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: e.target.value });
+    document.getElementById('demoDualRightRole').onchange = e => sendFrameCmd('demoFrameRight', { cmd: 'switchRole', role: e.target.value });
+  }
+  requestAnimationFrame(layoutDemoBezels);
+}
+
+function updateDemoChromeActive() {
+  document.querySelectorAll('#demoStudioBar [data-dev]').forEach(b => b.classList.toggle('on', b.dataset.dev === currentDeviceMode));
+  document.querySelectorAll('#demoStudioBar [data-drole]').forEach(b => b.classList.toggle('on', b.dataset.drole === currentDemoRole));
+  document.querySelectorAll('#demoSheet [data-drole]').forEach(b => b.classList.toggle('on', b.dataset.drole === currentDemoRole));
+  const pillLbl = document.getElementById('demoPillName');
+  const rm = DEMO_ROLES.find(r => r.u === currentDemoRole);
+  if (pillLbl && rm) pillLbl.textContent = rm.name;
+}
+
+function mountDemoChrome() {
+  if (IS_EMBED) return;
+  document.body.classList.add('demo-bar-on');
+
+  // 1. Desktop presentation toolbar
+  const bar = document.createElement('div');
+  bar.id = 'demoStudioBar';
+  bar.innerHTML = `
+    <span class="dbrand">SWANs 演示 <span class="dtag">DEMO</span></span>
+    <span class="dsep"></span>
+    <div class="dgrp" role="group" aria-label="裝置預覽切換">
+      <button type="button" class="dbtn on" data-dev="desktop">💻 電腦版</button>
+      <button type="button" class="dbtn" data-dev="ipad">📲 iPad</button>
+      <button type="button" class="dbtn" data-dev="iphone">📱 iPhone</button>
+      <button type="button" class="dbtn" data-dev="dual">🔀 雙機同步</button>
+    </div>
+    <span class="dsep"></span>
+    <div class="dgrp" role="group" aria-label="示範身分切換">
+      ${DEMO_ROLES.map(r => `<button type="button" class="dbtn${r.u === currentDemoRole ? ' on' : ''}" data-drole="${r.u}" title="${r.sub}">${r.short}</button>`).join('')}
+    </div>
+    <select class="dsel" id="demoQuickJump" aria-label="快速跳轉示範功能">
+      <option value="">快速跳轉示範…</option>
+      <option value="students">📋 學生檔案（6 名）</option>
+      <option value="todayAtt">✅ 今日觸控點名</option>
+      <option value="visits">👩‍⚕️ 專家到校面見日程</option>
+      <option value="iep">📘 IEP 智能工作台</option>
+      <option value="yearend">📝 個別年終檢討</option>
+      <option value="follow">🔄 事件與跟進時間線</option>
+      <option value="profile">📊 全校／班別概覽</option>
+      <option value="summary">📄 支援摘要與列印</option>
+      <option value="users">🔐 使用者與權限</option>
+    </select>
+    <div class="dgrow"></div>
+    <button type="button" class="dbtn" id="demoResetBtn" title="還原初始示範資料">↺ 重設</button>
+    <button type="button" class="dbtn" id="demoHideBarBtn" title="收起演示控制列">收起 ▴</button>`;
+
+  const restoreBtn = document.createElement('button');
+  restoreBtn.id = 'demoBarRestore';
+  restoreBtn.type = 'button';
+  restoreBtn.textContent = '🎬 演示列';
+
+  const stage = document.createElement('div');
+  stage.id = 'demoStage';
+
+  // 2. Mobile/iPad real-device floating pill + sheet
+  const pill = document.createElement('button');
+  pill.id = 'demoPill';
+  pill.type = 'button';
+  pill.innerHTML = '🎬 示範 · <span id="demoPillName">陳主任</span> ▾';
+
+  const sheet = document.createElement('div');
+  sheet.id = 'demoSheet';
+  sheet.innerHTML = `<div class="ds-card">
+    <div class="ds-h"><h3>SWANs 三介面互動示範</h3><button type="button" class="btn sm ghost" id="demoSheetClose">關閉</button></div>
+    <div class="ds-lbl">切換示範身份（即時生效，免輸密碼）</div>
+    <div class="ds-grid">${DEMO_ROLES.map(r => `<button type="button" class="ds-btn" data-drole="${r.u}">${r.short}<small>${r.sub}</small></button>`).join('')}</div>
+    <div class="ds-lbl">一按跳轉示範場景</div>
+    <div class="ds-grid">
+      <button type="button" class="ds-btn" data-djump="students">📋 學生名冊<small>檢視分級與個案抽屜</small></button>
+      <button type="button" class="ds-btn" data-djump="todayAtt">✅ 今日觸控點名<small>大掣點名／全員出席</small></button>
+      <button type="button" class="ds-btn" data-djump="visits">👩‍⚕️ 專家面見<small>EP／ST 到校日程</small></button>
+      <button type="button" class="ds-btn" data-djump="yearend">📝 年終檢討<small>教師直填與管理雙分頁</small></button>
+      <button type="button" class="ds-btn" data-djump="follow">🔄 事件跟進<small>開會單手輸入＋同步</small></button>
+      <button type="button" class="ds-btn" data-djump="iep">📘 IEP 中心<small>T3 個別學習計劃工作台</small></button>
+    </div>
+    <div class="row" style="margin-top:14px;justify-content:flex-end;gap:8px">
+      <button type="button" class="btn sm ghost" id="demoSheetReset">↺ 重設示範資料</button>
+    </div>
+  </div>`;
+
+  document.body.append(bar, restoreBtn, stage, pill, sheet);
+
+  // Event bindings
+  bar.querySelectorAll('[data-dev]').forEach(btn => btn.onclick = async () => {
+    const prev = currentDeviceMode;
+    currentDeviceMode = btn.dataset.dev;
+    updateDemoChromeActive();
+    if (currentDeviceMode === 'desktop' && prev !== 'desktop') {
+      renderStageDevices();
+      await LAN.syncNow({ silent: true });
+      if (typeof renderAll === 'function') renderAll();
+      toast('已返回電腦全螢幕介面，資料已同步。');
+    } else {
+      renderStageDevices();
+    }
+  });
+
+  bar.querySelectorAll('[data-drole]').forEach(btn => btn.onclick = async () => {
+    const r = btn.dataset.drole;
+    currentDemoRole = r;
+    updateDemoChromeActive();
+    if (currentDeviceMode === 'desktop') {
+      await demoSwitchRole(r);
+    } else if (currentDeviceMode === 'dual') {
+      sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: r });
+      const sel = document.getElementById('demoDualLeftRole'); if (sel) sel.value = r;
+    } else {
+      sendFrameCmd('demoFrameSingle', { cmd: 'switchRole', role: r });
+    }
+  });
+
+  document.getElementById('demoQuickJump').onchange = async e => {
+    const target = e.target.value; e.target.value = '';
+    if (!target) return;
+    if (currentDeviceMode === 'desktop') {
+      await demoApplyJump(target);
+    } else if (currentDeviceMode === 'dual') {
+      sendFrameCmd('demoFrameLeft', { cmd: 'jump', target });
+    } else {
+      sendFrameCmd('demoFrameSingle', { cmd: 'jump', target });
+    }
+  };
+
+  const resetAllDemo = async () => {
+    await DemoServer.seed();
+    await demoSwitchRole(currentDemoRole, { view: 'students', silent: true });
+    if (currentDeviceMode === 'dual') {
+      sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: 'senco', view: 'students' });
+      sendFrameCmd('demoFrameRight', { cmd: 'switchRole', role: 'lee', view: 'students' });
+    } else if (currentDeviceMode !== 'desktop') {
+      sendFrameCmd('demoFrameSingle', { cmd: 'switchRole', role: currentDemoRole, view: 'students' });
+    }
+    sheet.classList.remove('on');
+    toast('已重設全部示範學生、點名及同步資料。');
+  };
+  document.getElementById('demoResetBtn').onclick = resetAllDemo;
+  document.getElementById('demoSheetReset').onclick = resetAllDemo;
+
+  document.getElementById('demoHideBarBtn').onclick = () => {
+    barVisible = false;
+    document.body.classList.remove('demo-bar-on');
+    document.body.classList.add('demo-bar-off');
+    requestAnimationFrame(layoutDemoBezels);
+  };
+  restoreBtn.onclick = () => {
+    barVisible = true;
+    document.body.classList.remove('demo-bar-off');
+    document.body.classList.add('demo-bar-on');
+    requestAnimationFrame(layoutDemoBezels);
+  };
+
+  pill.onclick = () => { updateDemoChromeActive(); sheet.classList.add('on'); };
+  document.getElementById('demoSheetClose').onclick = () => sheet.classList.remove('on');
+  sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove('on'); };
+  sheet.querySelectorAll('[data-drole]').forEach(btn => btn.onclick = async () => {
+    sheet.classList.remove('on');
+    await demoSwitchRole(btn.dataset.drole);
+  });
+  sheet.querySelectorAll('[data-djump]').forEach(btn => btn.onclick = async () => {
+    sheet.classList.remove('on');
+    await demoApplyJump(btn.dataset.djump);
+  });
+
+  window.addEventListener('resize', layoutDemoBezels);
+  updateDemoChromeActive();
+}
+
+/* ---------- Cross-Frame Message Listener ---------- */
+window.addEventListener('message', async e => {
+  const msg = e && e.data;
+  if (!msg || typeof msg !== 'object') return;
+  if (!IS_EMBED && msg.type === 'swans-demo-rpc') {
+    const res = await DemoServer.handleApi(msg.method, msg.path, msg.body);
+    try { if (e.source) e.source.postMessage({ type: 'swans-demo-rpc-res', reqId: msg.reqId, res }, '*'); } catch (err) {}
+    return;
+  }
+  if (IS_EMBED && msg.type === 'swans-demo-rpc-res') {
+    const resolve = _rpcWaiters.get(msg.reqId);
+    if (resolve) { _rpcWaiters.delete(msg.reqId); resolve(msg.res); }
+    return;
+  }
+  if (IS_EMBED && msg.type === 'swans-demo-cmd') {
+    if (msg.cmd === 'switchRole') await demoSwitchRole(msg.role || 'senco', { view: msg.view || '' });
+    if (msg.cmd === 'jump') await demoApplyJump(msg.target);
+    if (msg.cmd === 'sync') await LAN.syncNow({ silent: false });
+  }
+});
+
+/* ---------- Expose Helpers for E2E & Boot ---------- */
+window.SWANS_DEMO_CTRL = {
+  switchRole: demoSwitchRole,
+  jump: demoApplyJump,
+  reset: async () => {
+    await DemoServer.seed();
+    await demoSwitchRole('senco', { view: 'students', silent: true });
+  }
+};
+
+async function startDemo() {
+  try {
+    LAN.startPing = () => {};
+    if (IS_EMBED) {
+      LAN.api = (m, p, b) => demoRpcApi(m, p, b);
+      await LAN.boot();
+      const role = hashParams.get('role') || 'senco';
+      const view = hashParams.get('view') || 'students';
+      await demoSwitchRole(role, { view, silent: true });
+    } else {
+      await DemoServer.seed();
+      LAN.api = (m, p, b) => DemoServer.handleApi(m, p, b);
+      await LAN.boot();
+      await demoSwitchRole('senco', { view: 'students', silent: true });
+      mountDemoChrome();
+    }
+  } catch (err) {
+    console.error('[SWANs Demo boot]', err);
+  }
+}
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', () => { window.__swansBoot(); });
+  document.addEventListener('DOMContentLoaded', startDemo);
 } else {
-  window.__swansBoot();
+  startDemo();
 }
 })();
 </script>
