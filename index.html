@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="學生支援檔案櫃">
+<meta name="apple-mobile-web-app-title" content="KEEP">
 <meta name="theme-color" content="#146c5c">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146c5c'/%3E%3Crect x='14' y='16' width='36' height='32' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M22 26h20M22 34h12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M36 40l4 4 8-8' fill='none' stroke='%23cfe2d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23146c5c'/%3E%3Crect x='14' y='16' width='36' height='32' rx='4' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath d='M22 26h20M22 34h12' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M36 40l4 4 8-8' fill='none' stroke='%23cfe2d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<title>學生支援檔案櫃 · SWANs 三介面互動示範版（電腦／iPad／iPhone）</title>
+<title>KEEP · Key to Every Educational Profile（三介面互動示範版）</title>
 <style>
 /* ============================================================
    TOKENS
@@ -1272,6 +1272,14 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 #iepPreviewDoc table{border-collapse:collapse;width:100%}
 #iepPreviewDoc td,#iepPreviewDoc th{border:1px solid #000;padding:6px 7px;vertical-align:top}
 #iepPreviewDoc .iep-sign-inner td{border:none!important;padding:0!important}
+#iepStudioOverlay .iep-part-sub{font-size:12px;font-weight:700;color:var(--pine-d);margin:12px 0 6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#iepStudioOverlay .iep-part-list{display:flex;flex-direction:column;gap:6px}
+#iepStudioOverlay .iep-part-row{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper-2);transition:.12s}
+#iepStudioOverlay .iep-part-row.on{background:#fff;border-color:var(--pine-3)}
+#iepStudioOverlay .iep-part-row label{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--ink);margin:0;cursor:pointer;line-height:1.35}
+#iepStudioOverlay .iep-part-row input[type="text"],#iepStudioOverlay .iep-part-custom input{padding:6px 8px;border:1px solid var(--line);border-radius:5px;font-size:13px;background:#fff;width:100%}
+#iepStudioOverlay .iep-part-custom{display:grid;grid-template-columns:170px minmax(0,1fr) auto;align-items:center;gap:7px;padding:6px 8px;border:1px dashed var(--line);border-radius:6px;background:#fff}
+@media(max-width:600px){#iepStudioOverlay .iep-part-row,#iepStudioOverlay .iep-part-custom{grid-template-columns:1fr}}
 
 .iep-diag-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
 .iep-smart-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:4px;font-size:11.5px;font-weight:700;border:1px solid}
@@ -1515,9 +1523,9 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
   <div class="gcard">
     <div class="ghead">
       <div class="seal">離線<br>加密</div>
-      <div class="kicker">Student Support · Offline</div>
-      <h1 id="gTitle">學生支援檔案櫃</h1>
-      <p class="sub" id="gSub">資料只留在這部電腦。開啟前請輸入你的帳戶密碼。</p>
+      <div class="kicker">Key to Every Educational Profile</div>
+      <h1 id="gTitle">KEEP</h1>
+      <p class="sub" id="gSub">SEN 個案檔案系統 · 一班一匙 · 逐年留痕</p>
     </div>
     <div class="gbody">
       <div class="tabs" id="gTabs"></div>
@@ -1539,7 +1547,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="hint">最少 10 字元。此密碼就是加密金鑰，忘記後無法復原。</div></div>
         <div class="f"><label for="suPw2">再輸入一次</label>
           <input id="suPw2" type="password" required minlength="10" autocomplete="new-password"></div>
-        <button class="btn block" type="submit">建立檔案櫃</button>
+        <button class="btn block" type="submit">建立 KEEP 檔案櫃</button>
       </form>
 
       <form id="fLogin" style="display:none">
@@ -1551,8 +1559,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
       </form>
 
       <form id="fOpen" style="display:none">
-        <div class="f"><label for="opFile">加密檔案（.swansvault）</label>
-          <input id="opFile" type="file" accept=".swansvault,.json,application/json"></div>
+        <div class="f"><label for="opFile">加密檔案櫃（.kvault ／ 兼容 .swansvault）</label>
+          <input id="opFile" type="file" accept=".kvault,.swansvault,.json,application/json"></div>
         <div class="f"><label for="opUser">帳號</label>
           <input id="opUser" required autocomplete="username" spellcheck="false"></div>
         <div class="f"><label for="opPw">密碼</label>
@@ -1560,7 +1568,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         <button class="btn block" type="submit">開啟並解鎖</button>
       </form>
     </div>
-    <div class="gfoot">本檔案不連接任何網絡，不含追蹤碼。資料以 AES-256-GCM 加密，金鑰由你的密碼經 PBKDF2 派生。<br><span class="build">v1.1 · build 2026-12-14</span></div>
+    <div class="gfoot">本系統不連接任何外部雲端或追蹤碼。資料按「學年＋班別」獨立以 AES-256-GCM 加密，金鑰由密碼經 PBKDF2 派生。<br><span class="build">KEEP v2.0 · SEN 個案檔案系統</span></div>
   </div>
 </section>
 
@@ -1568,8 +1576,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 <div id="app">
   <nav class="rail" id="rail">
     <div class="rail-top">
-      <div class="sch" id="railSchool">學生支援檔案櫃</div>
-      <div class="sys">SWANs · Offline</div>
+      <div class="sch" id="railSchool">KEEP</div>
+      <div class="sys">KEEP · 一班一匙</div>
     </div>
     <div class="nav" id="nav">
       <div class="lbl">學生支援組</div>
@@ -1695,9 +1703,9 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="tw"><table class="t">
             <thead><tr><th style="width:155px">角色</th><th>可做（配合班別金鑰與欄位權限）</th><th>限制／不可做</th></tr></thead>
             <tbody>
-              <tr><td><span class="b ok">ADMIN 管理員</span><div class="hint">SENCO／統籌組</div></td><td class="wrap">解開全校所有學年與班別；管理學生檔案、IEP 中心、活動點名、專家到校面見日程（EP／ST）、年終檢討派發與覆核、使用者／教職員名單、設定備份及查閱存取記錄。</td><td class="wrap muted">無系統功能限制</td></tr>
-              <tr><td><span class="b role">EDITOR 編輯</span><div class="hint">科任／支援／科主任</div></td><td class="wrap">按指派班別查看及管理學生資料、IEP 支援調適、小一／升中銜接、活動時間表、<b>iPad 觸控點名</b>、<b>事件與跟進記錄</b>，以及填寫自己的<b>年終檢討教師問卷</b>；可逐項用「欄位權限」套用範本（如一般科任、支援老師、副校長）。</td><td class="wrap muted">只能存取獲發金鑰的班別；未勾選的過往學年只可看不可改；不能管理帳戶（設定／專家日程預設關閉，除非另行開放）</td></tr>
-              <tr><td><span class="b plain">VIEWER 唯讀</span><div class="hint">檢視帳號</div></td><td class="wrap">只限查閱所屬班別學生資料、點名紙及列印個別支援摘要；如獲開啟「課外活動可改」，可編輯活動時間表／課外活動（如需於 <b>iPad 點名</b>即時登記出席，請設為 EDITOR 並套用「教學助理／一般科任／支援老師」範本）；如獲設定全校概覽，亦可檢視統計。</td><td class="wrap muted">不能修改學生基本檔案、點名出席、事件跟進、IEP、年終檢討或專家面見日程；不能管理帳戶及系統設定</td></tr>
+              <tr><td><span class="b ok">管理員</span><div class="hint">特殊教育需要統籌主任／統籌組</div></td><td class="wrap">解開全校所有學年與班別；管理學生檔案、IEP 中心、活動點名、專家到校面見日程（EP／ST）、年終檢討派發與覆核、使用者／教職員名單、設定備份及查閱存取記錄。</td><td class="wrap muted">無系統功能限制</td></tr>
+              <tr><td><span class="b role">編輯</span><div class="hint">科任／支援／科主任</div></td><td class="wrap">按指派班別查看及管理學生資料、IEP 支援調適、小一／升中銜接、活動時間表、<b>iPad 觸控點名</b>、<b>事件與跟進記錄</b>，以及填寫自己的<b>年終檢討教師問卷</b>；可逐項用「欄位權限」套用範本（如一般科任、支援老師、副校長）。</td><td class="wrap muted">只能存取獲發金鑰的班別；未勾選的過往學年只可看不可改；不能管理帳戶（設定／專家日程預設關閉，除非另行開放）</td></tr>
+              <tr><td><span class="b plain">唯讀</span><div class="hint">檢視帳號</div></td><td class="wrap">只限查閱所屬班別學生資料、點名紙及列印個別支援摘要；如獲開啟「課外活動可改」，可編輯活動時間表／課外活動（如需於 <b>iPad 點名</b>即時登記出席，請設為「編輯」並套用「教學助理／一般科任／支援老師」範本）；如獲設定全校概覽，亦可檢視統計。</td><td class="wrap muted">不能修改學生基本檔案、點名出席、事件跟進、IEP、年終檢討或專家面見日程；不能管理帳戶及系統設定</td></tr>
             </tbody></table></div>
           <p class="hint" style="margin:12px 16px 14px">小貼士：先匯入或新增「教職員名單」，再按名單上的「<b>建立帳戶</b>」，系統便會自動帶入稱謂、建議帳號、職位預設角色及任教班別。</p>
         </div>
@@ -1729,14 +1737,14 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
             <div class="card-b">
               <div class="row" style="margin-bottom:14px">
                 <button class="btn" id="btnExportVault">匯出加密檔案櫃</button>
-                <button class="btn ghost" id="btnImportMerge">匯入／合併</button>
+                <button class="btn ghost" id="btnImportMerge">匯入／合併 (.kvault)</button>
                 <button class="btn ghost" id="btnExportCsv">匯出名冊 CSV（完整欄位）</button>
               </div>
               <ol class="steps">
-                <li>按「匯出加密檔案櫃」，得到 <span class="mono">.swansvault</span> 檔。</li>
+                <li>按「匯出加密檔案櫃」，得到整校備份 <span class="mono">.kvault</span>（如 <span class="mono">2026-ALL-KEEP.kvault</span>）；亦可於學生詳情按「匯出個案 (.kvault)」單獨保存如 <span class="mono">2026-S1A-2728.kvault</span>。</li>
                 <li>複製到本週的 USB（外置），貼上日期標籤，放回鎖好的抽屜。</li>
-                <li>三隻 USB 輪替：本週／上週／兩週前。</li>
-                <li>在下面「交收記錄」按一筆。</li>
+                <li>三隻 USB 輪替：本週／上週／兩週前（本系統同時兼容匯入／合併舊版 <span class="mono">.swansvault</span>）。</li>
+                <li>在下面「交收記錄」記一筆。</li>
                 <li>每學期試開一次舊檔，確認真的解得開。</li>
               </ol>
               <div class="call info" style="margin-top:10px">教師問卷：每位老師的每份問卷各有獨立金鑰，金鑰只存在檔案櫃內。未匯出備份而換機或重裝，該批回覆便無法匯入。</div>
@@ -1911,7 +1919,8 @@ window.__DEMO_SUBTLE__ = {
 </script>
 <script>
 /* ============================================================
-   學生支援檔案櫃 v3 · 按班別加密（每班一把金鑰）
+   KEEP · Key to Every Educational Profile
+   SEN 個案檔案系統 · 一班一匙 · 逐年留痕（AES-256-GCM 按班別加密）
    ------------------------------------------------------------
    金鑰結構
      M         主金鑰（只供管理員托管用，解不開任何學生資料）
@@ -1989,7 +1998,7 @@ const schoolYear = start => start + '/' + String((start + 1) % 100).padStart(2, 
 const validSchoolYear = y => /^(19\d{2}|20\d{2}|21\d{2})\/\d{2}$/.test(y || '') && y === schoolYear(Number(y.slice(0,4)));
 const nextYear = y => validSchoolYear(y) ? schoolYear(Number(y.slice(0,4)) + 1) : '';
 const ROLE_RANK = { viewer: 1, editor: 2, admin: 3 };
-const ROLE_LABEL = { admin: 'ADMIN 管理員', editor: 'EDITOR 編輯', viewer: 'VIEWER 唯讀' };
+const ROLE_LABEL = { admin: '管理員', editor: '編輯', viewer: '唯讀' };
 const VIEW_META = {
   students: ['學生檔案', '只顯示你有權查看的班別'],
   profile: ['全校概覽', '學生人數、支援層級及類別分佈'],
@@ -2099,6 +2108,14 @@ function ensureRefs() {
   return n;
 }
 const refOf = s => (s && (s.ref || makeRef(s.year, s.refSeq || 0))) || '—';
+const isKeepVaultObj = v => !!(v && (v.f === 'keep-vault' || v.f === 'swans-offline') && Array.isArray(v.users));
+const keepYearStart = y => { const m = /^(\d{4})/.exec(String(y || '')); return m ? m[1] : today().slice(0, 4); };
+const keepCaseFilename = s => {
+  const yr = keepYearStart(s && (s.year || S.year || S.liveYear));
+  const cls = String((s && s.cls) || 'UNASSIGNED').trim().replace(/[^A-Za-z0-9\u4e00-\u9fff_-]/g, '') || 'UNASSIGNED';
+  const code = String((typeof refOf === 'function' ? refOf(s) : '') || (s && (s.ref || s.no || s.id)) || '0000').trim().replace(/[^A-Za-z0-9_-]/g, '') || '0000';
+  return `${yr}-${cls}-${code}.kvault`;
+};
 function acYear() { const d = new Date(), y = d.getFullYear(), s0 = d.getMonth() >= 8 ? y : y - 1; return s0 + '/' + String((s0 + 1) % 100).padStart(2, '0'); }
 function yearRows() { return (S.data ? S.data.students : []).filter(s => s.year === S.year); }
 function scopeHit(scope, bk) {
@@ -2149,6 +2166,7 @@ function sharedPayload() {
 }
 async function save({settingsOnly = false} = {}) {
   if (!S.vault || !S.data) return;
+  S.vault.f = 'keep-vault';
   const st = S.data.students;
   if (!settingsOnly) {
     st.forEach(r => { r.cat = codesText(r.codes) || r.cat || ''; });
@@ -2178,13 +2196,13 @@ function applyStorePref() {
   if (typeof setChip === 'function' && S.me) setChip(S.persist ? 'dirty' : 'session', S.persist ? '已儲存 · 待匯出' : '不留痕跡 · 關閉即失效');
   const note = document.getElementById('storeNote');
   if (note) note.innerHTML = S.persist
-    ? '此裝置會保存加密後的檔案櫃，下次開啟自動載入（需再輸入密碼）。<button class="btn sm" id="btnPurge">立即從此裝置清除</button>'
-    : '<b>一次性模式</b>：資料只存在這個分頁的記憶體，關閉或重新載入即消失。離開前必須匯出 .swansvault。';
+    ? '此裝置會保存加密後的 KEEP 檔案櫃，下次開啟自動載入（需再輸入密碼）。<button class="btn sm" id="btnPurge">立即從此裝置清除</button>'
+    : '<b>一次性模式</b>：資料只存在這個分頁的記憶體，關閉或重新載入即消失。離開前必須匯出 .kvault。';
   const bp = document.getElementById('btnPurge');
   if (bp) bp.addEventListener('click', () => { purgeLocal(); toast('已清除此裝置的暫存（檔案本身不受影響）。'); });
 }
 function loadFromLocal() {
-  try { const raw = localStorage.getItem(LS_KEY); if (!raw) return null; const v = JSON.parse(raw); return (v && v.f === 'swans-offline') ? v : null; } catch (e) { return null; }
+  try { const raw = localStorage.getItem(LS_KEY); if (!raw) return null; const v = JSON.parse(raw); return isKeepVaultObj(v) ? v : null; } catch (e) { return null; }
 }
 function audit(action, detail, settingsOnly = false) {
   if (!S.data) return;
@@ -2202,7 +2220,7 @@ async function newVault(school, u, name, pw) {
     uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), mRaw),
     shKey: await wrapTo(uRaw, shRaw), cls: {}, created: nowStr(), lastLogin: nowStr() };
   const shRec = await encJ(imp(shRaw), emptyShared());
-  return { f: 'swans-offline', v: 4, school, created: nowStr(), updated: nowStr(), classes: {}, shared: shRec, users: [rec] };
+  return { f: 'keep-vault', v: 4, school, created: nowStr(), updated: nowStr(), classes: {}, shared: shRec, users: [rec] };
 }
 async function unlockUser(rec, pw) {
   const kek = await deriveKEK(pw, unb64(rec.salt), rec.it);
@@ -2265,14 +2283,14 @@ function renderGate() {
   $('#gTabs').innerHTML = (has ? '<button data-t="login" class="on">登入</button>' : '<button data-t="setup" class="on">首次使用</button>')
     + '<button data-t="open">開啟既有檔案</button>';
   if (has) {
-    $('#gTitle').textContent = '學生支援檔案櫃';
-    $('#gSub').textContent = '輸入你的帳戶密碼以解鎖。你只會看到自己有權查看的班別。';
+    $('#gTitle').textContent = (S.vault && S.vault.school ? S.vault.school + ' · ' : '') + 'KEEP';
+    $('#gSub').textContent = 'SEN 個案檔案系統 · 一班一匙 · 逐年留痕（輸入密碼解鎖，只顯示獲授權班別）';
     gateForm('fLogin');
     $('#liUser').value = S.lastUser || '';
     setTimeout(() => (($('#liUser').value ? $('#liPw') : $('#liUser')).focus()), 80);
   } else {
-    $('#gTitle').textContent = '建立檔案櫃';
-    $('#gSub').textContent = '第一步：建立管理員帳戶。此後所有資料只留在此電腦。';
+    $('#gTitle').textContent = '建立 KEEP 檔案櫃';
+    $('#gSub').textContent = 'SEN 個案檔案系統 · 一班一匙 · 逐年留痕（第一步：建立管理員帳戶）';
     gateForm('fSetup');
     setTimeout(() => $('#suSchool').focus(), 80);
   }
@@ -2347,7 +2365,7 @@ async function migrateV1(v1payload) {
   admin.scope = 'all'; admin.cls = {};
   S.mRaw = mRaw; S.keys.shared = imp(shRaw); S.keys.sharedRaw = shRaw; S.keys.cls = {};
   const live = acYear();
-  const vault = { f: 'swans-offline', v: 4, school: S.vault.school, created: S.vault.created, updated: nowStr(), classes: {}, shared: null, users: S.vault.users };
+  const vault = { f: 'keep-vault', v: 4, school: S.vault.school, created: S.vault.created, updated: nowStr(), classes: {}, shared: null, users: S.vault.users };
   S.vault = vault; S.liveYear = live;
   const students = v1payload.students || [];
   for (const cls of Array.from(new Set(students.map(x => x.cls || '未分班')))) {
@@ -2448,7 +2466,7 @@ $('#fLogin').addEventListener('submit', async e => {
       setTimeout(() => openModal(`<h3>已升級：按班別加密</h3><div class="mb">
         <p>新版本把每個班別的資料用獨立金鑰加密。你（管理員）可看全部；其他使用者只會拿到你指派的班別金鑰。</p>
         <div class="call" style="margin-top:12px">因為加密方式改變，<b>其他帳戶已被停用</b>，需要你逐一為他們設定新密碼（在「使用者與權限」按「重設密碼」），同時選擇可查看的班別。</div>
-        <div class="call info" style="margin-top:10px">舊備份（v1 的 .swansvault）仍可用舊密碼開啟本程式，但只會以舊格式讀取；建議升級後立即匯出一份新的。</div>
+        <div class="call info" style="margin-top:10px">舊備份（v1 的 .swansvault）仍可用舊密碼開啟本程式，但只會以舊格式讀取；建議升級後立即匯出一份新的 .kvault。</div>
       </div><div class="mf"><button class="btn" data-close>明白</button></div>`, null), 300);
     } else audit('登入', '');
   } catch (err) {
@@ -2460,14 +2478,15 @@ $('#fOpen').addEventListener('submit', async e => {
   if (window.LAN && LAN.active) return LAN.handleOpenImport(e);
   e.preventDefault();
   const f = $('#opFile').files[0];
-  if (!f) return gMsg('請先選擇 .swansvault 檔案。');
+  if (!f) return gMsg('請先選擇 .kvault 或 .swansvault 檔案。');
   try {
     const v = JSON.parse(await f.text());
-    if (!v || v.f !== 'swans-offline' || !v.users) throw new Error('不是本程式產生的檔案櫃。');
+    if (!isKeepVaultObj(v)) throw new Error('不是 KEEP／本程式產生的檔案。');
+    if (v.kind === 'case') throw new Error('這是單一學生個案檔（.kvault），請先登入主檔案櫃後，再到「設定 → 備份 → 匯入／合併」匯入此個案。');
     S.vault = v;
     const res = await doUnlock($('#opUser').value, $('#opPw').value);
     $('#opPw').value = ''; await save(); enterApp();
-    toast('已開啟：' + (S.vault.school || ''));
+    toast('已開啟：' + (S.vault.school || 'KEEP'));
   } catch (err) {
     gMsg(/JSON/.test(String(err)) ? '檔案格式不正確。' : (err.message || '開啟失敗。'));
   }
@@ -2482,7 +2501,10 @@ function enterApp() {
   applyStorePref();
   $('#gate').style.display = 'none';
   $('#app').classList.add('on');
-  $('#railSchool').textContent = (S.data.settings && S.data.settings.school) || S.vault.school || '學生支援檔案櫃';
+  const schName = (S.data.settings && S.data.settings.school) || S.vault.school || 'KEEP';
+  $('#railSchool').textContent = schName;
+  const railSys = document.querySelector('#rail .sys');
+  if (railSys) railSys.textContent = (window.LAN && LAN.active) ? 'KEEP · 校內共享' : 'KEEP · 一班一匙';
   $('#whoName').textContent = S.me.name || S.me.u;
   $('#whoRole').textContent = ROLE_LABEL[S.me.role] || S.me.role;
   $('#whoAv').textContent = (S.me.name || S.me.u).slice(0, 1);
@@ -3210,6 +3232,7 @@ function openDrawer(id) {
       <div class="acts" style="margin-top:10px">
         ${canSee('sum') ? '<button class="btn sm" data-act="sum">預覽摘要</button>' : ''}
         ${summaryEditable(s) ? '<button class="btn sm ghost" data-act="sum-edit">編輯支援摘要</button>' : ''}
+        ${(canSee('exp') && S.keys && S.keys.cls && S.keys.cls[BK(s.year, s.cls)]) ? '<button class="btn sm ghost" data-act="kvault">匯出個案 (.kvault)</button>' : ''}
         ${canEdit('stu') ? '<button class="btn sm ghost" data-act="edit">編輯</button>' : ''}
         ${canEdit('stu') ? '<button class="btn sm danger" data-act="del">刪除</button>' : ''}
       </div>
@@ -3284,6 +3307,7 @@ function openDrawer(id) {
     if (a === 'del') { if (!guardEditable('stu', '學生基本資料')) return; return confirmDel(s); }
     if (a === 'sum') { closeDrawer(); S.sum.scope = 'one'; S.sum.pick = id; S.sum.year = s.year || ''; go('summary'); }
     if (a === 'sum-edit') { closeDrawer(); return summaryForm(s); }
+    if (a === 'kvault') return exportStudentKvault(id);
     if (a === 'addlog') return logForm(s.id);
     if (a === 'p6') return p6Form(s.id);
     if (a === 'consent') return printConsent(s.id);
@@ -5597,11 +5621,11 @@ function userForm() {
       <div class="f"><label>登入帳號 *</label><input id="uUser" maxlength="20" spellcheck="false" placeholder="ta01"></div>
     </div>
     <div class="f"><label>角色</label><select id="uRole">
-      <option value="editor">EDITOR 編輯 — 可改自己班別的學生、出摘要</option>
-      <option value="viewer">VIEWER 唯讀 — 只看及列印摘要</option>
-      <option value="admin">ADMIN 管理員 — 全部班別</option></select></div>
+      <option value="editor">編輯 — 可改自己班別的學生、出摘要</option>
+      <option value="viewer">唯讀 — 只看及列印摘要</option>
+      <option value="admin">管理員 — 全部班別</option></select></div>
     <div class="f" id="uActWrap" style="display:none"><label class="sc-it" style="cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" id="uActEdit"> <span style="white-space:normal;margin-left:0">可修改「活動時間表／課外活動」</span></label>
-      <p class="hint">VIEWER 一般只可檢視；主任按此開放課外活動編輯權。統籌主任為 ADMIN，全部可改，不受此限。</p></div>
+      <p class="hint">「唯讀」一般只可檢視；主任按此開放課外活動編輯權。特殊教育需要統籌主任為「管理員」，全部可改，不受此限。</p></div>
     <div class="f"><label>可查看班別</label>
       <div class="sc-grid">${cls.length ? cls.map(c => `<label class="sc-it"><input type="checkbox" value="${esc(c)}"> <span>${esc(c)}</span></label>`).join('') : '<div class="small muted">尚未有班別（新增學生時會自動建立）。</div>'}</div>
       <div class="hint">不勾選 = 只看得到小組與設定，看不到任何學生。</div></div>
@@ -5782,9 +5806,10 @@ $('#btnSaveSettings').addEventListener('click', async e => {
 async function exportVault() {
   if (!can('admin')) return;
   await save();
+  S.vault.f = 'keep-vault';
   const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'swans-' + today() + '.swansvault';
+  a.href = URL.createObjectURL(blob); a.download = keepYearStart(S.liveYear || S.year) + '-ALL-KEEP.kvault';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
@@ -5792,7 +5817,38 @@ async function exportVault() {
   S.data.settings.lastExport = nowStr();
   audit('匯出備份', (S.data.exports.length) + ' 次');
   await save(); renderOnboarding(); renderSettings();
-  toast('已匯出。請複製到本週的 USB。');
+  toast('已匯出 KEEP 加密檔案櫃（.kvault），請妥善備份。');
+}
+async function exportStudentKvault(id) {
+  if (!canSee('exp')) return toast('沒有匯出個案檔案權限。');
+  const s = (S.data && S.data.students || []).find(x => x.id === id);
+  if (!s) return toast('找不到學生資料。');
+  try { ensureRefs(); } catch (e) {}
+  const bk = BK(s.year, s.cls);
+  const mine = S.keys && S.keys.cls && S.keys.cls[bk];
+  if (!mine) return toast('找不到此學生所屬班別的解密金鑰，未能匯出。');
+  const fn = keepCaseFilename(s);
+  const code = refOf(s);
+  const encCls = await encJ(mine.key, [Object.assign({}, s)]);
+  const pkg = {
+    f: 'keep-vault',
+    v: 4,
+    kind: 'case',
+    school: (S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '',
+    created: nowStr(),
+    updated: nowStr(),
+    caseMeta: { year: s.year || '', cls: s.cls || '', ref: code, sid: s.sid || '' },
+    classes: { [bk]: encCls },
+    shared: null,
+    users: (S.vault && S.vault.users) || []
+  };
+  const blob = new Blob([JSON.stringify(pkg)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = fn;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  await audit('匯出個案 (.kvault)', fn + ' · ' + s.name);
+  toast('已匯出個別個案加密檔：' + fn);
 }
 $('#btnExportVault').addEventListener('click', () => exportVault());
 function sumFlat(items) {
@@ -5841,35 +5897,41 @@ $('#btnExportCsv').addEventListener('click', () => {
   if (!can('editor')) return;
   const { head, rows, csv } = rosterCsv();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'sen-roster-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  a.download = 'keep-roster-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   audit('匯出名冊 CSV', rows.length + ' 筆 · ' + head.length + ' 欄');
   toast('已匯出名冊 CSV：' + rows.length + ' 位學生 · ' + head.length + ' 欄（' + head.join('、') + '）。Excel 開啟時欄寬需自行調整。', 8000);
 });
 $('#btnImportMerge').addEventListener('click', () => {
   if (!can('admin')) return;
-  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.swansvault,.json';
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.kvault,.swansvault,.json,application/json';
   inp.onchange = async () => {
     const f = inp.files[0]; if (!f) return;
     let added = 0, updated = 0, skipped = 0, seen = 0;
-    const takeStu = (row, cls) => {
+    const takeStu = (row, bk) => {
       seen++;
-      const s2 = Object.assign({}, row, { cls: cls || row.cls });
-      const mine = S.data.students.find(x => x.id === s2.id);
+      const p = SPLIT_BK(bk);
+      const y = row.year || p[0];
+      const c = p[1] || row.cls || '';
+      const sid = row.sid || row.id || uid();
+      const s2 = Object.assign({}, row, { sid, year: y, cls: c, id: (row.id && String(row.id).includes('@')) ? row.id : (sid + '@' + y) });
+      const mine = S.data.students.find(x => x.id === s2.id || (x.sid && s2.sid && x.sid === s2.sid && x.year === s2.year));
       if (!mine) { S.data.students.push(s2); added++; }
       else if ((s2.updatedAt || '') > (mine.updatedAt || '')) { Object.assign(mine, s2); updated++; }
     };
     try {
       const v = JSON.parse(await f.text());
-      if (!v || v.f !== 'swans-offline' || !v.users) throw new Error('格式不符');
-      if (v.v === 1 || !v.shared) throw new Error('這是舊版格式，請先用舊版程式開啟並另存一次');
-      for (const cls of Object.keys(v.classes || {})) {
-        const mine = S.keys.cls[cls];
+      if (!isKeepVaultObj(v)) throw new Error('格式不符');
+      if (v.v === 1 || (!v.shared && v.kind !== 'case')) throw new Error('這是舊版格式，請先用舊版程式開啟並另存一次');
+      for (const bk of Object.keys(v.classes || {})) {
+        const mine = S.keys.cls[bk];
         if (!mine) { skipped++; continue; }
-        try { (await decJ(mine.key, v.classes[cls])).forEach(x => takeStu(x, cls)); }
+        try { (await decJ(mine.key, v.classes[bk])).forEach(x => takeStu(x, bk)); }
         catch (e) { skipped++; }
       }
       let shared = null;
-      try { shared = await decJ(S.keys.shared, v.shared); } catch (e) { shared = null; }
+      if (v.shared) {
+        try { shared = await decJ(S.keys.shared, v.shared); } catch (e) { shared = null; }
+      }
       if (shared) (shared.groups || []).forEach(g => {
         seen++;
         const mine = S.data.groups.find(x => x.id === g.id);
@@ -5878,7 +5940,7 @@ $('#btnImportMerge').addEventListener('click', () => {
       });
       if (!seen) { toast(skipped ? `沒有可比對的內容：${skipped} 個班別的金鑰不在你的帳戶內。` : '檔案內沒有可合併的學生。', 6000); return; }
       if (!added && !updated) { toast('內容與現有檔案相同，沒有需要合併的變更。'); return; }
-      audit('合併檔案櫃', `新增 ${added}、更新 ${updated}`);
+      audit(v.kind === 'case' ? '合併個案 (.kvault)' : '合併檔案櫃', `新增 ${added}、更新 ${updated}`);
       await save(); renderAll();
       toast(`已合併：新增 ${added}、更新 ${updated}${skipped ? `，略過 ${skipped} 個無權限班別` : ''}。`, 6000);
     } catch (e) {
@@ -6899,7 +6961,7 @@ function staffClassPool(){
   return arr;
 }
 const STAFF_KINDS=['校長','副校長','主任','支援老師','一般老師','教學助理／助理教師','社工','校本教育心理學家','校本言語治療師','其他'];
-const STAFF_POSTS=['特殊教育統籌主任','課程發展主任','訓導主任','教務主任','資訊科技主任','總務主任','科主任'];
+const STAFF_POSTS=['特殊教育需要統籌主任','課程發展主任','訓導主任','教務主任','資訊科技主任','總務主任','科主任'];
 const STAFF_KIND_ALIAS={'助教':'教學助理／助理教師','社工及輔導員':'社工','治療師及心理學家':'校本教育心理學家','教育心理學家':'校本教育心理學家','言語治療師':'校本言語治療師'};
 function staffKind(r){
   const raw=r.kind?(STAFF_KIND_ALIAS[r.kind]||r.kind):'';
@@ -7339,7 +7401,7 @@ function permModal(u){
   openModal(`<h3>欄位權限 · ${esc(rec.name || u)}</h3><div class="mb">
     <div class="call ${rec.role === 'admin' ? 'info' : rec.role === 'viewer' ? 'warn' : 'info'}">
       ${rec.role === 'admin' ? '管理員除「全校概覽」為系統統計唯讀頁外，其餘 11 項模組均固定可改，不受此表限制。'
-        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料；可獨立設定是否顯示全校概覽，以及是否可修改「活動時間表／課外活動」（如需使用 iPad 點名登記出席，請將角色改為 EDITOR）。'
+        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料；可獨立設定是否顯示全校概覽，以及是否可修改「活動時間表／課外活動」（如需使用 iPad 點名登記出席，請將角色改為「編輯」）。'
         : '可先點選下方職位範本（亮起為目前符合之範本），再點擊表格逐項微調。「支援策略、調適與 IEP 中心」與「個別支援摘要與年終檢討」等 12 個模組已全面納入控制。'}
     </div>
     ${editable ? `<div class="f"><label>職位範本</label>
@@ -7512,11 +7574,11 @@ function userForm(prefillStaff) {
     </div>
     <div class="f"><label>角色</label><select id="uRole">
       <option value="teacher">一般老師（班主任／科任）— 只看自己班＋跟進＋iPad 點名＋年終問卷</option>
-      <option value="editor">EDITOR 編輯 — 可編輯所屬班別全部資料</option>
-      <option value="viewer">VIEWER 唯讀 — 只看及列印摘要</option>
-      <option value="admin">ADMIN 管理員 — 全部班別</option></select></div>
+      <option value="editor">編輯 — 可編輯所屬班別全部資料</option>
+      <option value="viewer">唯讀 — 只看及列印摘要</option>
+      <option value="admin">管理員 — 全部班別</option></select></div>
     <div class="f" id="uActWrap" style="display:none"><label class="sc-it" style="cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" id="uActEdit"> <span style="white-space:normal;margin-left:0">可修改「活動時間表／課外活動」</span></label>
-      <p class="hint">VIEWER 一般只可檢視；主任可按此開放課外活動編輯權（若教學助理需用 iPad 點名登記出席，請設為 EDITOR 並套用「教學助理」範本）。統籌主任為 ADMIN，不受此限。</p></div>
+      <p class="hint">「唯讀」一般只可檢視；主任可按此開放課外活動編輯權（若教學助理需用 iPad 點名登記出席，請設為「編輯」並套用「教學助理」範本）。特殊教育需要統籌主任為「管理員」，全部可改，不受此限。</p></div>
     <div class="f"><label>可查看班別</label><div id="uScopeWrap">${scopePickerHTML([], '')}</div></div>
     <div class="grid2">
       <div class="f"><label>初始密碼 <span class="req">*</span></label><input id="uPw" type="password" minlength="10"></div>
@@ -7581,7 +7643,7 @@ function userForm(prefillStaff) {
     if(fromStaff.onchange)fromStaff.onchange();
   }
 }
-function staffIsSenco(r){ return /特殊教育統籌主任|SENCO/i.test(String((r&&r.post)||'')+' '+String((r&&r.kind)||'')); }
+function staffIsSenco(r){ return /特殊教育(?:需要)?統籌主任|SENCO/i.test(String((r&&r.post)||'')+' '+String((r&&r.kind)||'')); }
 function staffIsSupportTeam(r){
   if(!r) return false;
   const k=staffKind(r);
@@ -9744,34 +9806,88 @@ function iepFmtDate(d) {
   return dt.getDate() + '/' + (dt.getMonth() + 1) + '/' + dt.getFullYear();
 }
 
+const IEP_FIXED_PARTICIPANTS = [
+  { key: 'senco', role: '特殊教育需要統籌主任', fallback: '老師' },
+  { key: 'ep', role: '校本教育心理學家', fallback: '先生/女士' },
+  { key: 'parent', role: '家長', fallback: '家長' }
+];
+const IEP_OPT_PARTICIPANTS = [
+  { key: 'homeroom', role: '班主任', fallback: '老師' },
+  { key: 'senst', role: '特殊教育需要支援老師', fallback: '老師' },
+  { key: 'sw', role: '學校社工', fallback: '姑娘/先生' },
+  { key: 'st', role: '校本言語治療師', fallback: '姑娘/先生' },
+  { key: 'subject', role: '科任老師', fallback: '老師' },
+  { key: 'counsel', role: '學生輔導人員', fallback: '姑娘/先生' },
+  { key: 'ta', role: '教學助理', fallback: '先生/女士' }
+];
+
 function iepFindStaffAuto(s0) {
   const st = (typeof staffList === 'function' ? staffList() : ((S.vault && S.vault.staff) || [])) || [];
   const cls = typeof staffClassKey === 'function' ? staffClassKey(s0.cls) : (s0.cls || '');
   const hm = st.find(r => r.homeroom && (typeof staffClassKey === 'function' ? staffClassKey(r.homeroom) : r.homeroom) === cls);
   const kindOfR = r => (typeof staffKind === 'function' ? staffKind(r) : (r.kind || ''));
-  const senco = st.find(r => /SENCO|特殊教育.*統籌|統籌主任/i.test((r.post || '') + ' ' + (r.kind || '')));
+  const hasCls = r => !cls ? false : (typeof staffClassSet === 'function' ? staffClassSet(r).has(cls) : false);
+  const senco = st.find(r => (typeof staffIsSenco === 'function' && staffIsSenco(r)) || /SENCO|特殊教育(?:需要)?統籌主任/i.test((r.post || '') + ' ' + (r.kind || '')));
   const senst = st.find(r => kindOfR(r) === '支援老師' || /SENST|支援老師/i.test(r.post || ''));
   const ep = st.find(r => kindOfR(r) === '校本教育心理學家' || /教育心理/.test(r.post || ''));
-  const sw = st.find(r => kindOfR(r) === '社工' || /社工|輔導/.test(r.post || ''));
-  const fmtTeacher = (r, sfx) => r ? (String(r.name || '').trim() + (sfx ? ' ' + sfx : '')) : '';
+  const sw = st.find(r => kindOfR(r) === '社工' || /社工/.test((r.post || '') + ' ' + (r.kind || '')));
+  const stSpec = st.find(r => kindOfR(r) === '校本言語治療師' || /言語治療/.test((r.post || '') + ' ' + (r.kind || '')));
+  const counsel = st.find(r => /輔導/.test((r.post || '') + ' ' + (r.kind || '')));
+  const ta = st.find(r => kindOfR(r) === '教學助理／助理教師' && (!(typeof staffClasses === 'function' && staffClasses(r).length) || hasCls(r)));
+  const subjList = cls ? st.filter(r => (!r.homeroom || (typeof staffClassKey === 'function' ? staffClassKey(r.homeroom) : r.homeroom) !== cls) && kindOfR(r) === '一般老師' && hasCls(r)) : [];
+  const fmtTeacher = r => r ? String(r.name || '').trim() : '';
+
+  const visitMap = new Map(((S.data && S.data.visitDays) || []).map(v => [v.id, v]));
+  const stVisits = (s0.visitMeetings || []).map(m => visitMap.get(m.visit)).filter(Boolean);
+  const visEp = stVisits.find(v => v.type === 'ep' && v.name);
+  const visSt = stVisits.find(v => v.type === 'st' && v.name);
+
   return {
-    senco: fmtTeacher(senco, ''),
-    homeroom: fmtTeacher(hm, ''),
-    senst: fmtTeacher(senst, ''),
-    ep: fmtTeacher(ep, ''),
-    sw: fmtTeacher(sw, ''),
-    planSw: '',
-    parent: s0.name ? (s0.name + '家長') : ''
+    senco: fmtTeacher(senco),
+    ep: fmtTeacher(ep) || (visEp ? String(visEp.name).trim() : ''),
+    parent: s0.name ? (s0.name + '家長') : '',
+    homeroom: fmtTeacher(hm),
+    senst: fmtTeacher(senst),
+    sw: fmtTeacher(sw),
+    st: fmtTeacher(stSpec) || (visSt ? String(visSt.name).trim() : ''),
+    subject: [...new Set(subjList.map(fmtTeacher).filter(Boolean))].join('、'),
+    counsel: fmtTeacher(counsel),
+    ta: fmtTeacher(ta)
   };
 }
 
-function iepAutoFillProfile(s0) {
-  const gs = (typeof groupsOf === 'function' ? groupsOf(s0.id) : []) || [];
+function iepDefaultPartEnabled(parts) {
+  const out = {};
+  IEP_OPT_PARTICIPANTS.forEach(item => {
+    out[item.key] = Boolean(parts && String(parts[item.key] || '').trim());
+  });
+  return out;
+}
+
+function iepAutoTraining(s0) {
   const y = s0.year || S.year || '';
-  const clsYearGs = gs.filter(g => !g.year || g.year === y);
+  const gs = (typeof groupsOf === 'function' ? groupsOf(s0.id) : []) || [];
+  const clsYearGs = gs.filter(g => !g.year || g.year === y).map(g => String(g.name || '').trim()).filter(Boolean);
+  const visitMap = new Map(((S.data && S.data.visitDays) || []).map(v => [v.id, v]));
+  const visitLabels = (s0.visitMeetings || []).map(m => {
+    const v = visitMap.get(m.visit);
+    if (!v) return '';
+    if (y && typeof syOfDate === 'function' && v.date && syOfDate(v.date) !== y) return '';
+    if (v.type === 'ep') return '校本教育心理學家跟進' + (v.name ? '（' + v.name + '）' : '');
+    if (v.type === 'st') return '校本言語治療服務' + (v.name ? '（' + v.name + '）' : '');
+    return '';
+  }).filter(Boolean);
+  const sumOut = (s0.adapt && s0.adapt.summary && Array.isArray(s0.adapt.summary.out))
+    ? s0.adapt.summary.out.map(x => String(x || '').trim()).filter(Boolean) : [];
+  return [...new Set([...clsYearGs, ...visitLabels, ...sumOut])].join('、');
+}
+
+function iepAutoFillProfile(s0) {
+  const y = s0.year || S.year || '';
   const start = today();
   const end = typeof isoAdd === 'function' ? isoAdd(start, 180) : '';
   const sen = senLines(s0).join('；') || (typeof displayCat === 'function' ? displayCat(s0) : '') || (s0.cat || '');
+  const participants = iepFindStaffAuto(s0);
   return {
     studentName: s0.name || '',
     className: (s0.cls || '') + (s0.no ? '（' + s0.no + '）' : ''),
@@ -9781,8 +9897,10 @@ function iepAutoFillProfile(s0) {
     periodStart: start,
     periodEnd: end,
     senNote: sen,
-    otherTraining: clsYearGs.map(g => g.name).filter(Boolean).join('、'),
-    participants: iepFindStaffAuto(s0)
+    otherTraining: iepAutoTraining(s0),
+    participants,
+    partEnabled: iepDefaultPartEnabled(participants),
+    customParticipants: []
   };
 }
 
@@ -9858,7 +9976,28 @@ function normalizeIepV2(s0) {
       d.reviewRating = d.reviewRating || '';
       d.reviewComment = d.reviewComment || '';
     });
-    v2.participants = Object.assign({}, base.participants, v2.participants || {});
+    const rawPart = v2.participants || {};
+    const mergedPart = Object.assign({}, rawPart);
+    Object.keys(base.participants).forEach(k => {
+      if (!mergedPart[k] && base.participants[k]) mergedPart[k] = base.participants[k];
+    });
+    v2.customParticipants = Array.isArray(v2.customParticipants)
+      ? v2.customParticipants.map(c => ({ role: String((c && c.role) || '').trim(), name: String((c && c.name) || '').trim() })).filter(c => c.role || c.name)
+      : [];
+    if (mergedPart.planSw && String(mergedPart.planSw).trim()) {
+      const pName = String(mergedPart.planSw).trim();
+      if (!v2.customParticipants.some(c => c.role === '校本學習需要支援計劃社工' && c.name === pName)) {
+        v2.customParticipants.push({ role: '校本學習需要支援計劃社工', name: pName });
+      }
+    }
+    delete mergedPart.planSw;
+    v2.participants = mergedPart;
+    const savedEn = (v2.partEnabled && typeof v2.partEnabled === 'object') ? v2.partEnabled : null;
+    const nextEn = {};
+    IEP_OPT_PARTICIPANTS.forEach(item => {
+      nextEn[item.key] = savedEn ? Boolean(savedEn[item.key]) : Boolean(rawPart[item.key] && String(rawPart[item.key]).trim());
+    });
+    v2.partEnabled = nextEn;
     v2.otherTraining = v2.otherTraining !== undefined ? v2.otherTraining : base.otherTraining;
     v2.strengthsNote = v2.strengthsNote || '';
     v2.weaknessesNote = v2.weaknessesNote || '';
@@ -9880,7 +10019,7 @@ function normalizeIepV2(s0) {
     customLongTerms: [],
     draftData: {}
   });
-  if (raw && raw.team && !v2.participants.senst) v2.participants.senst = String(raw.team);
+  if (raw && raw.team && !v2.participants.senst) { v2.participants.senst = String(raw.team); v2.partEnabled.senst = true; }
   if (raw && raw.parent) v2.participants.parent = String(raw.parent);
   if (raw && Array.isArray(raw.goals)) {
     raw.goals.forEach((g, i) => {
@@ -10032,6 +10171,26 @@ function iepParticipantBox(label, val, fallbackRole) {
     + '</tr></tbody></table></td>';
 }
 
+function iepActiveParticipants(v2) {
+  const pt = (v2 && v2.participants) || {};
+  const en = (v2 && v2.partEnabled) || {};
+  const list = [];
+  list.push({ role: IEP_FIXED_PARTICIPANTS[0].role, name: pt.senco || '', fallback: IEP_FIXED_PARTICIPANTS[0].fallback, fixed: true });
+  IEP_OPT_PARTICIPANTS.forEach(item => {
+    if (en[item.key]) {
+      list.push({ role: item.role, name: pt[item.key] || '', fallback: item.fallback, key: item.key });
+    }
+  });
+  list.push({ role: IEP_FIXED_PARTICIPANTS[1].role, name: pt.ep || '', fallback: IEP_FIXED_PARTICIPANTS[1].fallback, fixed: true });
+  (Array.isArray(v2 && v2.customParticipants) ? v2.customParticipants : []).forEach(c => {
+    const r = String((c && c.role) || '').trim();
+    const n = String((c && c.name) || '').trim();
+    if (r || n) list.push({ role: r || '其他人員', name: n, fallback: '姓名' });
+  });
+  list.push({ role: IEP_FIXED_PARTICIPANTS[2].role, name: pt.parent || '', fallback: IEP_FIXED_PARTICIPANTS[2].fallback, fixed: true });
+  return list;
+}
+
 function buildIepDocumentHTML(s0, v2Override) {
   const st = (S.data && S.data.settings) || {};
   const schoolName = st.school || (S.vault && S.vault.school) || '';
@@ -10133,11 +10292,20 @@ function buildIepDocumentHTML(s0, v2Override) {
     + '<div style="margin-bottom:8px"><b>其他訓練：</b>' + esc(v2.otherTraining || '—') + '</div>'
     + '<div style="margin-bottom:16px">註：成效評級（1. 從不　2. 很少　3. 有時　4. 時常）</div>'
     + '<div style="font-weight:bold;margin-bottom:8px">參與訂定計劃者：</div>'
-    + '<table width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%;border:1px solid #000;border-collapse:collapse"><tbody>'
-    + '<tr>' + iepParticipantBox('特殊教育需要統籌主任', pt.senco, '老師') + iepParticipantBox('班主任', pt.homeroom, '老師') + iepParticipantBox('特殊教育需要支援老師', pt.senst, '老師') + '</tr>'
-    + '<tr>' + iepParticipantBox('校本教育心理學家', pt.ep, '先生/女士') + iepParticipantBox('學校社工', pt.sw, '姑娘/先生') + iepParticipantBox('校本學習需要支援計劃社工', pt.planSw, '姑娘/先生') + '</tr>'
-    + '<tr>' + iepParticipantBox('家長', pt.parent, '家長') + '<td style="border:1px solid #000;padding:12px 9px"></td><td style="border:1px solid #000;padding:12px 9px"></td></tr>'
-    + '</tbody></table></div>';
+    + (() => {
+      const signList = iepActiveParticipants(v2);
+      let rows = '';
+      for (let i = 0; i < signList.length; i += 3) {
+        rows += '<tr>';
+        for (let j = 0; j < 3; j++) {
+          const item = signList[i + j];
+          rows += item ? iepParticipantBox(item.role, item.name, item.fallback) : '<td style="border:1px solid #000;padding:12px 9px;width:33.33%"></td>';
+        }
+        rows += '</tr>';
+      }
+      return '<table width="100%" border="1" cellspacing="0" cellpadding="6" style="width:100%;border:1px solid #000;border-collapse:collapse"><tbody>' + rows + '</tbody></table>';
+    })()
+    + '</div>';
 }
 
 function exportIepWord(s0, v2Override, customInnerHtml) {
@@ -10236,7 +10404,8 @@ function syncIepToStudent(s0, v2) {
   }).filter(g => g.goal || g.str);
 
   const pt = cleanV2.participants || {};
-  const teamStr = [pt.senco, pt.homeroom, pt.senst, pt.ep, pt.sw, pt.planSw].filter(Boolean).join('、');
+  const activePts = iepActiveParticipants(cleanV2);
+  const teamStr = activePts.filter(x => x.role !== '家長').map(x => x.name).filter(Boolean).join('、');
 
   s0.iep = {
     version: 2,
@@ -10840,16 +11009,21 @@ function openIepStudio(studentId, opts) {
     + '<div class="f" style="margin:10px 0 0"><label>基線需要詳細描述</label><textarea id="iepWeaknessesNote" rows="3" placeholder="輸入具體評估基線、困難情境及觀察…"' + (ro ? ' disabled' : '') + '>' + esc(v2.weaknessesNote) + '</textarea></div>'
     + '</div>'
     + '<div class="iep-sec"><div class="iep-sec-h"><h4>其他訓練及參與訂定計劃者</h4></div>'
-    + '<div class="f"><label>其他訓練／小組支援</label><input id="iepOtherTraining" value="' + esc(v2.otherTraining) + '" placeholder="例：校本學習需要支援計劃、言語治療小組…"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="grid2">'
-    + '<div class="f"><label>特殊教育需要統籌主任</label><input id="iepPartSenco" value="' + esc(pt.senco || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>班主任</label><input id="iepPartHomeroom" value="' + esc(pt.homeroom || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>特殊教育需要支援老師</label><input id="iepPartSenst" value="' + esc(pt.senst || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>校本教育心理學家</label><input id="iepPartEp" value="' + esc(pt.ep || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>學校社工</label><input id="iepPartSw" value="' + esc(pt.sw || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>校本支援計劃社工</label><input id="iepPartPlanSw" value="' + esc(pt.planSw || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '<div class="f"><label>家長</label><input id="iepPartParent" value="' + esc(pt.parent || '') + '"' + (ro ? ' disabled' : '') + '></div>'
-    + '</div></div>'
+    + '<datalist id="iepStaffDatalist">' + (typeof staffSuggestions === 'function' ? staffSuggestions() : '') + '</datalist>'
+    + '<div class="f"><label>其他訓練／小組支援</label><input id="iepOtherTraining" value="' + esc(v2.otherTraining) + '" placeholder="例：言語治療小組、校本教育心理學家跟進…"' + (ro ? ' disabled' : '') + '><span class="hint">自動帶入本學年已參加小組、已排定專家到校支援及支援摘要已剔選校外服務；可自由補充或刪改。</span></div>'
+    + '<div class="iep-part-sub"><span>固定參與者（每個計劃必列）</span></div>'
+    + '<div class="grid3">'
+    + '<div class="f"><label>特殊教育需要統籌主任</label><input id="iepPartSenco" list="iepStaffDatalist" value="' + esc(pt.senco || '') + '" placeholder="輸入或選取姓名"' + (ro ? ' disabled' : '') + '></div>'
+    + '<div class="f"><label>校本教育心理學家</label><input id="iepPartEp" list="iepStaffDatalist" value="' + esc(pt.ep || '') + '" placeholder="輸入或選取姓名"' + (ro ? ' disabled' : '') + '></div>'
+    + '<div class="f"><label>家長</label><input id="iepPartParent" value="' + esc(pt.parent || '') + '" placeholder="學生家長姓名"' + (ro ? ' disabled' : '') + '></div>'
+    + '</div>'
+    + '<div class="iep-part-sub"><span>可選校內／專業人員（剔選並填寫姓名；未剔選不列入計劃）</span></div>'
+    + '<div id="iepOptPartsBox" class="iep-part-list"></div>'
+    + '<div class="iep-part-sub"><span>其他參與者（可自由增刪職銜與姓名）</span>'
+    + (!ro ? '<button type="button" class="btn sm ghost" id="iepAddPartBtn">＋ 新增參與者</button>' : '')
+    + '</div>'
+    + '<div id="iepCustomPartsBox" class="iep-part-list"></div>'
+    + '</div>'
     + '<button type="button" class="btn block" id="iepNextTabBtn">前往目標設定與三層支援 →</button>'
     + '</div>'
     + '<div class="iep-pane" id="iepPaneGoals">'
@@ -10966,26 +11140,64 @@ function openIepStudio(studentId, opts) {
     toast('預覽已按左側表單同步更新。');
   };
 
+  const renderIepOptParts = () => {
+    const box = $('#iepOptPartsBox', ov);
+    if (!box) return;
+    if (!v2.participants) v2.participants = {};
+    if (!v2.partEnabled) v2.partEnabled = iepDefaultPartEnabled(v2.participants);
+    box.innerHTML = IEP_OPT_PARTICIPANTS.map(item => {
+      const checked = Boolean(v2.partEnabled[item.key]);
+      const val = v2.participants[item.key] || '';
+      return '<div class="iep-part-row' + (checked ? ' on' : '') + '" data-pkey="' + esc(item.key) + '">'
+        + '<label><input type="checkbox" class="iep-opt-chk" data-pkey="' + esc(item.key) + '"' + (checked ? ' checked' : '') + (ro ? ' disabled' : '') + '><span>' + esc(item.role) + '</span></label>'
+        + '<input type="text" class="iep-opt-inp" data-pkey="' + esc(item.key) + '" list="iepStaffDatalist" value="' + esc(val) + '" placeholder="輸入或選取姓名"' + (ro ? ' disabled' : '') + '>'
+        + '</div>';
+    }).join('');
+  };
+  const renderIepCustomParts = () => {
+    const box = $('#iepCustomPartsBox', ov);
+    if (!box) return;
+    if (!Array.isArray(v2.customParticipants)) v2.customParticipants = [];
+    if (!v2.customParticipants.length) {
+      box.innerHTML = '<div class="hint" style="padding:2px 4px">可按右上方「＋ 新增參與者」加入其他職銜人員（例：職業治療師、精神科醫生等）。</div>';
+      return;
+    }
+    box.innerHTML = v2.customParticipants.map((c, idx) => ''
+      + '<div class="iep-part-custom" data-cidx="' + idx + '">'
+      + '<input type="text" class="iep-c-role" placeholder="職銜（例：職業治療師）" value="' + esc((c && c.role) || '') + '"' + (ro ? ' disabled' : '') + '>'
+      + '<input type="text" class="iep-c-name" list="iepStaffDatalist" placeholder="輸入或選取姓名" value="' + esc((c && c.name) || '') + '"' + (ro ? ' disabled' : '') + '>'
+      + (ro ? '' : '<button type="button" class="btn sm danger-soft iep-c-del" title="刪除此參與者">刪除</button>')
+      + '</div>').join('');
+  };
+  renderIepOptParts();
+  renderIepCustomParts();
+
   // Refresh from profile
   const refBtn = $('#iepRefreshFromProfile', ov);
   if (refBtn) refBtn.onclick = () => {
     const fresh = iepAutoFillProfile(s0);
     ['studentName', 'className', 'birthDate', 'senNote', 'otherTraining'].forEach(k => { v2[k] = fresh[k]; });
-    v2.participants = Object.assign({}, fresh.participants, v2.participants);
-    if (!v2.participants.homeroom) v2.participants.homeroom = fresh.participants.homeroom;
+    if (!v2.participants) v2.participants = {};
+    if (!v2.partEnabled) v2.partEnabled = iepDefaultPartEnabled(v2.participants);
+    Object.keys(fresh.participants || {}).forEach(k => {
+      if (!String(v2.participants[k] || '').trim() && fresh.participants[k]) {
+        v2.participants[k] = fresh.participants[k];
+        if (k in v2.partEnabled) v2.partEnabled[k] = true;
+      }
+    });
     $('#iepStudentName', ov).value = v2.studentName;
     $('#iepClassName', ov).value = v2.className;
     $('#iepBirthDate', ov).value = v2.birthDate;
     $('#iepSenNote', ov).value = v2.senNote;
     $('#iepOtherTraining', ov).value = v2.otherTraining;
-    $('#iepPartHomeroom', ov).value = v2.participants.homeroom || '';
     $('#iepPartSenco', ov).value = v2.participants.senco || '';
-    $('#iepPartSenst', ov).value = v2.participants.senst || '';
     $('#iepPartEp', ov).value = v2.participants.ep || '';
-    $('#iepPartSw', ov).value = v2.participants.sw || '';
+    $('#iepPartParent', ov).value = v2.participants.parent || '';
+    renderIepOptParts();
+    renderIepCustomParts();
     iepMarkDirty();
     iepRefreshPreview();
-    toast('已從學生檔案重新帶入最新資料與小組。');
+    toast('已從學生檔案、名單及日程帶入最新資料與團隊。');
   };
 
   // Basic tab bindings
@@ -11007,12 +11219,79 @@ function openIepStudio(studentId, opts) {
   bindVal('iepWeaknessesNote', val => { v2.weaknessesNote = val; });
   bindVal('iepOtherTraining', val => { v2.otherTraining = val; });
   bindVal('iepPartSenco', val => { v2.participants.senco = val; });
-  bindVal('iepPartHomeroom', val => { v2.participants.homeroom = val; });
-  bindVal('iepPartSenst', val => { v2.participants.senst = val; });
   bindVal('iepPartEp', val => { v2.participants.ep = val; });
-  bindVal('iepPartSw', val => { v2.participants.sw = val; });
-  bindVal('iepPartPlanSw', val => { v2.participants.planSw = val; });
   bindVal('iepPartParent', val => { v2.participants.parent = val; });
+
+  const optBox = $('#iepOptPartsBox', ov);
+  if (optBox) {
+    optBox.addEventListener('change', e => {
+      if (e.target.classList.contains('iep-opt-chk')) {
+        const pk = e.target.dataset.pkey;
+        v2.partEnabled[pk] = e.target.checked;
+        const row = e.target.closest('.iep-part-row');
+        if (row) row.classList.toggle('on', e.target.checked);
+        iepMarkDirty();
+        iepRefreshPreview();
+      }
+    });
+    const onOptText = e => {
+      if (!e.target.classList.contains('iep-opt-inp')) return;
+      const pk = e.target.dataset.pkey;
+      v2.participants[pk] = e.target.value;
+      if (e.target.value.trim() && !v2.partEnabled[pk]) {
+        v2.partEnabled[pk] = true;
+        const row = e.target.closest('.iep-part-row');
+        if (row) {
+          row.classList.add('on');
+          const chk = row.querySelector('.iep-opt-chk');
+          if (chk) chk.checked = true;
+        }
+      }
+      iepMarkDirty();
+      iepRefreshPreview();
+    };
+    optBox.addEventListener('input', onOptText);
+    optBox.addEventListener('change', onOptText);
+  }
+
+  const addPartBtn = $('#iepAddPartBtn', ov);
+  if (addPartBtn) addPartBtn.onclick = () => {
+    if (!Array.isArray(v2.customParticipants)) v2.customParticipants = [];
+    v2.customParticipants.push({ role: '', name: '' });
+    renderIepCustomParts();
+    iepMarkDirty();
+    iepRefreshPreview();
+    const roles = ov.querySelectorAll('#iepCustomPartsBox .iep-c-role');
+    if (roles.length) roles[roles.length - 1].focus();
+  };
+
+  const custBox = $('#iepCustomPartsBox', ov);
+  if (custBox) {
+    custBox.addEventListener('click', e => {
+      const del = e.target.closest('.iep-c-del');
+      if (!del) return;
+      const row = del.closest('.iep-part-custom'); if (!row) return;
+      const idx = Number(row.dataset.cidx);
+      if (idx >= 0 && idx < v2.customParticipants.length) {
+        v2.customParticipants.splice(idx, 1);
+        renderIepCustomParts();
+        iepMarkDirty();
+        iepRefreshPreview();
+      }
+    });
+    const onCustEdit = e => {
+      const row = e.target.closest('.iep-part-custom'); if (!row) return;
+      const idx = Number(row.dataset.cidx);
+      const item = v2.customParticipants[idx]; if (!item) return;
+      if (e.target.classList.contains('iep-c-role')) item.role = e.target.value;
+      else if (e.target.classList.contains('iep-c-name')) item.name = e.target.value;
+      else return;
+      iepMarkDirty();
+      iepRefreshPreview();
+    };
+    custBox.addEventListener('input', onCustEdit);
+    custBox.addEventListener('change', onCustEdit);
+  }
 
   // Delegated baseline checkboxes & item notes
   const handleBaselineBox = box => {
@@ -11640,7 +11919,7 @@ const LAN = window.LAN = {
   async handleOpenImport(e) {
     e.preventDefault();
     const f = $('#opFile').files[0];
-    if (!f) return gMsg('請先選擇 .swansvault 檔案。');
+    if (!f) return gMsg('請先選擇 .kvault 或 .swansvault 檔案。');
     const b = e.submitter; if (b) b.disabled = true;
     try {
       const chk = await this.api('GET', '/api/meta');
@@ -11650,16 +11929,18 @@ const LAN = window.LAN = {
         return gMsg('共享盤已有檔案櫃，請直接用帳號密碼登入。');
       }
       const v = JSON.parse(await f.text());
-      if (!v || v.f !== 'swans-offline' || !v.users) throw new Error('不是本程式產生的檔案櫃。');
+      if (!isKeepVaultObj(v)) throw new Error('不是 KEEP／本程式產生的檔案。');
+      if (v.kind === 'case') throw new Error('這是單一學生個案檔（.kvault），請先登入後再於「設定 → 備份 → 匯入／合併」匯入。');
       this._bypass = true;
       S.vault = v;
       const user = $('#opUser').value, pw = $('#opPw').value;
       const rec = (S.vault.users || []).find(x => x.u === String(user).toLowerCase().trim());
       if (!rec) throw new Error('找不到此帳號。');
       if (rec.active === false) throw new Error('此帳戶已停用。');
-      if (rec.role !== 'admin') throw new Error('匯入現有檔案櫃至校內共享盤，必須使用管理員（ADMIN）帳戶。');
+      if (rec.role !== 'admin') throw new Error('匯入現有檔案櫃至校內共享盤，必須使用「管理員」帳戶。');
       await window.__origDoUnlock(user, pw);
       // Ensure vault object reflects any v1->v4 migration and latest encrypted payload
+      S.vault.f = 'keep-vault';
       for (const bk of Object.keys(S.keys.cls)) {
         const p = SPLIT_BK(bk);
         const list = S.data.students.filter(s => (s.year || '') === p[0] && (s.cls || '') === p[1]);
@@ -12215,6 +12496,7 @@ const LAN = window.LAN = {
   async exportVault() {
     if (!can('admin')) return;
     await this.syncNow({ silent: true });
+    S.vault.f = 'keep-vault';
     for (const bk of Object.keys(S.keys.cls)) {
       const p = SPLIT_BK(bk);
       const list = S.data.students.filter(s => (s.year || '') === p[0] && (s.cls || '') === p[1]);
@@ -12224,7 +12506,7 @@ const LAN = window.LAN = {
     S.vault.updated = nowStr();
     const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = 'swans-' + today() + '.swans.json';
+    a.href = URL.createObjectURL(blob); a.download = keepYearStart(S.liveYear || S.year) + '-ALL-KEEP.kvault';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
     S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
@@ -12232,7 +12514,7 @@ const LAN = window.LAN = {
     S.data.settings.lastExport = nowStr();
     this.audit('匯出備份', (S.data.exports.length) + ' 次');
     renderOnboarding(); renderSettings();
-    toast('已匯出完整加密檔案櫃（已合併所有老師最新更新）。');
+    toast('已匯出完整 KEEP 加密檔案櫃（.kvault，已合併所有老師最新更新）。');
   }
 };
 
@@ -12290,7 +12572,7 @@ renderGate = function() {
   const nostore = document.querySelector('#gate .nostore');
   const gfoot = document.querySelector('#gate .gfoot');
   if (seal) seal.innerHTML = '校內<br>共享';
-  if (kicker) kicker.textContent = 'Student Support · School Intranet';
+  if (kicker) kicker.textContent = 'Key to Every Educational Profile · 校內共享';
   if (nostore) {
     nostore.style.display = 'none';
     let ban = document.getElementById('lanStoreBanner');
@@ -12299,20 +12581,20 @@ renderGate = function() {
       ban.id = 'lanStoreBanner';
       ban.className = 'call info';
       ban.style.marginBottom = '14px';
-      ban.innerHTML = '<b>校內共享網盤模式</b>：資料已按班別 AES-256 加密存於共享盤，不會留存在這部電腦。';
+      ban.innerHTML = '<b>KEEP 校內共享網盤模式</b>：資料已按班別 AES-256 加密存於共享盤，不會留存在這部電腦。';
       nostore.parentNode.insertBefore(ban, nostore.nextSibling);
     }
   }
-  if (gfoot) gfoot.innerHTML = '純校內內聯網運行，不連接任何雲端或外部網絡。資料以 AES-256-GCM 按班別加密，金鑰由你的密碼經 PBKDF2 派生。<br><span class="build">v2.0-lan · 校內共享網盤版</span>';
+  if (gfoot) gfoot.innerHTML = '純校內內聯網運行，不連接任何雲端或外部網絡。資料以 AES-256-GCM 按班別加密，金鑰由你的密碼經 PBKDF2 派生。<br><span class="build">KEEP v2.0 · 校內共享版</span>';
   if (S.vault) {
     $('#gTabs').innerHTML = '<button data-t="login" class="on">登入</button>';
-    $('#gTitle').textContent = (S.vault.school ? S.vault.school + ' · ' : '') + '學生支援檔案櫃';
-    $('#gSub').textContent = '輸入你的帳戶密碼以解鎖校內共享資料庫。你只會看到自己有權查看的班別。';
+    $('#gTitle').textContent = (S.vault.school ? S.vault.school + ' · ' : '') + 'KEEP';
+    $('#gSub').textContent = 'SEN 個案檔案系統 · 一班一匙 · 逐年留痕';
     gateForm('fLogin');
   } else {
-    $('#gTabs').innerHTML = '<button data-t="setup" class="on">首次建立共享檔案櫃</button><button data-t="open">匯入既有 .swansvault 至共享盤</button>';
-    $('#gTitle').textContent = '首次設定校內共享檔案櫃';
-    $('#gSub').textContent = '在共享盤建立管理員帳戶，或匯入你現有的 .swansvault 加密檔供全校老師共用。';
+    $('#gTabs').innerHTML = '<button data-t="setup" class="on">首次建立共享檔案櫃</button><button data-t="open">匯入既有 .kvault 至共享盤</button>';
+    $('#gTitle').textContent = '首次建立 KEEP 共享資料庫';
+    $('#gSub').textContent = 'SEN 個案檔案系統 · 一班一匙 · 逐年留痕（在共享盤建立管理員帳戶，或匯入現有 .kvault／.swansvault 供全校共用）';
     gateForm('fSetup');
   }
 };
@@ -12324,7 +12606,7 @@ renderSettings = function() {
     const accN = (S.vault.users || []).length, stfN = (S.vault.staff || []).length;
     const stuN = (S.data.students || []).filter(x => x.year === S.liveYear).length;
     const pendingSlips = Object.values(LAN.revs.classSlipIds || {}).reduce((a, s) => a + (s ? s.size : 0), 0);
-    noteEl.innerHTML = '<p class="small"><b>模式</b> SWANs 校內共享網盤版（' + esc(LAN.mode === 'server' ? '中央伺服器' : '本機網盤橋接') + '）</p>'
+    noteEl.innerHTML = '<p class="small"><b>模式</b> KEEP 校內共享版（' + esc(LAN.mode === 'server' ? '中央伺服器' : '本機網盤橋接') + '）</p>'
       + (LAN.dataDir ? '<p class="small"><b>共享資料夾</b> <span class="mono">' + esc(LAN.dataDir) + '</span></p>' : '')
       + '<p class="small"><b>最近同步</b> ' + esc(LAN.lastSync || '—') + '　·　待整合更新包 ' + pendingSlips + ' 筆</p>'
       + '<p class="small"><b>現行學年</b> ' + esc(S.liveYear || '') + '　·　學生 ' + stuN + ' 名　·　教職員 ' + stfN + ' 位　·　帳戶 ' + accN + ' 個</p>'
@@ -12399,9 +12681,9 @@ window.__swansBoot = async function() {
 'use strict';
 const DEMO_PW = 'DemoPass1234!';
 const DEMO_ROLES = [
-  { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 ADMIN', sub: '管理員 · 全校＋1A 班主任' },
-  { u: 'lee',   name: '李老師', label: '李老師（1A 中文）', short: '李老師 1A',   sub: '一般科任 · 僅限 1A 班' },
-  { u: 'sup1',  name: '張支援', label: '張支援（支援老師）', short: '張支援',     sub: '支援老師 · 1A＋3B＋點名' },
+  { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 管理員', sub: '管理員 · 全校＋1A 班主任' },
+  { u: 'lee',   name: '李老師', label: '李老師（1A 中文）', short: '李老師 1A',   sub: '編輯（一般科任） · 僅限 1A 班' },
+  { u: 'sup1',  name: '張支援', label: '張支援（支援老師）', short: '張支援',     sub: '編輯（支援老師） · 1A＋3B＋點名' },
   { u: 'ta01',  name: '何助教', label: '何助教（教學助理）', short: '何助教',     sub: '唯讀 · 檢視班級及摘要' }
 ];
 const _enc = new TextEncoder(), _dec = new TextDecoder();
@@ -12412,9 +12694,10 @@ function _unhexBk(h) {
   return _dec.decode(bytes);
 }
 
+const embedCfg = window.__DEMO_EMBED_CFG__ || null;
 const hashStr = (location.hash || '').replace(/^#/, '');
 const hashParams = new URLSearchParams(hashStr);
-const IS_EMBED = hashParams.get('demo-embed') === '1';
+const IS_EMBED = !!embedCfg || hashParams.get('demo-embed') === '1';
 if (IS_EMBED) document.documentElement.classList.add('demo-embed');
 
 function safeToday() {
@@ -12431,7 +12714,7 @@ const DemoServer = {
   nextRev() { return 'drev-' + String(this.revCounter++).padStart(6, '0'); },
   nextSlipId() { return String(Date.now()).padStart(14, '0') + '-' + String(this.slipCounter++).padStart(5, '0'); },
   initEmpty() {
-    this.db = { vaultMeta: null, metaRev: '', shared: null, sharedRev: '', classes: {}, classSlips: {}, auditSlips: [], backups: ['auto-' + safeToday() + '.swans.json'] };
+    this.db = { vaultMeta: null, metaRev: '', shared: null, sharedRev: '', classes: {}, classSlips: {}, auditSlips: [], backups: ['auto-' + safeToday() + '.keep.json'] };
   },
   async seed() {
     this.initEmpty();
@@ -12456,7 +12739,7 @@ const DemoServer = {
     for (const cls of ['1A', '3B', '6A']) await ensureClass(cls, yr);
 
     // Staff directory
-    const stSenco = { id: 'st-senco', name: '陳主任', en: 'Chan', post: '特殊教育統籌主任', kind: '主任', homeroom: '1A', subjects: ['班主任'], classes: ['1A'], teach: [] };
+    const stSenco = { id: 'st-senco', name: '陳主任', en: 'Chan', post: '特殊教育需要統籌主任', kind: '主任', homeroom: '1A', subjects: ['班主任'], classes: ['1A'], teach: [] };
     const stLee   = { id: 'st-lee',   name: '李老師', en: 'Lee',  post: '班主任／中文科老師', kind: '一般老師', homeroom: '', subjects: ['中文'], classes: ['1A'], teach: [{ cls: '1A', subs: ['中文'], mode: 'class', groups: [] }] };
     const stSup   = { id: 'st-sup',   name: '張支援', en: 'Cheung', post: '資源教學老師', kind: '支援老師', homeroom: '', subjects: ['學習支援', '社交訓練'], classes: ['1A', '3B'], teach: [{ cls: '1A', subs: ['學習支援'], mode: 'class', groups: [] }, { cls: '3B', subs: ['社交訓練'], mode: 'class', groups: [] }] };
     const stTa    = { id: 'st-ta',    name: '何助教', en: 'Ho',   post: '教學助理', kind: '教學助理／助理教師', homeroom: '', subjects: [], classes: ['1A'], teach: [] };
@@ -12496,12 +12779,12 @@ const DemoServer = {
 
     const students = [
       {
-        sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01',
+        sid: 'stu-1a-01', id: 'stu-1a-01@' + yr, year: yr, cls: '1A', no: '01', ref: '2701',
         name: '陳小明', en: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
         tier: '3', status: '確診', edb: { s: 'done', d: '2025-11' }, review: isoAdd(t0, 45),
         codes: ['ASD', 'ADHD'], sen: { ASD: { v: '確診' }, ADHD: { v: '確診' } },
         notes: '需要明確視覺時間表及正向提示；課室坐前排近老師。',
-        adapt: { class: { seat: true, vis: true, cue: true }, exam: { ext: true, sep: true } },
+        adapt: { class: { seat: true, vis: true, cue: true }, exam: { ext: true, sep: true }, summary: { out: ['教育心理服務'], from: '2026-09', to: '2027-06' } },
         summary: { classroom: '採用視覺程序表及分段指令。', parents: '家長每週與班主任溝通進度。' },
         log: [
           { id: 'log-demo-1', date: t0, type: '課室觀察', txt: '小組活動能配合輪候指示，但轉換活動時仍需視覺提示。', next: '下週三前更新視覺提示卡並通知中文科。', own: '陳主任', by: '陳主任', due: tNext1, status: 'open', at: t0 + ' 09:30' },
@@ -12633,8 +12916,16 @@ const DemoServer = {
         d.reviewRating = '3';
         d.reviewComment = '中期進度理想，轉堂提示成效顯著。';
         v2.draftData[lt] = d;
-        v2.participants.senco = '陳主任';
-        v2.participants.senst = '張支援';
+        v2.participants = Object.assign({}, v2.participants || {}, {
+          senco: '陳主任',
+          ep: '李有容',
+          homeroom: idx === 0 ? '陳主任' : '林班主任',
+          senst: '張支援',
+          sw: '梁姑娘'
+        });
+        delete v2.participants.planSw;
+        v2.partEnabled = Object.assign({}, v2.partEnabled || {}, { homeroom: true, senst: true, sw: idx === 0, st: idx === 0 });
+        v2.customParticipants = idx === 0 ? [{ role: '職業治療師', name: '林姑娘' }] : [];
         window.__demoIep.syncIepToStudent(st, v2);
       });
     }
@@ -12643,7 +12934,7 @@ const DemoServer = {
       settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3 },
       groups,
       audit: [
-        { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入示範檔案櫃', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
+        { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
         { t: tPrev1 + ' 16:02', u: 'lee', r: 'editor', a: '教師自行填寫觀察問卷', d: '1A 陳小明 · 中文' }
       ],
       handovers: [
@@ -12690,7 +12981,7 @@ const DemoServer = {
     const err = (msg, status = 400, extra = {}) => ({ status, ok: false, data: Object.assign({ error: msg }, _clone(extra)) });
 
     if (p === '/api/info' && method === 'GET') {
-      return ok({ ok: true, mode: 'server', dataDir: '校內三介面互動示範（免安裝記憶體沙盒）', backupCount: db.backups.length });
+      return ok({ ok: true, mode: 'server', dataDir: 'KEEP 三介面互動示範（免安裝記憶體沙盒）', backupCount: db.backups.length });
     }
     if (p === '/api/ping' || p === '/api/bye') return ok({ ok: true });
 
@@ -12905,9 +13196,20 @@ renderGate = function() {
 };
 
 /* ---------- Top-Level Studio Chrome (Desktop + Mobile Pill) ---------- */
+let PRISTINE_DOC = '';
 function frameHashUrl(role, view, fid) {
   const base = location.href.split('#')[0];
   return `${base}#demo-embed=1&role=${encodeURIComponent(role)}&view=${encodeURIComponent(view || 'students')}&fid=${encodeURIComponent(fid)}`;
+}
+function mountDeviceIframe(fid, role, view) {
+  const fr = document.getElementById(fid);
+  if (!fr) return;
+  if ((location.protocol === 'about:' || location.protocol === 'blob:') && PRISTINE_DOC) {
+    const inject = '<script>window.__DEMO_EMBED_CFG__=' + JSON.stringify({ role, view: view || 'students', fid }) + ';<' + '/script>';
+    fr.srcdoc = PRISTINE_DOC.replace(/<head[^>]*>/i, m => m + inject);
+  } else {
+    fr.src = frameHashUrl(role, view || 'students', fid);
+  }
 }
 
 function layoutDemoBezels() {
@@ -12964,10 +13266,11 @@ function renderStageDevices() {
             <button type="button" class="${currentIpadOrient === 'landscape' ? 'on' : ''}" data-ori="landscape">橫向 1024×768</button>
           </div>
           <div class="demo-scale-slot"><div class="demo-bezel ipad">
-            <iframe id="demoFrameSingle" title="iPad 介面示範" style="width:${w}px;height:${h}px" src="${frameHashUrl(currentDemoRole, curView, 'demoFrameSingle')}"></iframe>
+            <iframe id="demoFrameSingle" title="iPad 介面示範" style="width:${w}px;height:${h}px"></iframe>
           </div></div>
         </div>
       </div>`;
+    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView);
     stage.querySelectorAll('[data-ori]').forEach(b => b.onclick = () => { currentIpadOrient = b.dataset.ori; renderStageDevices(); });
   } else if (currentDeviceMode === 'iphone') {
     const curView = S.view || 'students';
@@ -12977,10 +13280,11 @@ function renderStageDevices() {
         <div class="demo-dev-col">
           <div class="demo-dev-head"><span>iPhone 390×844 · 觸控快捷列</span></div>
           <div class="demo-scale-slot"><div class="demo-bezel iphone">
-            <iframe id="demoFrameSingle" title="iPhone 介面示範" style="width:390px;height:844px" src="${frameHashUrl(currentDemoRole, curView, 'demoFrameSingle')}"></iframe>
+            <iframe id="demoFrameSingle" title="iPhone 介面示範" style="width:390px;height:844px"></iframe>
           </div></div>
         </div>
       </div>`;
+    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView);
   } else if (currentDeviceMode === 'dual') {
     stage.innerHTML = `
       <div class="demo-stage-tip">🔀 <span>校內雙機即時同步示範：在右側手機新增跟進／點名，按左側「立即同步」即見自動合併（零覆蓋）</span></div>
@@ -12991,7 +13295,7 @@ function renderStageDevices() {
             <select id="demoDualLeftRole">${DEMO_ROLES.map(r => `<option value="${r.u}"${r.u === 'senco' ? ' selected' : ''}>${r.short}</option>`).join('')}</select>
           </div>
           <div class="demo-scale-slot"><div class="demo-bezel ipad">
-            <iframe id="demoFrameLeft" title="iPad 同步端" style="width:820px;height:1080px" src="${frameHashUrl('senco', 'students', 'demoFrameLeft')}"></iframe>
+            <iframe id="demoFrameLeft" title="iPad 同步端" style="width:820px;height:1080px"></iframe>
           </div></div>
         </div>
         <div class="demo-dev-col">
@@ -13000,10 +13304,12 @@ function renderStageDevices() {
             <select id="demoDualRightRole">${DEMO_ROLES.map(r => `<option value="${r.u}"${r.u === 'lee' ? ' selected' : ''}>${r.short}</option>`).join('')}</select>
           </div>
           <div class="demo-scale-slot"><div class="demo-bezel iphone">
-            <iframe id="demoFrameRight" title="iPhone 同步端" style="width:390px;height:844px" src="${frameHashUrl('lee', 'students', 'demoFrameRight')}"></iframe>
+            <iframe id="demoFrameRight" title="iPhone 同步端" style="width:390px;height:844px"></iframe>
           </div></div>
         </div>
       </div>`;
+    mountDeviceIframe('demoFrameLeft', 'senco', 'students');
+    mountDeviceIframe('demoFrameRight', 'lee', 'students');
     document.getElementById('demoDualLeftRole').onchange = e => sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: e.target.value });
     document.getElementById('demoDualRightRole').onchange = e => sendFrameCmd('demoFrameRight', { cmd: 'switchRole', role: e.target.value });
   }
@@ -13027,7 +13333,7 @@ function mountDemoChrome() {
   const bar = document.createElement('div');
   bar.id = 'demoStudioBar';
   bar.innerHTML = `
-    <span class="dbrand">SWANs 演示 <span class="dtag">DEMO</span></span>
+    <span class="dbrand">KEEP 演示 <span class="dtag">DEMO</span></span>
     <span class="dsep"></span>
     <div class="dgrp" role="group" aria-label="裝置預覽切換">
       <button type="button" class="dbtn on" data-dev="desktop">💻 電腦版</button>
@@ -13072,7 +13378,7 @@ function mountDemoChrome() {
   const sheet = document.createElement('div');
   sheet.id = 'demoSheet';
   sheet.innerHTML = `<div class="ds-card">
-    <div class="ds-h"><h3>SWANs 三介面互動示範</h3><button type="button" class="btn sm ghost" id="demoSheetClose">關閉</button></div>
+    <div class="ds-h"><h3>KEEP 三介面互動示範</h3><button type="button" class="btn sm ghost" id="demoSheetClose">關閉</button></div>
     <div class="ds-lbl">切換示範身份（即時生效，免輸密碼）</div>
     <div class="ds-grid">${DEMO_ROLES.map(r => `<button type="button" class="ds-btn" data-drole="${r.u}">${r.short}<small>${r.sub}</small></button>`).join('')}</div>
     <div class="ds-lbl">一按跳轉示範場景</div>
@@ -13213,10 +13519,13 @@ async function startDemo() {
     if (IS_EMBED) {
       LAN.api = (m, p, b) => demoRpcApi(m, p, b);
       await LAN.boot();
-      const role = hashParams.get('role') || 'senco';
-      const view = hashParams.get('view') || 'students';
+      const role = (embedCfg && embedCfg.role) || hashParams.get('role') || 'senco';
+      const view = (embedCfg && embedCfg.view) || hashParams.get('view') || 'students';
       await demoSwitchRole(role, { view, silent: true });
     } else {
+      if (document.documentElement && (location.protocol === 'about:' || location.protocol === 'blob:')) {
+        PRISTINE_DOC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      }
       await DemoServer.seed();
       LAN.api = (m, p, b) => DemoServer.handleApi(m, p, b);
       await LAN.boot();
@@ -13224,7 +13533,7 @@ async function startDemo() {
       mountDemoChrome();
     }
   } catch (err) {
-    console.error('[SWANs Demo boot]', err);
+    console.error('[KEEP Demo boot]', err);
   }
 }
 if (document.readyState === 'loading') {
