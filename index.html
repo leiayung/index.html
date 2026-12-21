@@ -1567,6 +1567,18 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
     display: flex; position: fixed; inset: 0; z-index: 960;
     background: rgba(12,24,21,.46); align-items: flex-end; justify-content: center;
   }
+  html:not(.demo-embed) .content {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html:not(.demo-embed) #toast {
+    top: calc(12px + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    transform: translate(-50%, -14px);
+    z-index: 950;
+  }
+  html:not(.demo-embed) #toast.on {
+    transform: translate(-50%, 0);
+  }
 }
 #demoSheet .ds-card {
   width: 100%; max-width: 540px; background: #fff;
@@ -1598,7 +1610,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 <section id="gate">
   <div class="gcard">
     <div class="ghead">
-      <div class="seal">離線<br>加密</div>
+      <div class="seal">互動<br>示範</div>
       <div class="kicker">Key to Every Educational Profile</div>
       <h1 id="gTitle">KEEP</h1>
       <p class="sub" id="gSub">SEN 個案檔案系統 · 一班一匙 · 逐年留痕</p>
@@ -1644,7 +1656,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         <button class="btn block" type="submit">開啟並解鎖</button>
       </form>
     </div>
-    <div class="gfoot">本系統不連接任何外部雲端或追蹤碼。資料按「學年＋班別」獨立以 AES-256-GCM 加密，金鑰由密碼經 PBKDF2 派生。<br><span class="build">KEEP v2.0 · SEN 個案檔案系統</span></div>
+    <div class="gfoot">示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP 互動示範版 · 純虛構資料</span></div>
   </div>
 </section>
 
@@ -2045,6 +2057,8 @@ window.__DEMO_SUBTLE__ = {
    ============================================================ */
 'use strict';
 const LS_KEY = 'keep.filecabinet.v1';
+const APP_VERSION = 'v2.1';
+const APP_BUILD = '2026-12-21';
 const ITER = 250000;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const $ = (s, r) => (r || document).querySelector(s);
@@ -5966,7 +5980,7 @@ function renderSettings() {
   (S.data.students||[]).forEach(x=>{ if(x.year!==S.liveYear)return; const d=x.annualReview&&x.annualReview.year===x.year?x.annualReview:null; if(!d)return;
     const t=(d.tickets||[]).length, r=(d.responses||[]).length; issN+=t; dnN+=r; });
   const noteEl=$('#storeNote');
-  if(noteEl) noteEl.innerHTML='<p class="small"><b>版本</b> v1.1 · build 2026-12-14（離線單一檔案，不連接任何網絡）</p>'
+  if(noteEl) noteEl.innerHTML='<p class="small"><b>版本</b> ' + APP_VERSION + ' · build ' + APP_BUILD + '（' + (window.LAN && LAN.active ? '校內共享版，純內聯網運行' : '離線單一檔案，不連接任何網絡') + '）</p>'
     +'<p class="small"><b>加密</b> AES-256-GCM；金鑰由你的密碼經 PBKDF2 派生，只存在此機。</p>'
     +'<p class="small"><b>現行學年</b> '+esc(S.liveYear||'')+'　·　學生 '+stuN+' 名　·　教職員 '+stfN+' 位　·　帳戶 '+accN+' 個</p>'
     +'<p class="small"><b>本學年教師問卷</b> 已派 '+issN+' 份 · 已交 '+dnN+' 份 · 未交 '+(issN-dnN)+' 份</p>'
@@ -14827,7 +14841,7 @@ renderGate = function() {
   const kicker = document.querySelector('#gate .kicker');
   const nostore = document.querySelector('#gate .nostore');
   const gfoot = document.querySelector('#gate .gfoot');
-  if (seal) seal.innerHTML = '校內<br>共享';
+  if (seal) seal.innerHTML = '互動<br>示範';
   if (kicker) kicker.textContent = 'Key to Every Educational Profile · 校內共享';
   if (nostore) {
     nostore.style.display = 'none';
@@ -14837,11 +14851,11 @@ renderGate = function() {
       ban.id = 'lanStoreBanner';
       ban.className = 'call info';
       ban.style.marginBottom = '14px';
-      ban.innerHTML = '<b>KEEP 校內共享網盤模式</b>：資料已按班別 AES-256 加密存於共享盤，不會留存在這部電腦。';
+      ban.innerHTML = '<b>KEEP 互動示範模式（純虛構資料）</b>：此頁於瀏覽器記憶體模擬加密與共享流程（非真加密），關閉分頁即清空；正式下載版才啟用真實 WebCrypto 加密與校內共享。';
       nostore.parentNode.insertBefore(ban, nostore.nextSibling);
     }
   }
-  if (gfoot) gfoot.innerHTML = '純校內內聯網運行，不連接任何雲端或外部網絡。資料以 AES-256-GCM 按班別加密，金鑰由你的密碼經 PBKDF2 派生。<br><span class="build">KEEP v2.0 · 校內共享版</span>';
+  if (gfoot) gfoot.innerHTML = '示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP 互動示範版 · 純虛構資料</span>';
   if (S.vault) {
     $('#gTabs').innerHTML = '<button data-t="login" class="on">登入</button>';
     $('#gTitle').textContent = (S.vault.school ? S.vault.school + ' · ' : '') + 'KEEP';
@@ -15443,14 +15457,16 @@ async function demoSwitchRole(u, opts = {}) {
   $('#iepStudioOverlay')?.classList.remove('on');
   S.yeTab = '';
   S._yeNotice = '';
-  S.f = { cls: '', level: '', status: '' };
+  S.f = { cls: '', tier: '', edb: '', rep: '', nogrp: '' };
   S.q = '';
   S.selected = null;
   LAN.stopPolling();
   await LAN.unlock(u, DEMO_PW);
   currentDemoRole = u;
   enterApp();
-  LAN.setSyncChip('', '已同步 · ' + (LAN.lastSync || '').slice(0, 5));
+  LAN.setSyncChip('', '示範同步（模擬）· ' + (LAN.lastSync || '').slice(0, 5));
+  const _dSyncBtn = document.getElementById('btnLanSync');
+  if (_dSyncBtn) { _dSyncBtn.textContent = '模擬同步'; _dSyncBtn.title = '示範同步（模擬）：僅於本頁記憶體模擬同步效果；真實跨機同步須配合校內伺服器／共享盤版。'; }
   if (opts.view) await demoApplyJump(opts.view);
   updateDemoChromeActive();
   if (!opts.silent) {
@@ -15525,6 +15541,37 @@ const __demoOrigRenderGate = renderGate;
 renderGate = function() {
   __demoOrigRenderGate();
   decorateDemoGate();
+};
+const __demoOrigSetSyncChip = LAN.setSyncChip.bind(LAN);
+LAN.setSyncChip = function(state, text) {
+  const mapped = String(text || '').replace(/^已同步/, '示範同步（模擬）');
+  return __demoOrigSetSyncChip(state, mapped);
+};
+const __demoOrigEnterApp = enterApp;
+enterApp = function() {
+  const r = __demoOrigEnterApp.apply(this, arguments);
+  const b = document.getElementById('btnLanSync');
+  if (b) {
+    b.textContent = '模擬同步';
+    b.title = '示範同步（模擬）：僅於本頁記憶體模擬同步效果；真實跨機同步須配合校內伺服器／共享盤版。';
+  }
+  const sys = document.querySelector('#rail .sys');
+  if (sys) sys.textContent = 'KEEP · 互動示範';
+  return r;
+};
+const __demoOrigRenderSettings = renderSettings;
+renderSettings = function() {
+  const r = __demoOrigRenderSettings.apply(this, arguments);
+  const noteEl = document.getElementById('storeNote');
+  if (noteEl) {
+    const honestLine = '<p class="small"><b>示範模式說明（' + (typeof APP_VERSION === 'string' ? APP_VERSION : 'v2.1') + '）</b> 此線上示範頁以記憶體模擬加密流程（非真實加密），關閉分頁即清空；正式下載版使用原生 WebCrypto AES-256-GCM＋PBKDF2-SHA256 真加密。</p>';
+    if (/<p class="small"><b>加密<\/b>[^<]*<\/p>/.test(noteEl.innerHTML)) {
+      noteEl.innerHTML = noteEl.innerHTML.replace(/<p class="small"><b>加密<\/b>[^<]*<\/p>/, honestLine);
+    } else if (!noteEl.innerHTML.includes('記憶體模擬加密')) {
+      noteEl.innerHTML = honestLine + noteEl.innerHTML;
+    }
+  }
+  return r;
 };
 
 /* ---------- Top-Level Studio Chrome (Desktop + Mobile Pill) ---------- */
