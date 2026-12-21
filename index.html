@@ -1238,7 +1238,74 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
   .top h1{font-size:23px}.top .sub{flex-basis:100%}.grid2,.grid3{min-width:0}.staff-row .sum-chips{min-width:min(100%,230px)}
   .cases{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
 }
+
+/* v2.3 · Feature 1: Editable print documents & school templates */
+.doc-edit-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;margin:0 0 10px;background:#f2f6f4;border:1px solid #c9dcd5;border-radius:8px;font-size:12.5px}
+.doc-edit-bar .spacer{flex:1;min-width:8px}
+.doc-edit-bar .doc-edit-hint{color:#3c544b;font-size:12px}
+.doc-edit-bar .fmt-grp{display:inline-flex;align-items:center;gap:4px;padding-left:6px;border-left:1px solid #c9dcd5}
+.doc-editable-on{outline:2px dashed #d9822b!important;outline-offset:4px;cursor:text}
+.doc-editable-on:focus{outline:2px solid #d9822b!important}
+.doc-tpl-list{display:flex;flex-direction:column;gap:8px}
+.doc-tpl-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa}
+.doc-tpl-row .info{flex:1;min-width:220px}
+.doc-tpl-row .info b{font-size:13.5px;color:var(--ink)}
+.doc-tpl-row .info .d{font-size:12px;color:var(--ink-3);margin-top:2px}
+.tpl-tok-bar{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.tpl-tok{font-family:var(--mono);font-size:11px;padding:2px 7px;border:1px solid var(--line);background:#edf5f2;color:var(--pine-d);border-radius:999px;cursor:pointer}
+.tpl-tok:hover{background:#d7ebe4}
+
+/* v2.3 · Feature 2: School timetable & common free-period finder */
+.tt-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tt-pick-box{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa}
+.tt-pick-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer;user-select:none}
+.tt-pick-chip.on{background:#0e5246;border-color:#0e5246;color:#fff;font-weight:600}
+.tt-grid{width:100%;border-collapse:collapse;font-size:12px}
+.tt-grid th,.tt-grid td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:center}
+.tt-grid thead th{background:#edf4f1;color:#142d26;font-weight:700;position:sticky;top:0}
+.tt-grid th.tt-pcol{background:#f7f9f8;text-align:left;white-space:nowrap;min-width:112px}
+.tt-grid tr.tt-break td{background:#f5f4ef;color:#786b4a;font-size:11.5px;padding:4px}
+.tt-grid td.tt-cell-free{background:#e7f6ef;color:#0b5642;font-weight:600}
+.tt-grid td.tt-cell-one{background:#fff8e6;color:#8a5209}
+.tt-grid td.tt-cell-busy{background:#fafbfb;color:#6c7572}
+.tt-grid td.tt-cell-slot{background:#f1f7f5;color:#142d26;text-align:left}
+.tt-free-summary{padding:10px 12px;border-radius:8px;background:#edf7f3;border:1px solid #b8dfd1;color:#0e4f3e;font-size:13px;line-height:1.6;margin-bottom:12px}
+.tt-free-summary.empty{background:#fff8e6;border-color:#f0c975;color:#6e4309}
+.tt-day-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tt-pill{padding:3px 8px;border-radius:6px;border:1px solid #c6dbd3;background:#f4faf7;color:#114a3e;font-size:11.5px;cursor:pointer}
+.tt-pill:hover{background:#dceee7}
+.tt-pill.on{background:#146c5c;border-color:#146c5c;color:#fff}
+.tt-meet-bar{background:#f3f8f6;border:1px solid #c9dfd7;border-radius:8px;padding:8px 10px;margin:8px 0}
+.tt-meet-hint{margin-top:5px;padding:6px 8px;border-radius:6px;font-size:12.5px;line-height:1.45;background:#eef6f3;color:#0e5246;border:1px solid #c6dfd6}
+.tt-meet-hint.warn{background:#fff7e6;color:#7a4604;border-color:#f0c975}
+.tt-period-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tt-period-tbl th,.tt-period-tbl td{border:1px solid var(--line);padding:5px 6px}
+.tt-period-tbl input,.tt-period-tbl select{width:100%;padding:4px 6px;font-size:12.5px}
+
+/* v2.3 · Feature 3: Activities student search quick-pick pills */
+.gv-stu-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
+.gv-stu-pill{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;cursor:pointer;transition:.12s}
+.gv-stu-pill:hover{border-color:var(--pine);background:var(--pine-l)}
+.gv-stu-pill.on{background:var(--pine);border-color:var(--pine);color:#fff;font-weight:600}
+
+/* v2.3 · Feature 4: Holistic positive highlights */
+.b.hl{background:#fef7e0;color:#8c5403;border:1px solid #f0d07a}
+.hl-list{display:flex;flex-direction:column;gap:8px}
+.hl-item{padding:10px 12px;border-radius:8px;border:1px solid #ecd9a4;border-left:4px solid #d49b21;background:#fffdf6}
+.hl-item .hl-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px;font-size:12px;color:#6e5010}
+.hl-item .hl-cat{display:inline-flex;padding:1px 7px;border-radius:999px;background:#fef3c7;color:#8a4f04;font-weight:600;font-size:11.5px}
+.hl-item .hl-award{display:inline-flex;padding:1px 7px;border-radius:999px;background:#e6f4f0;color:#0e5246;font-weight:600;font-size:11.5px}
+.hl-item .hl-title{font-weight:700;font-size:13.5px;color:#2b2310;line-height:1.4}
+.hl-item .hl-detail{font-size:12.5px;color:#4f4329;margin-top:3px;line-height:1.5;white-space:pre-wrap}
+.hl-item .hl-meta{font-size:11.5px;color:#8a764c;margin-top:4px}
+.hl-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.hl-chip{padding:2px 8px;border-radius:999px;border:1px solid #e6d19a;background:#fff9e6;color:#784d06;font-size:12px;cursor:pointer}
+.hl-chip:hover{background:#fceec2}
+.btn.hl-btn{background:#fef7e0;border-color:#e8c56b;color:#7a4802}
+.btn.hl-btn:hover{background:#fceec2}
 @media print{
+  .doc-edit-bar{display:none!important}
+  .doc-editable-on{outline:none!important;box-shadow:none!important}
   #printRoot{font-size:10.5pt;line-height:1.55;color:#151515}
   #printRoot :is(h1,h2,h3,h4,h5,h6,thead){break-after:avoid}
   #printRoot thead{display:table-header-group}#printRoot tr{break-inside:avoid}
@@ -1876,6 +1943,23 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
                 </div>
                 <p class="hint" style="margin-top:6px">全離線在瀏覽器解析 EDB 官方「學習程度測量卷積分換算表 (.xlsx)」，自動讀取 <span class="mono">LAMK_Conv_Score</span>、<span class="mono">BK1Level</span>、<span class="mono">BK2Level</span> 並加密存入檔案櫃。</p>
               </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="docTplCard" style="margin-top:16px">
+          <div class="card-h"><h3>文件範本管理（應對教育局更新字眼）</h3><span class="hint">自訂同意書、轉交信、家長意見書及通知便條預設內文</span></div>
+          <div class="card-b">
+            <p class="small muted" style="margin:0 0 10px">教育局通告及表格字眼不時更新。你可按需要直接修改以下本校預設範本（儲存後套用到全校預覽與列印，並隨檔案櫃加密備份）；亦可隨時一鍵還原為教育局預設文字。雙擊預覽畫面的「微調內文／排版」亦可只作單次臨場修改。</p>
+            <div class="doc-tpl-list" id="docTplList"></div>
+          </div>
+        </div>
+        <div class="card" id="ttCfgCard" style="margin-top:16px">
+          <div class="card-h"><h3>校本時間表設定（星期制／Cycle 制 · 夾空堂）</h3><span class="hint">匯入教師時間表後，專家排堂可自動顯示科任老師</span></div>
+          <div class="card-b">
+            <div id="ttCfgSummary" class="small muted" style="margin-bottom:10px"></div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn sm" type="button" id="btnGotoTimetable">前往設定／匯入時間表</button>
+              <button class="btn sm ghost" type="button" id="btnSettingsDlTtTpl">下載 Excel 範本 (.xlsx)</button>
             </div>
           </div>
         </div>
@@ -2938,13 +3022,20 @@ function consentSheetHTML(cfg, data, sizes = {}) {
   const choice = text => `<div class="choice"><span class="box" aria-hidden="true"></span><div>${text}</div></div>`;
   const chineseDate = v => validVisitDate(v) ? v.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`) : '';
   data = {...data, due: chineseDate(data.due)};
+  const tplKey = cfg === CONSENT_A ? 'consentA' : 'consentB';
+  const tpl = getDocTpl(tplKey);
+  const titleHtml = esc(tpl.title).replace(/\r?\n/g, '<br>');
+  const subtitleHtml = esc(tpl.subtitle);
+  const bodyParas = String(tpl.body || '').split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean);
+  const agreeHtml = tplRender(tpl.agree, { student: line(data.name) });
+  const disagreeHtml = tplRender(tpl.disagree, { student: line(data.name) });
   return `<article class="p1-consent-sheet" lang="zh-Hant-HK">
-    <div class="appendix">${cfg.appendix}</div>
+    <div class="appendix">${esc(tpl.appendix)}</div>
     ${(S.data && S.data.settings && S.data.settings.logo)
-      ? printBrandHeaderHTML(cfg.title, { school: S.data.settings.school || (S.vault && S.vault.school) || '', org: cfg.subtitle || '', logo: S.data.settings.logo, compact: true })
-      : `<header class="consent-title"><h2>${cfg.title}</h2><div>${cfg.subtitle}</div></header>`}
+      ? printBrandHeaderHTML(titleHtml, { school: S.data.settings.school || (S.vault && S.vault.school) || '', org: subtitleHtml, logo: S.data.settings.logo, compact: true })
+      : `<header class="consent-title"><h2>${titleHtml}</h2><div>${subtitleHtml}</div></header>`}
     <p>${line(data.name)} 家長／監護人：</p>
-    ${cfg.letters.map(x => `<p class="letter">${x(data, line)}</p>`).join('\n    ')}
+    ${bodyParas.map(p => `<p class="letter">${tplRender(p, { due: line(data.due), student: line(data.name) })}</p>`).join('\n    ')}
     <table class="sign-block"><colgroup><col style="width:34mm"><col style="width:72mm"><col></colgroup><tbody>
       <tr class="field-row"><td class="stamp-cell" rowspan="4"><div class="stamp">學校<br>印鑑</div></td>
         <td class="label-cell">校長簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
@@ -2953,15 +3044,15 @@ function consentSheetHTML(cfg, data, sizes = {}) {
       <tr class="field-row"><td class="label-cell">日　　期：</td><td class="fill-cell"><span class="ul fit" data-key="issued"${sizes.issued?` style="font-size:${sizes.issued}"`:``}>${esc(chineseDate(data.issued))}</span></td></tr>
     </tbody></table>
     <section class="reply"><h3>回條</h3><p>${line(data.school)} 校長：</p>
-      ${choice(`本人<b>同意</b> 貴校把${cfg.agree(data, line)}`)}
-      ${choice(`本人<b>不同意</b> 貴校把${cfg.disagree(data, line)}`)}
+      ${choice(`本人<b>同意</b> 貴校把${agreeHtml}`)}
+      ${choice(`本人<b>不同意</b> 貴校把${disagreeHtml}`)}
       <div class="reasons">${choice('子女不需要接受特殊教育支援')}${choice('對透露子女有特殊教育需要有保留')}${choice('其他：'+line(''))}</div>
       <table class="parent-block"><colgroup><col style="width:106mm"><col></colgroup><tbody>
         <tr class="field-row"><td class="label-cell">家長／監護人簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
         <tr class="field-row"><td class="label-cell">家長／監護人姓名：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
         <tr class="field-row"><td class="label-cell">日　　期：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
       </tbody></table>
-      <p class="instruction">［請在適當的方格內加 ✓］</p>
+      <p class="instruction">${esc(tpl.instruction)}</p>
     </section>
   </article>`;
 }
@@ -3017,7 +3108,7 @@ function batchP1Consent() {
       <div class="f"><label for="p1BatchIssued">發信日期（選填）</label><input id="p1BatchIssued" type="date"></div>
       <div class="f"><label for="p1BatchDue">回條交回日期（選填）</label><input id="p1BatchDue" type="date"></div>
     </div>
-    <div class="p1-bhead"><label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="p1BatchAll"><span>全選／全不選</span></label><span class="grow"></span><span class="small muted" id="p1BatchCount"></span></div>
+    <div class="p1-bhead"><label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="p1BatchAll"><span>全選／全不選</span></label>${(can('admin') || canEdit('cfg')) ? '<button type="button" class="btn sm ghost" id="p1BatchEditTpl" style="margin-left:8px">📝 修改本校範本</button>' : ''}<span class="grow"></span><span class="small muted" id="p1BatchCount"></span></div>
     <div class="p1-brows">${rows.map(s0 => `<label class="p1-brow"><input type="checkbox" class="p1-bchk" value="${esc(s0.id)}" checked>
       <span class="grow"><b>${esc(s0.name)}</b> <span class="small muted">${esc(s0.cls)}${s0.no ? ' · ' + esc(s0.no) : ''}</span></span>${consentWord(s0)}</label>`).join('')}</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="p1BatchPrint">列印</button></div>`);
@@ -3031,6 +3122,7 @@ function batchP1Consent() {
     all.indeterminate = n > 0 && n < rows.length;
     btn.disabled = n === 0;
   };
+  $('#p1BatchEditTpl')?.addEventListener('click', () => openDocTemplateEditor('consentA', () => toast('已更新小一家長同意書本校範本，下次列印即套用。')));
   all.addEventListener('change', () => { boxes().forEach(b => b.checked = all.checked); update(); });
   boxes().forEach(b => b.addEventListener('change', update));
   update();
@@ -3062,19 +3154,25 @@ function previewConsentSheet(cfg, student, heading) {
       <div class="f"><label for="p1PrintIssued">發信日期（選填）</label><input id="p1PrintIssued" type="date"></div>
       <div class="f"><label for="p1PrintDue">回條交回日期（選填）</label><input id="p1PrintDue" type="date"></div>
     </div>
+    <div id="p1EditBar"></div>
     <div id="p1ConsentPreview" class="p1-consent-preview"></div>
   </div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="p1PrintConsent">列印同意書</button></div>`);
   $('#mbg .modal').classList.add('wide');
   const inputs = {name:$('#p1PrintStudent'),school:$('#p1PrintSchool'),principal:$('#p1PrintPrincipal'),issued:$('#p1PrintIssued'),due:$('#p1PrintDue')};
+  const prevEl = $('#p1ConsentPreview');
   const sizes = {};
   const dataOf = () => Object.fromEntries(Object.entries(inputs).map(([key,el]) => [key,el.value]));
   const build = sz => consentSheetHTML(cfg, dataOf(), sz);
   const refresh = () => {
     Object.keys(sizes).forEach(k => delete sizes[k]);
-    $('#p1ConsentPreview').innerHTML = build();
-    fitP1Sheet($('#p1ConsentPreview'));
+    delete prevEl.dataset.edited;
+    prevEl.innerHTML = build();
+    fitP1Sheet(prevEl);
     $$('#p1ConsentPreview .ul.fit').forEach(el => { if (el.style.fontSize) sizes[el.dataset.key] = el.style.fontSize; });
+    if (prevEl._editCtl) prevEl._editCtl.sync();
   };
+  const tplKey = cfg === CONSENT_A ? 'consentA' : 'consentB';
+  prevEl._editCtl = mountDocEditToolbar($('#p1EditBar'), prevEl, { sheetSelector: '.p1-consent-sheet', onReset: refresh, tplKey, onTplSaved: refresh });
   Object.values(inputs).forEach(el => el.addEventListener('input', () => { el.setCustomValidity(''); refresh(); }));
   $('#p1PrintConsent').onclick = () => {
     if (!guardVisible('exp', '列印家長同意書')) return;
@@ -3082,7 +3180,7 @@ function previewConsentSheet(cfg, student, heading) {
       input.setCustomValidity(input.value.trim() ? '' : '請填寫'+input.labels[0].textContent+'。');
       if (!input.reportValidity()) return;
     }
-    printDoc(build(sizes));
+    printDoc(prevEl.dataset.edited === '1' ? extractEditedPrintHTML(prevEl, '.p1-consent-sheet') : build(sizes));
   };
   refresh();
 }
@@ -3415,7 +3513,7 @@ function renderStudents() {
         <div class="in">
           <h4>${esc(x.name)}</h4>
           <div class="cat">${esc(senLines(x).join('　·　') || '未分類')}</div>
-          <div class="tags">${tierBadge(x)}${repBadge(x)}${logBadge(x)}${g ? `<span class="b ok">${g} 小組</span>` : ''}${edbBadge(x)}</div>
+          <div class="tags">${tierBadge(x)}${repBadge(x)}${hlBadge(x)}${logBadge(x)}${g ? `<span class="b ok">${g} 小組</span>` : ''}${edbBadge(x)}</div>
         </div>
         <div class="ft"><span>${x.review ? '覆診 ' + esc(x.review) : (x.adapt && (x.adapt.class || x.adapt.exam) ? '已設調適' : '未設調適')}</span><span>更新 ${esc((x.updatedAt || '').slice(5, 10) || '—')}</span></div>
       </button>`;
@@ -3426,7 +3524,7 @@ function renderStudents() {
       <th style="width:92px">EDB</th><th style="width:88px">覆診</th><th style="width:78px">更新</th></tr></thead><tbody>
       ${list.map(x => `<tr class="clickable" data-id="${x.id}">
         <td class="mono small">${esc(x.cls || '—')}${x.no ? ' · ' + esc(x.no) : ''}</td>
-        <td><b>${esc(x.name)}</b>${isRepeat(x) ? ' <span class="b rep">留級</span>' : ''}${logBadge(x)}</td>
+        <td><b>${esc(x.name)}</b>${isRepeat(x) ? ' <span class="b rep">留級</span>' : ''}${hlBadge(x)}${logBadge(x)}</td>
         <td class="small">${esc(senLines(x).join('；') || '—')}</td>
         <td>${x.tier ? `<span class="b tier t${x.tier}">T${x.tier}</span>` : '—'}</td>
         <td>${edbBadge(x) || '<span class="small muted">—</span>'}</td>
@@ -3495,6 +3593,9 @@ function openDrawer(id) {
         </dl>
         <div class="row" style="gap:6px;margin-top:8px">${canEdit('p6') ? '<button class="btn sm ghost" data-act="p6">記錄轉交</button>' : ''}${canSee('exp') ? '<button class="btn sm ghost" data-act="consent">家長同意書</button>' : ''}</div>
       </div>` : ''}
+      <div class="dsec"><div class="h">🌟 強項、才藝與獎項 ${(canEdit('stu') || canEdit('sup') || canEdit('log')) ? '<button class="btn sm hl-btn" data-act="addhl">＋ 記錄亮點</button>' : ''}</div>
+        ${drawerHighlightsHTML(s)}
+      </div>
       <div class="dsec"><div class="h">事件與跟進 ${canEdit('log') ? '<button class="btn sm ghost" data-act="addlog">＋ 記錄</button>' : ''}</div>
         ${logs.length ? `<div class="tl">${logs.map(l => `<div class="tli${l.status === 'done' ? ' done' : ''}">
           <div class="tld">${esc(l.date || '—')} · ${esc(l.type || '其他')}${l.year && l.year !== s.year ? ` <span class="b plain">${esc(l.year)}</span>` : ''}</div>
@@ -3546,10 +3647,13 @@ function openDrawer(id) {
     if (a === 'sum') { closeDrawer(); S.sum.scope = 'one'; S.sum.pick = id; S.sum.year = s.year || ''; go('summary'); }
     if (a === 'sum-edit') { closeDrawer(); return summaryForm(s); }
     if (a === 'kvault') return exportStudentKvault(id);
+    if (a === 'addhl') return highlightForm(s.id);
     if (a === 'addlog') return logForm(s.id);
     if (a === 'p6') return p6Form(s.id);
     if (a === 'consent') return printConsent(s.id);
   }));
+  $$('#drawer [data-hledit]').forEach(b => b.addEventListener('click', () => highlightForm(b.dataset.rid, b.dataset.hledit)));
+  $$('#drawer [data-hldel]').forEach(b => b.addEventListener('click', () => deleteHighlight(b.dataset.rid, b.dataset.hldel)));
   $$('#drawer [data-fin]').forEach(b => b.addEventListener('click', () => finishLog(b.dataset.rid, b.dataset.fin)));
   $$('#drawer [data-ledit]').forEach(b => b.addEventListener('click', () => logForm(b.dataset.rid, b.dataset.ledit)));
   $$('#drawer [data-ldel]').forEach(b => b.addEventListener('click', () => deleteLog(b.dataset.rid, b.dataset.ldel)));
@@ -3733,6 +3837,8 @@ function studentForm(rec) {
       if (!canEditScores) {
         obj.exams = rec.exams; obj.lamk = rec.lamk; obj.nonAcademic = rec.nonAcademic; obj.followStatus = rec.followStatus;
       }
+      if (rec.highlights) obj.highlights = rec.highlights;
+      if (rec.highlightsDel) obj.highlightsDel = rec.highlightsDel;
     }
     obj.cat = picks.map(k => senTagOf(k, obj2[k])).join(' / ') || obj.catNote;
     obj.id = obj.sid + '@' + obj.year;
@@ -4014,12 +4120,13 @@ function renderGroups() {
   const st = new Set(nS.map(x => x.sid));
   const vc = visitConflictRows({year:S.year});
   wrap.innerHTML = `
-   ${canSee('visit') ? `<nav class="visit-entry" aria-label="活動與到校功能">
-      <button class="btn sm ${m==='visit'?'ghost':''}" id="gvActivities" aria-pressed="${m!=='visit'}">活動與時間表</button>
-      <button class="btn sm ${m==='visit'?'':'ghost'}" id="gvVisitEntry" aria-pressed="${m==='visit'}">專業人員到校日程</button>
-   </nav>` : ''}
+   <nav class="visit-entry" aria-label="活動與到校功能">
+      <button class="btn sm ${m==='visit'||m==='tt'?'ghost':''}" id="gvActivities" aria-pressed="${m!=='visit'&&m!=='tt'}">活動與時間表</button>
+      ${canSee('visit') ? `<button class="btn sm ${m==='visit'?'':'ghost'}" id="gvVisitEntry" aria-pressed="${m==='visit'}">專業人員到校日程</button>` : ''}
+      <button class="btn sm ${m==='tt'?'':'ghost'}" id="gvTimetableEntry" aria-pressed="${m==='tt'}">校本時間表／夾空堂</button>
+   </nav>
    <div class="card" style="margin-bottom:14px"><div class="card-b" style="padding:9px 13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-     ${m==='visit' ? `<b>到校日期與面見安排</b><div class="grow"></div><button class="btn sm ghost" id="gvCal">校曆</button>` : `
+     ${m==='visit' ? `<b>到校日期與面見安排</b><div class="grow"></div><button class="btn sm ghost" id="gvCal">校曆</button>` : m==='tt' ? `<b>校本時間表與教師夾空堂工具</b><div class="grow"></div><button class="btn sm ghost" id="gvCal">校曆</button>` : `
      <div class="seg" id="gvSeg">${tabs.map(t => `<button data-gv="${t[0]}" class="${m === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
      <div id="gvNav" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div>
      <div class="grow"></div>
@@ -4035,8 +4142,9 @@ function renderGroups() {
       <span class="small muted" style="align-self:center">點擊提示可查看詳情</span></div></div>` : ''}
    </div>
    <div id="gvBody"></div>`;
-  $('#gvActivities')?.addEventListener('click',()=>{ if(S.gv.mode!=='visit')return; S.gv.mode=S.gv.actMode||'month'; renderGroups(); $('#gvActivities')?.focus(); });
-  $('#gvVisitEntry')?.addEventListener('click',()=>{ if(S.gv.mode==='visit')return; S.gv.actMode=S.gv.mode; S.gv.mode='visit'; renderGroups(); $('#gvVisitEntry')?.focus(); });
+  $('#gvActivities')?.addEventListener('click',()=>{ if(S.gv.mode!=='visit'&&S.gv.mode!=='tt')return; S.gv.mode=S.gv.actMode||'month'; renderGroups(); $('#gvActivities')?.focus(); });
+  $('#gvVisitEntry')?.addEventListener('click',()=>{ if(S.gv.mode==='visit')return; if(S.gv.mode!=='tt') S.gv.actMode=S.gv.mode; S.gv.mode='visit'; renderGroups(); $('#gvVisitEntry')?.focus(); });
+  $('#gvTimetableEntry')?.addEventListener('click',()=>{ if(S.gv.mode==='tt')return; if(S.gv.mode!=='visit') S.gv.actMode=S.gv.mode; S.gv.mode='tt'; renderGroups(); $('#gvTimetableEntry')?.focus(); });
   $('#gvSeg')?.addEventListener('click', e => { const b = e.target.closest('[data-gv]'); if (b) { S.gv.mode = b.dataset.gv; renderGroups(); } });
   $('#gvCal').addEventListener('click', calModal);
   $('#topVisitConflicts')?.addEventListener('click',()=>showVisitConflicts({year:S.year}));
@@ -4053,8 +4161,9 @@ function renderGroups() {
   else if (m === 'stu') renderStu(body);
   else if (m === 'cov') renderCov(body);
   else if (m === 'visit' && canSee('visit')) renderVisitSchedule(body);
+  else if (m === 'tt') renderTimetableView(body);
   else renderYear(body);
-  if (m !== 'visit') renderActCards(body);
+  if (m !== 'visit' && m !== 'tt') renderActCards(body);
 }
 
 /* ---------- 月 ---------- */
@@ -4334,62 +4443,150 @@ function renderDay(body) {
 
 /* ---------- 學生 ---------- */
 function renderStu(body) {
-  const rows = yearRows().slice().sort(byClsName);
-  if (!rows.some(x => x.id === S.gv.stu)) S.gv.stu = rows[0] ? rows[0].id : '';
-  const s = rows.find(x => x.id === S.gv.stu);
-  gvNav(`<select id="gvStu" style="min-width:200px">${rows.map(r => `<option value="${r.id}"${r.id === S.gv.stu ? ' selected' : ''}>${esc(r.cls || '')} · ${esc(r.name)}</option>`).join('')}</select>
-    <button class="btn sm ghost" id="gvPrint">列印全年活動表</button>`,
-    { gvStu: { t: 'change', f: e => { S.gv.stu = e.target.value; renderGroups(); } }, gvPrint: () => printStuYear(S.gv.stu) });
-  if (!s) { body.innerHTML = '<div class="empty"><h3>名冊未有學生</h3></div>'; return; }
-  const evs = [];
-  yearGroups().forEach(g => {
-    if ((g.members || []).indexOf(s.id) < 0) return;
-    datesOf(g).forEach(d => evs.push({ d, g }));
-  });
-  evs.sort((a, b) => a.d.localeCompare(b.d) || timeMin(a.g.start) - timeMin(b.g.start));
-  const nSen = evs.filter(e => kindOf(e.g) === 'sen').length;
-  const nDep = evs.length - nSen;
-  let clashN = 0;
-  for (let i = 1; i < evs.length; i++) {
-    const a = evs[i - 1], b = evs[i];
-    if (a.d === b.d && timeMin(a.g.start) < timeMin(b.g.end) && timeMin(b.g.start) < timeMin(a.g.end)) clashN++;
+  const allRows = yearRows().slice().sort(byClsName);
+  if (!allRows.length) {
+    gvNav(`<button class="btn sm ghost" id="gvPrint" disabled>列印全年活動表</button>`, {});
+    body.innerHTML = '<div class="empty"><h3>名冊未有學生</h3></div>';
+    return;
   }
-  let h = `<div class="kpis">
-    <div class="kpi a"><div class="k">支援組節數</div><div class="v">${nSen}<small>節</small></div></div>
-    <div class="kpi e"><div class="k">科組／課後</div><div class="v">${nDep}<small>節</small></div></div>
-    <div class="kpi ${clashN ? 'd' : 'b'}"><div class="k">撞時間</div><div class="v">${clashN}<small>次</small></div></div>
-    <div class="kpi c"><div class="k">參與活動</div><div class="v">${new Set(evs.map(e => e.g.id)).size}<small>項</small></div></div></div>`;
-  const cov = svcCoverage(s), hints = svcHints(s);
-  const gaps = hints.filter(x => cov[x.k] && cov[x.k].n === 0 && x.k !== '10');
-  h += `<div class="card" style="margin-bottom:14px"><div class="card-h"><h2>支援涵蓋</h2>
-    <span class="hint">按十類服務看這名學生「有無」相應支援</span><div class="grow"></div>
-    ${can('editor') ? '<button class="btn sm ghost" id="covAdd">＋ 為他安排活動</button>' : ''}</div>
-    <div class="card-b">
-      ${gaps.length ? `<div class="call" style="margin-bottom:12px"><b>${gaps.length} 項建議支援尚未安排</b>：${gaps.map(x => '類別 ' + x.k + ' ' + esc(SVC_LABEL[x.k]) + '（' + esc(x.why) + '）').join('；')}。提示按 SEN 類別推導，<b>IEP 只對智力障礙列為必須</b>，其餘請按校本判斷及學生實際需要決定。</div>` : ''}
-      <div class="covgrid">${SVC.map(x => {
-        const c = cov[x[0]], hit = c.n > 0, want = hints.some(y => y.k === x[0]);
-        const st2 = hit ? 'ok' : (want ? 'gap' : 'no');
-        return `<div class="cov ${st2}"><em>${x[0]}</em><div><b>${esc(x[1])}</b>
-          <div class="small">${hit ? c.n + ' 節' + (c.tv.size ? ' · T' + [...c.tv].join('/T') : '') : (st2 === 'gap' ? '建議安排 · 未有' : '未有')}</div></div>
-          ${hit ? '<span class="cvmark">✓</span>' : ''}</div>`;
-      }).join('')}</div>
-    </div></div>`;
-  h += `<div class="card"><div class="card-h"><h2>${esc(s.name)} · 全年活動</h2><span class="hint">${esc(S.year)}　${esc(s.cls || '')}</span></div>
-    <div class="card-b">${evs.length ? `<div class="tw"><table class="t"><thead><tr>
-      <th style="width:102px">日期</th><th style="width:34px">週</th><th style="width:112px">時間</th><th>活動</th>
-      <th style="width:82px">類別</th><th style="width:66px">出席</th><th style="width:70px"></th></tr></thead><tbody>
-      ${evs.map(e => { const off = isOff(e.d), av = attOf(e.g, e.d, s.id);
-        return `<tr${off ? ' style="background:#fbf3f1"' : ''}><td class="mono small" style="white-space:nowrap">${esc(e.d)}</td><td class="small muted" style="text-align:center">${DAY_SHORT[isoDow(e.d) - 1]}</td>
-        <td class="mono small" style="white-space:nowrap">${esc(e.g.start)}–${esc(e.g.end)}</td><td><b>${esc(e.g.name)}</b>${off ? ' <span class="b sus">' + esc(blockTxt(e.d)) + '</span>' : ''}</td>
-        <td><span class="b ${kindOf(e.g) === 'dept' ? 'role' : 'ok'}">${kindOf(e.g) === 'dept' ? '科組' : '支援組'}</span></td>
-        <td class="small" style="text-align:center">${av ? ATT_CH[av] : '<span class="muted">—</span>'}</td>
-        <td>${can('editor') ? `<button class="btn sm ghost" data-gview="${e.g.id}">詳情</button>` : ''}</td></tr>`; }).join('')}
-      </tbody></table></div>` : '<div class="empty"><h3>這名學生未有活動</h3><p>把他加入支援組小組，或把科組補課／課後班加入系統，就會在這裏顯示。</p></div>'}</div></div>`;
-  const undS = yearGroups().filter(g => !datesOf(g).length && (g.members || []).indexOf(s.id) > -1);
-  if (undS.length) h += `<div class="call info" style="margin-top:12px">另有 ${undS.length} 個活動（${undS.map(g => esc(g.name)).join('、')}）未設定日期，暫未能列出節次。</div>`;
-  body.innerHTML = h;
-  $$('[data-gview]', body).forEach(b => b.addEventListener('click', () => actPanel(S.data.groups.find(g => g.id === b.dataset.gview))));
-  const ca = $('#covAdd'); if (ca) ca.addEventListener('click', () => groupForm(null, { kind: 'sen' }));
+  if (S.gv.stuCls == null) S.gv.stuCls = '';
+  if (S.gv.stuQ == null) S.gv.stuQ = '';
+  const clsMap = new Map();
+  allRows.forEach(r => { const c = r.cls || '未分班'; clsMap.set(c, (clsMap.get(c) || 0) + 1); });
+  const classes = [...clsMap.keys()].sort((a, b) => a.localeCompare(b, 'zh-HK', { numeric: true }));
+  if (S.gv.stuCls && !clsMap.has(S.gv.stuCls)) S.gv.stuCls = '';
+  gvNav(
+    `<select id="gvStuCls" aria-label="篩選班別" style="max-width:128px"><option value="">全部班別 (${allRows.length})</option>${classes.map(c => `<option value="${esc(c)}"${c === S.gv.stuCls ? ' selected' : ''}>${esc(c)} (${clsMap.get(c)})</option>`).join('')}</select>
+     <input id="gvStuQ" type="search" aria-label="搜尋學生" placeholder="搜尋中/英文名、班別、學號、STRN…" value="${esc(S.gv.stuQ)}" style="min-width:210px;max-width:250px">
+     <button type="button" class="btn sm ghost" id="gvStuPrev" aria-label="上一位學生" title="上一位學生">‹</button>
+     <select id="gvStu" aria-label="選擇學生" style="min-width:185px;max-width:230px"></select>
+     <button type="button" class="btn sm ghost" id="gvStuNext" aria-label="下一位學生" title="下一位學生">›</button>
+     <span class="small muted" id="gvStuCount"></span>
+     <button type="button" class="btn sm ghost" id="gvStuClear" style="display:none">清除</button>
+     <button class="btn sm ghost" id="gvPrint">列印全年活動表</button>`,
+    {}
+  );
+  body.innerHTML = `<div id="gvStuPills"></div><div id="gvStuDetail"></div>`;
+  const getMatches = () => allRows.filter(r => {
+    if (S.gv.stuCls && (r.cls || '未分班') !== S.gv.stuCls) return false;
+    if (S.gv.stuQ && !studentMatchesQuery(r, S.gv.stuQ)) return false;
+    return true;
+  });
+  const renderStuDetail = s => {
+    const det = $('#gvStuDetail'); if (!det) return;
+    if (!s) {
+      det.innerHTML = `<div class="empty"><h3>找不到符合條件的學生</h3><p>請清除搜尋字詞或改選其他班別。</p><button type="button" class="btn sm ghost" id="gvStuEmptyClr">顯示全部學生</button></div>`;
+      $('#gvStuEmptyClr')?.addEventListener('click', () => {
+        S.gv.stuCls = ''; S.gv.stuQ = '';
+        const cl = $('#gvStuCls'), q = $('#gvStuQ');
+        if (cl) cl.value = ''; if (q) q.value = '';
+        updateStuList();
+      });
+      return;
+    }
+    const evs = [];
+    yearGroups().forEach(g => {
+      if ((g.members || []).indexOf(s.id) < 0) return;
+      datesOf(g).forEach(d => evs.push({ d, g }));
+    });
+    evs.sort((a, b) => a.d.localeCompare(b.d) || timeMin(a.g.start) - timeMin(b.g.start));
+    const nSen = evs.filter(e => kindOf(e.g) === 'sen').length;
+    const nDep = evs.length - nSen;
+    let clashN = 0;
+    for (let i = 1; i < evs.length; i++) {
+      const a = evs[i - 1], b = evs[i];
+      if (a.d === b.d && timeMin(a.g.start) < timeMin(b.g.end) && timeMin(b.g.start) < timeMin(a.g.end)) clashN++;
+    }
+    let h = `<div class="kpis">
+      <div class="kpi a"><div class="k">支援組節數</div><div class="v">${nSen}<small>節</small></div></div>
+      <div class="kpi e"><div class="k">科組／課後</div><div class="v">${nDep}<small>節</small></div></div>
+      <div class="kpi ${clashN ? 'd' : 'b'}"><div class="k">撞時間</div><div class="v">${clashN}<small>次</small></div></div>
+      <div class="kpi c"><div class="k">參與活動</div><div class="v">${new Set(evs.map(e => e.g.id)).size}<small>項</small></div></div></div>`;
+    const cov = svcCoverage(s), hints = svcHints(s);
+    const gaps = hints.filter(x => cov[x.k] && cov[x.k].n === 0 && x.k !== '10');
+    h += `<div class="card" style="margin-bottom:14px"><div class="card-h"><h2>支援涵蓋</h2>
+      <span class="hint">按十類服務看這名學生「有無」相應支援</span><div class="grow"></div>
+      ${can('editor') ? '<button class="btn sm ghost" id="covAdd">＋ 為他安排活動</button>' : ''}</div>
+      <div class="card-b">
+        ${gaps.length ? `<div class="call" style="margin-bottom:12px"><b>${gaps.length} 項建議支援尚未安排</b>：${gaps.map(x => '類別 ' + x.k + ' ' + esc(SVC_LABEL[x.k]) + '（' + esc(x.why) + '）').join('；')}。提示按 SEN 類別推導，<b>IEP 只對智力障礙列為必須</b>，其餘請按校本判斷及學生實際需要決定。</div>` : ''}
+        <div class="covgrid">${SVC.map(x => {
+          const c = cov[x[0]], hit = c.n > 0, want = hints.some(y => y.k === x[0]);
+          const st2 = hit ? 'ok' : (want ? 'gap' : 'no');
+          return `<div class="cov ${st2}"><em>${x[0]}</em><div><b>${esc(x[1])}</b>
+            <div class="small">${hit ? c.n + ' 節' + (c.tv.size ? ' · T' + [...c.tv].join('/T') : '') : (st2 === 'gap' ? '建議安排 · 未有' : '未有')}</div></div>
+            ${hit ? '<span class="cvmark">✓</span>' : ''}</div>`;
+        }).join('')}</div>
+      </div></div>`;
+    h += `<div class="card"><div class="card-h"><h2>${esc(s.name)} · 全年活動</h2><span class="hint">${esc(S.year)}　${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span></div>
+      <div class="card-b">${evs.length ? `<div class="tw"><table class="t"><thead><tr>
+        <th style="width:102px">日期</th><th style="width:34px">週</th><th style="width:112px">時間</th><th>活動</th>
+        <th style="width:82px">類別</th><th style="width:66px">出席</th><th style="width:70px"></th></tr></thead><tbody>
+        ${evs.map(e => { const off = isOff(e.d), av = attOf(e.g, e.d, s.id);
+          return `<tr${off ? ' style="background:#fbf3f1"' : ''}><td class="mono small" style="white-space:nowrap">${esc(e.d)}</td><td class="small muted" style="text-align:center">${DAY_SHORT[isoDow(e.d) - 1]}</td>
+          <td class="mono small" style="white-space:nowrap">${esc(e.g.start)}–${esc(e.g.end)}</td><td><b>${esc(e.g.name)}</b>${off ? ' <span class="b sus">' + esc(blockTxt(e.d)) + '</span>' : ''}</td>
+          <td><span class="b ${kindOf(e.g) === 'dept' ? 'role' : 'ok'}">${kindOf(e.g) === 'dept' ? '科組' : '支援組'}</span></td>
+          <td class="small" style="text-align:center">${av ? ATT_CH[av] : '<span class="muted">—</span>'}</td>
+          <td>${can('editor') ? `<button class="btn sm ghost" data-gview="${e.g.id}">詳情</button>` : ''}</td></tr>`; }).join('')}
+        </tbody></table></div>` : '<div class="empty"><h3>這名學生未有活動</h3><p>把他加入支援組小組，或把科組補課／課後班加入系統，就會在這裏顯示。</p></div>'}</div></div>`;
+    const undS = yearGroups().filter(g => !datesOf(g).length && (g.members || []).indexOf(s.id) > -1);
+    if (undS.length) h += `<div class="call info" style="margin-top:12px">另有 ${undS.length} 個活動（${undS.map(g => esc(g.name)).join('、')}）未設定日期，暫未能列出節次。</div>`;
+    det.innerHTML = h;
+    $$('[data-gview]', det).forEach(b => b.addEventListener('click', () => actPanel(S.data.groups.find(g => g.id === b.dataset.gview))));
+    const ca = $('#covAdd', det); if (ca) ca.addEventListener('click', () => groupForm(null, { kind: 'sen' }));
+  };
+  const updateStuList = () => {
+    const hits = getMatches();
+    if (!hits.some(x => x.id === S.gv.stu)) S.gv.stu = hits[0] ? hits[0].id : '';
+    const sel = $('#gvStu');
+    if (sel) {
+      sel.innerHTML = hits.length
+        ? hits.map(r => `<option value="${esc(r.id)}"${r.id === S.gv.stu ? ' selected' : ''}>${esc(r.cls || '')}${r.no ? ' · ' + esc(r.no) : ''} · ${esc(r.name)}</option>`).join('')
+        : '<option value="">（無符合學生）</option>';
+      sel.disabled = !hits.length;
+    }
+    const idx = hits.findIndex(x => x.id === S.gv.stu);
+    const pv = $('#gvStuPrev'), nx = $('#gvStuNext'), pr = $('#gvPrint'), ct = $('#gvStuCount'), clr = $('#gvStuClear');
+    if (pv) pv.disabled = hits.length <= 1;
+    if (nx) nx.disabled = hits.length <= 1;
+    if (pr) pr.disabled = !hits.length;
+    const filtered = !!(S.gv.stuCls || S.gv.stuQ);
+    if (ct) ct.textContent = filtered ? `符合 ${hits.length} / ${allRows.length} 人` : `共 ${allRows.length} 人`;
+    if (clr) clr.style.display = filtered ? '' : 'none';
+    const pillsBox = $('#gvStuPills');
+    if (pillsBox) {
+      if (filtered && hits.length > 0) {
+        const show = hits.slice(0, 40);
+        pillsBox.innerHTML = `<div class="gv-stu-pills"><span class="small muted">快選：</span>${show.map(r => `<button type="button" class="gv-stu-pill${r.id === S.gv.stu ? ' on' : ''}" data-gvp="${esc(r.id)}">${esc(r.cls || '')}${r.no ? ' ' + esc(r.no) : ''} ${esc(r.name)}</button>`).join('')}${hits.length > 40 ? `<span class="small muted">…（另 ${hits.length - 40} 人，請縮窄搜尋）</span>` : ''}</div>`;
+        $$('[data-gvp]', pillsBox).forEach(b => b.addEventListener('click', () => { S.gv.stu = b.dataset.gvp; updateStuList(); }));
+      } else {
+        pillsBox.innerHTML = '';
+      }
+    }
+    renderStuDetail(idx >= 0 ? hits[idx] : null);
+  };
+  $('#gvStuCls')?.addEventListener('change', e => { S.gv.stuCls = e.target.value; updateStuList(); });
+  $('#gvStuQ')?.addEventListener('input', e => { S.gv.stuQ = e.target.value; updateStuList(); });
+  $('#gvStu')?.addEventListener('change', e => { S.gv.stu = e.target.value; updateStuList(); });
+  $('#gvStuPrev')?.addEventListener('click', () => {
+    const hits = getMatches(); if (!hits.length) return;
+    const i = hits.findIndex(x => x.id === S.gv.stu);
+    S.gv.stu = hits[(i - 1 + hits.length) % hits.length].id;
+    updateStuList();
+  });
+  $('#gvStuNext')?.addEventListener('click', () => {
+    const hits = getMatches(); if (!hits.length) return;
+    const i = hits.findIndex(x => x.id === S.gv.stu);
+    S.gv.stu = hits[(i + 1) % hits.length].id;
+    updateStuList();
+  });
+  $('#gvStuClear')?.addEventListener('click', () => {
+    S.gv.stuCls = ''; S.gv.stuQ = '';
+    const cl = $('#gvStuCls'), q = $('#gvStuQ');
+    if (cl) cl.value = ''; if (q) { q.value = ''; q.focus(); }
+    updateStuList();
+  });
+  $('#gvPrint')?.addEventListener('click', () => { if (S.gv.stu) printStuYear(S.gv.stu); });
+  updateStuList();
 }
 function printStuYear(id) {
   const s = S.data.students.find(x => x.id === id); if (!s) return;
@@ -5184,7 +5381,8 @@ function visitMeeting(v,id,openDayAfterSave=false){
     <div class="f"><label for="meetStu">學生（${esc(syOfDate(v.date))}）</label><select id="meetStu"${id?' disabled':''}><option value="">請選學生</option>${rows.map(s=>`<option value="${esc(s.id)}"${old?.s===s?' selected':''}>${esc(s.cls)} · ${esc(s.no||'未填')} · ${esc(s.name)}</option>`).join('')}</select></div>
     <div class="grid2"><div class="f"><label for="meetStart">開始時間</label><input type="time" id="meetStart" value="${esc(old?.m.start||'')}"></div><div class="f"><label for="meetEnd">結束時間</label><input type="time" id="meetEnd" value="${esc(old?.m.end||'')}"><div class="row" style="gap:5px;margin-top:5px"><button type="button" class="btn sm ghost" data-mdur="30">+30分</button><button type="button" class="btn sm ghost" data-mdur="45">+45分</button><button type="button" class="btn sm ghost" data-mdur="60">+60分</button></div></div></div>
     <div class="f"><label for="meetRoom">地點</label><input id="meetRoom" maxlength="80" value="${esc(old?.m.room||'')}"></div>
-    <div class="f"><label for="meetTeacher">通知科任（可留空待確認）</label><input id="meetTeacher" list="visitStaff" maxlength="80" value="${esc(old?.m.teacher||'')}"><datalist id="visitStaff">${staff.map(s=>`<option value="${esc(s.name)}"></option>`).join('')}</datalist><div class="hint">可從教職員名單選取或手動輸入；跨節可填多位老師，請確認都需要收到同一便條。</div></div>
+    <div id="meetTtBar" class="tt-meet-bar" hidden></div>
+    <div class="f"><label for="meetTeacher">通知科任（可留空待確認）</label><input id="meetTeacher" list="visitStaff" maxlength="80" value="${esc(old?.m.teacher||'')}"><datalist id="visitStaff">${staff.map(s=>`<option value="${esc(s.name)}"></option>`).join('')}</datalist><div id="meetTtHint" class="tt-meet-hint" hidden></div><div class="hint" id="meetTeacherHint">可從教職員名單選取或手動輸入；跨節可填多位老師，請確認都需要收到同一便條。</div></div>
     <div class="f"><label for="meetHandoff">備註（選填）</label><input id="meetHandoff" maxlength="120" value="${esc(old?.m.handoff||'')}" placeholder="例如：請於課室門外等候接送"></div>
     ${isOff(v.date)?'<p class="call warn">該日有假期／考試標記，請先核對安排。</p>':''}
     <div class="call" id="meetMsg" aria-live="polite">選擇學生及時段後，會檢查已排期的活動及面見。</div>
@@ -5198,7 +5396,7 @@ function visitMeeting(v,id,openDayAfterSave=false){
     else if(!room) error='請填寫地點。';
     if(error){$('#meetMsg').classList.add('warn');$('#meetMsg').textContent=error;return;}
     const conflict=visitConflict(v,s,start,end,id);
-    const m={id:id||uid(), visit:v.id,start,end,room,teacher:$('#meetTeacher').value.trim(),handoff:$('#meetHandoff').value.trim()};
+    const m={id:id||uid(), visit:v.id,start,end,room,teacher:$('#meetTeacher').value.trim(),handoff:$('#meetHandoff').value.trim(),lessonInfo:($('#meetTeacher').dataset.lessonInfo||'').trim()};
     s.visitMeetings=[...(s.visitMeetings||[]).filter(x=>x.id!==id),m];s.updatedAt=nowStr();
     S.data.visitBusy=[...(S.data.visitBusy||[]).filter(x=>x.id!==id),{id:m.id,date:v.date,key:v.type+'|'+v.name,start,end}];
     audit('儲存面見',v.date);await save();if(!S.me)return;closeModal();if(openDayAfterSave)goVisit(v.date,v.id);else renderGroups();
@@ -5224,9 +5422,85 @@ function visitMeeting(v,id,openDayAfterSave=false){
     const [hh,mm]=sv.split(':').map(Number); if(!Number.isFinite(hh)||!Number.isFinite(mm))return;
     const tot=Math.min(23*60+59, hh*60+mm+Number(b.dataset.mdur));
     $('#meetEnd').value=String(Math.floor(tot/60)).padStart(2,'0')+':'+String(tot%60).padStart(2,'0');
-    check();
+    checkWithTt();
   });
-  ['#meetStu','#meetStart','#meetEnd'].forEach(x=>$(x).addEventListener('input',check));check();
+  const ttCfg=getTimetable(), hasTt=(ttCfg.periods||[]).length>0, hasSlots=(ttCfg.slots||[]).length>0;
+  const ttBar=$('#meetTtBar'), ttHint=$('#meetTtHint'), teachInp=$('#meetTeacher');
+  const autoDay=ttDayForDate(v.date,ttCfg);
+  let activeTtDay=autoDay>0?autoDay:1;
+  if(old&&old.m.teacher) teachInp.dataset.manual='1';
+  teachInp.addEventListener('input',()=>{ teachInp.dataset.manual=teachInp.value.trim()?'1':''; delete teachInp.dataset.autoFilled; });
+  const renderTtBar=()=>{
+    if(!ttBar)return;
+    if(!hasTt){ ttBar.hidden=true; return; }
+    ttBar.hidden=false;
+    const dCount=ttDayCount(ttCfg);
+    const dayOpts=Array.from({length:dCount},(_,i)=>`<option value="${i+1}"${activeTtDay===i+1?' selected':''}>${esc(ttDayLabel(i+1,ttCfg))}</option>`).join('');
+    const a=$('#meetStart').value, b=$('#meetEnd').value;
+    const pills=(ttCfg.periods||[]).filter(p=>p.kind==='lesson').map(p=>{
+      const on=a&&b&&slotsOverlap(a,b,p.start,p.end);
+      return `<button type="button" class="tt-pill${on?' on':''}" data-tt-p="${esc(p.id)}" title="${esc(p.start)}–${esc(p.end)}">${esc(p.label)} <span class="mono">${esc(p.start)}</span></button>`;
+    }).join('');
+    ttBar.innerHTML=`<div class="row" style="gap:8px;align-items:center;flex-wrap:wrap"><b style="font-size:12px;color:var(--pine-d)">📅 校本課節快選</b>
+      <select id="meetTtDay" style="max-width:118px;padding:3px 6px;font-size:12px">${dayOpts}</select>
+      <span class="small muted">${autoDay===0?'（當日為週末／假期）':autoDay===null?'（請先於時間表設定 Cycle 基準日）':`（依 ${esc(v.date)} 自動推算）`}</span>
+      ${!hasSlots?'<span class="grow"></span><button type="button" class="btn sm ghost" id="meetGoTt">匯入教師時間表</button>':''}</div>
+      <div class="tt-day-pills">${pills}</div>`;
+    $('#meetTtDay')?.addEventListener('change',e=>{ activeTtDay=Number(e.target.value)||1; checkWithTt(); });
+    $('#meetGoTt')?.addEventListener('click',()=>{ closeModal(); goTimetableSetup(); });
+    $$('[data-tt-p]',ttBar).forEach(btn=>btn.onclick=()=>{
+      const p=(ttCfg.periods||[]).find(x=>x.id===btn.dataset.ttP); if(!p)return;
+      $('#meetStart').value=p.start; $('#meetEnd').value=p.end; checkWithTt();
+    });
+  };
+  const origCheck=check;
+  const checkWithTt=()=>{
+    origCheck();
+    if(!ttHint)return;
+    const s=rows.find(x=>x.id===$('#meetStu').value), a=$('#meetStart').value, b=$('#meetEnd').value;
+    if(hasTt) renderTtBar();
+    if(!hasSlots){
+      ttHint.hidden=false; ttHint.className='tt-meet-hint';
+      ttHint.innerHTML='未匯入校本教師時間表，暫需手動填寫科任老師。<button type="button" class="btn sm ghost" id="meetInlineTt" style="margin-left:6px;padding:2px 8px">設定校本時間表</button>';
+      $('#meetInlineTt')?.addEventListener('click',()=>{ closeModal(); goTimetableSetup(); });
+      return;
+    }
+    if(!s||!a||!b||a>=b){ ttHint.hidden=true; delete teachInp.dataset.lessonInfo; return; }
+    const look=ttLookupClassSlots(s.cls,activeTtDay,a,b,ttCfg);
+    const parts=[], teachers=[], lessonLabels=[];
+    look.lessons.forEach(({period,slots:ss})=>{
+      if(ss.length){
+        ss.forEach(sl=>{
+          const lb=`${period.label}${sl.s?' '+sl.s:''}`;
+          lessonLabels.push(lb);
+          parts.push(`${esc(lb)}（<b>${esc(sl.t)}</b>${sl.r?' · '+esc(sl.r):''}）`);
+          if(sl.t && !teachers.includes(sl.t)) teachers.push(sl.t);
+        });
+      } else {
+        parts.push(`${esc(period.label)}（時間表未見 ${esc(s.cls)} 紀錄）`);
+      }
+    });
+    const breakNames=look.breaks.map(p=>`${p.label}（${p.start}–${p.end}）`);
+    const tJoined=teachers.join('、');
+    teachInp.dataset.lessonInfo=lessonLabels.join('；');
+    if(tJoined && (!teachInp.value.trim() || teachInp.dataset.autoFilled==='1')){
+      teachInp.value=tJoined; teachInp.dataset.autoFilled='1'; delete teachInp.dataset.manual;
+    }
+    if(parts.length||breakNames.length){
+      ttHint.hidden=false; ttHint.className='tt-meet-hint'+(breakNames.length?' warn':'');
+      let html=`📚 <b>校本時間表（${esc(s.cls)} · ${esc(ttDayLabel(activeTtDay,ttCfg))}）：</b>${parts.length?parts.join('；'):'所選時段不在上課節次'}`;
+      if(breakNames.length) html+=`<br>⚠️ 此時段重疊 <b>${esc(breakNames.join('、'))}</b>，請留意是否適合抽離學生。`;
+      if(tJoined && teachInp.value.trim()!==tJoined){
+        html+=` <button type="button" class="btn sm ghost" id="meetApplyTeach" style="margin-left:6px;padding:2px 8px">套用科任：${esc(tJoined)}</button>`;
+      }
+      ttHint.innerHTML=html;
+      $('#meetApplyTeach')?.addEventListener('click',()=>{ teachInp.value=tJoined; teachInp.dataset.autoFilled='1'; delete teachInp.dataset.manual; checkWithTt(); });
+    } else {
+      ttHint.hidden=true;
+    }
+  };
+  ['#meetStu','#meetStart','#meetEnd'].forEach(x=>$(x).addEventListener('input',checkWithTt));
+  checkWithTt();
   $('#meetCancel')?.addEventListener('click',()=>{
     openModal('<h3>取消此項面見？</h3><div class="mb">確認後會移除本次面見安排並釋出時段；已列印的便條須另行通知收回。</div><div class="mf"><button class="btn ghost" data-close>保留</button><button class="btn danger" id="mOk">確認取消</button></div>',async()=>{
       if(!canSee('stu')||!visitCanEdit(v.date))return;
@@ -5239,9 +5513,15 @@ function visitMeeting(v,id,openDayAfterSave=false){
 function visitPreview(v,ids){
   if(!canSee('visit')||!canSee('act')||!canSee('stu')||!canSee('exp'))return;
   const rows=[v].flat().flatMap(x=>visitRows(x).map(r=>({...r,date:x.date}))).filter(({m})=>m.teacher&&ids.includes(m.id)).sort((a,b)=>a.m.start.localeCompare(b.m.start));if(!rows.length)return;
-  const notes=rows.map(({s,m,date})=>`<section class="visit-note"><h4>課堂離堂通知</h4><p>致：${esc(m.teacher)}</p><p>學生：${esc(s.name)}　班別：${esc(s.cls)}　學號：${esc(s.no||'未填')}</p><p>時段：${esc(date)}　${esc(m.start)}–${esc(m.end)}</p><p>地點：${esc(m.room)}</p>${m.handoff?`<p>備註：${esc(m.handoff)}</p>`:''}</section>`).join('');
-  openModal(`<h3>預覽通知便條（${rows.length} 張）</h3><div class="mb">${notes}<p class="hint">只供指定老師查閱；列印不會自動通知。</p></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="printVisit">列印便條</button></div>`);
-  $('#printVisit').onclick=()=>{if(canSee('visit')&&canSee('act')&&canSee('stu')&&canSee('exp'))printDoc(`<div class="visit-print">${notes}</div>`);};
+  const buildNotes=()=>{
+    const tpl=getDocTpl('visitNote');
+    return rows.map(({s,m,date})=>`<section class="visit-note"><h4>${esc(tpl.title)}</h4><p>致：${esc(m.teacher)}</p><p>學生：${esc(s.name)}　班別：${esc(s.cls)}　學號：${esc(s.no||'未填')}</p><p>時段：${esc(date)}　${esc(m.start)}–${esc(m.end)}${m.lessonInfo?`（${esc(m.lessonInfo)}）`:''}</p><p>地點：${esc(m.room)}</p>${m.handoff?`<p>備註：${esc(m.handoff)}</p>`:''}${tpl.footer?`<p class="small muted">${esc(tpl.footer)}</p>`:''}</section>`).join('');
+  };
+  openModal(`<h3>預覽通知便條（${rows.length} 張）</h3><div class="mb"><div id="visitEditBar"></div><div id="visitNotesWrap">${buildNotes()}</div><p class="hint">只供指定老師查閱；列印不會自動通知。</p></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="printVisit">列印便條</button></div>`);
+  const wrap=$('#visitNotesWrap');
+  const reset=()=>{ delete wrap.dataset.edited; wrap.innerHTML=buildNotes(); if(wrap._editCtl)wrap._editCtl.sync(); };
+  wrap._editCtl=mountDocEditToolbar($('#visitEditBar'),wrap,{sheetSelector:'.visit-note',onReset:reset,tplKey:'visitNote',onTplSaved:reset});
+  $('#printVisit').onclick=()=>{if(canSee('visit')&&canSee('act')&&canSee('stu')&&canSee('exp'))printDoc(`<div class="visit-print">${wrap.dataset.edited==='1'?extractEditedPrintHTML(wrap,'.visit-note'):buildNotes()}</div>`);};
 }
 
 /* ---------- 新增／編輯活動 ---------- */
@@ -5443,7 +5723,7 @@ function renderSum() {
       <div class="row" style="margin-top:12px"><span class="small muted" id="sumInfo"></span></div>
     </div>
   </div>
-  <div id="sumStage2"></div>`;
+  <div id="sumEditBar" class="no-print"></div><div id="sumStage2"></div>`;
   $$('#sumWrap [data-scope]').forEach(b => b.addEventListener('click', () => {
     S.sum.scope = b.dataset.scope; S.sum.pick = ''; renderSum(); buildSum();
   }));
@@ -5459,7 +5739,7 @@ function renderSum() {
 const SUM_DEF = { cat:1, status:1, notes:1, idx:1 };
 const SUM_FIELDS = [['cat','名冊特殊教育需要類別及代碼'],['status','名冊狀況'],['notes','名冊備註']];
 const SUM_PARENT_FIELDS = [['number','顯示學號'],['category','顯示特殊教育需要類別'],['tier','顯示支援層級']];
-const SUM_PARENT_SECTIONS = ['classroom','outside','homework','assessment','parents','remarks'];
+const SUM_PARENT_SECTIONS = ['classroom','outside','homework','assessment','parents','remarks','highlights'];
 const SUM_PARENT_DEFAULT = {number:1, category:0, tier:0, ...Object.fromEntries(SUM_PARENT_SECTIONS.map(k=>[k,1]))};
 function sumCfg() {
   return {...SUM_DEF,...S.data?.settings?.sum};
@@ -5505,10 +5785,10 @@ function paperHTML(s) {
     <h2 class="sum-chapter">學生資料</h2><div class="sum-student">${d.identity.map(lines).join('')}</div>
     ${d.profile.length ? `<div class="sum-meta">${d.profile.map(lines).join('')}</div>` : ''}${lines(d.period)}
     ${d.sections.filter(sec => sec.length).map((sec, n) => `<h2 class="sum-chapter">${esc(`（${SUM_NUM[n]}）${SUM_TITLES[d.sections.indexOf(sec)]}`)}</h2>${sec.map(block).join('')}`).join('')}
-    <div class="sum-foot">副本交予家長保留</div>
+    <div class="sum-foot">${esc(d.footer || '副本交予家長保留')}</div>
   </div>`;
 }
-const SUM_TITLES = ['課堂上的支援','課堂外的支援（如學習、社交、適應上的支援）','家課調適（具體安排由科任老師與家長聯絡）','評估調適','家長配合','備註'];
+const SUM_TITLES = ['課堂上的支援','課堂外的支援（如學習、社交、適應上的支援）','家課調適（具體安排由科任老師與家長聯絡）','評估調適','家長配合','備註','強項、才藝與正向表現'];
 const SUM_NUM = ['一','二','三','四','五','六','七','八','九','十'];
 const SUM_OUT = ['添置點字機','添置無線傳輸系統','添置閉路電視放大器','於校舍內建造斜道','於校舍內改建洗手間','訂造合適桌椅',
   '教育心理服務','臨床心理服務','聽障學生增強支援服務（ESS）','為視障學童提供的支援計劃（RSP）'];
@@ -5581,16 +5861,17 @@ function summaryContent(s) {
     school:S.data.settings.school || S.vault?.school || '', title:`學生支援摘要（${s.year || '未填'} 學年）`,
     identity:[`姓名：${s.name || '—'}`,`班別：${s.cls || '—'}`,...(layout.number && s.no != null && String(s.no).trim() ? [`學號：${s.no}`] : [])],
     profile:[categories.length ? `特殊教育需要類別：${[...new Set(categories)].join('、')}` : '',tier ? `支援層級：${tier[1]}` : ''].filter(Boolean),
-    period:`本校於 ${months(D.from)} 至 ${months(D.to)} 為上述學生提供的主要支援安排如下：`,
+    period: tplRender(getDocTpl('summary').periodLine, { from: months(D.from), to: months(D.to) }),
+    footer: getDocTpl('summary').footer,
     sections:[[A.class], [general,groups].map((items,i)=>items.length ? {heading:SUM_OUT_HEADS[i],lines:items} : null), hw,
-      [dict.length ? {heading:'默書調適',lines:dict} : null,exam.length ? {heading:'測考調適',lines:exam} : null], [join(D.parent), D.parentText], [D.notes]].map((items,i) => layout[SUM_PARENT_SECTIONS[i]] ? items.filter(item => typeof item === 'string' ? item.trim() : item) : [])
+      [dict.length ? {heading:'默書調適',lines:dict} : null,exam.length ? {heading:'測考調適',lines:exam} : null], [join(D.parent), D.parentText], [D.notes], [combinedNonAcademic(s)]].map((items,i) => layout[SUM_PARENT_SECTIONS[i]] ? items.filter(item => typeof item === 'string' ? item.trim() : item) : [])
   };
 }
 function summaryText(s) {
   const d = summaryContent(s);
   const text = item => Array.isArray(item) ? item : typeof item === 'object' ? [item.heading,...item.lines.flatMap(text).map(line=>'　'+line)] : [item];
   const heads = d.sections.map((sec,i) => sec.length ? `（${SUM_NUM[d.sections.slice(0,i).filter(x => x.length).length]}）${SUM_TITLES[i]}` : '');
-  return [d.school,d.title,'學生資料',d.identity.join('　'),...d.profile,d.period,...d.sections.flatMap((sec,i) => sec.length ? ['',heads[i],...sec.flatMap(text)] : []),'','副本交予家長保留'].filter((v,i) => i || v).join('\n');
+  return [d.school,d.title,'學生資料',d.identity.join('　'),...d.profile,d.period,...d.sections.flatMap((sec,i) => sec.length ? ['',heads[i],...sec.flatMap(text)] : []),'',d.footer || '副本交予家長保留'].filter((v,i) => i || v).join('\n');
 }
 function summaryForm(s) {
   if (!summaryEditable(s)) return toast('沒有此學生的摘要編輯權限。');
@@ -5724,7 +6005,9 @@ function coverHTML(list) {
 function buildSum() {
   const list = sumPicked();
   const stage = $('#sumStage2');
+  const eb = $('#sumEditBar');
   if (!list.length) {
+    if (eb) eb.innerHTML = '';
     stage.innerHTML = `<div class="card"><div class="empty"><h3>沒有符合的學生</h3><p>請改選範圍或年度。你只會看到自己有權查看的班別。</p></div></div>`;
     $('#sumInfo').textContent = ''; S.sum.pages = []; S.sum.list = []; return;
   }
@@ -5735,6 +6018,12 @@ function buildSum() {
   stage.innerHTML = `<div class="pages" id="pagesBox">${pages.map(p => `<div class="pg-wrap">${p}</div>`).join('')}</div>`;
   const cnt = list.length;
   $('#sumInfo').innerHTML = `${cnt} 份摘要${list.length > 1 ? ' ＋ 1 張校內封面（勿分發予家長）' : ''}　<span class="muted">內容較多會續頁。列印請選 A4、預設邊界及關閉頁首頁尾。</span>`;
+  const pb = $('#pagesBox');
+  if (eb && pb) {
+    let scTimer = null;
+    pb.addEventListener('input', () => { clearTimeout(scTimer); scTimer = setTimeout(scalePages, 120); });
+    mountDocEditToolbar(eb, pb, { sheetSelector: '.paper', onReset: buildSum, tplKey: 'summary', onTplSaved: buildSum });
+  }
   scalePages();
 }
 function scalePages() {
@@ -5755,7 +6044,10 @@ function doPrint() {
   if (!canSee('sum')) return;
   const list = sumPicked();
   if (!list.length) return toast('請先產生摘要。');
-  $('#printRoot').innerHTML = (list.length > 1 ? coverHTML(list) : '') + list.map(paperHTML).join('');
+  const pb = $('#pagesBox');
+  $('#printRoot').innerHTML = (pb && pb.dataset.edited === '1')
+    ? extractEditedPrintHTML(pb, '.paper')
+    : (list.length > 1 ? coverHTML(list) : '') + list.map(paperHTML).join('');
   setTimeout(() => { window.print(); setTimeout(() => { $('#printRoot').innerHTML = ''; }, 1000); }, 80);
   audit('列印摘要', list.length + ' 名學生');
 }
@@ -5970,6 +6262,8 @@ function renderSettings() {
   $('#setKeep').value = st.keepYears || 7;
   if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !can('admin'); }
   if (typeof renderLamkSettings === 'function') renderLamkSettings();
+  if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
+  if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
   const lg = $('#logoPrev'), lgi = $('#setLogo'), lgc = $('#btnLogoClear');
   if (lg) lg.innerHTML = st.logo ? `<img src="${esc(st.logo)}" alt="校徽預覽">` : '未上載';
   if (lgc) lgc.disabled = !st.logo || !can('admin');
@@ -6156,7 +6450,7 @@ function rosterCsv() {
     ['LAMK 只落後1級科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.bk1Count !== '' ? r.bk1Count : ''; }],
     ['校內試≤40分科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.examLe40 !== '' ? r.examLe40 : ''; }],
     ['校內試41-50分科數', s => { const r = typeof evalLamk === 'function' ? evalLamk(s) : null; return r && r.exam41to50 !== '' ? r.exam41to50 : ''; }],
-    ['非學業表現', s => s.nonAcademic || ''],
+    ['非學業表現', s => combinedNonAcademic(s) || ''],
     ['總結／跟進', s => followStatusLabel(s.followStatus)],
     ['備註', s => s.notes],
     ['最後更新', s => s.updatedAt || '']
@@ -6792,41 +7086,41 @@ function p6TransferRows(kind, school) {
   return p6Rows().filter(s => p6d(s).intent === 'yes' && (school == null || p6SchoolOf(s) === school) && (kind !== '7' || p6SchoolOf(s)));
 }
 function p6CoverHTML(rows = p6TransferRows('7'), d = {school:p6SchoolName()}) {
-  const f = p6TransferLine, groups = new Map();
+  const f = p6TransferLine, groups = new Map(), tpl = getDocTpl('p6Cover');
   rows.forEach(s => { const k = p6SchoolOf(s); if (k && p6d(s).intent === 'yes') { if (!groups.has(k)) groups.set(k,[]); groups.get(k).push(s); } });
+  const keyLines = String(tpl.keyNote || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
   return [...groups.keys()].sort().map(k => `<section class="paper transfer-paper transfer-7" data-transfer-school="${esc(k)}">${p6TransferMark()}
-    ${p6TransferAddressee(k)}<h2>轉交有特殊教育需要學生的資料</h2>
-    <p>本校知悉以下有特殊教育需要的學生已在貴校辦理入學註冊。我們已徵得其家長同意，將有關學生的下列資料送交貴校參考。我們期望這些資料有助貴校的「學生支援組」了解上述學生的特殊教育需要，以便為他們安排適切的支援。</p>
+    ${p6TransferAddressee(k)}<h2>${esc(tpl.title).replace(/\r?\n/g, '<br>')}</h2>
+    <p>${esc(tpl.intro)}</p>
     <table class="transfer-table"><colgroup>${[13,15,7,13,14,15,13,10].map(w=>`<col style="width:${w}%">`).join('')}</colgroup><thead><tr>
     <th rowspan="2">學生編號<br>（STRN）</th><th rowspan="2">學生姓名</th><th rowspan="2">性別</th><th rowspan="2">出生日期</th><th rowspan="2">特殊教育<br>需要類別*</th><th colspan="3">隨附的文件（請在適當的格內加上「✓」號）</th></tr>
     <tr><th>醫療報告／專家評估報告</th><th>其他<br>（請以代號填寫#）</th><th>家長<br>同意書</th></tr></thead><tbody>${groups.get(k).map(s => {
       const {codes,other} = p6TransferSEN(s), cats = codes.map(c=>SEN_MAP[c].tag).concat(other ? [`其他：${other}`] : []);
       return `<tr>${[s.strn,s.name,s.sex,s.dob,cats.join('、')].map(v=>`<td>${esc(v || '')}</td>`).join('')}<td></td><td></td><td></td></tr>`;
     }).join('')}</tbody></table>
-    <div class="transfer-key"><p>*英文縮寫：${P6_TRANSFER_CODES.map(c=>`${SEN_MAP[c].tag}：${SEN_LABEL[c]}`).join('；')}；其他：（請註明）</p>
-    <p>#代號　A：教與學支援建議　B：學習／支援紀錄（例如支援策略、個別學習計劃）　C：其他（請註明）</p></div>
-    <p>如有查詢，請致電 ${f(d.phone)} 與本校 ${f(d.contact)} 聯絡。</p>${p6TransferSign(d)}</section>`).join('');
+    <div class="transfer-key">${keyLines.map(ln => `<p>${esc(ln)}</p>`).join('')}</div>
+    <p>${tplRender(tpl.contactLine, { phone: f(d.phone), contact: f(d.contact) })}</p>${p6TransferSign(d)}</section>`).join('');
 }
 function p6TestHTML(s,d,r) {
-  const f = p6TransferLine, box = on => on ? '☑' : '□';
+  const f = p6TransferLine, box = on => on ? '☑' : '□', tpl = getDocTpl('p6Test');
   const circ = (on,label) => on ? `<span class="transfer-circled">${label}</span>` : label;
   const seats = EXAM_SEAT_OPTIONS.filter(([key])=>key !== 'room' && r[key]).map(([,label])=>label).concat(r.seatText || []).join('；');
   return `<section class="paper transfer-paper transfer-7b">${p6TransferMark()}
-    <h2>轉交有特殊教育需要學生的資料及<br>中一入學前香港學科測驗的特別安排</h2><div style="text-align:center">（由小學填寫）</div>
-    <div class="transfer-bnotes"><p><b>家長／監護人應注意的事宜：</b>辦理中一入學註冊時，請將此表格交給中學，讓學校知悉下述學生的特殊教育需要，否則中學在舉行「中一入學前香港學科測驗」時，將難以為該生預備特別的安排。</p>
-    <p><b>小學應注意的事宜：</b>（i）填寫乙部時，請參考下述學生在小六年級進行校內測考時的特別安排；及（ii）請在中學學位分配結果公布當日或之前，填妥本表格並交給家長／監護人，以便家長／監護人轉交中學參考。</p>
-    <p><b>中學應注意的事宜：</b>（i）須按乙部的建議，在舉行「中一入學前香港學科測驗」時，為下述學生作出所需的特別安排；並（ii）在該生入學後及時提供適切的支援服務。</p></div>
+    <h2>${esc(tpl.title).replace(/\r?\n/g, '<br>')}</h2><div style="text-align:center">${esc(tpl.subtitle)}</div>
+    <div class="transfer-bnotes"><p><b>家長／監護人應注意的事宜：</b>${esc(tpl.parentNote)}</p>
+    <p><b>小學應注意的事宜：</b>${esc(tpl.priNote)}</p>
+    <p><b>中學應注意的事宜：</b>${esc(tpl.secNote)}</p></div>
     ${p6TransferAddressee(p6SchoolOf(s))}<p>學生姓名：${f(s.name)}　　學生編號（STRN）：${f(s.strn)}</p>
-    <h3>甲部　學生的特殊教育需要</h3><p>上述學生經相關專業人士評估為有以下的特殊教育需要（請在合適的方格內加「✓」）：</p>
+    <h3>甲部　學生的特殊教育需要</h3><p>${esc(tpl.partAIntro)}</p>
     <div class="transfer-bgrid">${P6_TRANSFER_CODES.map(k=>`<div>${box(r.codes.includes(k))} ${SEN_LABEL[k]}</div>`).join('')}</div><div>${box(Boolean(r.other))} 其他（請註明）：${f(r.other)}</div>
-    <h3>乙部　中一入學前香港學科測驗的特別安排建議</h3><p>本校在該生於小六年級進行校內測考時，曾為該生提供以下的特別安排。請貴校在「中一入學前香港學科測驗」亦為上述學生作出相應的特別安排（請在合適的方格內加「✓」；* 請圈出所需項目。）</p>
+    <h3>乙部　中一入學前香港學科測驗的特別安排建議</h3><p>${esc(tpl.partBIntro)}</p>
     <div class="transfer-bchecks"><p>${box(r.pct.some(Boolean))} 延長測驗時間（加時上限一般不應多於原定時間的 25%，並請作出適當座位安排，以免學生在加時期間受到騷擾）</p>
     <div class="transfer-bgrid">${P6_TEST_SUBS.map((sub,i)=>`<div>${sub}科 ${f(r.pct[i])}% 測驗時間</div>`).join('')}</div>
     <p>${box(r.zh || r.en)} 豁免 * ${circ(r.zh,'中文')} ／ ${circ(r.en,'英文')}科聆聽測驗　　${box(r.large)} 放大測驗卷以便閱讀和書寫</p>
     <p>${box(r.room)} 在獨立房間進行測驗</p><p>${box(r.seat)} 特別座位安排<span style="white-space:nowrap">（請註明）：</span>${f(r.seat ? seats : '')}</p>
     <p>${box(r.otherOn)} 其他（請註明）：${f(r.otherOn ? r.otherText : '')}</p>
     <p>${box(r.none)} 上述學生不需要特別測驗安排</p></div>
-    <h3>丙部　轉交有特殊教育需要的學生的資料</h3><p>為方便貴校了解上述學生的特殊教育需要，以便為他／她提供適切的支援服務，本校整理好該生的相關資料後，便會盡快送交貴校。如有需要，貴校可與本校聯絡，以進一步了解詳情。</p>
+    <h3>丙部　轉交有特殊教育需要的學生的資料</h3><p>${esc(tpl.partCIntro)}</p>
     <p>聯絡人：${f(d.contact)}　　電話：${f(d.phone)}</p>${p6TransferSign(d)}</section>`;
 }
 function p6TransferDialog(kind, school = null) {
@@ -6853,7 +7147,7 @@ function p6TransferDialog(kind, school = null) {
     <div class="transfer-editchecks">${check('all','全選／全不選',is7)}</div>
     ${list.map((s,i)=>`<div class="sum-group-edit transfer-editrow" data-t-index="${i}">${check('pick',`<b>${esc(s.name)}</b>　${esc(s.cls || '')} · ${esc(p6SchoolOf(s) || '未填派位中學')}`,is7)}${!s.strn ? ' <span class="hint">未填學生編號</span>' : ''}${is7 ? '' : edit(s)}</div>`).join('')}
     <div class="transfer-editchecks">${check('confirm',is7 ? '已核對名單、類別及入學註冊情況' : '已逐名核對甲、乙部所選資料')}</div>
-    <div class="transfer-preview" id="p6TransferPreview" hidden></div></div>
+    <div id="p6EditBar" hidden></div><div class="transfer-preview" id="p6TransferPreview" hidden></div></div>
     <div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn ghost" id="p6TransferPreviewBtn">預覽</button><button class="btn" id="p6TransferPrintBtn" disabled>列印</button></div>`);
   $('#mbg .modal').classList.add('wide');
   const root = $('#p6TransferBody'), preview = $('#p6TransferPreview'), print = $('#p6TransferPrintBtn');
@@ -6886,6 +7180,7 @@ function p6TransferDialog(kind, school = null) {
     return forms.join('');
   };
   root.addEventListener('input',e=>{
+    if (e.target.closest('#p6TransferPreview') || e.target.closest('#p6EditBar')) return;
     if (e.target === all) blocks.forEach(el=>field(el,'pick').checked=all.checked);
     const el = e.target.closest('.transfer-editrow');
     if (el && !is7) {
@@ -6901,11 +7196,28 @@ function p6TransferDialog(kind, school = null) {
         field(el,'none').checked=false;
       } else if ((testKeys.includes(key) && e.target.checked) || (/^pct/.test(key || '') && e.target.value)) field(el,'none').checked=false;
     }
-    if (e.target !== confirm) { confirm.checked=false; preview.hidden=true; preview.innerHTML=''; }
+    if (e.target !== confirm) { confirm.checked=false; preview.hidden=true; preview.innerHTML=''; delete preview.dataset.edited; const eb=$('#p6EditBar'); if(eb){eb.hidden=true;eb.innerHTML='';} }
     state();
   });
-  $('#p6TransferPreviewBtn').onclick = () => { const html=render(); if (html) { preview.innerHTML=html; preview.hidden=false; preview.scrollIntoView({block:'nearest'}); } };
-  print.onclick = () => { if (confirm.checked) { const html=render(); if (html) printDoc(html); } };
+  const showP6Preview = () => {
+    const html = render();
+    if (!html) return;
+    delete preview.dataset.edited;
+    preview.innerHTML = html;
+    preview.hidden = false;
+    const eb = $('#p6EditBar');
+    if (eb) {
+      eb.hidden = false;
+      preview._editCtl = mountDocEditToolbar(eb, preview, { sheetSelector: '.transfer-paper', onReset: showP6Preview, tplKey: is7 ? 'p6Cover' : 'p6Test', onTplSaved: showP6Preview });
+    }
+    preview.scrollIntoView({block:'nearest'});
+  };
+  $('#p6TransferPreviewBtn').onclick = showP6Preview;
+  print.onclick = () => {
+    if (!confirm.checked) return;
+    const html = (!preview.hidden && preview.dataset.edited === '1') ? extractEditedPrintHTML(preview, '.transfer-paper') : render();
+    if (html) printDoc(html);
+  };
   state();
 }
 function p6SignHTML() {
@@ -6963,7 +7275,7 @@ function consentDialog(cfg, list, title, school, onPrint) {
       <div class="f"><label for="cIssued">發信日期（選填）</label><input id="cIssued" type="date"></div>
       <div class="f"><label for="cDue">回條交回日期（選填）</label><input id="cDue" type="date"></div>
     </div>
-    <div class="p1-bhead"><label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="cAll"${list.every(x => x.on) ? ' checked' : ''}><span>全選／全不選</span></label><span class="grow"></span><span class="small muted" id="cCount"></span></div>
+    <div class="p1-bhead"><label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="cAll"${list.every(x => x.on) ? ' checked' : ''}><span>全選／全不選</span></label>${(can('admin') || canEdit('cfg')) ? '<button type="button" class="btn sm ghost" id="cEditTpl" style="margin-left:8px">📝 修改本校範本</button>' : ''}<span class="grow"></span><span class="small muted" id="cCount"></span></div>
     <div class="p1-brows">${list.map(x => `<label class="p1-brow"><input type="checkbox" class="cChk" value="${esc(x.id)}"${x.on ? ' checked' : ''}>
       <span class="grow"><b>${esc(x.name)}</b> <span class="small muted">${esc(x.sub)}</span></span>${consentWord(x.state)}</label>`).join('')}</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="cPrint">列印</button></div>`);
@@ -6977,6 +7289,7 @@ function consentDialog(cfg, list, title, school, onPrint) {
     all.indeterminate = n > 0 && n < list.length;
     btn.disabled = n === 0;
   };
+  $('#cEditTpl')?.addEventListener('click', () => openDocTemplateEditor(cfg === CONSENT_A ? 'consentA' : 'consentB', () => toast('已更新家長同意書本校範本，下次列印即套用。')));
   all.addEventListener('change', () => { boxes().forEach(b => b.checked = all.checked); update(); });
   boxes().forEach(b => b.addEventListener('change', update));
   update();
@@ -7186,7 +7499,7 @@ function renderFollow() {
   <div class="card"><div class="card-h"><h2>個案時間線</h2>
     <span class="hint">每位老師記錄的事件、家長聯絡與會議，都集中在同一名學生</span>
     <div class="grow"></div>
-    ${canEdit('log') ? '<button class="btn sm" id="fuAdd">＋ 新增記錄</button>' : ''}</div>
+    ${(canEdit('stu') || canEdit('sup') || canEdit('log')) ? '<button class="btn sm hl-btn" id="fuAddHl" style="margin-right:6px">🌟 記錄學生亮點</button>' : ''}${canEdit('log') ? '<button class="btn sm" id="fuAdd">＋ 新增記錄</button>' : ''}</div>
     <div class="card-b tight" style="border-bottom:1px solid var(--line-2)">
       <div class="row" style="gap:8px;flex-wrap:wrap">
         <select id="fuSt" style="max-width:150px">
@@ -7213,6 +7526,7 @@ function renderFollow() {
         <td>${l.status === 'done' ? '<span class="b ok">已結案</span>' : `<span class="b sus">待跟進</span>`}</td>${canEdit('log') ? `<td><div class="row" style="gap:5px;flex-wrap:nowrap"><button type="button" class="btn sm ghost" data-fedit="${esc(l.rid)}|${esc(l.id)}">修改</button><button type="button" class="btn sm danger-soft" data-fdel="${esc(l.rid)}|${esc(l.id)}">刪除</button></div></td>` : ''}</tr>`).join('')}
       </tbody></table></div>` : '<div class="empty"><h3>沒有符合的記錄</h3><p>在任何學生的檔案內按「＋ 記錄」，事件、家長聯絡與會議都會自動匯集到這裏。</p></div>'}
     </div></div>`;
+  const ah = $('#fuAddHl'); if (ah) ah.addEventListener('click', quickHighlightModal);
   const a = $('#fuAdd'); if (a) a.addEventListener('click', logPick);
   $('#fuSt').addEventListener('change', e => { f.st = e.target.value; renderFollow(); });
   $('#fuWho').addEventListener('change', e => { f.who = e.target.value; renderFollow(); });
@@ -8937,20 +9251,31 @@ function yePrintDialog(rows,kind){
   const list=rows.filter(yeScope);
   if(!list.length) return toast('沒有可列印的學生。');
   const title=kind==='parent'?'家長意見書':'個別學生年終檢討表';
-  openModal(`<h3>預覽${title}（${list.length} 位）</h3><div class="mb ye-preview" id="yePrintPreview"></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="mOk">列印</button></div>`,()=>{
+  openModal(`<h3>預覽${title}（${list.length} 位）</h3><div class="mb"><div id="yeEditBar"></div><div class="ye-preview" id="yePrintPreview"></div></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="mOk">列印</button></div>`,()=>{
     const available=list.filter(yeScope); if(!available.length) return;
-    printDoc(available.map(s=>kind==='parent'?yeParentPaper(s):yeReviewPaper(s)).join(''));
+    const prev=$('#yePrintPreview');
+    printDoc(prev && prev.dataset.edited==='1' ? extractEditedPrintHTML(prev,'.ye-paper') : available.map(s=>kind==='parent'?yeParentPaper(s):yeReviewPaper(s)).join(''));
   });
   $('#mbg .modal').classList.add('wide');
-  $('#yePrintPreview').innerHTML=list.map(s=>kind==='parent'?yeParentPaper(s):yeReviewPaper(s)).join('');
+  const prev=$('#yePrintPreview');
+  const rebuild=()=>{
+    delete prev.dataset.edited;
+    prev.innerHTML=list.map(s=>kind==='parent'?yeParentPaper(s):yeReviewPaper(s)).join('');
+    if(prev._editCtl) prev._editCtl.sync();
+  };
+  prev._editCtl=mountDocEditToolbar($('#yeEditBar'),prev,{sheetSelector:'.ye-paper',onReset:rebuild,tplKey:kind==='parent'?'yeParent':null,onTplSaved:rebuild});
+  rebuild();
 }
 function yeParentPaper(s){
   const lines='<div class="ye-write"></div>'.repeat(3);
-  const _yeSt = (S.data && S.data.settings) || {}; return `<article class="paper ye-paper ye-parent-paper">${_yeSt.logo ? printBrandHeaderHTML('家長意見書（' + s.year + ' 年度）', { school: yeSchool(), org: _yeSt.org || '學校支援有特殊教育需要學生的措施', logo: _yeSt.logo, compact: true }) : `<div style="text-align:center">（${esc(s.year)} 年度）</div><h2>學校支援有特殊教育需要學生的措施<br>家長意見書</h2>`}
-    <p>家長與學校的溝通與合作，對適切地支援有特殊教育需要學生的不同需要，起著關鍵的作用。家長可利用此意見書，表達對學校支援其有特殊教育需要子女的措施的意見。家長如欲教育局參考有關意見，請通知學校，在教育局特殊教育支援組別人員訪校時，將此意見書交予有關人員。</p>
-    <p>本人對 <u>${esc(yeSchool()) || '＿＿＿＿'}</u> 在本學年為本人子女，即 <u>${esc(s.cls)}</u> 班 <u>${esc(s.name)}</u> 所提供的整體支援措施感到：</p>
+  const _yeSt = (S.data && S.data.settings) || {}, tpl = getDocTpl('yeParent');
+  const titleHtml = esc(tpl.title).replace(/\r?\n/g, '<br>');
+  const promptHtml = tplRender(tpl.prompt, { school: `<u>${esc(yeSchool()) || '＿＿＿＿'}</u>`, cls: `<u>${esc(s.cls)}</u>`, student: `<u>${esc(s.name)}</u>` });
+  return `<article class="paper ye-paper ye-parent-paper">${_yeSt.logo ? printBrandHeaderHTML('家長意見書（' + s.year + ' 年度）', { school: yeSchool(), org: _yeSt.org || '學校支援有特殊教育需要學生的措施', logo: _yeSt.logo, compact: true }) : `<div style="text-align:center">（${esc(s.year)} 年度）</div><h2>${titleHtml}</h2>`}
+    <p>${esc(tpl.intro)}</p>
+    <p>${promptHtml}</p>
     <p>${YE_PARENT.map(x=>'□ '+x).join('　　')}</p><h3>原因：</h3>${lines}<h3>其他意見：</h3>${lines}
-    <div class="ye-docsign"><p>家長簽名：_____________________</p><p>家長姓名：_____________________</p><p>聯絡電話：_____________________</p><p>日　　期：_____________________</p><p>（請在適當的空格內加 ✓）</p></div></article>`;
+    <div class="ye-docsign"><p>家長簽名：_____________________</p><p>家長姓名：_____________________</p><p>聯絡電話：_____________________</p><p>日　　期：_____________________</p><p>${esc(tpl.footer)}</p></div></article>`;
 }
 function yeEditor(s){
   if(!yeScope(s)) return;
@@ -10989,7 +11314,7 @@ function buildSheet1TeachersExpanded(list, school, year) {
     ].filter(Boolean).join('\n');
     const fl = followStatusLabel(s.followStatus);
     rowVals.push(
-      [s.nonAcademic || ye?.performanceNote || '', 6],
+      [combinedNonAcademic(s) || ye?.performanceNote || '', 6],
       [homeAct, 6],
       [fl, s.followStatus === 'need' ? 11 : s.followStatus === 'none' ? 10 : 7],
       [s.notes || '', 6]
@@ -11094,7 +11419,7 @@ function buildSheet2OfficialRecord(list, school, year) {
     put(r, 32, scoreOrRate(tSem1.c, -1), 8); put(r, 33, scoreOrRate(tSem1.e, -1), 8); put(r, 34, scoreOrRate(tSem1.m, -1), 8);
     put(r, 35, scoreOrRate(tSem2.c, 4), 8); put(r, 36, scoreOrRate(tSem2.e, 5), 8); put(r, 37, scoreOrRate(tSem2.m, 6), 8);
 
-    put(r, 38, s.nonAcademic || ye?.performanceNote || '', 6);
+    put(r, 38, combinedNonAcademic(s) || ye?.performanceNote || '', 6);
     put(r, 39, s.followStatus === 'need' ? '✓' : '', 9);
     put(r, 40, s.followStatus === 'none' ? '✓' : '', 9);
     put(r, 41, parentContactDatesOf(s), 6);
@@ -11751,6 +12076,1108 @@ function exportLamkXlsx() {
   audit('匯出Excel LAMK換算表', `${fn} · ${count} 名學生`);
   toast(`已匯出 LAMK 3.0 換算表 Excel（含 ${count} 名學生及即時公式）。`, 6000);
 }
+
+/* ============================================================
+   v2.3 · Feature 1: 可編輯列印文件與本校範本管理
+   ============================================================ */
+const DOC_TPL_DEFS = {
+  consentA: {
+    label: '遞交有特殊教育需要學生資料｜家長同意書（附錄一）',
+    desc: '新入學／新呈報 SEMIS 學生適用，支援 {{student}}、{{due}} 佔位符',
+    fields: [
+      { key: 'appendix', label: '附錄標示', def: '附錄一' },
+      { key: 'title', label: '文件標題（可換行）', multiline: true, rows: 2, def: '遞交有特殊教育需要學生的資料\n家長同意書' },
+      { key: 'subtitle', label: '副標題／適用對象', def: '（新入學／新呈報資料的學生適用）' },
+      { key: 'body', label: '信件正文（以空行分隔段落）', multiline: true, rows: 7, tokens: ['{{student}}', '{{due}}'],
+        def: '一直以來，教育局為學校提供額外資源、專業支援及教師培訓，協助學校照顧有特殊教育需要的學生。在家長同意下，學校須透過教育局「特殊教育資訊管理系統」（SEMIS）遞交有特殊需要／特殊教育需要學生及成績稍遜學生的資料，以便教育局和學校作教育用途（例如學校會為學生提供支援、教育局會安排發放額外資源及專業支援、資料統計等）。\n\n本校現徵求你的同意，以便把貴子女的特殊需要／特殊教育需要／成績稍遜（小學適用）資料記錄於SEMIS內，並按需要更新。如你不同意有關安排，教育局和學校未必有足夠資料為貴子女提供所需的支援。\n\n有關資料只會用於上述用途。根據《個人資料（私隱）條例》，你有權要求查閱及更新有關資料，亦可以更改提供相關資料的意願。如有需要，請把你的要求交本校處理。\n\n請你填妥下列的回條，並在 {{due}} 交回本校辦理。' },
+      { key: 'agree', label: '回條「同意」條文', multiline: true, rows: 2, tokens: ['{{student}}'],
+        def: '{{student}}的特殊需要／特殊教育需要／成績稍遜（小學適用）資料記錄於教育局「特殊教育資訊管理系統」內，並按需要更新，以便教育局及學校作教育用途。' },
+      { key: 'disagree', label: '回條「不同意」條文', multiline: true, rows: 2, tokens: ['{{student}}'],
+        def: '{{student}}的特殊需要／特殊教育需要／成績稍遜（小學適用）資料記錄於「特殊教育資訊管理系統」內，原因是：' },
+      { key: 'instruction', label: '底部填寫指示', def: '［請在適當的方格內加 ✓］' }
+    ]
+  },
+  consentB: {
+    label: '轉交有特殊教育需要學生資料｜家長同意書（附錄二 · 升中）',
+    desc: '小六升中一轉交中學資料適用，支援 {{student}}、{{due}} 佔位符',
+    fields: [
+      { key: 'appendix', label: '附錄標示', def: '附錄二' },
+      { key: 'title', label: '文件標題（可換行）', multiline: true, rows: 2, def: '轉交有特殊教育需要學生的資料\n家長同意書' },
+      { key: 'subtitle', label: '副標題／適用對象', def: '（參與中學學位分配辦法的小六升中一學生適用）' },
+      { key: 'body', label: '信件正文（以空行分隔段落）', multiline: true, rows: 7, tokens: ['{{student}}', '{{due}}'],
+        def: '貴子女即將升讀中學。本校現徵求你的同意，把他／她的特殊教育需要資料（例如：醫療報告、評估報告、支援摘要、學習紀錄、教學建議等）連同你的書面同意轉交其將入讀的中學，並由教育局透過「特殊教育資訊管理系統」將有關資料（如特殊教育需要類別及所需的支援層級）傳送至中學，以便學校及早知悉貴子女的特殊教育需要，從而提供適切的支援，而教育局亦會就此為學校提供支援。請留意，轉交有關資料不會影響貴子女的升中派位結果。如你不同意有關安排，教育局和有關學校未必有足夠資料為貴子女提供所需的支援。\n\n有關資料只會用於上述用途。根據《個人資料（私隱）條例》，你有權要求查閱及更新有關資料，亦可以更改提供相關資料的意願。如有需要，請把你的要求交子女就讀的學校處理。\n\n請你填妥下列回條，並在 {{due}} 交回本校辦理。' },
+      { key: 'agree', label: '回條「同意」條文', multiline: true, rows: 2, tokens: ['{{student}}'],
+        def: '學生{{student}}的特殊教育需要資料連同本回條轉交其將入讀的中學，並由教育局透過「特殊教育資訊管理系統」將有關資料（如特殊教育需要類別及所需的支援層級）傳送至中學，以便教育局和有關學校作教育用途，包括讓學校知悉其特殊教育需要和提供適切的支援。' },
+      { key: 'disagree', label: '回條「不同意」條文', multiline: true, rows: 2, tokens: ['{{student}}'],
+        def: '學生{{student}}的特殊教育需要資料轉交其將入讀的中學，原因是：' },
+      { key: 'instruction', label: '底部填寫指示', def: '［請在適當的方格內加 ✓］' }
+    ]
+  },
+  p6Cover: {
+    label: '升中轉交函件（附件 7 · 寄派位中學）',
+    desc: '按派位中學分組之轉交函，支援 {{phone}}、{{contact}} 佔位符',
+    fields: [
+      { key: 'title', label: '文件標題', def: '轉交有特殊教育需要學生的資料' },
+      { key: 'intro', label: '引言段落', multiline: true, rows: 3,
+        def: '本校知悉以下有特殊教育需要的學生已在貴校辦理入學註冊。我們已徵得其家長同意，將有關學生的下列資料送交貴校參考。我們期望這些資料有助貴校的「學生支援組」了解上述學生的特殊教育需要，以便為他們安排適切的支援。' },
+      { key: 'keyNote', label: '表格註釋（每行一段）', multiline: true, rows: 3,
+        def: '*英文縮寫：智障：智力障礙；自閉症：自閉症譜系障礙；注意力不足／過度活躍症：注意力不足／過度活躍症；精神病：精神病；特殊學習困難：特殊學習困難；肢體傷殘：肢體傷殘；視障：視覺障礙；聽障：聽力障礙；言語障礙：言語障礙；其他：（請註明）\n#代號　A：教與學支援建議　B：學習／支援紀錄（例如支援策略、個別學習計劃）　C：其他（請註明）' },
+      { key: 'contactLine', label: '查詢聯絡句', tokens: ['{{phone}}', '{{contact}}'],
+        def: '如有查詢，請致電 {{phone}} 與本校 {{contact}} 聯絡。' }
+    ]
+  },
+  p6Test: {
+    label: '中一入學前香港學科測驗特別安排（附件 7b）',
+    desc: '小六升中一測驗特別安排表格標題、注意事項與甲乙丙部說明',
+    fields: [
+      { key: 'title', label: '文件標題（可換行）', multiline: true, rows: 2, def: '轉交有特殊教育需要學生的資料及\n中一入學前香港學科測驗的特別安排' },
+      { key: 'subtitle', label: '副標題', def: '（由小學填寫）' },
+      { key: 'parentNote', label: '家長／監護人注意事項', multiline: true, rows: 2,
+        def: '辦理中一入學註冊時，請將此表格交給中學，讓學校知悉下述學生的特殊教育需要，否則中學在舉行「中一入學前香港學科測驗」時，將難以為該生預備特別的安排。' },
+      { key: 'priNote', label: '小學注意事項', multiline: true, rows: 2,
+        def: '（i）填寫乙部時，請參考下述學生在小六年級進行校內測考時的特別安排；及（ii）請在中學學位分配結果公布當日或之前，填妥本表格並交給家長／監護人，以便家長／監護人轉交中學參考。' },
+      { key: 'secNote', label: '中學注意事項', multiline: true, rows: 2,
+        def: '（i）須按乙部的建議，在舉行「中一入學前香港學科測驗」時，為下述學生作出所需的特別安排；並（ii）在該生入學後及時提供適切的支援服務。' },
+      { key: 'partAIntro', label: '甲部說明', def: '上述學生經相關專業人士評估為有以下的特殊教育需要（請在合適的方格內加「✓」）：' },
+      { key: 'partBIntro', label: '乙部說明', multiline: true, rows: 2,
+        def: '本校在該生於小六年級進行校內測考時，曾為該生提供以下的特別安排。請貴校在「中一入學前香港學科測驗」亦為上述學生作出相應的特別安排（請在合適的方格內加「✓」；* 請圈出所需項目。）' },
+      { key: 'partCIntro', label: '丙部說明', multiline: true, rows: 2,
+        def: '為方便貴校了解上述學生的特殊教育需要，以便為他／她提供適切的支援服務，本校整理好該生的相關資料後，便會盡快送交貴校。如有需要，貴校可與本校聯絡，以進一步了解詳情。' }
+    ]
+  },
+  yeParent: {
+    label: '家長意見書（年終檢討）',
+    desc: '支援 {{school}}、{{cls}}、{{student}} 佔位符',
+    fields: [
+      { key: 'title', label: '文件標題（可換行）', multiline: true, rows: 2, def: '學校支援有特殊教育需要學生的措施\n家長意見書' },
+      { key: 'intro', label: '引言', multiline: true, rows: 3,
+        def: '家長與學校的溝通與合作，對適切地支援有特殊教育需要學生的不同需要，起著關鍵的作用。家長可利用此意見書，表達對學校支援其有特殊教育需要子女的措施的意見。家長如欲教育局參考有關意見，請通知學校，在教育局特殊教育支援組別人員訪校時，將此意見書交予有關人員。' },
+      { key: 'prompt', label: '意見引導句', multiline: true, rows: 2, tokens: ['{{school}}', '{{cls}}', '{{student}}'],
+        def: '本人對 {{school}} 在本學年為本人子女，即 {{cls}} 班 {{student}} 所提供的整體支援措施感到：' },
+      { key: 'footer', label: '底部提示', def: '（請在適當的空格內加 ✓）' }
+    ]
+  },
+  summary: {
+    label: '學生支援摘要（家長版）',
+    desc: '支援 {{from}}、{{to}} 佔位符',
+    fields: [
+      { key: 'periodLine', label: '支援期引導句', tokens: ['{{from}}', '{{to}}'],
+        def: '本校於 {{from}} 至 {{to}} 為上述學生提供的主要支援安排如下：' },
+      { key: 'footer', label: '頁尾註腳', def: '副本交予家長保留' }
+    ]
+  },
+  visitNote: {
+    label: '課堂離堂通知便條（專業人員到校）',
+    desc: '派發予科任老師之抽離學生通知紙仔',
+    fields: [
+      { key: 'title', label: '便條標題', def: '課堂離堂通知' },
+      { key: 'footer', label: '便條備註／頁尾（選填）', def: '如需調動時間或查詢，請與學生支援組聯絡。' }
+    ]
+  }
+};
+function getDocTpl(key) {
+  const def = DOC_TPL_DEFS[key];
+  if (!def) return {};
+  const saved = (S.data && S.data.settings && S.data.settings.docTemplates && S.data.settings.docTemplates[key]) || {};
+  const out = {};
+  def.fields.forEach(f => { out[f.key] = Object.prototype.hasOwnProperty.call(saved, f.key) ? String(saved[f.key] ?? '') : f.def; });
+  return out;
+}
+function isDocTplCustom(key) {
+  const saved = S.data && S.data.settings && S.data.settings.docTemplates && S.data.settings.docTemplates[key];
+  return !!(saved && typeof saved === 'object');
+}
+function tplRender(str, vars = {}) {
+  let html = esc(String(str ?? ''));
+  Object.keys(vars).forEach(k => { html = html.split('{{' + k + '}}').join(vars[k]); });
+  return html;
+}
+function openDocTemplateEditor(key, onSaved) {
+  const def = DOC_TPL_DEFS[key];
+  if (!def) return;
+  if (!(can('admin') || canEdit('cfg'))) return toast('只有管理員或具設定權限者可修改本校預設範本。');
+  const cur = getDocTpl(key);
+  const fieldsHtml = def.fields.map(f => {
+    const tokBar = (f.tokens && f.tokens.length)
+      ? `<div class="tpl-tok-bar"><span class="small muted" style="align-self:center">點按插入自動欄位：</span>${f.tokens.map(tk => `<button type="button" class="tpl-tok" data-ins-for="${esc(f.key)}" data-tok="${esc(tk)}">${esc(tk)}</button>`).join('')}</div>`
+      : '';
+    return `<div class="f"><label for="dtpl_${esc(f.key)}">${esc(f.label)}</label>${tokBar}${
+      f.multiline
+        ? `<textarea id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" rows="${f.rows || 3}">${esc(cur[f.key])}</textarea>`
+        : `<input id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" value="${esc(cur[f.key])}">`
+    }</div>`;
+  }).join('');
+  openModal(`<h3>📝 編輯本校範本 · ${esc(def.label)}</h3><div class="mb">
+    <div class="call info" style="margin-bottom:10px">${esc(def.desc)}。儲存後將加密寫入本校檔案櫃，全校所有同工預覽及列印時即時套用。</div>
+    ${fieldsHtml}
+  </div><div class="mf"><button type="button" class="btn danger-soft" id="dtplReset" style="margin-right:auto">↺ 還原教育局預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存為本校預設範本</button></div>`, async () => {
+    if (!(can('admin') || canEdit('cfg'))) return;
+    S.data.settings.docTemplates = S.data.settings.docTemplates || {};
+    const next = { updatedAt: nowStr(), updatedBy: S.me ? (S.me.name || S.me.u) : '' };
+    def.fields.forEach(f => {
+      const el = $(`[data-dtpl="${f.key}"]`, $('#mbox'));
+      next[f.key] = el ? el.value : f.def;
+    });
+    S.data.settings.docTemplates[key] = next;
+    await audit('更新文件範本', def.label, true);
+    if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
+    closeModal();
+    if (onSaved) onSaved();
+    toast('已儲存本校預設範本：' + def.label);
+  });
+  $('#mbg .modal').classList.add('wide');
+  $$('[data-ins-for]', $('#mbox')).forEach(btn => btn.onclick = () => {
+    const el = $('#dtpl_' + btn.dataset.insFor);
+    if (!el) return;
+    const tk = btn.dataset.tok, s0 = el.selectionStart ?? el.value.length, e0 = el.selectionEnd ?? el.value.length;
+    el.value = el.value.slice(0, s0) + tk + el.value.slice(e0);
+    el.focus();
+    el.setSelectionRange(s0 + tk.length, s0 + tk.length);
+  });
+  $('#dtplReset')?.addEventListener('click', async () => {
+    await resetDocTemplate(key, () => { closeModal(); if (onSaved) onSaved(); });
+  });
+}
+async function resetDocTemplate(key, onDone) {
+  const def = DOC_TPL_DEFS[key];
+  if (!def || !(can('admin') || canEdit('cfg'))) return;
+  if (S.data.settings.docTemplates) delete S.data.settings.docTemplates[key];
+  S.data.settings.docTemplatesResetAt = S.data.settings.docTemplatesResetAt || {};
+  S.data.settings.docTemplatesResetAt[key] = nowStr();
+  await audit('還原文件範本預設', def.label, true);
+  if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
+  if (onDone) onDone();
+  toast('已還原為教育局預設文字：' + def.label);
+}
+function renderDocTplSettings() {
+  const box = $('#docTplList');
+  if (!box || !S.data) return;
+  const editable = can('admin') || canEdit('cfg');
+  box.innerHTML = Object.entries(DOC_TPL_DEFS).map(([k, def]) => {
+    const custom = isDocTplCustom(k);
+    return `<div class="doc-tpl-row">
+      <div class="info"><b>${esc(def.label)}</b> <span class="b ${custom ? 'ok' : 'plain'}" style="margin-left:6px">${custom ? '本校自訂' : '教育局預設'}</span><div class="d">${esc(def.desc)}</div></div>
+      <div class="row" style="gap:6px">
+        <button type="button" class="btn sm ghost" data-dtpl-edit="${esc(k)}"${editable ? '' : ' disabled'}>編輯範本</button>
+        ${custom ? `<button type="button" class="btn sm danger-soft" data-dtpl-reset="${esc(k)}"${editable ? '' : ' disabled'}>還原預設</button>` : ''}
+      </div>
+    </div>`;
+  }).join('');
+  $$('[data-dtpl-edit]', box).forEach(b => b.onclick = () => openDocTemplateEditor(b.dataset.dtplEdit));
+  $$('[data-dtpl-reset]', box).forEach(b => b.onclick = () => resetDocTemplate(b.dataset.dtplReset));
+}
+function mountDocEditToolbar(barEl, previewEl, opts = {}) {
+  if (!barEl || !previewEl) return null;
+  const sheetSel = opts.sheetSelector || '';
+  const canTpl = !!(opts.tplKey && DOC_TPL_DEFS[opts.tplKey] && (can('admin') || canEdit('cfg')));
+  let editing = false, scalePct = 100;
+  const targets = () => {
+    const els = sheetSel ? [...previewEl.querySelectorAll(sheetSel)] : [];
+    return els.length ? els : [previewEl];
+  };
+  const applyScale = () => {
+    targets().forEach(el => { el.style.fontSize = scalePct === 100 ? '' : scalePct + '%'; });
+    const lbl = $('[data-doc-scale]', barEl); if (lbl) lbl.textContent = scalePct + '%';
+  };
+  const sync = () => {
+    targets().forEach(el => {
+      el.setAttribute('contenteditable', editing ? 'true' : 'false');
+      el.classList.toggle('doc-editable-on', editing);
+    });
+    const tog = $('[data-doc-edit-toggle]', barEl);
+    if (tog) { tog.classList.toggle('on', editing); tog.textContent = editing ? '✓ 完成微調（編輯中）' : '✏️ 微調內文／排版'; }
+    const fmt = $('[data-doc-fmt]', barEl);
+    if (fmt) fmt.hidden = !editing;
+    const hint = $('[data-doc-hint]', barEl);
+    if (hint) hint.textContent = editing
+      ? '直接點按下方文件修改字句、換行或縮放字體（只影響本次列印）。'
+      : (previewEl.dataset.edited === '1' ? '已套用本次微調內容，列印時將保留你的修改。' : '如需臨場修改個別字句或排版，按左側「微調內文／排版」。');
+  };
+  barEl.innerHTML = `<div class="doc-edit-bar no-print">
+    <button type="button" class="btn sm ghost" data-doc-edit-toggle>✏️ 微調內文／排版</button>
+    <span class="fmt-grp" data-doc-fmt hidden>
+      <button type="button" class="btn sm ghost" data-cmd="bold" title="粗體"><b>B</b></button>
+      <button type="button" class="btn sm ghost" data-cmd="underline" title="底線"><u>U</u></button>
+      <button type="button" class="btn sm ghost" data-sz="-5" title="縮小字體">A-</button>
+      <span class="mono small" data-doc-scale style="min-width:38px;text-align:center">100%</span>
+      <button type="button" class="btn sm ghost" data-sz="5" title="放大字體">A+</button>
+    </span>
+    <button type="button" class="btn sm ghost" data-doc-reset>↺ 還原本次改動</button>
+    <span class="doc-edit-hint" data-doc-hint></span>
+    <span class="spacer"></span>
+    ${canTpl ? '<button type="button" class="btn sm ghost" data-doc-tpl>📝 修改本校範本</button>' : ''}
+  </div>`;
+  $('[data-doc-edit-toggle]', barEl).onclick = () => { editing = !editing; sync(); };
+  $$('[data-cmd]', barEl).forEach(b => {
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => {
+      try { document.execCommand(b.dataset.cmd, false, null); } catch (e) {}
+      previewEl.dataset.edited = '1'; sync();
+    });
+  });
+  $$('[data-sz]', barEl).forEach(b => {
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('click', () => {
+      scalePct = Math.max(85, Math.min(115, scalePct + Number(b.dataset.sz)));
+      applyScale();
+      previewEl.dataset.edited = '1';
+      previewEl.dispatchEvent(new Event('input', { bubbles: true }));
+      sync();
+    });
+  });
+  $('[data-doc-reset]', barEl).onclick = () => {
+    editing = false; scalePct = 100; delete previewEl.dataset.edited;
+    if (opts.onReset) opts.onReset();
+    sync();
+  };
+  $('[data-doc-tpl]', barEl)?.addEventListener('click', () => openDocTemplateEditor(opts.tplKey, () => {
+    editing = false; scalePct = 100; delete previewEl.dataset.edited;
+    if (opts.onTplSaved) opts.onTplSaved();
+    sync();
+  }));
+  previewEl.addEventListener('input', () => {
+    if (editing) { previewEl.dataset.edited = '1'; sync(); }
+  });
+  sync();
+  return { sync, isEdited: () => previewEl.dataset.edited === '1' };
+}
+function extractEditedPrintHTML(previewEl, sheetSelector) {
+  if (!previewEl) return '';
+  const clone = previewEl.cloneNode(true);
+  clone.querySelectorAll('.doc-edit-bar').forEach(el => el.remove());
+  clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+  clone.querySelectorAll('.doc-editable-on').forEach(el => el.classList.remove('doc-editable-on'));
+  clone.querySelectorAll('.paper').forEach(p => {
+    p.style.transform = '';
+    p.style.transformOrigin = '';
+    p.style.position = '';
+  });
+  if (sheetSelector) {
+    const sheets = [...clone.querySelectorAll(sheetSelector)];
+    if (sheets.length) return sheets.map(el => el.outerHTML).join('');
+  }
+  return clone.innerHTML;
+}
+
+/* ============================================================
+   v2.3 · Feature 2: 校本時間表（星期／Cycle）、批次匯入及夾空堂
+   ============================================================ */
+const TT_PRESET_9 = [
+  { id: 'P1', label: '第1節', start: '08:15', end: '08:50', kind: 'lesson' },
+  { id: 'P2', label: '第2節', start: '08:50', end: '09:25', kind: 'lesson' },
+  { id: 'R1', label: '早小息', start: '09:25', end: '09:45', kind: 'recess' },
+  { id: 'P3', label: '第3節', start: '09:45', end: '10:20', kind: 'lesson' },
+  { id: 'P4', label: '第4節', start: '10:20', end: '10:55', kind: 'lesson' },
+  { id: 'R2', label: '小息二', start: '10:55', end: '11:15', kind: 'recess' },
+  { id: 'P5', label: '第5節', start: '11:15', end: '11:50', kind: 'lesson' },
+  { id: 'P6', label: '第6節', start: '11:50', end: '12:25', kind: 'lesson' },
+  { id: 'LU', label: '午膳', start: '12:25', end: '13:20', kind: 'lunch' },
+  { id: 'P7', label: '第7節', start: '13:20', end: '13:55', kind: 'lesson' },
+  { id: 'P8', label: '第8節', start: '13:55', end: '14:30', kind: 'lesson' },
+  { id: 'P9', label: '第9節', start: '14:30', end: '15:05', kind: 'lesson' }
+];
+const TT_PRESET_8 = [
+  { id: 'P1', label: '第1節', start: '08:15', end: '08:50', kind: 'lesson' },
+  { id: 'P2', label: '第2節', start: '08:50', end: '09:25', kind: 'lesson' },
+  { id: 'R1', label: '早小息', start: '09:25', end: '09:45', kind: 'recess' },
+  { id: 'P3', label: '第3節', start: '09:45', end: '10:20', kind: 'lesson' },
+  { id: 'P4', label: '第4節', start: '10:20', end: '10:55', kind: 'lesson' },
+  { id: 'R2', label: '小息二', start: '10:55', end: '11:15', kind: 'recess' },
+  { id: 'P5', label: '第5節', start: '11:15', end: '11:50', kind: 'lesson' },
+  { id: 'P6', label: '第6節', start: '11:50', end: '12:25', kind: 'lesson' },
+  { id: 'LU', label: '午膳', start: '12:25', end: '13:25', kind: 'lunch' },
+  { id: 'P7', label: '第7節', start: '13:25', end: '14:00', kind: 'lesson' },
+  { id: 'P8', label: '第8節', start: '14:00', end: '14:35', kind: 'lesson' }
+];
+function defaultTimetable() {
+  return {
+    mode: 'week',
+    cycleDays: 6,
+    cycleAnchorDate: '',
+    cycleAnchorDay: 1,
+    cycleSkipWeekends: true,
+    dateDayOverride: {},
+    periods: TT_PRESET_8.map(p => ({ ...p })),
+    teachers: [],
+    slots: [],
+    updatedAt: ''
+  };
+}
+function getTimetable() {
+  const raw = S.data && S.data.settings && S.data.settings.timetable;
+  const def = defaultTimetable();
+  if (!raw || typeof raw !== 'object') return def;
+  return {
+    mode: raw.mode === 'cycle' ? 'cycle' : 'week',
+    cycleDays: Math.max(4, Math.min(10, Number(raw.cycleDays) || 6)),
+    cycleAnchorDate: String(raw.cycleAnchorDate || ''),
+    cycleAnchorDay: Math.max(1, Number(raw.cycleAnchorDay) || 1),
+    cycleSkipWeekends: raw.cycleSkipWeekends !== false,
+    dateDayOverride: (raw.dateDayOverride && typeof raw.dateDayOverride === 'object') ? { ...raw.dateDayOverride } : {},
+    periods: (Array.isArray(raw.periods) && raw.periods.length) ? raw.periods.map(p => ({ ...p })) : def.periods,
+    teachers: Array.isArray(raw.teachers) ? raw.teachers.slice() : [],
+    slots: Array.isArray(raw.slots) ? raw.slots.slice() : [],
+    updatedAt: String(raw.updatedAt || '')
+  };
+}
+function ttDayCount(tt) { return (tt && tt.mode === 'cycle') ? Math.max(4, Math.min(10, Number(tt.cycleDays) || 6)) : 5; }
+function ttDayLabel(d, tt) {
+  const n = Number(d);
+  if (tt && tt.mode === 'cycle') return 'Day ' + n;
+  return ['星期一', '星期二', '星期三', '星期四', '星期五', '星期六', '星期日'][n - 1] || ('Day ' + n);
+}
+function ttNormClass(c) {
+  return String(c || '').trim().toUpperCase().replace(/^小/, '').replace(/^P(?=[1-6])/, '').replace(/\s+/g, '');
+}
+function ttDayForDate(isoDate, tt) {
+  tt = tt || getTimetable();
+  if (!validVisitDate(isoDate)) return null;
+  if (tt.mode !== 'cycle') {
+    const dow = isoDow(isoDate);
+    return (dow >= 1 && dow <= 5) ? dow : 0;
+  }
+  if (tt.dateDayOverride && tt.dateDayOverride[isoDate]) return Number(tt.dateDayOverride[isoDate]);
+  if (!validVisitDate(tt.cycleAnchorDate)) return null;
+  const isSkippable = d => {
+    const dow = isoDow(d);
+    if (tt.cycleSkipWeekends && (dow === 6 || dow === 7)) return true;
+    const c = (typeof calOf === 'function') ? calOf(d) : null;
+    return !!(c && c.t === 'hol');
+  };
+  if (isSkippable(isoDate)) return 0;
+  const nDays = ttDayCount(tt);
+  let cur = tt.cycleAnchorDate, idx = ((Number(tt.cycleAnchorDay) || 1) - 1) % nDays;
+  if (cur === isoDate) return idx + 1;
+  const step = isoDate > cur ? 1 : -1;
+  let guard = 0;
+  while (cur !== isoDate && guard++ < 420) {
+    cur = isoAdd(cur, step);
+    if (!isSkippable(cur)) idx = (idx + step + nDays) % nDays;
+  }
+  return idx + 1;
+}
+function ttLookupClassSlots(cls, dayNum, startHHMM, endHHMM, tt) {
+  tt = tt || getTimetable();
+  const nc = ttNormClass(cls);
+  const lessons = [], breaks = [];
+  (tt.periods || []).forEach(p => {
+    if (!slotsOverlap(startHHMM, endHHMM, p.start, p.end)) return;
+    if (p.kind !== 'lesson') { breaks.push(p); return; }
+    const ss = (tt.slots || []).filter(sl => Number(sl.d) === Number(dayNum) && String(sl.p) === String(p.id) && ttNormClass(sl.c) === nc);
+    lessons.push({ period: p, slots: ss });
+  });
+  return { lessons, breaks };
+}
+function ttCommonFreeSlots(teacherNames, dayFilter, tt) {
+  tt = tt || getTimetable();
+  const picked = (teacherNames || []).filter(Boolean);
+  const days = Number(dayFilter) > 0 ? [Number(dayFilter)] : Array.from({ length: ttDayCount(tt) }, (_, i) => i + 1);
+  const out = [];
+  days.forEach(d => {
+    (tt.periods || []).forEach(p => {
+      if (p.kind !== 'lesson') {
+        out.push({ d, period: p, busy: [], free: picked.slice(), status: 'break' });
+        return;
+      }
+      const busy = [], free = [];
+      picked.forEach(t => {
+        const hits = (tt.slots || []).filter(sl => Number(sl.d) === d && String(sl.p) === String(p.id) && sl.t === t);
+        if (hits.length) busy.push(...hits);
+        else free.push(t);
+      });
+      const busyTeachers = new Set(busy.map(b => b.t)).size;
+      const status = busyTeachers === 0 ? 'all_free' : busyTeachers === 1 ? 'one_busy' : 'busy';
+      out.push({ d, period: p, busy, free, status });
+    });
+  });
+  return out;
+}
+function ttCanEdit() { return can('admin') || canEdit('cfg') || canEdit('act') || canEdit('visit'); }
+function goTimetableSetup() {
+  if (!S.gv) S.gv = {};
+  S.gv.mode = 'tt'; S.gv.ttTab = 'setup';
+  go('groups');
+}
+function renderTimetableSettingsCard() {
+  const el = $('#ttCfgSummary');
+  if (!el || !S.data) return;
+  const tt = getTimetable();
+  const lessonN = (tt.periods || []).filter(p => p.kind === 'lesson').length;
+  const tCount = (tt.teachers || []).length;
+  const sCount = (tt.slots || []).length;
+  el.innerHTML = `目前模式：<b>${tt.mode === 'cycle' ? `Cycle 制（${tt.cycleDays} 日循環）` : '星期制（週一至週五）'}</b> · 每日 <b>${lessonN}</b> 節課堂`
+    + (sCount ? ` · 已匯入 <b>${tCount}</b> 位教師、<b>${sCount}</b> 節課節紀錄。` : ' · <span style="color:#9a5b08">尚未匯入教師時間表（可支援 80+ 教師矩陣 Excel 一鍵匯入）。</span>');
+}
+$('#btnGotoTimetable')?.addEventListener('click', goTimetableSetup);
+$('#btnSettingsDlTtTpl')?.addEventListener('click', () => downloadTimetableTemplateXlsx());
+
+function parseTtDayToken(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  let m = /(?:day|cycle|d|循環日|第)\s*0?(\d{1,2})/i.exec(s);
+  if (m) return { day: Number(m[1]), mode: 'cycle' };
+  const map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, 'mon': 1, 'tue': 2, 'wed': 3, 'thu': 4, 'fri': 5 };
+  const low = s.toLowerCase();
+  for (const [k, v] of Object.entries(map)) {
+    if (low === k || low.includes('星期' + k) || low.includes('週' + k) || low.includes('周' + k) || new RegExp('^' + k + '(?:day|sday|nesday|rsday)?$').test(low)) {
+      return { day: v, mode: 'week' };
+    }
+  }
+  if (/^([1-9]|10)$/.test(s)) return { day: Number(s), mode: Number(s) > 5 ? 'cycle' : '' };
+  return null;
+}
+function parseTtPeriodToken(raw, tt) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  const lessons = (tt.periods || []).filter(p => p.kind === 'lesson');
+  const exact = lessons.find(p => p.id.toUpperCase() === s.toUpperCase() || p.label === s);
+  if (exact) return exact.id;
+  const m = /(?:第\s*)?0?(\d{1,2})\s*節?/.exec(s.replace(/^[PpLl]\s*/, ''));
+  if (m) {
+    const num = Number(m[1]);
+    const byId = lessons.find(p => p.id.toUpperCase() === 'P' + num);
+    if (byId) return byId.id;
+    if (lessons[num - 1]) return lessons[num - 1].id;
+    return 'P' + num;
+  }
+  return null;
+}
+function parseTtDayPeriodHeader(raw, tt) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+  // Match compact formats like D1P1, Day1-P2, 星期一 第3節, Mon P4, 一-1, 1/2
+  const m = /^(day\s*\d+|d\s*\d+|星期[一二三四五]|[週周][一二三四五]|mon(?:day)?|tue(?:sday)?|wed(?:nesday)?|thu(?:rsday)?|fri(?:day)?|[一二三四五]|\d{1,2})\s*[-–—/\\\s：:.]*\s*(p\s*\d+|l\s*\d+|第\s*\d+\s*節|\d{1,2})$/i.exec(s);
+  if (!m) return null;
+  const dObj = parseTtDayToken(m[1]), pId = parseTtPeriodToken(m[2], tt);
+  if (!dObj || !pId) return null;
+  return { d: dObj.day, p: pId, mode: dObj.mode };
+}
+function parseTtTeacherCell(txt) {
+  const raw = String(txt || '').trim();
+  if (!raw || /^(空堂|空|free|off|[-—–/\\]+)$/i.test(raw)) return null;
+  let room = '';
+  const rm = /[（(]([^）)]+)[）)]/.exec(raw);
+  if (rm) room = rm[1].trim();
+  const body = raw.replace(/[（(][^）)]+[）)]/g, ' ').replace(/\s+/g, ' ').trim();
+  const cm = /(?:^|[\s/／,])P?([1-6][A-H])(?=$|[\s/／,-])/i.exec(body);
+  let cls = '', subj = body;
+  if (cm) {
+    cls = cm[1].toUpperCase();
+    subj = body.replace(cm[0], ' ').replace(/^[\s/／,-]+|[\s/／,-]+$/g, '').trim();
+  }
+  return { c: cls, s: subj || raw, r: room };
+}
+function parseTtClassCell(txt) {
+  const raw = String(txt || '').trim();
+  if (!raw || /^(空堂|空|free|off|[-—–/\\]+)$/i.test(raw)) return null;
+  const lines = raw.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  if (lines.length >= 2) return { s: lines[0], t: lines[1].replace(/[()（）]/g, '').trim(), r: lines[2] || '' };
+  const pm = /[（(]([^）)]+)[）)]/.exec(raw);
+  if (pm) return { s: raw.replace(pm[0], '').trim(), t: pm[1].trim(), r: '' };
+  const sp = raw.split(/\s*[/／|]\s*/);
+  if (sp.length >= 2) return { s: sp[0].trim(), t: sp[1].trim(), r: sp[2] || '' };
+  return { s: raw, t: '', r: '' };
+}
+function parseTimetableGrid(rows, tt, sheetName = '') {
+  const clean = (rows || []).filter(r => r && r.some(x => String(x || '').trim() !== ''));
+  if (!clean.length) return { formatLabel: '空白工作表', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['檔案沒有可讀取的資料列。'], skipped: 0 };
+  const hdrIdx = clean.findIndex(r => r.some(x => /教師|老師|姓名|teacher|班別|class/i.test(String(x || ''))));
+  const hIdx = hdrIdx >= 0 ? hdrIdx : 0;
+  const h1 = clean[hIdx] || [], h2 = clean[hIdx + 1] || [];
+  const maxC = Math.max(h1.length, h2.length);
+  const warnings = [], slots = [], teacherSet = new Set(), classSet = new Set();
+  let modeVotes = { week: 0, cycle: 0 }, maxDay = 0, skipped = 0;
+
+  // Format A: Long table (教師姓名, 星期/Day, 節次, 班別, 科目, 課室)
+  const colIdx = rx => {
+    for (let c = 1; c < h1.length; c++) if (rx.test(String(h1[c] || '').trim())) return c;
+    return 0;
+  };
+  const cT = colIdx(/教師|老師|姓名|teacher/i);
+  const cD = colIdx(/星期|週|cycle|day|日子/i);
+  const cP = colIdx(/節次|課節|節|period/i);
+  if (cT && cD && cP) {
+    const cC = colIdx(/班別|班級|class/i), cS = colIdx(/科目|職務|subject|堂/i), cR = colIdx(/課室|地點|room/i);
+    for (let i = hIdx + 1; i < clean.length; i++) {
+      const r = clean[i], rn = r.__rn || (i + 1);
+      const tName = String(r[cT] || '').trim();
+      const dObj = parseTtDayToken(r[cD]);
+      const pId = parseTtPeriodToken(r[cP], tt);
+      if (!tName && !r[cD] && !r[cP]) continue;
+      if (!tName || !dObj || !pId) {
+        skipped++;
+        if (warnings.length < 20) warnings.push(`第 ${rn} 列無法辨識教師／日子／節次（教師：${tName || '空'}，日：${r[cD] || '空'}，節：${r[cP] || '空'}）`);
+        continue;
+      }
+      const cls = cC ? String(r[cC] || '').trim().toUpperCase().replace(/^P(?=[1-6])/, '') : '';
+      const subj = cS ? String(r[cS] || '').trim() : '';
+      const room = cR ? String(r[cR] || '').trim() : '';
+      if (dObj.mode === 'cycle') modeVotes.cycle++; else if (dObj.mode === 'week') modeVotes.week++;
+      if (dObj.day > maxDay) maxDay = dObj.day;
+      teacherSet.add(tName);
+      if (cls) classSet.add(cls);
+      slots.push({ d: dObj.day, p: pId, t: tName, c: cls, s: subj, r: room });
+    }
+    const detectedMode = (maxDay > 5 || modeVotes.cycle > modeVotes.week) ? 'cycle' : 'week';
+    return { formatLabel: '教師課節清單（直表）', detectedMode, detectedCycleDays: Math.max(5, Math.min(10, maxDay || tt.cycleDays)), teachers: [...teacherSet].sort((a,b)=>a.localeCompare(b,'zh-HK')), classes: [...classSet].sort((a,b)=>a.localeCompare(b,'zh-HK',{numeric:true})), slots, warnings, skipped };
+  }
+
+  // Format B / C: Horizontal Matrix (single-row Day-Period header OR 2-row merged Day / Period header)
+  const colMap = [];
+  let twoRow = false, curDayObj = null;
+  for (let c = 2; c < maxC; c++) {
+    const dp1 = parseTtDayPeriodHeader(h1[c], tt);
+    if (dp1) { colMap.push({ c, d: dp1.d, p: dp1.p, mode: dp1.mode }); continue; }
+  }
+  if (colMap.length < 2) {
+    colMap.length = 0;
+    for (let c = 2; c < maxC; c++) {
+      const top = String(h1[c] || '').trim();
+      if (top) { const td = parseTtDayToken(top); if (td) curDayObj = td; }
+      const pId = parseTtPeriodToken(h2[c], tt);
+      if (curDayObj && pId) { colMap.push({ c, d: curDayObj.day, p: pId, mode: curDayObj.mode }); twoRow = true; }
+    }
+  }
+  if (colMap.length >= 2) {
+    const firstHdr = String(h1[1] || '').trim();
+    const isClassMatrix = /班別|班級|class/i.test(firstHdr) && !/教師|老師|teacher/i.test(firstHdr);
+    const startRow = hIdx + (twoRow ? 2 : 1);
+    colMap.forEach(m => { if (m.mode === 'cycle') modeVotes.cycle++; else if (m.mode === 'week') modeVotes.week++; if (m.d > maxDay) maxDay = m.d; });
+    for (let i = startRow; i < clean.length; i++) {
+      const r = clean[i], key = String(r[1] || '').trim();
+      if (!key) continue;
+      if (isClassMatrix) {
+        const cls = key.toUpperCase().replace(/^P(?=[1-6])/, '');
+        classSet.add(cls);
+        colMap.forEach(m => {
+          const parsed = parseTtClassCell(r[m.c]);
+          if (!parsed) return;
+          if (parsed.t) teacherSet.add(parsed.t);
+          slots.push({ d: m.d, p: m.p, t: parsed.t || '', c: cls, s: parsed.s, r: parsed.r });
+        });
+      } else {
+        teacherSet.add(key);
+        colMap.forEach(m => {
+          const parsed = parseTtTeacherCell(r[m.c]);
+          if (!parsed) return;
+          if (parsed.c) classSet.add(parsed.c);
+          slots.push({ d: m.d, p: m.p, t: key, c: parsed.c, s: parsed.s, r: parsed.r });
+        });
+      }
+    }
+    const detectedMode = (maxDay > 5 || modeVotes.cycle > modeVotes.week) ? 'cycle' : 'week';
+    return {
+      formatLabel: isClassMatrix ? `班別橫向矩陣（${twoRow ? '雙行標題' : '單行標題'}）` : `教師橫向矩陣（${twoRow ? '雙行標題' : '單行標題'}）`,
+      detectedMode,
+      detectedCycleDays: Math.max(5, Math.min(10, maxDay || tt.cycleDays)),
+      teachers: [...teacherSet].sort((a,b)=>a.localeCompare(b,'zh-HK')),
+      classes: [...classSet].sort((a,b)=>a.localeCompare(b,'zh-HK',{numeric:true})),
+      slots, warnings, skipped
+    };
+  }
+  return { formatLabel: '未辨識格式', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['未能辨識時間表欄位。請先下載「KEEP 校本時間表範本 (.xlsx)」核對標題格式（支援直表、教師橫向矩陣或班別橫向矩陣）。'], skipped: 0 };
+}
+async function parseTimetableFile(file) {
+  const tt = getTimetable();
+  if (/\.csv$/i.test(file.name)) {
+    const text = await file.text();
+    return parseTimetableGrid(parseCsvRows(text), tt, file.name);
+  }
+  const ab = await file.arrayBuffer();
+  const zmap = await xlsxZipRead(ab);
+  const ssBytes = zmap.get('xl/sharedStrings.xml');
+  const ss = ssBytes ? xlsxReadSharedStrings(xlsxParseXml(ssBytes)) : [];
+  const wbBytes = zmap.get('xl/workbook.xml');
+  const wbDoc = wbBytes ? xlsxParseXml(wbBytes) : null;
+  const relsBytes = zmap.get('xl/_rels/workbook.xml.rels');
+  const relsDoc = relsBytes ? xlsxParseXml(relsBytes) : null;
+  const relMap = new Map();
+  if (relsDoc) {
+    [...relsDoc.getElementsByTagName('Relationship')].forEach(el => {
+      const id = el.getAttribute('Id'), tg = el.getAttribute('Target') || '';
+      if (id && tg) relMap.set(id, tg.startsWith('/') ? tg.slice(1) : ('xl/' + tg.replace(/^xl\//, '')));
+    });
+  }
+  const candidates = [];
+  if (wbDoc) {
+    [...wbDoc.getElementsByTagName('sheet')].forEach(sh => {
+      const name = sh.getAttribute('name') || '';
+      const rid = sh.getAttribute('r:id') || sh.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id') || '';
+      const path = relMap.get(rid);
+      if (path && zmap.has(path)) candidates.push({ name, path });
+    });
+  }
+  if (!candidates.length) {
+    [...zmap.keys()].filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k)).sort().forEach(p => candidates.push({ name: p, path: p }));
+  }
+  let best = null;
+  for (const c of candidates) {
+    const rawRows = xlsxReadSheetRows(xlsxParseXml(zmap.get(c.path)), ss);
+    const arrRows = rawRows.map(rowObjToArray);
+    const parsed = parseTimetableGrid(arrRows, tt, c.name);
+    if (!best || parsed.slots.length > best.slots.length) best = parsed;
+    if (parsed.slots.length > 0 && /教師橫向|直表|清單/.test(parsed.formatLabel)) return parsed;
+  }
+  return best || { formatLabel: '空白檔案', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['找不到任何工作表資料。'], skipped: 0 };
+}
+function downloadTimetableTemplateXlsx() {
+  const s1Cells = [
+    { r: 1, c: 1, v: '教師姓名', s: 3 }, { r: 1, c: 2, v: '星期/Day', s: 3 }, { r: 1, c: 3, v: '節次', s: 3 },
+    { r: 1, c: 4, v: '班別', s: 3 }, { r: 1, c: 5, v: '科目/職務', s: 3 }, { r: 1, c: 6, v: '課室', s: 3 }
+  ];
+  const ex = [
+    ['陳大文', '星期一', 'P1', '1A', '中文', '1A 室'],
+    ['陳大文', '星期一', 'P2', '1A', '中文', '1A 室'],
+    ['李小美', '星期一', 'P1', '3B', '英文', '3B 室'],
+    ['張支援', '星期一', 'P2', '3B', '抽離小組', '資源室'],
+    ['陳大文', 'Day 1', 'P3', '6A', '班主任課', '6A 室'],
+    ['林老師', 'Day 2', 'P1', '1A', '數學', '1A 室']
+  ];
+  ex.forEach((row, ri) => row.forEach((v, ci) => s1Cells.push({ r: ri + 2, c: ci + 1, v, s: 7 })));
+  const s1 = { name: '教師課節清單(直表)', tabSelected: true, freezeRow: 1, cols: [{min:1,max:6,w:15}], merges: [], rowHeights: {1:26}, cells: s1Cells };
+
+  const days = ['Day1','Day2','Day3','Day4','Day5'];
+  const ps = ['P1','P2','P3','P4','P5','P6','P7','P8'];
+  const s2Cells = [{ r: 1, c: 1, v: '教師姓名', s: 3 }];
+  const s2Cols = [{ min: 1, max: 1, w: 14 }];
+  let ci = 2;
+  days.forEach(d => ps.forEach(p => { s2Cells.push({ r: 1, c: ci, v: `${d}-${p}`, s: 4 }); s2Cols.push({ min: ci, max: ci, w: 13 }); ci++; }));
+  const mRows = [
+    { name: '陳大文', map: { 'Day1-P1': '1A 中文', 'Day1-P2': '1A 中文', 'Day2-P3': '6A 數學' } },
+    { name: '李小美', map: { 'Day1-P1': '3B 英文', 'Day1-P3': '1A 英文', 'Day2-P1': '6A 英文' } },
+    { name: '張支援', map: { 'Day1-P2': '3B 支援小組', 'Day2-P2': '1A 讀寫小組' } }
+  ];
+  mRows.forEach((t, ri) => {
+    s2Cells.push({ r: ri + 2, c: 1, v: t.name, s: 4 });
+    let c2 = 2;
+    days.forEach(d => ps.forEach(p => { s2Cells.push({ r: ri + 2, c: c2, v: t.map[`${d}-${p}`] || '', s: 7 }); c2++; }));
+  });
+  const s2 = { name: '教師橫向矩陣(80師推薦)', freezeRow: 1, cols: s2Cols, merges: [], rowHeights: {1:24}, cells: s2Cells };
+  const blob = assembleXlsxWorkbook([s1, s2]);
+  triggerBlobDownload(blob, 'KEEP_校本時間表範本.xlsx');
+  toast('已下載 Excel 時間表範本（含直表及 80 師橫向矩陣兩張工作表）。');
+}
+function openTimetableImportDialog(onDone) {
+  if (!ttCanEdit()) return toast('沒有匯入時間表權限。');
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.csv';
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      const res = await parseTimetableFile(f);
+      const warnHtml = res.warnings.length
+        ? `<div class="imp-errs"><b>提示／異常（顯示首 ${Math.min(15, res.warnings.length)} 項）：</b><ul>${res.warnings.slice(0, 15).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`
+        : '';
+      openModal(`<h3>預覽匯入校本時間表 · ${esc(f.name)}</h3><div class="mb">
+        <div class="call info" style="margin-bottom:8px">自動辨識格式：<b>${esc(res.formatLabel)}</b> · 建議模式：<b>${res.detectedMode === 'cycle' ? `Cycle 制（${res.detectedCycleDays} 日循環）` : '星期制（週一至週五）'}</b>（100% 純本地離線解析，無資料上傳）</div>
+        <div class="imp-kpis">
+          <div class="imp-kpi add"><div class="n">${res.teachers.length}</div><div class="l">偵測教師人數</div></div>
+          <div class="imp-kpi mrg"><div class="n">${res.classes.length}</div><div class="l">偵測班別數</div></div>
+          <div class="imp-kpi ${res.skipped ? 'err' : 'add'}"><div class="n">${res.slots.length}</div><div class="l">可匯入課節數${res.skipped ? `（略過 ${res.skipped} 列）` : ''}</div></div>
+        </div>
+        ${warnHtml}
+        <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:10px">
+          <label><input type="radio" name="ttImpMode" value="replace" checked> 覆蓋現有時間表（建議全校換新表時使用）</label>
+          <label><input type="radio" name="ttImpMode" value="merge"> 合併至現有時間表（只補入未重複的課節）</label>
+        </div>
+        <label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="ttImpSyncMode" checked><span>同時將時間表模式設為建議值（${res.detectedMode === 'cycle' ? `Cycle ${res.detectedCycleDays} 日` : '星期制'}）</span></label>
+        ${can('admin') ? '<label class="cfgrow"><input type="checkbox" id="ttImpSyncStaff"><span>同時把新教師姓名加入「教職員名單」（方便專家派便條選取）</span></label>' : ''}
+      </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${res.slots.length ? '' : ' disabled'}>確認匯入時間表</button></div>`, async () => {
+        if (!res.slots.length || !ttCanEdit()) return;
+        const cur = getTimetable();
+        const mergeMode = ($('input[name="ttImpMode"]:checked')?.value === 'merge');
+        if (mergeMode) {
+          const seen = new Set(cur.slots.map(s => `${s.d}|${s.p}|${s.t}|${s.c}`));
+          res.slots.forEach(s => { const k = `${s.d}|${s.p}|${s.t}|${s.c}`; if (!seen.has(k)) { seen.add(k); cur.slots.push(s); } });
+          cur.teachers = [...new Set([...cur.teachers, ...res.teachers])].sort((a,b)=>a.localeCompare(b,'zh-HK'));
+        } else {
+          cur.slots = res.slots;
+          cur.teachers = res.teachers;
+        }
+        if ($('#ttImpSyncMode')?.checked) {
+          cur.mode = res.detectedMode;
+          if (res.detectedMode === 'cycle') cur.cycleDays = Math.max(4, Math.min(10, res.detectedCycleDays));
+        }
+        const existingPids = new Set((cur.periods || []).map(p => String(p.id)));
+        cur.slots.forEach(s => {
+          const pid = String(s.p || '').trim();
+          if (pid && !existingPids.has(pid)) {
+            existingPids.add(pid);
+            const m = /^P(\d+)$/i.exec(pid);
+            cur.periods.push({ id: pid, label: m ? '第' + m[1] + '節' : pid, start: '15:00', end: '15:35', kind: 'lesson' });
+          }
+        });
+        cur.updatedAt = nowStr();
+        S.data.settings.timetable = cur;
+        if (can('admin') && $('#ttImpSyncStaff')?.checked) {
+          const sl = staffList();
+          const ex = new Set(sl.map(x => String(x.name || '').trim()));
+          res.teachers.forEach(nm => { if (nm && !ex.has(nm)) { ex.add(nm); sl.push({ id: uid(), name: nm, role: '科任老師', classes: [], subs: [] }); } });
+        }
+        await audit('匯入校本時間表', `${f.name} · ${res.teachers.length} 師 · ${res.slots.length} 節`, true);
+        closeModal();
+        if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
+        if (onDone) onDone();
+        toast(`已成功匯入時間表：${res.teachers.length} 位教師、${res.slots.length} 節課節！`, 6000);
+      });
+      $('#mbg .modal').classList.add('wide');
+    } catch (err) {
+      toast('未能讀取時間表檔案：' + (err && err.message ? err.message : err), 6500);
+    }
+  };
+  inp.click();
+}
+function renderTimetableView(body) {
+  const tt = getTimetable();
+  if (!S.gv.ttTab) S.gv.ttTab = (tt.slots.length ? 'free' : 'setup');
+  const tab = S.gv.ttTab;
+  const tCount = tt.teachers.length, sCount = tt.slots.length;
+  const navBar = `<div class="tt-subtabs">
+    <button type="button" class="btn sm ${tab === 'free' ? '' : 'ghost'}" data-tttab="free">🤝 夾空堂（開會配對）</button>
+    <button type="button" class="btn sm ${tab === 'browse' ? '' : 'ghost'}" data-tttab="browse">📅 查詢時間表</button>
+    <button type="button" class="btn sm ${tab === 'setup' ? '' : 'ghost'}" data-tttab="setup">⚙️ 課節設定與匯入</button>
+    <span class="grow"></span>
+    <span class="small muted" style="align-self:center">${tt.mode === 'cycle' ? `Cycle ${tt.cycleDays} 日` : '星期制'} · ${tCount} 師 · ${sCount} 節</span>
+  </div>`;
+
+  if (tab === 'free') {
+    if (!Array.isArray(S.gv.ttFreePicked)) S.gv.ttFreePicked = [];
+    S.gv.ttFreePicked = S.gv.ttFreePicked.filter(t => tt.teachers.includes(t));
+    const dayFilter = Number(S.gv.ttFreeDay || 0);
+    body.innerHTML = `${navBar}<section class="card"><div class="card-h"><h2>教師夾空堂工具（跨組開會時間配對）</h2><div class="grow"></div>
+      <button type="button" class="btn sm ghost" id="ttFreeCopy" disabled>📋 複製共同空堂</button></div><div class="card-b">
+      ${!sCount ? `<div class="empty"><h3>尚未匯入校本時間表</h3><p>請先到「課節設定與匯入」下載範本或直接匯入教師時間表（Excel／CSV）。</p><button type="button" class="btn sm" id="ttGoSetupBtn">前往匯入時間表</button></div>` : `
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center">
+        <input id="ttFreeSearch" type="search" placeholder="搜尋教師姓名…" style="min-width:190px;max-width:240px">
+        <select id="ttFreeDay" style="max-width:140px"><option value="0"${dayFilter === 0 ? ' selected' : ''}>全部日子</option>${Array.from({length:ttDayCount(tt)},(_,i)=>`<option value="${i+1}"${dayFilter===i+1?' selected':''}>${esc(ttDayLabel(i+1,tt))}</option>`).join('')}</select>
+        <button type="button" class="btn sm ghost" id="ttFreeSenBtn">快選教職員名單人員</button>
+        <button type="button" class="btn sm ghost" id="ttFreeClearBtn">清空已選</button>
+        <span class="small muted" id="ttFreePickCount"></span>
+      </div>
+      <div class="tt-pick-box" id="ttFreePickBox"></div>
+      <div id="ttFreeResult" style="margin-top:14px"></div>`}
+    </div></section>`;
+    $$('[data-tttab]', body).forEach(b => b.onclick = () => { S.gv.ttTab = b.dataset.tttab; renderTimetableView(body); });
+    $('#ttGoSetupBtn')?.addEventListener('click', () => { S.gv.ttTab = 'setup'; renderTimetableView(body); });
+    if (!sCount) return;
+
+    const renderFreeGrid = () => {
+      const picked = S.gv.ttFreePicked;
+      const pct = $('#ttFreePickCount'); if (pct) pct.textContent = picked.length ? `已選 ${picked.length} 位教師` : '請點選 2 位或以上教師';
+      const copyBtn = $('#ttFreeCopy');
+      const resBox = $('#ttFreeResult'); if (!resBox) return;
+      if (picked.length < 1) {
+        if (copyBtn) copyBtn.disabled = true;
+        resBox.innerHTML = '<div class="tt-free-summary empty">請在上方點選需要夾時間開會的教師（例如：班主任、支援老師、SENCO）。系統會即時列出所有人同時空堂的時段。</div>';
+        return;
+      }
+      const dF = Number($('#ttFreeDay')?.value || 0);
+      S.gv.ttFreeDay = dF;
+      const rows = ttCommonFreeSlots(picked, dF, tt);
+      const allFree = rows.filter(r => r.status === 'all_free');
+      const oneBusy = rows.filter(r => r.status === 'one_busy');
+      if (copyBtn) copyBtn.disabled = false;
+      const summaryLines = allFree.map(r => `${ttDayLabel(r.d, tt)} ${r.period.label}（${r.period.start}–${r.period.end}）`);
+      resBox._copyText = `【KEEP 共同空堂配對】\n參與教師：${picked.join('、')}\n` + (summaryLines.length ? `全員空堂（共 ${summaryLines.length} 節）：\n` + summaryLines.map(x => '• ' + x).join('\n') : '未有全員同時空堂時段。');
+      const days = dF > 0 ? [dF] : Array.from({ length: ttDayCount(tt) }, (_, i) => i + 1);
+      const map = new Map(rows.map(r => [`${r.d}|${r.period.id}`, r]));
+      resBox.innerHTML = `<div class="tt-free-summary${allFree.length ? '' : ' empty'}">
+        <b>${allFree.length ? `✓ 找到 ${allFree.length} 節全員同時空堂：` : '⚠️ 沒有全員同時空堂的時段'}</b>
+        ${allFree.length ? `<div>${summaryLines.slice(0, 12).map(esc).join('　·　')}${summaryLines.length > 12 ? `　…等共 ${summaryLines.length} 節` : ''}</div>` : (oneBusy.length ? `<div>但有 <b>${oneBusy.length}</b> 節只差 1 人有堂：${oneBusy.slice(0, 6).map(r => `${esc(ttDayLabel(r.d,tt))} ${esc(r.period.label)}（${esc(r.busy[0].t)} 有堂）`).join('；')}</div>` : '<div>可嘗試縮減參與人數或只選單日檢視。</div>')}
+      </div>
+      <div class="tw"><table class="tt-grid"><thead><tr><th class="tt-pcol">節次／時間</th>${days.map(d => `<th>${esc(ttDayLabel(d, tt))}</th>`).join('')}</tr></thead><tbody>
+        ${(tt.periods || []).map(p => {
+          if (p.kind !== 'lesson') return `<tr class="tt-break"><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th><td colspan="${days.length}">${p.kind === 'lunch' ? '午膳時間' : '小息時間'}（不列入課堂撞期）</td></tr>`;
+          return `<tr><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th>${days.map(d => {
+            const cell = map.get(`${d}|${p.id}`);
+            if (cell.status === 'all_free') return `<td class="tt-cell-free">✓ 全員空堂</td>`;
+            const busyNames = [...new Set(cell.busy.map(b => `${b.t}${b.c ? '(' + b.c + ')' : ''}`))];
+            return `<td class="${cell.status === 'one_busy' ? 'tt-cell-one' : 'tt-cell-busy'}" title="${esc(busyNames.join('、'))}">${cell.status === 'one_busy' ? '缺 1 人' : busyNames.length + ' 人有堂'}<div class="small" style="font-weight:400">${esc(busyNames.slice(0, 2).join('、'))}${busyNames.length > 2 ? '…' : ''}</div></td>`;
+          }).join('')}</tr>`;
+        }).join('')}
+      </tbody></table></div>`;
+    };
+    const renderPickBox = () => {
+      const q = ($('#ttFreeSearch')?.value || '').trim().toLowerCase();
+      const box = $('#ttFreePickBox'); if (!box) return;
+      const list = q ? tt.teachers.filter(t => t.toLowerCase().includes(q)) : tt.teachers;
+      box.innerHTML = list.length ? list.map(t => `<button type="button" class="tt-pick-chip${S.gv.ttFreePicked.includes(t) ? ' on' : ''}" data-ttpick="${esc(t)}">${S.gv.ttFreePicked.includes(t) ? '✓ ' : ''}${esc(t)}</button>`).join('') : '<span class="small muted">沒有符合的教師</span>';
+      $$('[data-ttpick]', box).forEach(b => b.onclick = () => {
+        const name = b.dataset.ttpick;
+        const i = S.gv.ttFreePicked.indexOf(name);
+        if (i >= 0) S.gv.ttFreePicked.splice(i, 1); else S.gv.ttFreePicked.push(name);
+        renderPickBox(); renderFreeGrid();
+      });
+    };
+    $('#ttFreeSearch')?.addEventListener('input', renderPickBox);
+    $('#ttFreeDay')?.addEventListener('change', renderFreeGrid);
+    $('#ttFreeClearBtn')?.addEventListener('click', () => { S.gv.ttFreePicked = []; renderPickBox(); renderFreeGrid(); });
+    $('#ttFreeSenBtn')?.addEventListener('click', () => {
+      const sNames = new Set(staffList().map(x => String(x.name || '').trim()));
+      const hit = tt.teachers.filter(t => sNames.has(t));
+      if (!hit.length) return toast('教職員名單內暫無與時間表同名的教師。');
+      S.gv.ttFreePicked = hit.slice(0, 12);
+      renderPickBox(); renderFreeGrid();
+    });
+    $('#ttFreeCopy')?.addEventListener('click', () => {
+      const txt = $('#ttFreeResult')?._copyText || '';
+      if (!txt) return;
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(txt).then(() => toast('已複製共同空堂摘要！')).catch(() => toast(txt, 5000));
+      else toast('已產生摘要：' + txt.slice(0, 60), 5000);
+    });
+    renderPickBox(); renderFreeGrid();
+    return;
+  }
+
+  if (tab === 'browse') {
+    const classes = [...new Set(tt.slots.map(s => s.c).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'zh-HK',{numeric:true}));
+    if (!S.gv.ttBrowseType) S.gv.ttBrowseType = 'teacher';
+    const bType = S.gv.ttBrowseType;
+    const opts = bType === 'class' ? classes : tt.teachers;
+    if (!opts.includes(S.gv.ttBrowsePick)) S.gv.ttBrowsePick = opts[0] || '';
+    const days = Array.from({ length: ttDayCount(tt) }, (_, i) => i + 1);
+    const mySlots = tt.slots.filter(sl => bType === 'class' ? ttNormClass(sl.c) === ttNormClass(S.gv.ttBrowsePick) : sl.t === S.gv.ttBrowsePick);
+    const totalLessons = days.length * (tt.periods || []).filter(p => p.kind === 'lesson').length;
+    body.innerHTML = `${navBar}<section class="card"><div class="card-h"><h2>查詢時間表</h2><div class="grow"></div>
+      <div class="seg"><button type="button" data-ttbt="teacher" class="${bType === 'teacher' ? 'on' : ''}">按教師</button><button type="button" data-ttbt="class" class="${bType === 'class' ? 'on' : ''}">按班別</button></div>
+      <select id="ttBrowseSel" style="min-width:150px">${opts.map(o => `<option value="${esc(o)}"${o === S.gv.ttBrowsePick ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></div><div class="card-b">
+      ${!sCount ? '<div class="empty"><h3>尚未匯入時間表</h3><p>請先到「課節設定與匯入」上載 Excel 或 CSV。</p></div>' : `
+      <div class="kpis" style="margin-bottom:12px">
+        <div class="kpi a"><div class="k">週期總節數</div><div class="v">${totalLessons}<small>節</small></div></div>
+        <div class="kpi b"><div class="k">已排課節</div><div class="v">${mySlots.length}<small>節</small></div></div>
+        <div class="kpi c"><div class="k">${bType === 'teacher' ? '空堂節數' : '未填課節'}</div><div class="v">${Math.max(0, totalLessons - mySlots.length)}<small>節</small></div></div>
+      </div>
+      <div class="tw"><table class="tt-grid"><thead><tr><th class="tt-pcol">節次／時間</th>${days.map(d => `<th>${esc(ttDayLabel(d, tt))}</th>`).join('')}</tr></thead><tbody>
+        ${(tt.periods || []).map(p => {
+          if (p.kind !== 'lesson') return `<tr class="tt-break"><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th><td colspan="${days.length}">${p.kind === 'lunch' ? '午膳時間' : '小息時間'}</td></tr>`;
+          return `<tr><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th>${days.map(d => {
+            const hits = mySlots.filter(sl => Number(sl.d) === d && String(sl.p) === String(p.id));
+            if (!hits.length) return `<td class="tt-cell-free">${bType === 'teacher' ? '空堂' : '—'}</td>`;
+            return `<td class="tt-cell-slot">${hits.map(sl => bType === 'teacher' ? `<b>${esc(sl.c || '')} ${esc(sl.s || '')}</b>${sl.r ? `<div class="small muted">${esc(sl.r)}</div>` : ''}` : `<b>${esc(sl.s || '')}</b>${sl.t ? `<div class="small muted">${esc(sl.t)}</div>` : ''}`).join('<hr style="border:0;border-top:1px dashed #c8d8d2;margin:3px 0">')}</td>`;
+          }).join('')}</tr>`;
+        }).join('')}
+      </tbody></table></div>`}
+    </div></section>`;
+    $$('[data-tttab]', body).forEach(b => b.onclick = () => { S.gv.ttTab = b.dataset.tttab; renderTimetableView(body); });
+    $$('[data-ttbt]', body).forEach(b => b.onclick = () => { S.gv.ttBrowseType = b.dataset.ttbt; S.gv.ttBrowsePick = ''; renderTimetableView(body); });
+    $('#ttBrowseSel')?.addEventListener('change', e => { S.gv.ttBrowsePick = e.target.value; renderTimetableView(body); });
+    return;
+  }
+
+  // Setup & batch import tab
+  const ed = ttCanEdit();
+  body.innerHTML = `${navBar}
+  <section class="card" style="margin-bottom:14px"><div class="card-h"><h2>1. 批次匯入教師／班別時間表（Excel / CSV · 100% 離線）</h2><div class="grow"></div>
+    <button type="button" class="btn sm ghost" id="ttDlTpl">📥 下載 Excel 範本 (.xlsx)</button>
+    <button type="button" class="btn sm" id="ttImpBtn"${ed ? '' : ' disabled'}>📤 匯入時間表 (.xlsx / .csv)</button>
+    ${sCount ? `<button type="button" class="btn sm danger-soft" id="ttClearSlots"${ed ? '' : ' disabled'}>🗑️ 清空課表資料</button>` : ''}</div><div class="card-b">
+    <div class="call info" style="margin:0">
+      支援 3 種常見格式自動辨識（無須人手逐個輸入 80 位老師）：<br>
+      ① <b>教師橫向矩陣（80 師最推薦）</b>：A 欄為教師姓名，橫列為 <span class="mono">Day1-P1..</span> 或雙行合併標題（如 星期一／第1節），格內填「<span class="mono">1A 中文</span>」，留空即空堂；<br>
+      ② <b>教師課節清單（直表）</b>：欄位含「教師姓名、星期/Day、節次、班別、科目/職務、課室」；<br>
+      ③ <b>班別橫向矩陣</b>：A 欄為班別，格內填「<span class="mono">中文 (陳大文)</span>」或「<span class="mono">中文 / 陳老師</span>」。
+    </div>
+  </div></section>
+  <section class="card"><div class="card-h"><h2>2. 時間表制度與每日節次結構</h2><div class="grow"></div>
+    <button type="button" class="btn sm ghost" id="ttPreset8"${ed ? '' : ' disabled'}>套用標準 8 節</button>
+    <button type="button" class="btn sm ghost" id="ttPreset9"${ed ? '' : ' disabled'}>套用標準 9 節</button>
+    <button type="button" class="btn sm" id="ttSaveCfg"${ed ? '' : ' disabled'}>儲存結構設定</button></div><div class="card-b">
+    <div class="grid3" style="margin-bottom:12px">
+      <div class="f"><label for="ttMode">循環制度</label><select id="ttMode"${ed ? '' : ' disabled'}>
+        <option value="week"${tt.mode === 'week' ? ' selected' : ''}>星期制（星期一至五）</option>
+        <option value="cycle"${tt.mode === 'cycle' ? ' selected' : ''}>Cycle 制（Day 1–Day N 循環周）</option>
+      </select></div>
+      <div class="f" id="ttCycleDaysWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttCycleDays">Cycle 總日數</label><input id="ttCycleDays" type="number" min="4" max="10" value="${tt.cycleDays}"${ed ? '' : ' disabled'}></div>
+      <div class="f" id="ttAnchorDateWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDate">Cycle 基準日（選填，用於專家排堂自動換算）</label><input id="ttAnchorDate" type="date" value="${esc(tt.cycleAnchorDate)}"${ed ? '' : ' disabled'}></div>
+      <div class="f" id="ttAnchorDayWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDay">基準日屬於 Day 幾？</label><input id="ttAnchorDay" type="number" min="1" max="10" value="${tt.cycleAnchorDay}"${ed ? '' : ' disabled'}></div>
+    </div>
+    <div class="tw"><table class="tt-period-tbl"><thead><tr><th style="width:76px">代號</th><th>顯示名稱</th><th style="width:110px">開始時間</th><th style="width:110px">結束時間</th><th style="width:110px">類型</th><th style="width:110px">操作</th></tr></thead>
+      <tbody id="ttPeriodRows">${(tt.periods || []).map((p, idx) => `<tr data-pi="${idx}">
+        <td><input data-pf="id" value="${esc(p.id)}"${ed ? '' : ' disabled'}></td>
+        <td><input data-pf="label" value="${esc(p.label)}"${ed ? '' : ' disabled'}></td>
+        <td><input data-pf="start" type="time" value="${esc(p.start)}"${ed ? '' : ' disabled'}></td>
+        <td><input data-pf="end" type="time" value="${esc(p.end)}"${ed ? '' : ' disabled'}></td>
+        <td><select data-pf="kind"${ed ? '' : ' disabled'}><option value="lesson"${p.kind==='lesson'?' selected':''}>上課節次</option><option value="recess"${p.kind==='recess'?' selected':''}>小息</option><option value="lunch"${p.kind==='lunch'?' selected':''}>午膳</option></select></td>
+        <td><button type="button" class="btn sm ghost" data-p-del="${idx}"${ed ? '' : ' disabled'}>移除</button></td>
+      </tr>`).join('')}</tbody></table></div>
+    ${ed ? '<button type="button" class="btn sm ghost" id="ttAddPeriod" style="margin-top:8px">＋ 新增節次／小息／午膳</button>' : ''}
+  </div></section>`;
+  $$('[data-tttab]', body).forEach(b => b.onclick = () => { S.gv.ttTab = b.dataset.tttab; renderTimetableView(body); });
+  $('#ttDlTpl')?.addEventListener('click', downloadTimetableTemplateXlsx);
+  $('#ttImpBtn')?.addEventListener('click', () => openTimetableImportDialog(() => renderTimetableView(body)));
+  $('#ttClearSlots')?.addEventListener('click', () => {
+    openModal('<h3>清空校本時間表？</h3><div class="mb">確定移除已匯入的所有教師課節資料？節次時間與制度設定會保留。</div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn danger" id="mOk">確認清空</button></div>', async () => {
+      const cur = getTimetable(); cur.slots = []; cur.teachers = []; cur.updatedAt = nowStr();
+      S.data.settings.timetable = cur;
+      await audit('清空校本時間表', '', true);
+      closeModal(); renderTimetableView(body); renderTimetableSettingsCard(); toast('已清空課表資料。');
+    });
+  });
+  const toggleCycle = () => {
+    const isC = $('#ttMode')?.value === 'cycle';
+    ['#ttCycleDaysWrap','#ttAnchorDateWrap','#ttAnchorDayWrap'].forEach(sel => { const el = $(sel, body); if (el) el.hidden = !isC; });
+  };
+  $('#ttMode')?.addEventListener('change', toggleCycle);
+  const readPeriods = () => $$('#ttPeriodRows tr', body).map(tr => ({
+    id: ($('[data-pf="id"]', tr).value || '').trim() || 'P?',
+    label: ($('[data-pf="label"]', tr).value || '').trim() || '節次',
+    start: $('[data-pf="start"]', tr).value || '08:00',
+    end: $('[data-pf="end"]', tr).value || '08:35',
+    kind: $('[data-pf="kind"]', tr).value || 'lesson'
+  }));
+  const saveCfg = async periodsOverride => {
+    if (!ttCanEdit()) return;
+    const cur = getTimetable();
+    cur.mode = $('#ttMode').value === 'cycle' ? 'cycle' : 'week';
+    cur.cycleDays = Math.max(4, Math.min(10, Number($('#ttCycleDays').value) || 6));
+    cur.cycleAnchorDate = $('#ttAnchorDate').value || '';
+    cur.cycleAnchorDay = Math.max(1, Math.min(cur.cycleDays, Number($('#ttAnchorDay').value) || 1));
+    cur.periods = periodsOverride || readPeriods();
+    cur.updatedAt = nowStr();
+    S.data.settings.timetable = cur;
+    await audit('儲存時間表結構設定', cur.mode === 'cycle' ? `Cycle ${cur.cycleDays} 日` : '星期制', true);
+    renderTimetableSettingsCard();
+    renderTimetableView(body);
+    toast('已儲存校本時間表結構設定。');
+  };
+  $('#ttSaveCfg')?.addEventListener('click', () => saveCfg());
+  $('#ttPreset8')?.addEventListener('click', () => saveCfg(TT_PRESET_8.map(p => ({ ...p }))));
+  $('#ttPreset9')?.addEventListener('click', () => saveCfg(TT_PRESET_9.map(p => ({ ...p }))));
+  $('#ttAddPeriod')?.addEventListener('click', () => {
+    const tbody = $('#ttPeriodRows', body);
+    const n = tbody.querySelectorAll('tr').length + 1;
+    tbody.insertAdjacentHTML('beforeend', `<tr><td><input data-pf="id" value="P${n}"></td><td><input data-pf="label" value="第${n}節"></td><td><input data-pf="start" type="time" value="15:00"></td><td><input data-pf="end" type="time" value="15:35"></td><td><select data-pf="kind"><option value="lesson" selected>上課節次</option><option value="recess">小息</option><option value="lunch">午膳</option></select></td><td><button type="button" class="btn sm ghost" data-p-del="new">移除</button></td></tr>`);
+    tbody.lastElementChild.querySelector('[data-p-del]').onclick = e => e.target.closest('tr').remove();
+  });
+  $$('[data-p-del]', body).forEach(b => b.onclick = () => b.closest('tr').remove());
+}
+
+/* ============================================================
+   v2.3 · Feature 4: 強項、才藝與獎項（正向留痕 · Holistic Profile）
+   ============================================================ */
+const HIGHLIGHT_CATS = ['課外活動', '比賽／獎項', '體藝才華', '服務與領袖', '品德與進步', '學業亮點', '其他強項'];
+const HIGHLIGHT_CHIPS = ['主動助人', '熱心班務', '體藝潛能', '閱讀興趣', 'STEM／電腦專長', '守時有禮', '勇於嘗試', '進步顯著'];
+function sidHighlights(sid) {
+  const out = [];
+  (S.data?.students || []).forEach(r => {
+    if (r.sid !== sid) return;
+    (r.highlights || []).forEach(h => out.push(Object.assign({}, h, { year: r.year, cls: r.cls, name: r.name, rid: r.id })));
+  });
+  return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.at || '').localeCompare(String(a.at || '')));
+}
+function hlBadge(s0) {
+  const n = sidHighlights(s0.sid).length;
+  return n ? `<span class="b hl">★ ${n} 亮點</span>` : '';
+}
+function highlightsSummaryText(s, { yearOnly = true } = {}) {
+  const list = yearOnly ? (s.highlights || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))) : sidHighlights(s.sid);
+  return list.map(h => `【${h.cat || '亮點'}】${h.title || ''}${h.award ? `（${h.award}）` : ''}`).filter(Boolean).join('；');
+}
+function combinedNonAcademic(s) {
+  const base = String(s.nonAcademic || '').trim();
+  const hl = highlightsSummaryText(s, { yearOnly: true });
+  if (!hl) return base;
+  if (!base) return hl;
+  if (base.includes(hl)) return base;
+  return base + '；' + hl;
+}
+function drawerHighlightsHTML(s) {
+  const list = sidHighlights(s.sid);
+  const canW = canEdit('stu') || canEdit('sup') || canEdit('log');
+  if (!list.length) return '<div class="small muted">未有正向亮點紀錄。除跟進突發事件外，歡迎記下學生的興趣、體藝表現、服務與獎項，令個案檔案更立體全面。</div>';
+  return `<div class="hl-list">${list.map(h => `<div class="hl-item">
+    <div class="hl-hd">
+      <span class="mono">${esc(h.date || '—')}</span>
+      <span class="hl-cat">${esc(h.cat || '亮點')}</span>
+      ${h.award ? `<span class="hl-award">${esc(h.award)}</span>` : ''}
+      ${h.year && h.year !== s.year ? `<span class="b plain">${esc(h.year)}</span>` : ''}
+    </div>
+    <div class="hl-title">${esc(h.title || '')}</div>
+    ${h.detail ? `<div class="hl-detail">${esc(h.detail)}</div>` : ''}
+    <div class="hl-meta">記錄：${esc(h.by || '—')}</div>
+    ${canW ? `<div class="row" style="gap:6px;margin-top:6px"><button type="button" class="btn sm ghost" data-hledit="${esc(h.id)}" data-rid="${esc(h.rid)}">修改</button><button type="button" class="btn sm danger-soft" data-hldel="${esc(h.id)}" data-rid="${esc(h.rid)}">刪除</button></div>` : ''}
+  </div>`).join('')}</div>`;
+}
+function highlightForm(rid, hlId) {
+  if (!(canEdit('stu') || canEdit('sup') || canEdit('log'))) return toast('沒有編輯亮點紀錄權限。');
+  const r = S.data.students.find(x => x.id === rid); if (!r) return;
+  const h = (r.highlights || []).find(x => x.id === hlId) || { date: today(), cat: '比賽／獎項', title: '', award: '', detail: '' };
+  openModal(`<h3>${hlId ? '修改' : '記錄'}正向亮點 · ${esc(r.name)}</h3><div class="mb">
+    <div class="grid2">
+      <div class="f"><label for="hlDate">日期</label><input id="hlDate" type="date" value="${esc(h.date || today())}"></div>
+      <div class="f"><label for="hlCat">類別</label><select id="hlCat">${HIGHLIGHT_CATS.map(c => `<option${c === h.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+    </div>
+    <div class="f"><label for="hlTitle">亮點／活動／獎項名稱 <span class="req">*</span></label><input id="hlTitle" maxlength="80" value="${esc(h.title || '')}" placeholder="例：校際朗誦節、校園小提琴隊、熱心協助新同學">
+      <div class="hl-chips">${HIGHLIGHT_CHIPS.map(ch => `<button type="button" class="hl-chip" data-hlchip="${esc(ch)}">＋ ${esc(ch)}</button>`).join('')}</div>
+    </div>
+    <div class="f"><label for="hlAward">級別／榮譽（選填）</label><input id="hlAward" maxlength="40" value="${esc(h.award || '')}" placeholder="例：冠軍、優異獎、校隊主力、表現顯著"></div>
+    <div class="f"><label for="hlDetail">具體表現或老師觀察（選填）</label><textarea id="hlDetail" rows="3" maxlength="400" placeholder="記下學生的努力過程、閃光點或正面回饋…">${esc(h.detail || '')}</textarea></div>
+    <div class="hint">正向亮點會隨該學生班別加密保存，並自動同步至 Excel《學生支援記錄冊》非學業表現欄、家長版支援摘要及 IEP 工作台（一鍵帶入）。</div>
+  </div><div class="mf">${hlId ? '<button type="button" class="btn danger-soft" id="hlDelBtn" style="margin-right:auto">刪除此亮點</button>' : ''}<button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存亮點</button></div>`, async () => {
+    const title = ($('#hlTitle').value || '').trim();
+    if (!title) return toast('請填寫亮點／活動／獎項名稱。');
+    const obj = {
+      id: h.id || uid(), date: $('#hlDate').value || today(), cat: $('#hlCat').value,
+      title, award: ($('#hlAward').value || '').trim(), detail: ($('#hlDetail').value || '').trim(),
+      by: h.by || (S.me.name || S.me.u), at: h.at || nowStr(), atEdit: hlId ? nowStr() : (h.atEdit || '')
+    };
+    r.highlights = r.highlights || [];
+    if (hlId) Object.assign(h, obj); else r.highlights.push(obj);
+    r.updatedAt = nowStr(); r.updatedBy = S.me.name || S.me.u;
+    if (window.LAN && LAN.active) {
+      LAN.recordClassSlip(r, { kind: 'hl-upsert', sid: r.sid, year: r.year, cls: r.cls, updatedAt: r.updatedAt, updatedBy: r.updatedBy, highlight: obj });
+    }
+    await audit(hlId ? '修改學生亮點' : '新增學生亮點', `${r.name} · ${obj.cat}：${obj.title}`);
+    await save(); closeModal(); renderStudents();
+    if ($('#drawer').classList.contains('on')) openDrawer(rid);
+    toast('已儲存學生正向亮點！');
+  });
+  $$('[data-hlchip]', $('#mbox')).forEach(b => b.onclick = () => {
+    const inp = $('#hlTitle'); if (!inp) return;
+    inp.value = b.dataset.hlchip; inp.focus();
+  });
+  $('#hlDelBtn')?.addEventListener('click', () => deleteHighlight(rid, hlId));
+}
+function deleteHighlight(rid, hlId) {
+  if (!(canEdit('stu') || canEdit('sup') || canEdit('log'))) return toast('沒有刪除權限。');
+  const r = S.data.students.find(x => x.id === rid); if (!r) return;
+  const h = (r.highlights || []).find(x => x.id === hlId); if (!h) return;
+  openModal(`<h3>刪除正向亮點？</h3><div class="mb"><p>確定刪除 <b>${esc(r.cls || '')} ${esc(r.name)}</b> 的「${esc(h.title || '')}」紀錄？</p></div><div class="mf"><button class="btn ghost" data-close>保留</button><button class="btn danger" id="mOk">確認刪除</button></div>`, async () => {
+    r.highlights = (r.highlights || []).filter(x => x.id !== hlId);
+    r.highlightsDel = Array.isArray(r.highlightsDel) ? r.highlightsDel : [];
+    if (!r.highlightsDel.includes(hlId)) r.highlightsDel.push(hlId);
+    r.updatedAt = nowStr(); r.updatedBy = S.me.name || S.me.u;
+    if (window.LAN && LAN.active) {
+      await LAN.recordClassSlip(r, { kind: 'hl-delete', sid: r.sid, year: r.year, cls: r.cls, hlId, updatedAt: r.updatedAt, updatedBy: r.updatedBy });
+    }
+    await audit('刪除學生亮點', `${r.name} · ${h.title || ''}`);
+    await save(); closeModal(); renderStudents();
+    if ($('#drawer').classList.contains('on')) openDrawer(rid);
+    toast('已刪除正向亮點。');
+  });
+}
+function quickHighlightModal() {
+  if (!(canEdit('stu') || canEdit('sup') || canEdit('log'))) return toast('沒有記錄亮點權限。');
+  const rows = yearRows().slice().sort(byClsName);
+  if (!rows.length) return toast('名冊未有學生。');
+  const optsHTML = q => {
+    const hit = q ? rows.filter(s => studentMatchesQuery(s, q)) : rows;
+    return hit.length ? hit.map(s => `<option value="${esc(s.id)}">${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''} · ${esc(s.name)}</option>`).join('') : '<option value="">（沒有符合的學生）</option>';
+  };
+  openModal(`<h3>🌟 記錄學生亮點</h3><div class="mb">
+    <div class="f"><label for="qhlSearch">搜尋學生（中/英文名／班別／學號／STRN）</label><input id="qhlSearch" placeholder="輸入關鍵字篩選學生…"></div>
+    <div class="f"><label for="qhlWho">選擇學生 *</label><select id="qhlWho">${optsHTML('')}</select></div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">下一步</button></div>`, () => {
+    const id = $('#qhlWho')?.value;
+    if (!id) return toast('請先選擇學生。');
+    closeModal(); highlightForm(id);
+  });
+  $('#qhlSearch')?.addEventListener('input', e => {
+    const sel = $('#qhlWho'); if (!sel) return;
+    sel.innerHTML = optsHTML(e.target.value);
+  });
+}
+
 </script>
 <script id="keepIepStudio">
 (function(){
@@ -13262,7 +14689,8 @@ function openIepStudio(studentId, opts) {
     + '</div>'
     + '<div class="f" style="margin:0"><label>特殊教育需要類別</label><textarea id="iepSenNote" rows="2"' + (ro ? ' disabled' : '') + '>' + esc(v2.senNote) + '</textarea></div>'
     + '</div>'
-    + '<div class="iep-sec"><div class="iep-sec-h"><h4>強項及興趣（多選及補充）</h4></div>'
+    + '<div class="iep-sec"><div class="iep-sec-h"><h4>強項及興趣（多選及補充）</h4>'
+    + ((!ro && typeof sidHighlights === 'function' && sidHighlights(s0.sid).length) ? '<button type="button" class="btn sm hl-btn" id="iepPullHighlightsBtn">＋ 帶入強項與獎項</button>' : '') + '</div>'
     + '<div id="iepStrengthsBox" class="iep-chkgrid"></div>'
     + '<div class="f" style="margin:10px 0 0"><label>其他強項或具體觀察</label><textarea id="iepStrengthsNote" rows="2" placeholder="輸入學生於日常課堂的具體強項…"' + (ro ? ' disabled' : '') + '>' + esc(v2.strengthsNote) + '</textarea></div>'
     + '</div>'
@@ -13478,6 +14906,19 @@ function openIepStudio(studentId, opts) {
   bindVal('iepPeriodEnd', val => { v2.periodEnd = val; iepRenderDraftCards(); });
   bindVal('iepSenNote', val => { v2.senNote = val; });
   bindVal('iepStrengthsNote', val => { v2.strengthsNote = val; });
+  const pullHlBtn = $('#iepPullHighlightsBtn', ov);
+  if (pullHlBtn) pullHlBtn.onclick = () => {
+    const txt = (typeof highlightsSummaryText === 'function') ? highlightsSummaryText(s0, { yearOnly: false }) : '';
+    if (!txt) return toast('此學生暫未有正向亮點紀錄。');
+    const ta = $('#iepStrengthsNote', ov);
+    if (!ta) return;
+    if (ta.value.includes(txt)) return toast('強項與獎項已帶入，無須重複。');
+    ta.value = [ta.value.trim(), txt].filter(Boolean).join('\n');
+    v2.strengthsNote = ta.value;
+    iepMarkDirty();
+    iepRefreshPreview();
+    toast('已帶入學生強項、才藝與獎項紀錄。');
+  };
   bindVal('iepWeaknessesNote', val => { v2.weaknessesNote = val; });
   bindVal('iepOtherTraining', val => { v2.otherTraining = val; });
   bindVal('iepPartSenco', val => { v2.participants.senco = val; });
@@ -13808,6 +15249,19 @@ const metaPayloadObj = () => {
 };
 const canonicalMeta = () => JSON.stringify(metaPayloadObj() || {});
 
+function mergeHighlights(a, b, delSet) {
+  const map = new Map();
+  const score = h => String(h.atEdit || '') + '|' + String(h.at || '');
+  const blocked = id => delSet && delSet.has(id);
+  (a || []).forEach(h => { if (h && h.id && !blocked(h.id)) map.set(h.id, Object.assign({}, h)); });
+  (b || []).forEach(h => {
+    if (!h || !h.id || blocked(h.id)) return;
+    const prev = map.get(h.id);
+    if (!prev || score(h) >= score(prev)) map.set(h.id, Object.assign({}, prev || {}, h));
+  });
+  return [...map.values()].sort((x, y) => String(y.date || '').localeCompare(String(x.date || '')) || String(y.at || '').localeCompare(String(x.at || '')));
+}
+
 function mergeLogs(a, b, delSet) {
   const map = new Map();
   const score = l => String(l.doneAt || '') + '|' + String(l.atEdit || '') + '|' + String(l.at || '') + '|' + (l.status === 'done' ? '1' : '0');
@@ -13876,6 +15330,9 @@ function mergeStudents(remoteList, localList) {
     const logDel = [...new Set([...(rem.logDel || []), ...(x.logDel || [])])];
     if (logDel.length) base.logDel = logDel;
     base.log = mergeLogs(rem.log, x.log, logDel.length ? new Set(logDel) : null);
+    const hlDel = [...new Set([...(rem.highlightsDel || []), ...(x.highlightsDel || [])])];
+    if (hlDel.length) base.highlightsDel = hlDel;
+    if (rem.highlights || x.highlights) base.highlights = mergeHighlights(rem.highlights, x.highlights, hlDel.length ? new Set(hlDel) : null);
     let winIep = null;
     if (rem.iep && x.iep) winIep = String(x.iep.updatedAt || '') >= String(rem.iep.updatedAt || '') ? x.iep : rem.iep;
     else if (rem.iep || x.iep) winIep = x.iep || rem.iep;
@@ -13940,6 +15397,27 @@ function mergeShared(remoteS, localS) {
   else winTbl = tb || ta || null;
   if (winTbl && (!resetMax || String(winTbl.updatedAt || '') > resetMax)) out.settings.lamkTable = winTbl;
   else delete out.settings.lamkTable;
+  // Merge docTemplates per key with reset timestamps
+  const dtA = a.settings?.docTemplates || {}, dtB = b.settings?.docTemplates || {};
+  const drA = a.settings?.docTemplatesResetAt || {}, drB = b.settings?.docTemplatesResetAt || {};
+  const dtKeys = new Set([...Object.keys(dtA), ...Object.keys(dtB)]);
+  const drKeys = new Set([...Object.keys(drA), ...Object.keys(drB)]);
+  const mergedDt = {}, mergedDr = {};
+  drKeys.forEach(k => { const r = [drA[k] || '', drB[k] || ''].filter(Boolean).sort().pop(); if (r) mergedDr[k] = r; });
+  dtKeys.forEach(k => {
+    const x = dtA[k], y = dtB[k], rMax = mergedDr[k] || '';
+    const win = (x && y) ? (String(y.updatedAt || '') >= String(x.updatedAt || '') ? y : x) : (y || x);
+    if (win && (!rMax || String(win.updatedAt || '') > rMax)) mergedDt[k] = win;
+  });
+  if (Object.keys(mergedDt).length) out.settings.docTemplates = mergedDt; else delete out.settings.docTemplates;
+  if (Object.keys(mergedDr).length) out.settings.docTemplatesResetAt = mergedDr; else delete out.settings.docTemplatesResetAt;
+  // Merge timetable by updatedAt with reset timestamp
+  const ttA = a.settings?.timetable, ttB = b.settings?.timetable;
+  const ttResetMax = [a.settings?.timetableResetAt || '', b.settings?.timetableResetAt || ''].filter(Boolean).sort().pop() || '';
+  if (ttResetMax) out.settings.timetableResetAt = ttResetMax;
+  const winTt = (ttA && ttB) ? (String(ttB.updatedAt || '') >= String(ttA.updatedAt || '') ? ttB : ttA) : (ttB || ttA || null);
+  if (winTt && (!ttResetMax || String(winTt.updatedAt || '') > ttResetMax)) out.settings.timetable = winTt;
+  else delete out.settings.timetable;
   const gMap = new Map();
   (a.groups || []).forEach(g => { if (g && g.id) gMap.set(g.id, Object.assign({}, g)); });
   (b.groups || []).forEach(g => {
@@ -14010,6 +15488,32 @@ function applyClassSlip(list, slip) {
     if (slip.updatedAt && String(slip.updatedAt) > String(s.updatedAt || '')) {
       s.updatedAt = slip.updatedAt;
       if (slip.updatedBy) s.updatedBy = slip.updatedBy;
+    }
+    return true;
+  }
+  if (slip.kind === 'hl-upsert' && slip.highlight) {
+    if (Array.isArray(s.highlightsDel) && s.highlightsDel.includes(slip.highlight.id)) return false;
+    s.highlights = s.highlights || [];
+    const idx = s.highlights.findIndex(h => h.id === slip.highlight.id);
+    if (idx >= 0) {
+      const prev = s.highlights[idx];
+      const scNew = String(slip.highlight.atEdit || '') + '|' + String(slip.highlight.at || '');
+      const scOld = String(prev.atEdit || '') + '|' + String(prev.at || '');
+      s.highlights[idx] = scNew >= scOld ? Object.assign({}, prev, slip.highlight) : Object.assign({}, slip.highlight, prev);
+    } else {
+      s.highlights.push(slip.highlight);
+    }
+    if (slip.updatedAt && String(slip.updatedAt) > String(s.updatedAt || '')) {
+      s.updatedAt = slip.updatedAt; if (slip.updatedBy) s.updatedBy = slip.updatedBy;
+    }
+    return true;
+  }
+  if (slip.kind === 'hl-delete' && slip.hlId) {
+    s.highlights = (s.highlights || []).filter(h => h.id !== slip.hlId);
+    s.highlightsDel = Array.isArray(s.highlightsDel) ? s.highlightsDel : [];
+    if (!s.highlightsDel.includes(slip.hlId)) s.highlightsDel.push(slip.hlId);
+    if (slip.updatedAt && String(slip.updatedAt) > String(s.updatedAt || '')) {
+      s.updatedAt = slip.updatedAt; if (slip.updatedBy) s.updatedBy = slip.updatedBy;
     }
     return true;
   }
@@ -15078,6 +16582,10 @@ const DemoServer = {
           { id: 'log-demo-1', date: t0, type: '課室觀察', txt: '小組活動能配合輪候指示，但轉換活動時仍需視覺提示。', next: '下週三前更新視覺提示卡並通知中文科。', own: '陳主任', by: '陳主任', due: tNext1, status: 'open', at: t0 + ' 09:30' },
           { id: 'log-demo-2', date: tPrev3, type: '家長聯絡', txt: '與陳太電話聯絡，確認功課分段安排效果良好。', next: '', own: '李老師', by: '李老師', due: '', status: 'done', doneAt: tPrev1 + ' 16:00', at: tPrev3 + ' 15:10' }
         ],
+        highlights: [
+          { id: 'hl-demo-1', date: tPrev3, cat: '比賽／獎項', title: '校際視覺藝術比賽', award: '優異獎', detail: '色彩運用豐富，能專注完成拼貼創作並獲老師及評審讚賞。', by: '陳主任', at: tPrev3 + ' 15:00' },
+          { id: 'hl-demo-2', date: tPrev1, cat: '品德與進步', title: '熱心班務（派簿小幫手）', award: '表現顯著', detail: '每天準時協助整理班級功課及派發簿冊，情緒明顯穩定。', by: '李老師', at: tPrev1 + ' 16:10' }
+        ],
         visitMeetings: [
           { id: 'meet-demo-1', visit: 'vis-ep-1', start: '09:30', end: '10:15', room: '輔導室', teacher: '李老師', handoff: '請於小息前 5 分鐘由班房送往輔導室' }
         ],
@@ -15143,6 +16651,9 @@ const DemoServer = {
         lamk: { paper: 'a', c: '18', e: '14', m: '28', examSrc: 'auto' },
         p1: true,
         p1d: { pre: { got: true, cats: ['言語障礙'] }, cac: { got: true, date: '2026-08-18' }, consent: { state: '' }, eii: { state: 'pending', note: '待言語治療評估後確認' } },
+        highlights: [
+          { id: 'hl-demo-3', date: tPrev1, cat: '體藝才華', title: '區際小學生田徑接力賽', award: '亞軍', detail: '擔任第四棒表現出色，能與隊友積極溝通打氣。', by: '陳主任', at: tPrev1 + ' 11:30' }
+        ],
         visitMeetings: [
           { id: 'meet-demo-3', visit: 'vis-st-1', start: '14:00', end: '14:40', room: '言語治療室', teacher: '李老師', handoff: '言語治療基線評估' }
         ],
@@ -15188,6 +16699,9 @@ const DemoServer = {
           t2: { c: '75', e: '71', m: '78', rank: '42/120' }
         },
         lamk: { paper: 'c', c: '21', e: '18', m: '30', examSrc: 'auto' },
+        highlights: [
+          { id: 'hl-demo-4', date: tPrev3, cat: '課外活動', title: '女子籃球校隊主力', award: '校隊代表', detail: '訓練投入守時，比賽中展現良好團隊合作精神。', by: '張支援', at: tPrev3 + ' 17:00' }
+        ],
         log: []
       },
       {
@@ -15208,6 +16722,9 @@ const DemoServer = {
           exam: '中文：加時25%、豁免中文科聆聽測驗；英文：加時25%、放大試卷'
         },
         p6d: { school: '香城官立中學', intent: 'yes', cd: tPrev3, semis: 'done', hd: '', hdate: '', by: '陳主任', note: '已覆核電子資料，待收齊最新摘要。' },
+        highlights: [
+          { id: 'hl-demo-5', date: t0, cat: '服務與領袖', title: '資訊科技學會主席', award: '傑出服務獎', detail: '主動協助教師製作簡報及帶領小組成員籌備校內科技展示攤位。', by: '陳主任', at: t0 + ' 10:00' }
+        ],
         log: []
       }
     ];
@@ -15238,7 +16755,69 @@ const DemoServer = {
       }
     ];
 
-    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr, examTerms: 3 } };
+    const demoTimetable = {
+      mode: 'week',
+      cycleDays: 6,
+      cycleAnchorDate: '',
+      cycleAnchorDay: 1,
+      cycleSkipWeekends: true,
+      dateDayOverride: {},
+      periods: [
+        { id: 'P1', label: '第1節', start: '08:15', end: '08:50', kind: 'lesson' },
+        { id: 'P2', label: '第2節', start: '08:50', end: '09:25', kind: 'lesson' },
+        { id: 'R1', label: '早小息', start: '09:25', end: '09:45', kind: 'recess' },
+        { id: 'P3', label: '第3節', start: '09:45', end: '10:20', kind: 'lesson' },
+        { id: 'P4', label: '第4節', start: '10:20', end: '10:55', kind: 'lesson' },
+        { id: 'R2', label: '小息二', start: '10:55', end: '11:15', kind: 'recess' },
+        { id: 'P5', label: '第5節', start: '11:15', end: '11:50', kind: 'lesson' },
+        { id: 'P6', label: '第6節', start: '11:50', end: '12:25', kind: 'lesson' },
+        { id: 'LU', label: '午膳', start: '12:25', end: '13:25', kind: 'lunch' },
+        { id: 'P7', label: '第7節', start: '13:25', end: '14:00', kind: 'lesson' },
+        { id: 'P8', label: '第8節', start: '14:00', end: '14:35', kind: 'lesson' }
+      ],
+      teachers: ['何老師', '張支援', '李老師', '林班主任', '陳主任', '黃老師'],
+      // Common free periods for ALL 6 teachers: Mon P4, Tue P6, Thu P5
+      slots: [
+        { d: 1, p: 'P1', t: '陳主任', c: '1A', s: '班主任課', r: '1A室' },
+        { d: 1, p: 'P2', t: '李老師', c: '1A', s: '中文', r: '1A室' },
+        { d: 1, p: 'P3', t: '黃老師', c: '1A', s: '英文', r: '1A室' },
+        { d: 1, p: 'P5', t: '何老師', c: '1A', s: '數學', r: '1A室' },
+        { d: 1, p: 'P6', t: '張支援', c: '1A', s: '常識', r: '1A室' },
+        { d: 1, p: 'P1', t: '林班主任', c: '3B', s: '中文', r: '3B室' },
+        { d: 1, p: 'P2', t: '陳主任', c: '3B', s: '支援協調', r: '輔導室' },
+        { d: 1, p: 'P3', t: '張支援', c: '3B', s: '社交小組', r: '資源室' },
+        { d: 1, p: 'P5', t: '黃老師', c: '6A', s: '英文', r: '6A室' },
+        { d: 1, p: 'P7', t: '李老師', c: '6A', s: '中文', r: '6A室' },
+        { d: 1, p: 'P8', t: '何老師', c: '3B', s: '數學', r: '3B室' },
+        { d: 2, p: 'P1', t: '李老師', c: '1A', s: '中文', r: '1A室' },
+        { d: 2, p: 'P2', t: '黃老師', c: '1A', s: '英文', r: '1A室' },
+        { d: 2, p: 'P3', t: '林班主任', c: '3B', s: '中文', r: '3B室' },
+        { d: 2, p: 'P4', t: '陳主任', c: '6A', s: '支援課', r: '輔導室' },
+        { d: 2, p: 'P5', t: '何老師', c: '6A', s: '數學', r: '6A室' },
+        { d: 2, p: 'P7', t: '張支援', c: '1A', s: '讀寫小組', r: '資源室' },
+        { d: 3, p: 'P1', t: '何老師', c: '1A', s: '數學', r: '1A室' },
+        { d: 3, p: 'P2', t: '林班主任', c: '3B', s: '班主任課', r: '3B室' },
+        { d: 3, p: 'P3', t: '李老師', c: '1A', s: '中文', r: '1A室' },
+        { d: 3, p: 'P4', t: '黃老師', c: '3B', s: '英文', r: '3B室' },
+        { d: 3, p: 'P6', t: '陳主任', c: '6A', s: '升中輔導', r: '輔導室' },
+        { d: 3, p: 'P8', t: '李老師', c: '1A', s: '圖書', r: '圖書館' },
+        { d: 4, p: 'P1', t: '黃老師', c: '1A', s: '英文', r: '1A室' },
+        { d: 4, p: 'P2', t: '張支援', c: '3B', s: '抽離小組', r: '資源室' },
+        { d: 4, p: 'P3', t: '何老師', c: '1A', s: '數學', r: '1A室' },
+        { d: 4, p: 'P4', t: '陳主任', c: '3B', s: '個案觀察', r: '3B室' },
+        { d: 4, p: 'P6', t: '林班主任', c: '6A', s: '中文', r: '6A室' },
+        { d: 4, p: 'P7', t: '李老師', c: '1A', s: '中文', r: '1A室' },
+        { d: 5, p: 'P1', t: '李老師', c: '6A', s: '中文', r: '6A室' },
+        { d: 5, p: 'P2', t: '黃老師', c: '3B', s: '英文', r: '3B室' },
+        { d: 5, p: 'P3', t: '林班主任', c: '1A', s: '常識', r: '1A室' },
+        { d: 5, p: 'P4', t: '何老師', c: '6A', s: '數學', r: '6A室' },
+        { d: 5, p: 'P5', t: '張支援', c: '3B', s: '專注訓練', r: '資源室' },
+        { d: 5, p: 'P6', t: '陳主任', c: '1A', s: '班務', r: '1A室' }
+      ],
+      updatedAt: nowStr()
+    };
+
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr, examTerms: 3, timetable: demoTimetable } };
 
     // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
     if (window.__demoIep && window.__demoIep.normalizeIepV2) {
@@ -15277,7 +16856,7 @@ const DemoServer = {
     }
 
     const sharedObj = {
-      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3, examTerms: 3 },
+      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable },
       groups,
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
