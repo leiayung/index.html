@@ -665,10 +665,10 @@ table.t tr:last-child td{border-bottom:0}
 .transfer-table td{height:8mm}
 .transfer-table td:first-child,.transfer-table td:nth-child(4){font-size:10pt}
 .transfer-key{font-size:10pt}
-.transfer-sig{margin-top:3mm;break-inside:avoid;display:grid;grid-template-columns:30mm 1fr;gap:6mm;align-items:center}
+.transfer-sig{margin-top:3.5mm;break-inside:avoid;display:grid;grid-template-columns:44mm 1fr;gap:8mm;align-items:center;padding-left:6mm}
 .transfer-sign-fields{max-width:112mm;margin-left:auto;width:100%}
 .transfer-paper .transfer-sign-fields p{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:1.5mm;align-items:end;margin:.6mm 0}
-.transfer-stamp{border:1px solid #333;width:24mm;min-height:17mm;display:grid;place-items:center;text-align:center}
+.transfer-stamp{border:1px dashed #666;border-radius:50%;width:31mm;height:31mm;margin:0 auto;display:grid;place-items:center;text-align:center;color:#555;font-size:9.5pt;line-height:1.45;letter-spacing:.12em}
 .transfer-fill{display:inline-block;border-bottom:1px solid #444;min-width:19mm;padding:0 1mm;vertical-align:bottom;min-height:1.15em}
 .transfer-sig .transfer-fill{min-width:0}
 .transfer-bnotes{border:1px solid #333;padding:1mm 2mm;font-size:10pt}
@@ -678,6 +678,7 @@ table.t tr:last-child td{border-bottom:0}
 .transfer-7b p{margin:.8mm 0}
 .transfer-7b .transfer-addressee{margin:1.3mm 0}
 .transfer-7b .transfer-sig{margin-top:1.5mm}
+.transfer-7b .transfer-stamp{width:27mm;height:27mm}
 .exam-seat-choice{padding:6px 9px;border:1px solid var(--line);border-radius:6px;margin:7px 0;color:inherit;min-width:0}
 .exam-seat-choice legend{font-weight:700;padding:0 5px}
 .exam-seat-choice .sum-chips,.exam-seat-choice .adchips{margin:3px 0}
@@ -759,9 +760,9 @@ table.t tr:last-child td{border-bottom:0}
 .p1-consent-sheet table.sign-block{margin-top:6mm}
 .p1-consent-sheet table.parent-block{margin-top:6mm}
 .p1-consent-sheet table.sign-block td,.p1-consent-sheet table.parent-block td{padding:0;border:0;vertical-align:bottom}
-.p1-consent-sheet table.sign-block td.stamp-cell{width:34mm;vertical-align:middle;padding:0!important}
-.p1-consent-sheet .stamp{display:grid;place-content:center;text-align:center;width:26mm;height:25mm;margin:0 auto;border:1px solid #444;font-size:10pt;line-height:1.5}
-.p1-consent-sheet .label-cell{width:72mm;text-align:right;white-space:nowrap;padding-right:3mm!important;padding-left:4mm!important}
+.p1-consent-sheet table.sign-block td.stamp-cell{width:48mm;vertical-align:middle;padding:0 0 0 6mm!important}
+.p1-consent-sheet .stamp{display:grid;place-content:center;text-align:center;width:30mm;height:30mm;margin:0 auto;border:1px dashed #666;border-radius:50%;color:#555;font-size:9.5pt;line-height:1.45;letter-spacing:.12em}
+.p1-consent-sheet .label-cell{width:58mm;text-align:right;white-space:nowrap;padding-right:3mm!important;padding-left:2mm!important}
 .p1-consent-sheet table.parent-block .label-cell{width:106mm}
 .p1-consent-sheet .fill-cell{height:7.4mm;min-width:0}
 .p1-consent-sheet .fill-cell .ul{display:block;box-sizing:border-box;height:7mm;line-height:6mm;padding:0 1.5mm;border-bottom:1px solid #222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
@@ -1282,7 +1283,23 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .tt-period-tbl th,.tt-period-tbl td{border:1px solid var(--line);padding:5px 6px}
 .tt-period-tbl input,.tt-period-tbl select{width:100%;padding:4px 6px;font-size:12.5px}
 
-/* v2.3 · Feature 3: Activities student search quick-pick pills */
+/* v2.3 · Feature 3: Activities unified toolbar, student subbar & quick-pick pills */
+.gv-toolbar{padding:10px 14px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
+.gv-subbar{padding:9px 14px;border-top:1px solid var(--line-2);background:#fbfcfa;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+:is(.gv-toolbar,.gv-subbar) .grow{flex:1;min-width:8px}
+.gv-toolbar .seg{height:32px;align-items:stretch}
+.gv-toolbar .seg button{height:100%;padding:0 11px;font-size:13px;line-height:1}
+:is(.gv-toolbar,.gv-subbar) .btn.sm{height:32px;padding:0 11px;display:inline-flex;align-items:center;justify-content:center;line-height:1;box-sizing:border-box;white-space:nowrap}
+:is(.gv-toolbar,.gv-subbar) :is(input,select){height:32px;box-sizing:border-box;font-size:13px;line-height:1.2;border:1px solid var(--line);border-radius:6px;padding:0 9px;background:#fff;color:var(--ink)}
+:is(.gv-toolbar,.gv-subbar) :is(input,select):focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 2px rgba(20,108,92,.12)}
+.gv-stepper{display:inline-flex;align-items:stretch;height:32px}
+.gv-stepper .btn.sm{border-radius:0;padding:0 9px;min-width:28px}
+.gv-stepper .btn.sm:first-child{border-radius:6px 0 0 6px;border-right:0}
+.gv-stepper .btn.sm:last-child{border-radius:0 6px 6px 0;border-left:0}
+.gv-stepper select{border-radius:0;min-width:175px;max-width:230px}
+@media(max-width:600px){
+  .gv-toolbar .seg,:is(.gv-toolbar,.gv-subbar) .btn.sm,:is(.gv-toolbar,.gv-subbar) :is(input,select),.gv-stepper{height:38px}
+}
 .gv-stu-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;align-items:center}
 .gv-stu-pill{padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:12.5px;cursor:pointer;transition:.12s}
 .gv-stu-pill:hover{border-color:var(--pine);background:var(--pine-l)}
@@ -1947,9 +1964,9 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           </div>
         </div>
         <div class="card" id="docTplCard" style="margin-top:16px">
-          <div class="card-h"><h3>文件範本管理（應對教育局更新字眼）</h3><span class="hint">自訂同意書、轉交信、家長意見書及通知便條預設內文</span></div>
+          <div class="card-h"><h3>文件範本管理（自訂列印字眼）</h3><span class="hint">自訂同意書、轉交信、家長意見書、摘要及通知便條預設內文</span></div>
           <div class="card-b">
-            <p class="small muted" style="margin:0 0 10px">教育局通告及表格字眼不時更新。你可按需要直接修改以下本校預設範本（儲存後套用到全校預覽與列印，並隨檔案櫃加密備份）；亦可隨時一鍵還原為教育局預設文字。雙擊預覽畫面的「微調內文／排版」亦可只作單次臨場修改。</p>
+            <p class="small muted" style="margin:0 0 10px">如因表格更新或校本需要調整文件字眼，你可直接修改以下本校預設範本（儲存後套用到全校預覽與列印，並隨檔案櫃加密備份）；亦可隨時一鍵還原為系統預設。預覽畫面中的「微調內文／排版」亦可只作單次臨場修改。</p>
             <div class="doc-tpl-list" id="docTplList"></div>
           </div>
         </div>
@@ -3036,7 +3053,7 @@ function consentSheetHTML(cfg, data, sizes = {}) {
       : `<header class="consent-title"><h2>${titleHtml}</h2><div>${subtitleHtml}</div></header>`}
     <p>${line(data.name)} 家長／監護人：</p>
     ${bodyParas.map(p => `<p class="letter">${tplRender(p, { due: line(data.due), student: line(data.name) })}</p>`).join('\n    ')}
-    <table class="sign-block"><colgroup><col style="width:34mm"><col style="width:72mm"><col></colgroup><tbody>
+    <table class="sign-block"><colgroup><col style="width:48mm"><col style="width:58mm"><col></colgroup><tbody>
       <tr class="field-row"><td class="stamp-cell" rowspan="4"><div class="stamp">學校<br>印鑑</div></td>
         <td class="label-cell">校長簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
       <tr class="field-row"><td class="label-cell">校長姓名：</td><td class="fill-cell"><span class="ul fit" data-key="principal"${sizes.principal?` style="font-size:${sizes.principal}"`:``}>${esc(t(data.principal))}</span></td></tr>
@@ -4125,16 +4142,17 @@ function renderGroups() {
       ${canSee('visit') ? `<button class="btn sm ${m==='visit'?'':'ghost'}" id="gvVisitEntry" aria-pressed="${m==='visit'}">專業人員到校日程</button>` : ''}
       <button class="btn sm ${m==='tt'?'':'ghost'}" id="gvTimetableEntry" aria-pressed="${m==='tt'}">校本時間表／夾空堂</button>
    </nav>
-   <div class="card" style="margin-bottom:14px"><div class="card-b" style="padding:9px 13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+   <div class="card" style="margin-bottom:14px"><div class="card-b gv-toolbar">
      ${m==='visit' ? `<b>到校日期與面見安排</b><div class="grow"></div><button class="btn sm ghost" id="gvCal">校曆</button>` : m==='tt' ? `<b>校本時間表與教師夾空堂工具</b><div class="grow"></div><button class="btn sm ghost" id="gvCal">校曆</button>` : `
      <div class="seg" id="gvSeg">${tabs.map(t => `<button data-gv="${t[0]}" class="${m === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
-     <div id="gvNav" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div>
+     ${m==='stu' ? '' : `<div id="gvNav" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div>`}
      <div class="grow"></div>
-     <span class="small muted">${yearGroups().filter(g => kindOf(g) === 'sen').length} 支援組 · ${yearGroups().filter(g => kindOf(g) === 'dept').length} 科組</span>
+     <span class="small muted" style="white-space:nowrap">${yearGroups().filter(g => kindOf(g) === 'sen').length} 支援組 · ${yearGroups().filter(g => kindOf(g) === 'dept').length} 科組</span>
      <button class="btn sm ghost" id="gvCal">校曆</button>
      ${can('editor') ? '<button class="btn sm" id="gvAdd">＋ 新增活動</button>' : ''}
      `}
    </div>
+   ${m==='stu' ? '<div id="gvStuBar" class="gv-subbar"></div>' : ''}
     ${(nS.length || nC.length || vc.length) ? `<div class="card-b" style="padding:0 13px 11px"><div class="cbar">
      ${nS.length ? `<button class="cwarn" data-cl="stu">${st.size} 名學生撞時間 · ${nS.length} 宗</button>` : ''}
       ${nC.length ? `<button class="cwarn" data-cl="cal">${nC.length} 節落在假期／考試</button>` : ''}
@@ -4444,8 +4462,10 @@ function renderDay(body) {
 /* ---------- 學生 ---------- */
 function renderStu(body) {
   const allRows = yearRows().slice().sort(byClsName);
+  const bar = $('#gvStuBar');
+  const setBar = html => { if (bar) bar.innerHTML = html; else gvNav(html, {}); };
   if (!allRows.length) {
-    gvNav(`<button class="btn sm ghost" id="gvPrint" disabled>列印全年活動表</button>`, {});
+    setBar(`<span class="grow"></span><button class="btn sm ghost" id="gvPrint" disabled>列印全年活動表</button>`);
     body.innerHTML = '<div class="empty"><h3>名冊未有學生</h3></div>';
     return;
   }
@@ -4455,16 +4475,18 @@ function renderStu(body) {
   allRows.forEach(r => { const c = r.cls || '未分班'; clsMap.set(c, (clsMap.get(c) || 0) + 1); });
   const classes = [...clsMap.keys()].sort((a, b) => a.localeCompare(b, 'zh-HK', { numeric: true }));
   if (S.gv.stuCls && !clsMap.has(S.gv.stuCls)) S.gv.stuCls = '';
-  gvNav(
-    `<select id="gvStuCls" aria-label="篩選班別" style="max-width:128px"><option value="">全部班別 (${allRows.length})</option>${classes.map(c => `<option value="${esc(c)}"${c === S.gv.stuCls ? ' selected' : ''}>${esc(c)} (${clsMap.get(c)})</option>`).join('')}</select>
-     <input id="gvStuQ" type="search" aria-label="搜尋學生" placeholder="搜尋中/英文名、班別、學號、STRN…" value="${esc(S.gv.stuQ)}" style="min-width:210px;max-width:250px">
-     <button type="button" class="btn sm ghost" id="gvStuPrev" aria-label="上一位學生" title="上一位學生">‹</button>
-     <select id="gvStu" aria-label="選擇學生" style="min-width:185px;max-width:230px"></select>
-     <button type="button" class="btn sm ghost" id="gvStuNext" aria-label="下一位學生" title="下一位學生">›</button>
-     <span class="small muted" id="gvStuCount"></span>
+  setBar(
+    `<select id="gvStuCls" aria-label="篩選班別" style="width:126px"><option value="">全部班別 (${allRows.length})</option>${classes.map(c => `<option value="${esc(c)}"${c === S.gv.stuCls ? ' selected' : ''}>${esc(c)} (${clsMap.get(c)})</option>`).join('')}</select>
+     <input id="gvStuQ" type="search" aria-label="搜尋學生" placeholder="搜尋中/英文名、班別、學號、STRN…" value="${esc(S.gv.stuQ)}" style="flex:1;min-width:190px;max-width:260px">
+     <div class="gv-stepper">
+       <button type="button" class="btn sm ghost" id="gvStuPrev" aria-label="上一位學生" title="上一位學生">‹</button>
+       <select id="gvStu" aria-label="選擇學生"></select>
+       <button type="button" class="btn sm ghost" id="gvStuNext" aria-label="下一位學生" title="下一位學生">›</button>
+     </div>
+     <span class="small muted" id="gvStuCount" style="white-space:nowrap"></span>
      <button type="button" class="btn sm ghost" id="gvStuClear" style="display:none">清除</button>
-     <button class="btn sm ghost" id="gvPrint">列印全年活動表</button>`,
-    {}
+     <span class="grow"></span>
+     <button class="btn sm ghost" id="gvPrint">列印全年活動表</button>`
   );
   body.innerHTML = `<div id="gvStuPills"></div><div id="gvStuDetail"></div>`;
   const getMatches = () => allRows.filter(r => {
@@ -7080,7 +7102,7 @@ const p6TransferMark = () => `<div class="transfer-mark"><span>限閱文件</spa
 const p6TransferAddressee = school => `<div class="transfer-addressee"><div>${p6TransferLine(school)}</div><div>校長：</div></div>`;
 function p6TransferSign(d) {
   const f = p6TransferLine;
-  return `<div class="transfer-sig"><div class="transfer-stamp">學校印鑑</div><div class="transfer-sign-fields"><p><span>校長簽署：</span>${f('')}</p><p><span>校長姓名：</span>${f(d.principal)}</p><p><span>學校名稱：</span>${f(d.school)}</p><p class="transfer-date"><span>日　　期：</span>${f(d.date)}</p></div></div>`;
+  return `<div class="transfer-sig"><div class="transfer-stamp">學校<br>印鑑</div><div class="transfer-sign-fields"><p><span>校長簽署：</span>${f('')}</p><p><span>校長姓名：</span>${f(d.principal)}</p><p><span>學校名稱：</span>${f(d.school)}</p><p class="transfer-date"><span>日　　期：</span>${f(d.date)}</p></div></div>`;
 }
 function p6TransferRows(kind, school) {
   return p6Rows().filter(s => p6d(s).intent === 'yes' && (school == null || p6SchoolOf(s) === school) && (kind !== '7' || p6SchoolOf(s)));
@@ -12210,7 +12232,7 @@ function openDocTemplateEditor(key, onSaved) {
   openModal(`<h3>📝 編輯本校範本 · ${esc(def.label)}</h3><div class="mb">
     <div class="call info" style="margin-bottom:10px">${esc(def.desc)}。儲存後將加密寫入本校檔案櫃，全校所有同工預覽及列印時即時套用。</div>
     ${fieldsHtml}
-  </div><div class="mf"><button type="button" class="btn danger-soft" id="dtplReset" style="margin-right:auto">↺ 還原教育局預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存為本校預設範本</button></div>`, async () => {
+  </div><div class="mf"><button type="button" class="btn danger-soft" id="dtplReset" style="margin-right:auto">↺ 還原系統預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存為本校預設範本</button></div>`, async () => {
     if (!(can('admin') || canEdit('cfg'))) return;
     S.data.settings.docTemplates = S.data.settings.docTemplates || {};
     const next = { updatedAt: nowStr(), updatedBy: S.me ? (S.me.name || S.me.u) : '' };
@@ -12247,7 +12269,7 @@ async function resetDocTemplate(key, onDone) {
   await audit('還原文件範本預設', def.label, true);
   if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
   if (onDone) onDone();
-  toast('已還原為教育局預設文字：' + def.label);
+  toast('已還原為系統預設文字：' + def.label);
 }
 function renderDocTplSettings() {
   const box = $('#docTplList');
@@ -12256,7 +12278,7 @@ function renderDocTplSettings() {
   box.innerHTML = Object.entries(DOC_TPL_DEFS).map(([k, def]) => {
     const custom = isDocTplCustom(k);
     return `<div class="doc-tpl-row">
-      <div class="info"><b>${esc(def.label)}</b> <span class="b ${custom ? 'ok' : 'plain'}" style="margin-left:6px">${custom ? '本校自訂' : '教育局預設'}</span><div class="d">${esc(def.desc)}</div></div>
+      <div class="info"><b>${esc(def.label)}</b> <span class="b ${custom ? 'ok' : 'plain'}" style="margin-left:6px">${custom ? '本校自訂' : '系統預設'}</span><div class="d">${esc(def.desc)}</div></div>
       <div class="row" style="gap:6px">
         <button type="button" class="btn sm ghost" data-dtpl-edit="${esc(k)}"${editable ? '' : ' disabled'}>編輯範本</button>
         ${custom ? `<button type="button" class="btn sm danger-soft" data-dtpl-reset="${esc(k)}"${editable ? '' : ' disabled'}>還原預設</button>` : ''}
