@@ -890,6 +890,26 @@ table.t tr:last-child td{border-bottom:0}
 .visitmark{display:inline-block;font-weight:700;font-size:var(--fs-1);padding:2px 7px;border-radius:4px;overflow-wrap:anywhere}
 .visitmark.ep{background:#ede6f8;color:#512a77}.visitmark.st{background:#d9f1ef;color:#075455}
 .visitmarks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
+.visitmark .vm-mid,.visitmark .vm-xs{display:none}
+@media (max-width:1100px){
+  .cal .calday{min-height:84px;padding:4px}
+  .cal .visitmark{white-space:nowrap;overflow-wrap:normal;font-size:11px;padding:1px 5px;line-height:1.35}
+  .cal .visitmark .vm-full{display:none}
+  .cal .visitmark .vm-mid{display:inline}
+  .cal .achip{font-size:11px;line-height:1.4;padding:1px 4px}
+}
+@media (max-width:640px){
+  .cal .calday{min-height:68px;padding:3px 2px}
+  .cal .calday .dn{font-size:11px;gap:2px}
+  .cal .ctag{font-size:9.5px;padding:0 2px;max-width:62%}
+  .cal .visitmarks{gap:2px;margin:2px 0}
+  .cal .visitmark{font-size:10px;padding:1px 4px;border-radius:3px}
+  .cal .visitmark .vm-mid{display:none}
+  .cal .visitmark .vm-xs{display:inline}
+  .cal .achip{font-size:10px;line-height:1.35;padding:1px 3px;border-left-width:2px}
+  .cal .achip-t{display:none}
+  .cal .amore{font-size:10px}
+}
 .visit-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
 .visit-tools{padding:9px 11px;background:var(--paper,#f6f7f5);border:1px solid var(--line);border-radius:6px}
 .visit-tools label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;max-width:100%}
@@ -1261,7 +1281,8 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .tt-pick-box{display:flex;flex-wrap:wrap;gap:6px;max-height:168px;overflow:auto;padding:8px;border:1px solid var(--line);border-radius:8px;background:#fbfcfa}
 .tt-pick-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;cursor:pointer;user-select:none}
 .tt-pick-chip.on{background:#0e5246;border-color:#0e5246;color:#fff;font-weight:600}
-.tt-grid{width:100%;border-collapse:collapse;font-size:12px}
+.tw{-webkit-overflow-scrolling:touch}
+.tt-grid{width:100%;min-width:560px;border-collapse:collapse;font-size:12px}
 .tt-grid th,.tt-grid td{border:1px solid var(--line);padding:6px 7px;vertical-align:top;text-align:center}
 .tt-grid thead th{background:#edf4f1;color:#142d26;font-weight:700;position:sticky;top:0}
 .tt-grid th.tt-pcol{background:#f7f9f8;text-align:left;white-space:nowrap;min-width:112px}
@@ -1279,9 +1300,29 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .tt-meet-bar{background:#f3f8f6;border:1px solid #c9dfd7;border-radius:8px;padding:8px 10px;margin:8px 0}
 .tt-meet-hint{margin-top:5px;padding:6px 8px;border-radius:6px;font-size:12.5px;line-height:1.45;background:#eef6f3;color:#0e5246;border:1px solid #c6dfd6}
 .tt-meet-hint.warn{background:#fff7e6;color:#7a4604;border-color:#f0c975}
-.tt-period-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
-.tt-period-tbl th,.tt-period-tbl td{border:1px solid var(--line);padding:5px 6px}
-.tt-period-tbl input,.tt-period-tbl select{width:100%;padding:4px 6px;font-size:12.5px}
+.tt-period-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:12.5px}
+.tt-period-tbl th,.tt-period-tbl td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}
+.tt-period-tbl input,.tt-period-tbl select{width:100%;box-sizing:border-box;padding:4px 6px;font-size:12.5px}
+.tt-period-tbl input[data-pf="id"]{min-width:56px}
+.tt-period-tbl input[data-pf="label"]{min-width:112px}
+.tt-period-tbl input[type="time"]{min-width:116px}
+.tt-period-tbl select[data-pf="kind"]{min-width:108px}
+@media (max-width:700px){
+  .tt-period-tbl{min-width:0;display:block;border:0}
+  .tt-period-tbl thead{display:none}
+  .tt-period-tbl tbody{display:flex;flex-direction:column;gap:10px}
+  .tt-period-tbl tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff)}
+  .tt-period-tbl td{display:flex;flex-direction:column;gap:3px;border:0;padding:0;min-width:0}
+  .tt-period-tbl td[data-lbl]::before{content:attr(data-lbl);font-size:11px;font-weight:700;color:var(--ink-3);line-height:1.2}
+  .tt-period-tbl td:nth-child(1){grid-column:span 2}
+  .tt-period-tbl td:nth-child(2){grid-column:span 4}
+  .tt-period-tbl td:nth-child(3){grid-column:span 3}
+  .tt-period-tbl td:nth-child(4){grid-column:span 3}
+  .tt-period-tbl td:nth-child(5){grid-column:span 4}
+  .tt-period-tbl td:nth-child(6){grid-column:span 2;justify-content:flex-end}
+  .tt-period-tbl input,.tt-period-tbl select{min-width:0!important;width:100%;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:7px}
+  .tt-period-tbl td:nth-child(6) .btn{width:100%;min-height:38px}
+}
 
 /* v2.3 · Feature 3: Activities unified toolbar, student subbar & quick-pick pills */
 .gv-toolbar{padding:10px 14px;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap}
@@ -4264,7 +4305,7 @@ function renderMonth(body) {
     h += `<div class="calday${c && c.t === 'hol' ? ' off' : ''}${c && c.t === 'exam' ? ' exam' : ''}${td ? ' today' : ''}" data-day="${d}">
       <div class="dn"><span>${Number(d.slice(8))}</span>${c ? `<span class="ctag t-${c.t}">${esc(c.n)}</span>` : ''}</div>
       ${visitMarks(d)}
-      ${acts.slice(0, 3).map(g => `<span class="achip ${kindOf(g)}" data-act="${g.id}">${esc(g.start)} ${esc(g.name)}</span>`).join('')}
+      ${acts.slice(0, 3).map(g => `<span class="achip ${kindOf(g)}" data-act="${g.id}" title="${esc(g.start)} ${esc(g.name)}"><span class="achip-t">${esc(g.start)} </span>${esc(g.name)}</span>`).join('')}
       ${acts.length > 3 ? `<span class="amore">+${acts.length - 3} 項</span>` : ''}</div>`;
   });
   h += '</div></div></div>';
@@ -5158,10 +5199,11 @@ function calModal() {
 
 /* 到校日期及匿名佔用時段存於共用區；學生面見詳情只存於學生的加密班別。 */
 const VISIT_TYPES = {ep:'教育心理學家',st:'言語治療師'};
+const VISIT_SHORT = {ep:'EP',st:'ST'};
 const visits = () => S.data?.visitDays || [];
 const visitMarks = d => {
   const types=[...new Set(visits().filter(v=>v.date===d && VISIT_TYPES[v.type]).map(v=>v.type))];
-  return types.length?`<div class="visitmarks">${types.map(t=>`<span class="visitmark ${t}" data-vismark>${VISIT_TYPES[t]}到校</span>`).join('')}</div>`:'';
+  return types.length?`<div class="visitmarks">${types.map(t=>`<span class="visitmark ${t}" data-vismark title="${VISIT_TYPES[t]}到校"><span class="vm-full">${VISIT_TYPES[t]}到校</span><span class="vm-mid">${VISIT_SHORT[t]} 到校</span><span class="vm-xs">${VISIT_SHORT[t]}</span></span>`).join('')}</div>`:'';
 };
 function goVisit(d,id=''){
   if (!canSee('act') || !canSee('visit')) return;
@@ -13126,7 +13168,7 @@ function parseTimetableGrid(rows, tt, sheetName = '') {
     }
     const detectedMode = (maxDay > 5 || modeVotes.cycle > modeVotes.week) ? 'cycle' : 'week';
     return {
-      formatLabel: isClassMatrix ? `班別橫向矩陣（${twoRow ? '雙行標題' : '單行標題'}）` : `教師橫向矩陣（${twoRow ? '雙行標題' : '單行標題'}）`,
+      formatLabel: isClassMatrix ? `班別橫向時間表（${twoRow ? '雙行標題' : '單行標題'}）` : `教師橫向時間表（${twoRow ? '雙行標題' : '單行標題'}）`,
       detectedMode,
       detectedCycleDays: Math.max(5, Math.min(10, maxDay || tt.cycleDays)),
       teachers: [...teacherSet].sort((a,b)=>a.localeCompare(b,'zh-HK')),
@@ -13135,7 +13177,7 @@ function parseTimetableGrid(rows, tt, sheetName = '') {
     };
   }
   const extraHint = clean.length > 100 ? ' 如上載的是 WebSAMS 報表，請確認為「總班別時間表 (R-TSI001-C)」原始匯出檔；其他報表格式可改用「KEEP 校本時間表範本 (.xlsx)」。' : '';
-  return { formatLabel: '未辨識格式', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['未能辨識時間表欄位。請先下載「KEEP 校本時間表範本 (.xlsx)」核對標題格式（支援 WebSAMS 總班別時間表、直表、教師橫向矩陣或班別橫向矩陣）。' + extraHint], skipped: 0 };
+  return { formatLabel: '未辨識格式', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['未能辨識時間表欄位。請先下載「KEEP 校本時間表範本 (.xlsx)」核對標題格式（支援 WebSAMS 總班別時間表、直表、教師橫向時間表或班別橫向時間表）。' + extraHint], skipped: 0 };
 }
 async function parseTimetableFile(file) {
   const tt = getTimetable();
@@ -13212,10 +13254,10 @@ function downloadTimetableTemplateXlsx() {
     let c2 = 2;
     days.forEach(d => ps.forEach(p => { s2Cells.push({ r: ri + 2, c: c2, v: t.map[`${d}-${p}`] || '', s: 7 }); c2++; }));
   });
-  const s2 = { name: '教師橫向矩陣(80師推薦)', freezeRow: 1, cols: s2Cols, merges: [], rowHeights: {1:24}, cells: s2Cells };
+  const s2 = { name: '教師橫向時間表(多人推薦)', freezeRow: 1, cols: s2Cols, merges: [], rowHeights: {1:24}, cells: s2Cells };
   const blob = assembleXlsxWorkbook([s1, s2]);
   triggerBlobDownload(blob, 'KEEP_校本時間表範本.xlsx');
-  toast('已下載 Excel 時間表範本（含直表及 80 師橫向矩陣兩張工作表）。');
+  toast('已下載 Excel 時間表範本（含直表及教師橫向時間表兩張工作表）。');
 }
 function buildStaffTeachMapFromSlots(slots) {
   const byT = new Map();
@@ -13618,11 +13660,11 @@ function renderTimetableView(body) {
     <button type="button" class="btn sm" id="ttImpBtn"${ed ? '' : ' disabled'}>📤 匯入時間表 (.xlsx / .csv)</button>
     ${sCount ? `<button type="button" class="btn sm danger-soft" id="ttClearSlots"${ed ? '' : ' disabled'}>🗑️ 清空課表資料</button>` : ''}</div><div class="card-b">
     <div class="call info" style="margin:0">
-      支援 4 種常見格式自動辨識（無須人手逐個輸入 80 位老師）：<br>
-      ① <b>WebSAMS「總班別時間表 (<span class="mono">R-TSI001-C</span>)」原檔直倒</b>：支援 30 多頁循環日、分組附表自動解碼、教師／科目全名對照，並自動偵測鐘聲時間與小息／午膳；<br>
-      ② <b>教師橫向矩陣（80 師最推薦）</b>：A 欄為教師姓名，橫列為 <span class="mono">Day1-P1..</span> 或雙行合併標題（如 星期一／第1節），格內填「<span class="mono">1A 中文</span>」，留空即空堂；<br>
+      支援 4 種常見格式自動辨識（無須人手逐位輸入全校教師）：<br>
+      ① <b>WebSAMS「總班別時間表 (<span class="mono">R-TSI001-C</span>)」原檔直接匯入</b>：支援多頁循環日、分組附表自動解碼、教師／科目全名對照，並自動偵測鐘聲時間與小息／午膳；<br>
+      ② <b>教師橫向時間表（多位教師適用・推薦）</b>：A 欄為教師姓名，橫列為 <span class="mono">Day1-P1..</span> 或雙行合併標題（如 星期一／第1節），格內填「<span class="mono">1A 中文</span>」，留空即空堂；<br>
       ③ <b>教師課節清單（直表）</b>：欄位含「教師姓名、星期/Day、節次、班別、科目/職務、課室」；<br>
-      ④ <b>班別橫向矩陣</b>：A 欄為班別，格內填「<span class="mono">中文 (陳大文)</span>」或「<span class="mono">中文 / 陳老師</span>」。
+      ④ <b>班別橫向時間表</b>：A 欄為班別，格內填「<span class="mono">中文 (陳大文)</span>」或「<span class="mono">中文 / 陳老師</span>」。
     </div>
   </div></section>
   <section class="card"><div class="card-h"><h2>2. 時間表制度與每日節次結構</h2><div class="grow"></div>
@@ -13638,13 +13680,13 @@ function renderTimetableView(body) {
       <div class="f" id="ttAnchorDateWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDate">Cycle 基準日（選填，用於專家排堂自動換算）</label><input id="ttAnchorDate" type="date" value="${esc(tt.cycleAnchorDate)}"${ed ? '' : ' disabled'}></div>
       <div class="f" id="ttAnchorDayWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDay">基準日屬於 Day 幾？</label><input id="ttAnchorDay" type="number" min="1" max="10" value="${tt.cycleAnchorDay}"${ed ? '' : ' disabled'}></div>
     </div>
-    <div class="tw"><table class="tt-period-tbl"><thead><tr><th style="width:76px">代號</th><th>顯示名稱</th><th style="width:110px">開始時間</th><th style="width:110px">結束時間</th><th style="width:110px">類型</th><th style="width:110px">操作</th></tr></thead>
+    <div class="tw"><table class="tt-period-tbl"><thead><tr><th style="width:74px">代號</th><th>顯示名稱</th><th style="width:126px">開始時間</th><th style="width:126px">結束時間</th><th style="width:122px">類型</th><th style="width:76px">操作</th></tr></thead>
       <tbody id="ttPeriodRows">${(tt.periods || []).map((p, idx) => `<tr data-pi="${idx}">
-        <td><input data-pf="id" value="${esc(p.id)}"${ed ? '' : ' disabled'}></td>
-        <td><input data-pf="label" value="${esc(p.label)}"${ed ? '' : ' disabled'}></td>
-        <td><input data-pf="start" type="time" value="${esc(p.start)}"${ed ? '' : ' disabled'}></td>
-        <td><input data-pf="end" type="time" value="${esc(p.end)}"${ed ? '' : ' disabled'}></td>
-        <td><select data-pf="kind"${ed ? '' : ' disabled'}><option value="lesson"${p.kind==='lesson'?' selected':''}>上課節次</option><option value="recess"${p.kind==='recess'?' selected':''}>小息</option><option value="lunch"${p.kind==='lunch'?' selected':''}>午膳</option></select></td>
+        <td data-lbl="代號"><input data-pf="id" value="${esc(p.id)}"${ed ? '' : ' disabled'}></td>
+        <td data-lbl="顯示名稱"><input data-pf="label" value="${esc(p.label)}"${ed ? '' : ' disabled'}></td>
+        <td data-lbl="開始時間"><input data-pf="start" type="time" value="${esc(p.start)}"${ed ? '' : ' disabled'}></td>
+        <td data-lbl="結束時間"><input data-pf="end" type="time" value="${esc(p.end)}"${ed ? '' : ' disabled'}></td>
+        <td data-lbl="類型"><select data-pf="kind"${ed ? '' : ' disabled'}><option value="lesson"${p.kind==='lesson'?' selected':''}>上課節次</option><option value="recess"${p.kind==='recess'?' selected':''}>小息</option><option value="lunch"${p.kind==='lunch'?' selected':''}>午膳</option></select></td>
         <td><button type="button" class="btn sm ghost" data-p-del="${idx}"${ed ? '' : ' disabled'}>移除</button></td>
       </tr>`).join('')}</tbody></table></div>
     ${ed ? '<button type="button" class="btn sm ghost" id="ttAddPeriod" style="margin-top:8px">＋ 新增節次／小息／午膳</button>' : ''}
@@ -13693,7 +13735,7 @@ function renderTimetableView(body) {
   $('#ttAddPeriod')?.addEventListener('click', () => {
     const tbody = $('#ttPeriodRows', body);
     const n = tbody.querySelectorAll('tr').length + 1;
-    tbody.insertAdjacentHTML('beforeend', `<tr><td><input data-pf="id" value="P${n}"></td><td><input data-pf="label" value="第${n}節"></td><td><input data-pf="start" type="time" value="15:00"></td><td><input data-pf="end" type="time" value="15:35"></td><td><select data-pf="kind"><option value="lesson" selected>上課節次</option><option value="recess">小息</option><option value="lunch">午膳</option></select></td><td><button type="button" class="btn sm ghost" data-p-del="new">移除</button></td></tr>`);
+    tbody.insertAdjacentHTML('beforeend', `<tr><td data-lbl="代號"><input data-pf="id" value="P${n}"></td><td data-lbl="顯示名稱"><input data-pf="label" value="第${n}節"></td><td data-lbl="開始時間"><input data-pf="start" type="time" value="15:00"></td><td data-lbl="結束時間"><input data-pf="end" type="time" value="15:35"></td><td data-lbl="類型"><select data-pf="kind"><option value="lesson" selected>上課節次</option><option value="recess">小息</option><option value="lunch">午膳</option></select></td><td><button type="button" class="btn sm ghost" data-p-del="new">移除</button></td></tr>`);
     tbody.lastElementChild.querySelector('[data-p-del]').onclick = e => e.target.closest('tr').remove();
   });
   $$('[data-p-del]', body).forEach(b => b.onclick = () => b.closest('tr').remove());
