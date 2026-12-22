@@ -1929,7 +1929,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="card-b" id="userList"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h2>教職員名單</h2><div class="grow"></div><button class="btn sm ghost" id="btnStaffGoBat">🎓 BAT 進修紀錄</button><button class="btn sm ghost" id="btnStaffAdd">＋ 新增教職員</button>
+          <div class="card-h"><h2>教職員名單</h2><div class="grow"></div><button class="btn sm ghost" id="btnStaffSyncTt">🔄 從時間表同步任教</button><button class="btn sm ghost" id="btnStaffGoBat">🎓 BAT 進修紀錄</button><button class="btn sm ghost" id="btnStaffAdd">＋ 新增教職員</button>
             <button class="btn sm ghost" id="btnStaffCsv">匯出 CSV</button>
             <button class="btn sm" id="btnStaffImport">＋ 匯入名單</button></div>
           <div class="card-b" id="staffList"></div>
@@ -5563,10 +5563,13 @@ function visitMeeting(v,id,openDayAfterSave=false){
     teachInp.dataset.lessonInfo=lessonLabels.join('；');
     if(tJoined && (!teachInp.value.trim() || teachInp.dataset.autoFilled==='1')){
       teachInp.value=tJoined; teachInp.dataset.autoFilled='1'; delete teachInp.dataset.manual;
+    } else if(!tJoined && teachInp.dataset.autoFilled==='1'){
+      teachInp.value=''; delete teachInp.dataset.autoFilled;
     }
     if(parts.length||breakNames.length){
       ttHint.hidden=false; ttHint.className='tt-meet-hint'+(breakNames.length?' warn':'');
-      let html=`📚 <b>校本時間表（${esc(s.cls)} · ${esc(ttDayLabel(activeTtDay,ttCfg))}）：</b>${parts.length?parts.join('；'):'所選時段不在上課節次'}`;
+      const autoNote = (tJoined && teachInp.dataset.autoFilled==='1' && teachInp.value.trim()===tJoined) ? ' <span class="small muted">（已自動預填，如遇代課可直接修改）</span>' : '';
+      let html=`📚 <b>校本時間表（${esc(s.cls)} · ${esc(ttDayLabel(activeTtDay,ttCfg))}）：</b>${parts.length?parts.join('；'):'所選時段不在上課節次'}${autoNote}`;
       if(breakNames.length) html+=`<br>⚠️ 此時段重疊 <b>${esc(breakNames.join('、'))}</b>，請留意是否適合抽離學生。`;
       if(tJoined && teachInp.value.trim()!==tJoined){
         html+=` <button type="button" class="btn sm ghost" id="meetApplyTeach" style="margin-left:6px;padding:2px 8px">套用科任：${esc(tJoined)}</button>`;
@@ -7845,7 +7848,7 @@ function renderStaff(){
   const st=staffList();
   if(!st.length){ box.innerHTML=`<div class="empty"><h3>尚未匯入教職員</h3><p>貼上名單即可一次建立：每行一位，格式「姓名, 英文名, 職位, 班別及科目」。班別及科目寫成「1A:中文|2A:英文」，即可分辨同一老師在不同班教不同科。</p></div>`; return; }
   box.innerHTML=`<div class="tw"><table class="t"><thead><tr>
-    <th style="width:160px">姓名</th><th style="width:104px">職位</th><th style="width:88px">班主任</th><th>任教班別及科目</th><th style="width:210px">操作</th>
+    <th style="min-width:135px;width:160px">姓名</th><th style="min-width:132px;width:140px">職位</th><th style="min-width:78px;width:88px">班主任</th><th style="min-width:180px">任教班別及科目</th><th style="min-width:160px;width:210px">操作</th>
     </tr></thead><tbody>${st.map(staffRow).join('')}</tbody></table></div>
     <p class="small muted" style="margin:10px 0 0">共 ${st.length} 位${st.some(staffAccount)?`，其中 <b>${st.filter(staffAccount).length}</b> 位已有登入帳戶（見姓名旁「已有帳戶」）`:''}。尚未建立登入帳戶的教職員可按右側「<b>建立帳戶</b>」，系統會自動帶入職級及任教班別。</p>`;
   $$('[data-staffacct]',box).forEach(b=>b.onclick=()=>{ const r=st[Number(b.dataset.staffacct)]; if(r) userForm(r); });
@@ -7971,6 +7974,7 @@ document.addEventListener('click', e=>{
   if(e.target && e.target.id==='btnStaffImport') staffImport();
   if(e.target && e.target.id==='btnStaffAdd') staffForm();
   if(e.target && e.target.id==='btnStaffCsv') staffCsv();
+  if(e.target && e.target.id==='btnStaffSyncTt') openSyncStaffFromTimetableModal();
   if(e.target && e.target.id==='btnStaffGoBat') go('bat');
 });
 
@@ -13179,6 +13183,109 @@ function downloadTimetableTemplateXlsx() {
   triggerBlobDownload(blob, 'KEEP_校本時間表範本.xlsx');
   toast('已下載 Excel 時間表範本（含直表及 80 師橫向矩陣兩張工作表）。');
 }
+function buildStaffTeachMapFromSlots(slots) {
+  const byT = new Map();
+  (slots || []).forEach(sl => {
+    const tName = String(sl?.t || '').trim();
+    if (!tName) return;
+    const cls = typeof staffClassKey === 'function' ? staffClassKey(sl?.c || '') : String(sl?.c || '').trim().toUpperCase();
+    const sub = String(sl?.s || '').trim();
+    if (!byT.has(tName)) byT.set(tName, new Map());
+    if (cls) {
+      const cmap = byT.get(tName);
+      if (!cmap.has(cls)) cmap.set(cls, new Set());
+      if (sub) cmap.get(cls).add(sub);
+    }
+  });
+  return byT;
+}
+function mergeTeachFromClassMap(existingStaff, cmap) {
+  const curTeach = staffTeachOf(existingStaff);
+  const byCls = new Map();
+  curTeach.forEach(t => byCls.set(t.cls, { cls: t.cls, subs: [...t.subs], mode: t.mode || 'class', groups: t.groups || [], ...(t.other ? { other: t.other } : {}) }));
+  let changed = false;
+  if (cmap && cmap.size) {
+    [...cmap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'en', { numeric: true })).forEach(([cls, subSet]) => {
+      const incoming = [...subSet].filter(Boolean);
+      if (!byCls.has(cls)) {
+        byCls.set(cls, { cls, subs: incoming, mode: 'class', groups: [] });
+        changed = true;
+      } else {
+        const entry = byCls.get(cls);
+        const have = new Set(entry.subs);
+        incoming.forEach(su => { if (!have.has(su)) { have.add(su); entry.subs.push(su); changed = true; } });
+      }
+    });
+  }
+  const nextTeach = [...byCls.values()].sort((a, b) => a.cls.localeCompare(b.cls, 'en', { numeric: true }));
+  const nextClasses = nextTeach.map(t => t.cls);
+  const nextSubs = [...new Set(nextTeach.flatMap(t => t.subs))];
+  const oldClasses = (existingStaff.classes || []).join('|');
+  const oldSubs = (existingStaff.subjects || []).join('|');
+  if (nextClasses.join('|') !== oldClasses || nextSubs.join('|') !== oldSubs) changed = true;
+  return { changed, teach: nextTeach, classes: nextClasses, subjects: nextSubs };
+}
+function previewSyncStaffFromSlots(slots) {
+  const byT = buildStaffTeachMapFromSlots(slots);
+  const sl = staffList();
+  const byName = new Map(sl.map(x => [String(x.name || '').trim(), x]));
+  let addCount = 0, updateCount = 0, sameCount = 0;
+  byT.forEach((cmap, nm) => {
+    const hit = byName.get(nm);
+    if (!hit) addCount++;
+    else if (mergeTeachFromClassMap(hit, cmap).changed) updateCount++;
+    else sameCount++;
+  });
+  return { totalTeachers: byT.size, addCount, updateCount, sameCount, byT };
+}
+function applySyncStaffFromSlots(slots) {
+  const { byT } = previewSyncStaffFromSlots(slots);
+  const sl = staffList();
+  const byName = new Map(sl.map(x => [String(x.name || '').trim(), x]));
+  let added = 0, updated = 0;
+  [...byT.keys()].sort((a, b) => a.localeCompare(b, 'zh-HK')).forEach(nm => {
+    const cmap = byT.get(nm);
+    const hit = byName.get(nm);
+    if (!hit) {
+      const m = mergeTeachFromClassMap({ teach: [], classes: [], subjects: [] }, cmap);
+      const ns = { id: uid(), name: nm, en: '', post: '科任老師', kind: '一般老師', homeroom: '', teach: m.teach, classes: m.classes, subjects: m.subjects };
+      sl.push(ns);
+      byName.set(nm, ns);
+      added++;
+    } else {
+      const m = mergeTeachFromClassMap(hit, cmap);
+      if (m.changed) {
+        hit.teach = m.teach;
+        hit.classes = m.classes;
+        hit.subjects = m.subjects;
+        updated++;
+      }
+    }
+  });
+  return { added, updated };
+}
+function openSyncStaffFromTimetableModal() {
+  if (!can('admin')) return;
+  const tt = getTimetable();
+  if (!tt.slots || !tt.slots.length) return toast('尚未匯入校本時間表，請先到「活動與時間表 → 校本時間表／夾空堂」匯入。');
+  const pv = previewSyncStaffFromSlots(tt.slots);
+  openModal(`<h3>🔄 從校本時間表同步任教班別</h3><div class="mb">
+    <p class="hint" style="margin:0 0 10px">根據現有時間表（<b>${tt.mode === 'cycle' ? `Cycle ${tt.cycleDays} 日` : '星期制'} · ${pv.totalTeachers} 師 · ${tt.slots.length} 節</b>）自動整理每位教師的任教班別及科目，並合併至「教職員名單」。</p>
+    <div class="imp-kpis">
+      <div class="imp-kpi add"><div class="n">${pv.addCount}</div><div class="l">新增教職員</div></div>
+      <div class="imp-kpi mrg"><div class="n">${pv.updateCount}</div><div class="l">補齊／合併現有教師</div></div>
+      <div class="imp-kpi" style="background:#f5f7f6"><div class="n">${pv.sameCount}</div><div class="l">資料已齊全</div></div>
+    </div>
+    <div class="call info" style="margin-top:10px">安全提示：只會<b>合併新增</b>任教班別與科目，不會刪除現有小組名單或職位；亦<b>不會</b>自動擴大現有登入帳戶的查閱權限。尚未開戶的教師可於名單按「建立帳戶」，系統會自動帶入任教班別。</div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${pv.addCount || pv.updateCount ? '' : ' disabled'}>確認同步</button></div>`, async () => {
+    if (!can('admin')) return;
+    const { added, updated } = applySyncStaffFromSlots(tt.slots);
+    await audit('由時間表同步教職員任教班別', `新增 ${added} · 更新 ${updated}`, added === 0 && updated === 0);
+    closeModal();
+    renderStaff();
+    toast(`已同步教職員名單：新增 ${added} 位、更新任教班別 ${updated} 位。`, 5500);
+  });
+}
 function openTimetableImportDialog(onDone) {
   if (!ttCanEdit()) return toast('沒有匯入時間表權限。');
   const inp = document.createElement('input');
@@ -13208,7 +13315,7 @@ function openTimetableImportDialog(onDone) {
         </div>
         <label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="ttImpSyncMode" checked><span>同時將時間表模式設為建議值（${res.detectedMode === 'cycle' ? `Cycle ${res.detectedCycleDays} 日` : '星期制'}）</span></label>
         ${dp.length >= 2 ? `<label class="cfgrow"><input type="checkbox" id="ttImpSyncPeriods" checked><span>同時套用報表偵測到的鐘聲時間表（${dpLessonCnt} 節課${dpRecCnt ? ` · ${dpRecCnt} 個小息` : ''}${dpLunCnt ? ` · ${dpLunCnt} 段午膳` : ''}）</span></label>` : ''}
-        ${can('admin') ? '<label class="cfgrow"><input type="checkbox" id="ttImpSyncStaff"><span>同時把新教師姓名加入「教職員名單」（方便專家派便條選取）</span></label>' : ''}
+        ${can('admin') ? '<label class="cfgrow"><input type="checkbox" id="ttImpSyncStaff" checked><span>同時將教師姓名、任教班別及科目同步至「教職員名單」（合併更新，方便「建立帳戶」帶入班別及派便條）</span></label>' : ''}
       </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${res.slots.length ? '' : ' disabled'}>確認匯入時間表</button></div>`, async () => {
         if (!res.slots.length || !ttCanEdit()) return;
         const cur = getTimetable();
@@ -13239,23 +13346,17 @@ function openTimetableImportDialog(onDone) {
         });
         cur.updatedAt = nowStr();
         S.data.settings.timetable = cur;
-        let addedStaff = 0;
+        let staffSyncRes = { added: 0, updated: 0 };
         if (can('admin') && $('#ttImpSyncStaff')?.checked) {
-          const sl = staffList();
-          const ex = new Set(sl.map(x => String(x.name || '').trim()));
-          res.teachers.forEach(nm => {
-            if (nm && !ex.has(nm)) {
-              ex.add(nm);
-              sl.push({ id: uid(), name: nm, en: '', post: '科任老師', kind: '一般老師', homeroom: '', teach: [], classes: [], subjects: [] });
-              addedStaff++;
-            }
-          });
+          staffSyncRes = applySyncStaffFromSlots(res.slots);
         }
-        await audit('匯入校本時間表', `${f.name} · ${res.teachers.length} 師 · ${res.slots.length} 節`, addedStaff === 0);
+        await audit('匯入校本時間表', `${f.name} · ${res.teachers.length} 師 · ${res.slots.length} 節${(staffSyncRes.added || staffSyncRes.updated) ? ` · 同步教職員 +${staffSyncRes.added}/更新${staffSyncRes.updated}` : ''}`, staffSyncRes.added === 0 && staffSyncRes.updated === 0);
         closeModal();
         if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
+        if (typeof renderStaff === 'function') renderStaff();
         if (onDone) onDone();
-        toast(`已成功匯入時間表：${res.teachers.length} 位教師、${res.slots.length} 節課節！`, 6000);
+        const staffMsg = (staffSyncRes.added || staffSyncRes.updated) ? `；並同步教職員名單（新增 ${staffSyncRes.added} 位、更新任教班別 ${staffSyncRes.updated} 位）` : '';
+        toast(`已成功匯入時間表：${res.teachers.length} 位教師、${res.slots.length} 節課節${staffMsg}！`, 6500);
       });
       $('#mbg .modal').classList.add('wide');
     } catch (err) {
