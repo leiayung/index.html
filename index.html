@@ -1320,6 +1320,55 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .hl-chip:hover{background:#fceec2}
 .btn.hl-btn{background:#fef7e0;border-color:#e8c56b;color:#7a4802}
 .btn.hl-btn:hover{background:#fceec2}
+
+/* v2.4 · BAT 全校教師培訓追蹤與 SENCO 備忘 */
+.bat-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:14px}
+.bat-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:7px}
+.bat-card.met{border-color:#a8d8c7;background:linear-gradient(180deg,#f6fbf9,#fff)}
+.bat-card.short{border-color:#f0c975;background:linear-gradient(180deg,#fffbf2,#fff)}
+.bat-hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.bat-hd h3{margin:0;font-size:14.5px;color:var(--ink)}
+.bat-hd .hrs{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.bat-pct-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bat-pct{font-size:28px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.bat-card.met .bat-pct{color:#0e5246}
+.bat-card.short .bat-pct{color:#9a5b08}
+.bat-bar{position:relative;height:10px;border-radius:999px;background:#e8eeec;overflow:hidden}
+.bat-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#146c5c;transition:width .25s}
+.bat-fill.warn{background:#d9822b}
+.bat-fill.proj{background:#3b82f6;opacity:.32}
+.bat-target-line{position:absolute;top:-2px;bottom:-2px;width:2px;background:#14221f;opacity:.65}
+.bat-sub{font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.bat-tcats{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.bat-tcat{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;background:#e8f5f0;color:#0e5246;border:1px solid #b8dfd1}
+.bat-tcat.gap{background:#fff7e6;color:#8c5206;border-color:#f0c975}
+.bat-senco-box{padding:12px 15px;border-radius:10px;border:1px solid #b8dfd1;border-left:4px solid #146c5c;background:#f4faf7;margin-bottom:14px}
+.bat-senco-box.warn{border-color:#f0c975;border-left-color:#d9822b;background:#fffbf0}
+.bat-senco-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px dashed #d5e5df}
+.bat-senco-row:first-of-type{border-top:0;padding-top:2px}
+.bat-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line-2);background:#fbfcfa}
+.bat-toolbar input[type=search]{height:32px;box-sizing:border-box;font-size:13px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:#fff;flex:0 0 232px;min-width:210px;max-width:280px}
+.bat-fchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.bat-fchip{height:30px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12.5px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.bat-fchip:hover{border-color:var(--pine);color:var(--pine-d)}
+.bat-fchip.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.bat-sel{height:30px;padding:0 6px;border-radius:6px;border:1px solid var(--line);font-size:12.5px;font-weight:600;background:#fff;color:var(--ink-2);max-width:146px}
+.bat-sel[data-bst="done"]{background:#e7f6ef;border-color:#98cfb9;color:#0b5642}
+.bat-sel[data-bst="equiv"]{background:#e3f3f4;border-color:#89c4c9;color:#0b545e}
+.bat-sel[data-bst="studying"]{background:#eaf2ff;border-color:#a3c2f5;color:#1d4ed8}
+.bat-sel[data-bst="applying"]{background:#fff7e6;border-color:#f0c975;color:#9a5b08}
+.bat-sel[data-bst="none"]{background:#f8f9f8;border-color:#d4dad7;color:#5c6662}
+.bat-pill{display:inline-flex;align-items:center;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid transparent;margin-left:3px}
+.bat-pill.done{background:#e7f6ef;color:#0b5642;border-color:#b0dfc9}
+.bat-pill.equiv{background:#e3f3f4;color:#0b545e;border-color:#a6d4d8}
+.bat-pill.studying{background:#eaf2ff;color:#1d4ed8;border-color:#bfd6fb}
+.bat-pill.applying{background:#fff7e6;color:#9a5b08;border-color:#f2d28a}
+.bat-pill.senco{background:#f1ebff;color:#5b21b6;border-color:#d4c2fb}
+.bat-pill.nb{background:#f2f3f2;color:#66706c;border-color:#d6dbd9}
+.bat-head-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bat-row-off{opacity:.62;background:#f8f9f8}
+.bat-tmini{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.bat-tmini span{font-size:10.5px;padding:1px 5px;border-radius:4px;background:#edf5f2;color:#165446}
 @media print{
   .doc-edit-bar{display:none!important}
   .doc-editable-on{outline:none!important;box-shadow:none!important}
@@ -1788,6 +1837,9 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
       <button data-view="users" id="navUsers">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4"/><path d="M17 11a3 3 0 100-6"/><path d="M18 14.6c2 .6 3 2.2 3 4.4"/></svg>
         使用者與權限</button>
+      <button data-view="bat" id="navBat">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>
+        教師培訓 (BAT)</button>
       <button data-view="settings">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
         設定與備份</button>
@@ -1865,6 +1917,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
       <section class="view" id="v-scores"><div id="scoresWrap"></div></section>
       <section class="view" id="v-yearend"><div id="yeWrap"></div></section>
 
+      <section class="view" id="v-bat"><div id="batWrap"></div></section>
+
       <section class="view" id="v-users">
         <div class="call info" style="margin-bottom:16px">
           <b>班別金鑰加密 ＋ 13 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」精細控制 13 個系統模組（含 IEP 中心、成績與 LAMK、iPad 點名、專家面見、年終檢討及往年唯讀保護）。
@@ -1875,7 +1929,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="card-b" id="userList"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h2>教職員名單</h2><div class="grow"></div><button class="btn sm ghost" id="btnStaffAdd">＋ 新增教職員</button>
+          <div class="card-h"><h2>教職員名單</h2><div class="grow"></div><button class="btn sm ghost" id="btnStaffGoBat">🎓 BAT 進修紀錄</button><button class="btn sm ghost" id="btnStaffAdd">＋ 新增教職員</button>
             <button class="btn sm ghost" id="btnStaffCsv">匯出 CSV</button>
             <button class="btn sm" id="btnStaffImport">＋ 匯入名單</button></div>
           <div class="card-b" id="staffList"></div>
@@ -2324,6 +2378,7 @@ const VIEW_META = {
   iep: ['IEP 中心（第三層支援）', 'T3 個別學習計劃管理 · 問卷目標庫 · SMART 診斷 · Word／PDF 匯出'],
   scores: ['成績與 LAMK', '批量輸入校內試成績、LAMK 3.0 評估換算、非學業表現及跟進結論'],
   users: ['使用者與權限', '角色 + 可查看班別'],
+  bat: ['教師培訓 (BAT)', '全校基礎／高級／專題課程達標統計、同等資歷認證及 SENCO 培訓備忘'],
   settings: ['設定與備份', '每週匯出與交收'],
   audit: ['存取記錄', '誰在何時做過甚麼']
 };
@@ -2843,7 +2898,7 @@ function applyRole() {
       else { S.view = ''; $$('.view.on,#nav button.on').forEach(el=>el.classList.remove('on')); $('#vTitle').textContent=''; $('#vSub').textContent=''; }
     }
   } catch (e) {}
-  show('#navUsers', admin); show('#navAudit', admin); show('#navVaultLbl', admin || canSee('cfg'));
+  show('#navUsers', admin); show('#navBat', admin); show('#navAudit', admin); show('#navVaultLbl', admin || canSee('cfg'));
   show('#btnAddStudent', editor && canEdit('stu')); show('#btnAddGroup', editor && canEdit('act'));
   show('#btnAddUser', admin); show('#btnExportVault', admin);
   show('#btnImportMerge', admin); show('#btnImportRosterXlsx', editor && canEdit('stu')); show('#btnStuImportRoster', editor && canEdit('stu')); show('#btnExportCsv', editor && canSee('exp'));
@@ -2892,7 +2947,7 @@ window.addEventListener('beforeunload', () => { if (!S.persist) purgeLocal(); })
    ============================================================ */
 function go(view) {
   if (!S.data) return;
-  if ((view === 'users' || view === 'audit') && !can('admin')) return;
+  if ((view === 'users' || view === 'audit' || view === 'bat') && !can('admin')) return;
   const _pm = PERM_NAV[view]; if (_pm && !canSee(_pm)) { toast('你沒有此頁的權限。'); return; }
   S.view = view;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
@@ -2907,6 +2962,7 @@ function go(view) {
   if (view === 'scores' && typeof renderScores === 'function') renderScores();
   if (view === 'yearend') renderYearEnd();
   if (view === 'users') renderUsers();
+  if (view === 'bat' && typeof renderBat === 'function') renderBat();
   if (view === 'settings') renderSettings();
   if (view === 'audit') renderAudit();
   if (view === 'p6') renderP6();
@@ -2954,7 +3010,7 @@ function renderAll() {
   if (S.view === 'yearend') renderYearEnd();
   if (S.view === 'p1') renderP1();
   if (S.view === 'summary') renderSum();
-  renderGroups(); renderUsers(); renderSettings(); renderHandover(); renderAudit();
+  renderGroups(); renderUsers(); if (S.view === 'bat' && typeof renderBat === 'function') renderBat(); renderSettings(); renderHandover(); renderAudit();
   renderP6(); renderFollow();
   try{ yeNavBadge(); yeNotifyMine(); }catch(e){}
   $('#ctStudents').textContent = yearRows().length;
@@ -7775,7 +7831,7 @@ function staffPairText(r){
   return [(r?.subjects||[]).join('、'),(r?.classes||[]).join('、')].filter(Boolean).join(' ｜ ')||'—';
 }
 function staffRow(s,i){ const home=s.homeroom?staffClassKey(s.homeroom):''; const acct=staffAccount(s); return `<tr>
-  <td><b>${esc(s.name)}</b>${acct?` <span class="b ok" title="${esc('帳號 '+acct.u+' · '+(ROLE_LABEL[acct.role]||acct.role)+(acct.perm&&acct.perm.act==='edit'?' · 課外活動可改':''))}">已有帳戶</span>`:''}${s.en?`<div class="small muted">${esc(s.en)}</div>`:''}</td>
+  <td><b>${esc(s.name)}</b>${acct?` <span class="b ok" title="${esc('帳號 '+acct.u+' · '+(ROLE_LABEL[acct.role]||acct.role)+(acct.perm&&acct.perm.act==='edit'?' · 課外活動可改':''))}">已有帳戶</span>`:''}${s.en?`<div class="small muted">${esc(s.en)}</div>`:''}${typeof staffBatBadgesHTML==='function'?staffBatBadgesHTML(s):''}</td>
   <td class="small">${s.post?`${esc(s.post)}<div class="hint">${esc(staffKind(s))}</div>`:`<span class="muted">${esc(staffKind(s)||'—')}</span>`}</td>
   <td class="small">${home?`<span class="b ok">${esc(home)}</span>`:'<span class="muted">非班主任</span>'}</td>
   <td class="small">${esc(staffPairText(s))}</td>
@@ -7915,6 +7971,7 @@ document.addEventListener('click', e=>{
   if(e.target && e.target.id==='btnStaffImport') staffImport();
   if(e.target && e.target.id==='btnStaffAdd') staffForm();
   if(e.target && e.target.id==='btnStaffCsv') staffCsv();
+  if(e.target && e.target.id==='btnStaffGoBat') go('bat');
 });
 
 /* ============================================================
@@ -13200,6 +13257,583 @@ function quickHighlightModal() {
   });
 }
 
+/* ============================================================
+   v2.4 · 全校教師培訓 (BAT) 達標追蹤與 SENCO 專業培訓備忘
+   儲存於 S.data.settings.bat（隨 shared.json AES-256-GCM 加密，限管理員）
+   ============================================================ */
+const BAT_BASE_KINDS = new Set(['校長', '副校長', '主任', '支援老師', '一般老師']);
+const BAT_STATES = [
+  ['none', '未修讀'],
+  ['studying', '已報讀／修讀中'],
+  ['applying', '申請 EDB 認證中'],
+  ['done', '已修畢（三層課程）'],
+  ['equiv', 'EDB 認證（同等資歷）']
+];
+const BAT_SHORT = { none: '未修讀', studying: '修讀中', applying: '認證中', done: '已修畢', equiv: '同等認證' };
+const BAT_STATE_LABEL = Object.fromEntries(BAT_STATES);
+const BAT_COURSES = [
+  { k: 'b', code: 'B', name: '基礎課程 (B)', hrs: '30 小時', defTarget: 80, hint: '本校目標 80–100%' },
+  { k: 'a', code: 'A', name: '高級課程 (A)', hrs: '90 小時', defTarget: 20, hint: '需先完成基礎課程' },
+  { k: 't', code: 'T', name: '專題課程 (T)', hrs: '120 小時', defTarget: 25, hint: '涵蓋三大特殊教育範疇' }
+];
+const BAT_T_CATS = ['認知及學習', '行為、情緒及社群', '感官、溝通及肢體'];
+const BAT_T_SHORT = { '認知及學習': '認知學習', '行為、情緒及社群': '行為情緒', '感官、溝通及肢體': '感官溝通' };
+const BAT_SENCO_STATES = [['none', '未修讀'], ['studying', '修讀中'], ['done', '已完成']];
+const BAT_SENCO_LABEL = Object.fromEntries(BAT_SENCO_STATES);
+const batIsQualified = st => st === 'done' || st === 'equiv';
+const batIsPending = st => st === 'studying' || st === 'applying';
+const batKeyOf = s => String((s && s.id) || (s && s.name) || '').trim();
+const batFmtPct = v => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, '')) + '%';
+
+function defaultBatConfig() {
+  return { targets: { b: 80, a: 20, t: 25 }, baseOverride: 0, records: {}, updatedAt: '' };
+}
+function getBatConfig() {
+  const raw = S.data && S.data.settings && S.data.settings.bat;
+  const def = defaultBatConfig();
+  if (!raw || typeof raw !== 'object') return def;
+  const tg = raw.targets || {};
+  return {
+    targets: {
+      b: Math.max(0, Math.min(100, Number(tg.b ?? 80) || 0)),
+      a: Math.max(0, Math.min(100, Number(tg.a ?? 20) || 0)),
+      t: Math.max(0, Math.min(100, Number(tg.t ?? 25) || 0))
+    },
+    baseOverride: Math.max(0, Math.floor(Number(raw.baseOverride) || 0)),
+    records: (raw.records && typeof raw.records === 'object') ? Object.assign({}, raw.records) : {},
+    updatedAt: String(raw.updatedAt || '')
+  };
+}
+function batEnsureConfig() {
+  S.data.settings = S.data.settings || {};
+  if (!S.data.settings.bat || typeof S.data.settings.bat !== 'object') S.data.settings.bat = defaultBatConfig();
+  if (!S.data.settings.bat.targets) S.data.settings.bat.targets = { b: 80, a: 20, t: 25 };
+  if (!S.data.settings.bat.records) S.data.settings.bat.records = {};
+  return S.data.settings.bat;
+}
+function batRecordOf(s, cfg) {
+  cfg = cfg || getBatConfig();
+  const key = batKeyOf(s);
+  const raw = (cfg.records && (cfg.records[key] || (s && s.name && cfg.records[s.name]))) || {};
+  const normSt = v => BAT_STATE_LABEL[v] ? v : 'none';
+  return {
+    inBase: typeof raw.inBase === 'boolean' ? raw.inBase : BAT_BASE_KINDS.has(staffKind(s || {})),
+    active: raw.active !== false,
+    b: normSt(raw.b), bYear: String(raw.bYear || ''), bNote: String(raw.bNote || ''),
+    a: normSt(raw.a), aYear: String(raw.aYear || ''), aNote: String(raw.aNote || ''),
+    t: normSt(raw.t), tYear: String(raw.tYear || ''), tNote: String(raw.tNote || ''),
+    tCats: Array.isArray(raw.tCats) ? raw.tCats.filter(c => BAT_T_CATS.includes(c)) : [],
+    sencoCourse: BAT_SENCO_LABEL[raw.sencoCourse] ? raw.sencoCourse : 'none',
+    sencoYear: String(raw.sencoYear || ''),
+    sencoNote: String(raw.sencoNote || ''),
+    note: String(raw.note || ''),
+    updatedAt: String(raw.updatedAt || '')
+  };
+}
+function batSetRecord(s, patch) {
+  const cfg = batEnsureConfig();
+  const key = batKeyOf(s);
+  if (!key) return;
+  const cur = batRecordOf(s, cfg);
+  cfg.records[key] = Object.assign({}, cur, patch, { updatedAt: nowStr() });
+  cfg.updatedAt = nowStr();
+}
+function batIsSencoPerson(s, rec) {
+  const p = String((s && s.post) || '');
+  return /特殊教育需要統籌主任|SENCO/i.test(p) || (rec && rec.sencoCourse && rec.sencoCourse !== 'none');
+}
+function computeBatStats(cfg) {
+  cfg = cfg || getBatConfig();
+  const st = staffList();
+  const entries = st.map(s => ({ s, r: batRecordOf(s, cfg) }));
+  const activeBase = entries.filter(x => x.r.active && x.r.inBase);
+  const activeNonBase = entries.filter(x => x.r.active && !x.r.inBase);
+  const inactive = entries.filter(x => !x.r.active);
+  const denom = cfg.baseOverride > 0 ? cfg.baseOverride : activeBase.length;
+  const courses = {};
+  BAT_COURSES.forEach(({ k }) => {
+    let done = 0, equiv = 0, studying = 0, applying = 0, none = 0;
+    activeBase.forEach(({ r }) => {
+      const v = r[k];
+      if (v === 'done') done++;
+      else if (v === 'equiv') equiv++;
+      else if (v === 'studying') studying++;
+      else if (v === 'applying') applying++;
+      else none++;
+    });
+    const qualified = done + equiv, pending = studying + applying;
+    const pct = denom ? Math.round((qualified / denom) * 1000) / 10 : 0;
+    const projPct = denom ? Math.round(((qualified + pending) / denom) * 1000) / 10 : 0;
+    const targetPct = Number(cfg.targets[k] ?? 0);
+    const needTotal = denom ? Math.ceil((denom * targetPct) / 100) : 0;
+    const shortfall = Math.max(0, needTotal - qualified);
+    const met = denom > 0 && qualified >= needTotal;
+    courses[k] = { done, equiv, qualified, studying, applying, pending, none, pct, projPct, targetPct, needTotal, shortfall, met };
+  });
+  const tCatCounts = Object.fromEntries(BAT_T_CATS.map(cat => [cat, activeBase.filter(x => batIsQualified(x.r.t) && x.r.tCats.includes(cat)).length]));
+  const sencoRows = entries.filter(x => x.r.active && batIsSencoPerson(x.s, x.r));
+  return { entries, activeBase, activeNonBase, inactive, denom, isOverride: cfg.baseOverride > 0, courses, tCatCounts, sencoRows };
+}
+function staffBatBadgesHTML(s) {
+  if (!can('admin') || !S.data) return '';
+  const r = batRecordOf(s, getBatConfig());
+  const parts = [];
+  if (!r.active) parts.push('<span class="bat-pill nb">已離職</span>');
+  else if (!r.inBase) parts.push('<span class="bat-pill nb">不計基數</span>');
+  [['b', 'B'], ['a', 'A'], ['t', 'T']].forEach(([k, lbl]) => {
+    const v = r[k];
+    if (v === 'done') parts.push(`<span class="bat-pill done" title="${esc(lbl + ' 已修畢')}">${lbl}✓</span>`);
+    else if (v === 'equiv') parts.push(`<span class="bat-pill equiv" title="${esc(lbl + ' EDB 同等認證')}">${lbl}認</span>`);
+    else if (v === 'studying') parts.push(`<span class="bat-pill studying" title="${esc(lbl + ' 修讀中')}">${lbl}讀</span>`);
+    else if (v === 'applying') parts.push(`<span class="bat-pill applying" title="${esc(lbl + ' 認證中')}">${lbl}申</span>`);
+  });
+  if (r.sencoCourse === 'done') parts.push('<span class="bat-pill senco" title="已完成 SENCO 專業培訓課程">SENCO✓</span>');
+  else if (r.sencoCourse === 'studying') parts.push('<span class="bat-pill studying" title="SENCO 課程修讀中">SENCO讀</span>');
+  return parts.length ? `<div style="margin-top:3px;display:flex;flex-wrap:wrap;gap:2px">${parts.join('')}</div>` : '';
+}
+
+function renderBat() {
+  const wrap = $('#batWrap');
+  if (!wrap || !can('admin') || !S.data) return;
+  if (!S.bat) S.bat = { f: 'all', q: '' };
+  const cfg = getBatConfig();
+  const stats = computeBatStats(cfg);
+  const f = S.bat.f || 'all', q = String(S.bat.q || '').trim().toLowerCase();
+
+  const headerHtml = `<div class="card" style="margin-bottom:14px"><div class="card-h" style="flex-wrap:wrap;gap:10px">
+      <div>
+        <h2 style="margin:0">全校教師培訓 (BAT) 達標統計</h2>
+        <div class="hint" style="margin-top:3px">
+          計算基數：<b>${stats.denom}</b> 人${stats.isOverride ? `（已手動指定核准編制；名單內標記編制內現職 ${stats.activeBase.length} 人）` : '（名單內編制內現職教師）'}
+          · 編制外／非教師 <b>${stats.activeNonBase.length}</b> 人
+          ${stats.inactive.length ? `· 已離職 <b>${stats.inactive.length}</b> 人` : ''}
+        </div>
+      </div>
+      <div class="grow"></div>
+      <div class="bat-head-acts">
+        <button type="button" class="btn sm ghost" id="batBtnSettings">⚙️ 目標 % 與編制設定</button>
+        <button type="button" class="btn sm ghost" id="batBtnTpl">📥 下載匯入範本</button>
+        <button type="button" class="btn sm ghost" id="batBtnImport">📤 批次匯入</button>
+        <button type="button" class="btn sm" id="batBtnExport">📊 匯出 BAT 報表 (.xlsx)</button>
+        <button type="button" class="btn sm ghost" id="batBtnStaff">管理教職員名單</button>
+      </div>
+    </div></div>`;
+
+  const kpiCards = `<div class="bat-kpis">${BAT_COURSES.map(c => {
+    const d = stats.courses[c.k];
+    const barW = Math.min(100, d.pct), projW = Math.min(100, d.projPct), tgtW = Math.min(100, d.targetPct);
+    const cls = stats.denom === 0 ? '' : (d.met ? 'met' : 'short');
+    const quickF = c.k === 'b' ? 'needB' : c.k === 'a' ? 'canA' : 'needT';
+    const quickLbl = c.k === 'b' ? '篩選未讀 B' : c.k === 'a' ? '篩選合資格報 A' : '篩選未讀 T';
+    return `<article class="bat-card ${cls}" data-bat-card="${c.k}">
+      <div class="bat-hd"><h3>${esc(c.name)}</h3><span class="hrs">${esc(c.hrs)}</span></div>
+      <div class="bat-pct-row">
+        <span class="bat-pct">${batFmtPct(d.pct)}</span>
+        <span class="small ${d.met ? 'ok' : ''}" style="font-weight:700;color:${d.met ? '#0e5246' : '#9a5b08'}">
+          ${stats.denom === 0 ? '未有編制內教師' : d.met ? `已達標 ✓（本校目標 ${d.targetPct}%）` : `尚欠 ${d.shortfall} 人（目標 ${d.targetPct}% · 需 ${d.needTotal} 人）`}
+        </span>
+      </div>
+      <div class="bat-bar" title="實色：已達標 · 淡藍：完成進修／認證後預計">
+        ${d.pending > 0 ? `<div class="bat-fill proj" style="width:${projW}%"></div>` : ''}
+        <div class="bat-fill${d.met ? '' : ' warn'}" style="width:${barW}%"></div>
+        <div class="bat-target-line" style="left:${tgtW}%"></div>
+      </div>
+      <div class="bat-sub">
+        已達標 <b>${d.qualified}</b> / ${stats.denom} 人（已修畢 ${d.done} · EDB 認證 ${d.equiv}）
+        ${d.pending > 0 ? `<br>進行中：修讀中 ${d.studying} · 申請認證中 ${d.applying} → <b>預計 ${batFmtPct(d.projPct)}</b>` : ''}
+      </div>
+      ${c.k === 't' ? `<div class="bat-tcats">${BAT_T_CATS.map(cat => {
+        const n = stats.tCatCounts[cat] || 0;
+        return `<span class="bat-tcat${n === 0 ? ' gap' : ''}">${esc(cat)}：${n}</span>`;
+      }).join('')}</div>` : ''}
+      <div class="row" style="margin-top:auto;padding-top:4px;justify-content:space-between;align-items:center">
+        <span class="hint" style="margin:0">${esc(c.k === 'b' && d.targetPct === 80 ? c.hint : c.hint)}</span>
+        <button type="button" class="btn sm ghost" data-bat-qf="${quickF}" style="padding:2px 8px;font-size:12px">${quickLbl}</button>
+      </div>
+    </article>`;
+  }).join('')}</div>`;
+
+  const sencoBox = `<section class="bat-senco-box${stats.sencoRows.some(x => !(batIsQualified(x.r.b) && batIsQualified(x.r.a) && batIsQualified(x.r.t) && x.r.sencoCourse === 'done')) ? ' warn' : ''}" id="batSencoBox">
+    <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
+      <b style="font-size:13.5px;color:#143d32">🎓 SENCO 專業培訓備忘</b>
+      <span class="small muted">供檢視特殊教育需要統籌主任之 B / A / T 及 SENCO 課程進度</span>
+    </div>
+    ${stats.sencoRows.length ? stats.sencoRows.map(({ s, r }) => {
+      const idx = staffList().indexOf(s);
+      const pill = (lbl, v) => v === 'done' ? `<span class="bat-pill done">${lbl}✓</span>` : v === 'equiv' ? `<span class="bat-pill equiv">${lbl}認</span>` : v === 'studying' ? `<span class="bat-pill studying">${lbl}讀</span>` : v === 'applying' ? `<span class="bat-pill applying">${lbl}申</span>` : `<span class="bat-pill nb">${lbl} 未</span>`;
+      const sBadge = r.sencoCourse === 'done' ? `<span class="bat-pill senco">SENCO 課程已完成${r.sencoYear ? ' (' + esc(r.sencoYear) + ')' : ''}</span>` : r.sencoCourse === 'studying' ? `<span class="bat-pill studying">SENCO 課程修讀中${r.sencoYear ? ' (' + esc(r.sencoYear) + ')' : ''}</span>` : `<span class="bat-pill applying">SENCO 課程未完成</span>`;
+      return `<div class="bat-senco-row">
+        <b>${esc(s.name)}</b><span class="small muted">${esc(s.post || staffKind(s))}</span>
+        ${pill('B', r.b)}${pill('A', r.a)}${pill('T', r.t)}${sBadge}
+        ${r.sencoNote ? `<span class="small muted">· ${esc(r.sencoNote)}</span>` : ''}
+        <span class="grow"></span>
+        <button type="button" class="btn sm ghost" data-bat-det="${idx}">更新備忘</button>
+      </div>`;
+    }).join('') : '<div class="small muted">教職員名單中暫未標記「特殊教育需要統籌主任」或 SENCO 課程紀錄；可按任一教職員右側「詳情」設定 SENCO 課程備忘。</div>'}
+  </section>`;
+
+  const filterDef = [
+    ['all', '全部', stats.entries.length],
+    ['base', '編制內', stats.activeBase.length],
+    ['needB', '未讀 B', stats.activeBase.filter(x => x.r.b === 'none').length],
+    ['canA', '合資格報 A', stats.activeBase.filter(x => batIsQualified(x.r.b) && x.r.a === 'none').length],
+    ['needT', '未讀 T', stats.activeBase.filter(x => x.r.t === 'none').length],
+    ['pending', '修讀／認證中', stats.activeBase.filter(x => batIsPending(x.r.b) || batIsPending(x.r.a) || batIsPending(x.r.t)).length],
+    ['nonBase', '編制外／非教師', stats.activeNonBase.length],
+    ...(stats.inactive.length ? [['inactive', '已離職', stats.inactive.length]] : [])
+  ];
+
+  wrap.innerHTML = `${headerHtml}${kpiCards}${sencoBox}
+    <section class="card">
+      <div class="bat-toolbar">
+        <input id="batQ" type="search" placeholder="搜尋教職員姓名、英文名或職位…" value="${esc(S.bat.q)}">
+        <div class="bat-fchips">${filterDef.map(([k, lbl, n]) => `<button type="button" class="bat-fchip${f === k ? ' on' : ''}" data-bat-f="${k}">${esc(lbl)} <span style="opacity:.78">${n}</span></button>`).join('')}</div>
+      </div>
+      <div id="batTableSlot"></div>
+    </section>
+    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限管理員查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>`;
+
+  const renderRows = () => {
+    const slot = $('#batTableSlot'); if (!slot) return;
+    const qq = String(S.bat.q || '').trim().toLowerCase();
+    const curF = S.bat.f || 'all';
+    const curCfg = getBatConfig();
+    const allSt = staffList().map((s, idx) => ({ s, idx, r: batRecordOf(s, curCfg) }));
+    const filtered = allSt.filter(({ s, r }) => {
+      if (qq) {
+        const hay = [s.name, s.en, s.post, staffKind(s), r.bNote, r.aNote, r.tNote, r.note].join(' ').toLowerCase();
+        if (!hay.includes(qq)) return false;
+      }
+      if (curF === 'base') return r.active && r.inBase;
+      if (curF === 'needB') return r.active && r.inBase && r.b === 'none';
+      if (curF === 'canA') return r.active && r.inBase && batIsQualified(r.b) && r.a === 'none';
+      if (curF === 'needT') return r.active && r.inBase && r.t === 'none';
+      if (curF === 'pending') return r.active && r.inBase && (batIsPending(r.b) || batIsPending(r.a) || batIsPending(r.t));
+      if (curF === 'nonBase') return r.active && !r.inBase;
+      if (curF === 'inactive') return !r.active;
+      return true;
+    });
+    if (!allSt.length) {
+      slot.innerHTML = `<div class="empty"><h3>尚未建立教職員名單</h3><p>請先到「使用者與權限 → 教職員名單」匯入名單，或按上方「批次匯入」直接建立。</p><button type="button" class="btn sm" id="batEmptyGoStaff">前往教職員名單</button></div>`;
+      $('#batEmptyGoStaff')?.addEventListener('click', () => go('users'));
+      return;
+    }
+    if (!filtered.length) {
+      slot.innerHTML = '<div class="empty"><h3>沒有符合篩選條件的教職員</h3><p>請清除搜尋字詞或切換上方篩選標籤。</p></div>';
+      return;
+    }
+    const selHtml = (idx, k, val) => `<select class="bat-sel" data-bat-idx="${idx}" data-bat-k="${k}" data-bst="${esc(val)}" aria-label="${k.toUpperCase()} 狀態">${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === val ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>`;
+    slot.innerHTML = `<div class="tw"><table class="t"><thead><tr>
+      <th style="min-width:165px">教職員／職位</th>
+      <th style="width:82px;text-align:center">編制基數</th>
+      <th style="width:142px">基礎課程 (B)</th>
+      <th style="width:142px">高級課程 (A)</th>
+      <th style="width:160px">專題課程 (T) 與範疇</th>
+      <th style="width:110px">SENCO 課程</th>
+      <th style="width:76px">詳情</th>
+    </tr></thead><tbody>${filtered.map(({ s, idx, r }) => `<tr${r.active ? '' : ' class="bat-row-off"'}>
+      <td><b>${esc(s.name)}</b>${r.active ? '' : ' <span class="bat-pill nb">已離職</span>'}${s.en ? ` <span class="small muted">${esc(s.en)}</span>` : ''}<div class="small muted">${esc(s.post || staffKind(s))}</div></td>
+      <td style="text-align:center"><input type="checkbox" data-bat-base="${idx}"${r.inBase ? ' checked' : ''}${r.active ? '' : ' disabled'} title="勾選＝計入 BAT 達標率分母"></td>
+      <td>${selHtml(idx, 'b', r.b)}${r.bYear ? `<div class="hint">${esc(r.bYear)}</div>` : ''}</td>
+      <td>${selHtml(idx, 'a', r.a)}${r.aYear ? `<div class="hint">${esc(r.aYear)}</div>` : ''}</td>
+      <td>${selHtml(idx, 't', r.t)}${r.tCats.length ? `<div class="bat-tmini">${r.tCats.map(c => `<span>${esc(BAT_T_SHORT[c] || c)}</span>`).join('')}</div>` : ''}${r.tYear ? `<div class="hint">${esc(r.tYear)}</div>` : ''}</td>
+      <td class="small">${r.sencoCourse === 'done' ? `<span class="bat-pill senco">已完成</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : r.sencoCourse === 'studying' ? `<span class="bat-pill studying">修讀中</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
+      <td><button type="button" class="btn sm ghost" data-bat-det="${idx}">詳情</button></td>
+    </tr>`).join('')}</tbody></table></div>`;
+
+    $$('[data-bat-base]', slot).forEach(cb => cb.onchange = async () => {
+      const s = staffList()[Number(cb.dataset.batBase)]; if (!s || !can('admin')) return;
+      batSetRecord(s, { inBase: cb.checked });
+      await audit('更新 BAT 編制基數', `${s.name} → ${cb.checked ? '編制內' : '編制外'}`, true);
+      renderBat();
+      toast(`已將「${s.name}」設為${cb.checked ? '計入' : '不計入'} BAT 編制基數。`);
+    });
+    $$('[data-bat-k]', slot).forEach(sel => sel.onchange = async () => {
+      const s = staffList()[Number(sel.dataset.batIdx)]; if (!s || !can('admin')) return;
+      const k = sel.dataset.batK, v = sel.value;
+      const rec = batRecordOf(s);
+      batSetRecord(s, { [k]: v });
+      await audit('更新 BAT 進修紀錄', `${s.name} · ${k.toUpperCase()} → ${BAT_SHORT[v]}`, true);
+      const warn = (k === 'a' && v === 'studying' && !batIsQualified(rec.b)) ? '（提示：一般報讀高級課程前需先修畢基礎課程 B）' : '';
+      renderBat();
+      toast(`已更新 ${s.name} 的 ${k.toUpperCase()} 狀態為「${BAT_SHORT[v]}」${warn}`, warn ? 5000 : 2600);
+    });
+    $$('[data-bat-det]', slot).forEach(b => b.onclick = () => batDetailModal(staffList()[Number(b.dataset.batDet)]));
+  };
+
+  $('#batBtnSettings')?.addEventListener('click', openBatSettingsModal);
+  $('#batBtnTpl')?.addEventListener('click', downloadBatTemplateXlsx);
+  $('#batBtnImport')?.addEventListener('click', openBatImportDialog);
+  $('#batBtnExport')?.addEventListener('click', exportBatXlsx);
+  $('#batBtnStaff')?.addEventListener('click', () => go('users'));
+  $$('[data-bat-qf]', wrap).forEach(b => b.onclick = () => { S.bat.f = b.dataset.batQf; renderBat(); });
+  $$('[data-bat-f]', wrap).forEach(b => b.onclick = () => { S.bat.f = b.dataset.batF; renderBat(); });
+  $$('#batSencoBox [data-bat-det]', wrap).forEach(b => b.onclick = () => batDetailModal(staffList()[Number(b.dataset.batDet)]));
+  $('#batQ')?.addEventListener('input', e => { S.bat.q = e.target.value; renderRows(); });
+  renderRows();
+}
+
+function batDetailModal(s) {
+  if (!s || !can('admin')) return;
+  const r = batRecordOf(s);
+  const stOpts = val => BAT_STATES.map(([v, l]) => `<option value="${v}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  const cBlock = (k, title) => `<div class="p1blk" style="margin-top:8px">
+    <h4 style="margin:0 0 6px">${esc(title)}</h4>
+    <div class="grid2">
+      <div class="f"><label for="bd_${k}">修讀／認證狀態</label><select id="bd_${k}">${stOpts(r[k])}</select></div>
+      <div class="f"><label for="bd_${k}y">完成／預計／認證學年</label><input id="bd_${k}y" maxlength="20" placeholder="例：2025/26 或 2024" value="${esc(r[k + 'Year'])}"></div>
+    </div>
+    ${k === 't' ? `<div class="f"><label>專題課程 (T) 涵蓋範疇（可多選）</label><div class="sum-chips">${BAT_T_CATS.map(cat => `<label><input type="checkbox" class="bd-tcat" value="${esc(cat)}"${r.tCats.includes(cat) ? ' checked' : ''}><span>${esc(cat)}</span></label>`).join('')}</div></div>` : ''}
+    <div class="f" style="margin:0"><label for="bd_${k}n">認證／課程備註（選填）</label><input id="bd_${k}n" maxlength="120" placeholder="例：教大 BEd 特教主修（已交 EDB 申請認證）" value="${esc(r[k + 'Note'])}"></div>
+  </div>`;
+  openModal(`<h3>BAT 進修與認證紀錄 · ${esc(s.name)}</h3><div class="mb">
+    <div class="row" style="gap:16px;flex-wrap:wrap;margin-bottom:6px">
+      <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdActive"${r.active ? ' checked' : ''}><span>現職（取消勾選＝已離職，不計入分母但保留歷史）</span></label>
+      <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdInBase"${r.inBase ? ' checked' : ''}><span>計入 BAT 編制內基數（分母）</span></label>
+    </div>
+    ${cBlock('b', '基礎課程 (B · 30 小時)')}
+    ${cBlock('a', '高級課程 (A · 90 小時)')}
+    ${cBlock('t', '專題課程 (T · 120 小時)')}
+    <div class="p1blk" style="margin-top:8px;border-color:#d4c2fb;background:#faf7ff">
+      <h4 style="margin:0 0 6px;color:#5b21b6">🎓 SENCO 專業培訓課程備忘</h4>
+      <div class="grid2">
+        <div class="f"><label for="bdSenco">狀態</label><select id="bdSenco">${BAT_SENCO_STATES.map(([v, l]) => `<option value="${v}"${v === r.sencoCourse ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+        <div class="f"><label for="bdSencoY">完成／預計學年</label><input id="bdSencoY" maxlength="20" placeholder="例：2023/24" value="${esc(r.sencoYear)}"></div>
+      </div>
+      <div class="f" style="margin:0"><label for="bdSencoN">SENCO 備註（選填）</label><input id="bdSencoN" maxlength="120" placeholder="例：上任首兩學年內完成" value="${esc(r.sencoNote)}"></div>
+    </div>
+    <div class="f" style="margin-top:10px"><label for="bdNote">其他備註</label><textarea id="bdNote" rows="2" maxlength="300">${esc(r.note)}</textarea></div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存紀錄</button></div>`, async () => {
+    if (!can('admin')) return;
+    batSetRecord(s, {
+      active: $('#bdActive').checked,
+      inBase: $('#bdInBase').checked,
+      b: $('#bd_b').value, bYear: $('#bd_by').value.trim(), bNote: $('#bd_bn').value.trim(),
+      a: $('#bd_a').value, aYear: $('#bd_ay').value.trim(), aNote: $('#bd_an').value.trim(),
+      t: $('#bd_t').value, tYear: $('#bd_ty').value.trim(), tNote: $('#bd_tn').value.trim(),
+      tCats: $$('.bd-tcat:checked', $('#mbox')).map(x => x.value),
+      sencoCourse: $('#bdSenco').value, sencoYear: $('#bdSencoY').value.trim(), sencoNote: $('#bdSencoN').value.trim(),
+      note: $('#bdNote').value.trim()
+    });
+    await audit('更新 BAT 詳細紀錄', s.name, true);
+    closeModal();
+    if (S.view === 'bat') renderBat();
+    renderStaff();
+    toast('已儲存「' + s.name + '」的 BAT 進修與 SENCO 紀錄。');
+  });
+  $('#mbg .modal').classList.add('wide');
+}
+
+function openBatSettingsModal() {
+  if (!can('admin')) return;
+  const cfg = getBatConfig();
+  const autoBase = computeBatStats(cfg).activeBase.length;
+  openModal(`<h3>⚙️ BAT 目標百分比與編制基數設定</h3><div class="mb">
+    <p class="hint" style="margin:0 0 10px">預設為 2026/27 本校參考目標（B：80%／A：20%／T：25%），可按校本需要或日後政策微調。</p>
+    <div class="grid3">
+      <div class="f"><label for="bsB">基礎課程 B 目標 (%)</label><input id="bsB" type="number" min="0" max="100" value="${cfg.targets.b}"></div>
+      <div class="f"><label for="bsA">高級課程 A 目標 (%)</label><input id="bsA" type="number" min="0" max="100" value="${cfg.targets.a}"></div>
+      <div class="f"><label for="bsT">專題課程 T 目標 (%)</label><input id="bsT" type="number" min="0" max="100" value="${cfg.targets.t}"></div>
+    </div>
+    <div class="f" style="margin-top:8px">
+      <label for="bsBase">核准編制總人數覆寫（選填，留 0 ＝自動按名單計算）</label>
+      <input id="bsBase" type="number" min="0" max="300" value="${cfg.baseOverride}">
+      <div class="hint">目前名單內標記「編制內且現職」共 <b>${autoBase}</b> 人。如開學初有教席空缺（例如核准 52 席、實有 50 人），可填 52 令百分比分母與核准編制對齊。</div>
+    </div>
+  </div><div class="mf"><button type="button" class="btn ghost" id="bsReset" style="margin-right:auto">還原預設 (80/20/25)</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存設定</button></div>`, async () => {
+    if (!can('admin')) return;
+    const c = batEnsureConfig();
+    c.targets = {
+      b: Math.max(0, Math.min(100, Number($('#bsB').value) || 0)),
+      a: Math.max(0, Math.min(100, Number($('#bsA').value) || 0)),
+      t: Math.max(0, Math.min(100, Number($('#bsT').value) || 0))
+    };
+    c.baseOverride = Math.max(0, Math.floor(Number($('#bsBase').value) || 0));
+    c.updatedAt = nowStr();
+    await audit('更新 BAT 目標設定', `B:${c.targets.b}% A:${c.targets.a}% T:${c.targets.t}% 基數:${c.baseOverride || '自動'}`, true);
+    closeModal(); renderBat(); toast('已儲存 BAT 目標與編制設定。');
+  });
+  $('#bsReset')?.addEventListener('click', () => {
+    $('#bsB').value = 80; $('#bsA').value = 20; $('#bsT').value = 25; $('#bsBase').value = 0;
+  });
+}
+
+function downloadBatTemplateXlsx() {
+  if (!can('admin')) return;
+  const headers = ['姓名', '職位', '編制內(是/否)', '基礎課程(B)', 'B完成年份', '高級課程(A)', 'A完成年份', '專題課程(T)', 'T範疇', 'T完成年份', 'SENCO課程', '備註'];
+  const ex = [
+    ['陳大文', '特殊教育需要統籌主任', '是', '已修畢', '2020/21', '已修畢', '2021/22', '已修畢', '認知及學習、行為、情緒及社群', '2022/23', '已完成', '範例列'],
+    ['李小美', '一般老師', '是', 'EDB認證', '2023/24', '修讀中', '2026/27', '未修讀', '', '', '未修讀', '大學特教主修已認證'],
+    ['周老師', '合約教師', '否', '申請認證中', '', '未修讀', '', '未修讀', '', '', '未修讀', '編制外不計分母']
+  ];
+  const cells = headers.map((h, i) => ({ r: 1, c: i + 1, v: h, s: 3 }));
+  ex.forEach((row, ri) => row.forEach((v, ci) => cells.push({ r: ri + 2, c: ci + 1, v, s: 7 })));
+  const sheet = { name: 'BAT進修匯入範本', tabSelected: true, freezeRow: 1, cols: headers.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 8 || i === 11 ? 26 : 15 })), merges: [], rowHeights: { 1: 26 }, cells };
+  triggerBlobDownload(assembleXlsxWorkbook([sheet]), 'KEEP_全校BAT進修範本.xlsx');
+  toast('已下載 Excel 範本（KEEP_全校BAT進修範本.xlsx）。');
+}
+
+function parseBatStatusToken(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /^(-|—|無|否|未|n|no)$/i.test(s)) return 'none';
+  if (/申請|認證中|審批|applying|pending/i.test(s)) return 'applying';
+  if (/認證|同等|豁免|equiv/i.test(s)) return 'equiv';
+  if (/修讀|報讀|在讀|進行|study|enroll/i.test(s)) return 'studying';
+  if (/已修|修畢|完成|已讀|done|pass|yes|y|✓|✔|1/i.test(s)) return 'done';
+  return 'none';
+}
+function parseBatSencoToken(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /^(-|—|無|否|未)/i.test(s)) return 'none';
+  if (/修讀|報讀|在讀|進行/i.test(s)) return 'studying';
+  if (/已|完成|done|yes|✓|✔/i.test(s)) return 'done';
+  return 'none';
+}
+function openBatImportDialog() {
+  if (!can('admin')) return;
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = '.xlsx,.csv';
+  inp.onchange = async () => {
+    const f = inp.files && inp.files[0]; if (!f) return;
+    try {
+      let rows = [];
+      if (/\.csv$/i.test(f.name)) rows = parseCsvRows(await f.text());
+      else {
+        const zmap = await xlsxZipRead(await f.arrayBuffer());
+        const ssBytes = zmap.get('xl/sharedStrings.xml');
+        const ss = ssBytes ? xlsxReadSharedStrings(xlsxParseXml(ssBytes)) : [];
+        const firstSheet = [...zmap.keys()].filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k)).sort()[0];
+        if (!firstSheet) throw new Error('找不到工作表。');
+        rows = xlsxReadSheetRows(xlsxParseXml(zmap.get(firstSheet)), ss).map(rowObjToArray);
+      }
+      const clean = rows.filter(r => r && r.some(x => String(x || '').trim() !== ''));
+      if (clean.length < 2) return toast('檔案沒有可匯入的資料列。');
+      const h = clean[0];
+      const findC = rx => { for (let c = 1; c < h.length; c++) if (rx.test(String(h[c] || ''))) return c; return 0; };
+      const cName = findC(/姓名|教師|name/i) || 1;
+      const cPost = findC(/職位|post|role/i);
+      const cBase = findC(/編制|常額|基數/i);
+      const cB = findC(/基礎|\(b\)|^b$/i);
+      const cBy = findC(/b.*年/i);
+      const cA = findC(/高級|\(a\)|^a$/i);
+      const cAy = findC(/a.*年/i);
+      const cT = findC(/專題|\(t\)|^t$/i);
+      const cTcat = findC(/t.*範疇|專題範疇/i);
+      const cTy = findC(/t.*年/i);
+      const cSenco = findC(/senco/i);
+      const cNote = findC(/備註|note/i);
+
+      const st = staffList();
+      const matched = [], newOnes = [], bad = [];
+      for (let i = 1; i < clean.length; i++) {
+        const r = clean[i], nm = String(r[cName] || '').trim();
+        if (!nm) { bad.push(`第 ${r.__rn || (i + 1)} 列：缺少姓名`); continue; }
+        const tRaw = cTcat ? String(r[cTcat] || '') : '';
+        const tCats = BAT_T_CATS.filter(cat => tRaw.includes(cat.slice(0, 2)));
+        const rec = {
+          name: nm,
+          post: cPost ? String(r[cPost] || '').trim() : '',
+          inBase: cBase ? !/^(否|n|no|0|編制外|合約)/i.test(String(r[cBase] || '').trim()) : undefined,
+          b: cB ? parseBatStatusToken(r[cB]) : undefined,
+          bYear: cBy ? String(r[cBy] || '').trim() : undefined,
+          a: cA ? parseBatStatusToken(r[cA]) : undefined,
+          aYear: cAy ? String(r[cAy] || '').trim() : undefined,
+          t: cT ? parseBatStatusToken(r[cT]) : undefined,
+          tYear: cTy ? String(r[cTy] || '').trim() : undefined,
+          tCats: cTcat ? tCats : undefined,
+          sencoCourse: cSenco ? parseBatSencoToken(r[cSenco]) : undefined,
+          note: cNote ? String(r[cNote] || '').trim() : undefined
+        };
+        const hit = st.find(x => String(x.name || '').trim() === nm);
+        if (hit) matched.push({ staff: hit, rec }); else newOnes.push(rec);
+      }
+      openModal(`<h3>預覽匯入全校 BAT 紀錄 · ${esc(f.name)}</h3><div class="mb">
+        <div class="imp-kpis">
+          <div class="imp-kpi add"><div class="n">${matched.length}</div><div class="l">配對現有教職員</div></div>
+          <div class="imp-kpi mrg"><div class="n">${newOnes.length}</div><div class="l">未在名單（可同步新增）</div></div>
+          <div class="imp-kpi err"><div class="n">${bad.length}</div><div class="l">略過異常列</div></div>
+        </div>
+        ${bad.length ? `<div class="imp-errs">${bad.slice(0, 10).map(esc).join('<br>')}</div>` : ''}
+        ${newOnes.length ? `<label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="biAddNew" checked><span>同步將 ${newOnes.length} 位新教職員加入「教職員名單」</span></label>` : ''}
+      </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${matched.length || newOnes.length ? '' : ' disabled'}>確認匯入</button></div>`, async () => {
+        if (!can('admin')) return;
+        const applyPatch = (sObj, rec) => {
+          const patch = {};
+          ['inBase', 'b', 'bYear', 'a', 'aYear', 't', 'tYear', 'tCats', 'sencoCourse', 'note'].forEach(k => {
+            if (rec[k] !== undefined) patch[k] = rec[k];
+          });
+          batSetRecord(sObj, patch);
+        };
+        matched.forEach(m => applyPatch(m.staff, m.rec));
+        let added = 0;
+        if ($('#biAddNew')?.checked) {
+          newOnes.forEach(rec => {
+            const kind = /校長/.test(rec.post) && !/副/.test(rec.post) ? '校長'
+              : /副校長/.test(rec.post) ? '副校長'
+              : /主任|SENCO/i.test(rec.post) ? '主任'
+              : /支援/.test(rec.post) ? '支援老師'
+              : /教學助理|助教/.test(rec.post) ? '教學助理／助理教師'
+              : /社工/.test(rec.post) ? '社工'
+              : '一般老師';
+            const ns = { id: uid(), name: rec.name, en: '', post: rec.post, kind, homeroom: '', teach: [], classes: [], subjects: [] };
+            staffList().push(ns);
+            applyPatch(ns, rec);
+            added++;
+          });
+        }
+        await audit('批次匯入 BAT 進修紀錄', `${f.name} · 更新 ${matched.length} · 新增 ${added}`, added === 0);
+        closeModal(); renderBat(); renderStaff();
+        toast(`已完成 BAT 匯入：更新 ${matched.length} 位、新增 ${added} 位。`, 5500);
+      });
+      $('#mbg .modal').classList.add('wide');
+    } catch (err) {
+      toast('未能讀取檔案：' + (err && err.message ? err.message : err), 6000);
+    }
+  };
+  inp.click();
+}
+
+function exportBatXlsx() {
+  if (!can('admin')) return;
+  const cfg = getBatConfig(), stats = computeBatStats(cfg);
+  const yr = S.year || S.liveYear || '';
+  const sch = (S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '';
+  const s1Cells = [
+    { r: 1, c: 1, v: `${sch} ${yr} 全校教師培訓 (BAT) 達標統計`, s: 1 },
+    { r: 2, c: 1, v: `匯出日期：${today()}　｜　計算基數：${stats.denom} 人${stats.isOverride ? '（手動指定核准編制）' : '（名單內編制內現職教師）'}`, s: 2 }
+  ];
+  const s1Hdr = ['課程層級', '本校目標 %', '需達標人數', '已修畢', 'EDB 同等認證', '已達標合計', '現時達標率', '修讀中', '申請認證中', '預計達標率', '尚欠人數', '狀態'];
+  s1Hdr.forEach((h, i) => s1Cells.push({ r: 4, c: i + 1, v: h, s: 3 }));
+  BAT_COURSES.forEach((c, idx) => {
+    const d = stats.courses[c.k], r = 5 + idx;
+    const vals = [c.name, d.targetPct + '%', d.needTotal, d.done, d.equiv, d.qualified, batFmtPct(d.pct), d.studying, d.applying, batFmtPct(d.projPct), d.shortfall, d.met ? '已達標' : '未達標'];
+    vals.forEach((v, ci) => s1Cells.push({ r, c: ci + 1, v, s: ci === 11 ? (d.met ? 10 : 11) : 7 }));
+  });
+  s1Cells.push({ r: 9, c: 1, v: '專題課程 (T) 三大範疇覆蓋人數（編制內現職且已完成或獲認證）：', s: 4 });
+  BAT_T_CATS.forEach((cat, i) => {
+    s1Cells.push({ r: 10 + i, c: 1, v: cat, s: 7 });
+    s1Cells.push({ r: 10 + i, c: 2, v: stats.tCatCounts[cat] || 0, s: 8 });
+  });
+  const s1 = { name: '全校BAT達標統計', tabSelected: true, freezeRow: 4, cols: s1Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 0 ? 22 : 14 })), merges: ['A1:L1', 'A2:L2', 'A9:D9'], rowHeights: { 1: 30, 4: 26 }, cells: s1Cells };
+
+  const s2Hdr = ['姓名', '英文名', '職位', '狀態', '計入編制基數', '基礎課程 (B)', 'B年份', 'B備註', '高級課程 (A)', 'A年份', 'A備註', '專題課程 (T)', 'T範疇', 'T年份', 'T備註', 'SENCO課程', 'SENCO年份', '其他備註'];
+  const s2Cells = s2Hdr.map((h, i) => ({ r: 1, c: i + 1, v: h, s: 3 }));
+  stats.entries.forEach(({ s, r }, idx) => {
+    const rn = idx + 2;
+    const vals = [s.name || '', s.en || '', s.post || staffKind(s), r.active ? '現職' : '已離職', r.inBase ? '是' : '否',
+      BAT_STATE_LABEL[r.b], r.bYear, r.bNote, BAT_STATE_LABEL[r.a], r.aYear, r.aNote,
+      BAT_STATE_LABEL[r.t], r.tCats.join('、'), r.tYear, r.tNote,
+      BAT_SENCO_LABEL[r.sencoCourse], r.sencoYear, r.note];
+    vals.forEach((v, ci) => s2Cells.push({ r: rn, c: ci + 1, v, s: 7 }));
+  });
+  const s2 = { name: '教職員BAT明細表', freezeRow: 1, cols: s2Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 12 || i === 17 ? 24 : 15 })), merges: [], rowHeights: { 1: 26 }, cells: s2Cells };
+
+  const fn = `keep-全校BAT進修統計-${keepYearStart(yr)}-${today()}.xlsx`;
+  triggerBlobDownload(assembleXlsxWorkbook([s1, s2]), fn);
+  audit('匯出 BAT 進修統計報表', `${fn} · ${stats.entries.length} 人`, true);
+  toast(`已匯出 BAT 進修統計報表（${fn}）。`, 5500);
+}
+
 </script>
 <script id="keepIepStudio">
 (function(){
@@ -15440,6 +16074,24 @@ function mergeShared(remoteS, localS) {
   const winTt = (ttA && ttB) ? (String(ttB.updatedAt || '') >= String(ttA.updatedAt || '') ? ttB : ttA) : (ttB || ttA || null);
   if (winTt && (!ttResetMax || String(winTt.updatedAt || '') > ttResetMax)) out.settings.timetable = winTt;
   else delete out.settings.timetable;
+  // Merge BAT training config & per-staff records by updatedAt
+  const batA = a.settings?.bat, batB = b.settings?.bat;
+  if (batA || batB) {
+    const pickMeta = (batA && batB) ? (String(batB.updatedAt || '') >= String(batA.updatedAt || '') ? batB : batA) : (batB || batA);
+    const mergedRecs = {};
+    const recA = (batA && batA.records) || {}, recB = (batB && batB.records) || {};
+    new Set([...Object.keys(recA), ...Object.keys(recB)]).forEach(k => {
+      const ra = recA[k], rb = recB[k];
+      if (ra && rb) mergedRecs[k] = String(rb.updatedAt || '') >= String(ra.updatedAt || '') ? rb : ra;
+      else mergedRecs[k] = rb || ra;
+    });
+    out.settings.bat = {
+      targets: Object.assign({ b: 80, a: 20, t: 25 }, pickMeta.targets || {}),
+      baseOverride: Number(pickMeta.baseOverride || 0) || 0,
+      records: mergedRecs,
+      updatedAt: String(pickMeta.updatedAt || '')
+    };
+  }
   const gMap = new Map();
   (a.groups || []).forEach(g => { if (g && g.id) gMap.set(g.id, Object.assign({}, g)); });
   (b.groups || []).forEach(g => {
@@ -16541,7 +17193,11 @@ const DemoServer = {
     const stTa    = { id: 'st-ta',    name: '何助教', en: 'Ho',   post: '教學助理', kind: '教學助理／助理教師', homeroom: '', subjects: [], classes: ['1A'], teach: [] };
     const stEp    = { id: 'st-ep',    name: '李有容', en: 'Dr. Li', post: '校本教育心理學家', kind: '校本教育心理學家', homeroom: '', subjects: [], classes: [], teach: [] };
     const stSt    = { id: 'st-st',    name: '鄭姑娘', en: 'Ms. Cheng', post: '校本言語治療師', kind: '校本言語治療師', homeroom: '', subjects: [], classes: [], teach: [] };
-    S.vault.staff = [stSenco, stLee, stSup, stTa, stEp, stSt];
+    const stLin   = { id: 'st-lin',   name: '林班主任', en: 'Lam', post: '班主任／數學科老師', kind: '一般老師', homeroom: '3B', subjects: ['數學'], classes: ['3B'], teach: [{ cls: '3B', subs: ['數學'], mode: 'class', groups: [] }] };
+    const stWong  = { id: 'st-wong',  name: '黃老師', en: 'Wong', post: '英文科老師', kind: '一般老師', homeroom: '', subjects: ['英文'], classes: ['1A', '6A'], teach: [{ cls: '1A', subs: ['英文'], mode: 'class', groups: [] }, { cls: '6A', subs: ['英文'], mode: 'class', groups: [] }] };
+    const stHoT   = { id: 'st-ho-t',  name: '何老師', en: 'Ho', post: '常識科老師', kind: '一般老師', homeroom: '', subjects: ['常識'], classes: ['3B', '6A'], teach: [{ cls: '3B', subs: ['常識'], mode: 'class', groups: [] }] };
+    const stChau  = { id: 'st-chau',  name: '周合約老師', en: 'Chau', post: '合約教師（非編制）', kind: '其他', homeroom: '', subjects: ['視藝'], classes: ['1A'], teach: [] };
+    S.vault.staff = [stSenco, stLee, stSup, stLin, stWong, stHoT, stChau, stTa, stEp, stSt];
     adminRec.staffId = stSenco.id;
 
     // Create remaining demo user accounts with identical DEMO_PW and no forced password reset
@@ -16839,7 +17495,85 @@ const DemoServer = {
       updatedAt: nowStr()
     };
 
-    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr, examTerms: 3, timetable: demoTimetable } };
+    const demoBat = {
+      targets: { b: 80, a: 20, t: 25 },
+      baseOverride: 0,
+      updatedAt: nowStr(),
+      records: {
+        'st-senco': {
+          inBase: true, active: true,
+          b: 'done', bYear: '2021', bNote: '基礎課程（30小時）',
+          a: 'done', aYear: '2022', aNote: '高級課程（90小時）',
+          t: 'done', tYear: '2023', tNote: '行為、情緒及社群專題（120小時）',
+          tCats: ['行為、情緒及社群'],
+          sencoCourse: 'done', sencoYear: '2024', sencoNote: 'SENCO 專業培訓課程（示範備忘）',
+          note: '統籌全校支援組及 BAT 培訓安排',
+          updatedAt: nowStr()
+        },
+        'st-sup': {
+          inBase: true, active: true,
+          b: 'done', bYear: '2022', bNote: '',
+          a: 'applying', aYear: '2026', aNote: '已提交特殊教育碩士課程作同等資歷申請',
+          t: 'done', tYear: '2024', tNote: '讀寫障礙與支援策略',
+          tCats: ['認知及學習'],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '',
+          updatedAt: nowStr()
+        },
+        'st-lee': {
+          inBase: true, active: true,
+          b: 'done', bYear: '2023', bNote: '',
+          a: 'none', aYear: '', aNote: '',
+          t: 'none', tYear: '', tNote: '',
+          tCats: [],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '計劃下學年報讀高級課程',
+          updatedAt: nowStr()
+        },
+        'st-lin': {
+          inBase: true, active: true,
+          b: 'equiv', bYear: '2025', bNote: '獲 EDB 認證同等基礎課程資歷',
+          a: 'none', aYear: '', aNote: '',
+          t: 'none', tYear: '', tNote: '',
+          tCats: [],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '',
+          updatedAt: nowStr()
+        },
+        'st-wong': {
+          inBase: true, active: true,
+          b: 'studying', bYear: '2026', bNote: '已報讀 2026/27 下學期班',
+          a: 'none', aYear: '', aNote: '',
+          t: 'none', tYear: '', tNote: '',
+          tCats: [],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '',
+          updatedAt: nowStr()
+        },
+        'st-ho-t': {
+          inBase: true, active: true,
+          b: 'none', bYear: '', bNote: '',
+          a: 'none', aYear: '', aNote: '',
+          t: 'none', tYear: '', tNote: '',
+          tCats: [],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '',
+          updatedAt: nowStr()
+        },
+        'st-chau': {
+          inBase: false, active: true,
+          b: 'done', bYear: '2025', bNote: '非編制合約教師（預設不計入基數）',
+          a: 'none', aYear: '', aNote: '',
+          t: 'none', tYear: '', tNote: '',
+          tCats: [],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '',
+          updatedAt: nowStr()
+        }
+      }
+    };
+
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', liveYear: yr, examTerms: 3, timetable: demoTimetable, bat: demoBat } };
 
     // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
     if (window.__demoIep && window.__demoIep.normalizeIepV2) {
@@ -16878,7 +17612,7 @@ const DemoServer = {
     }
 
     const sharedObj = {
-      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable },
+      settings: { school: '香城小學', org: '學生支援組 · 特殊教育需要', keepYears: 7, liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable, bat: demoBat },
       groups,
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
@@ -16911,7 +17645,9 @@ const DemoServer = {
     }
     const vm = {};
     Object.keys(S.vault).forEach(k => { if (k !== 'classes' && k !== 'shared') vm[k] = _clone(S.vault[k]); });
-    vm.settings = _clone(sharedObj.settings);
+    const vmSet = _clone(sharedObj.settings);
+    delete vmSet.bat;
+    vm.settings = vmSet;
     this.db.vaultMeta = vm;
     this.db.metaRev = this.nextRev();
 
@@ -17081,6 +17817,11 @@ async function demoApplyJump(target) {
   if (target === 'users' && !can('admin')) {
     await demoSwitchRole('senco', { view: 'users', silent: true });
     toast('已自動切換為「陳主任（管理員）」檢視使用者與權限。');
+    return;
+  }
+  if (target === 'bat' && !can('admin')) {
+    await demoSwitchRole('senco', { view: 'bat', silent: true });
+    toast('已自動切換為「陳主任（管理員）」檢視教師培訓 (BAT)。');
     return;
   }
   if (target === 'visits' && !canEdit('visit') && !canSee('visit')) {
@@ -17337,6 +18078,7 @@ function mountDemoChrome() {
       <option value="profile">📊 全校／班別概覽</option>
       <option value="summary">📄 支援摘要與列印</option>
       <option value="users">🔐 使用者與權限</option>
+      <option value="bat">🎓 教師培訓 (BAT)</option>
     </select>
     <div class="dgrow"></div>
     <button type="button" class="dbtn" id="demoResetBtn" title="還原初始示範資料">↺ 重設</button>
@@ -17371,6 +18113,7 @@ function mountDemoChrome() {
       <button type="button" class="ds-btn" data-djump="yearend">📝 年終檢討<small>教師直填與管理雙分頁</small></button>
       <button type="button" class="ds-btn" data-djump="follow">🔄 事件跟進<small>開會單手輸入＋同步</small></button>
       <button type="button" class="ds-btn" data-djump="iep">📘 IEP 中心<small>T3 個別學習計劃工作台</small></button>
+      <button type="button" class="ds-btn" data-djump="bat">🎓 教師培訓<small>BAT 達標與 SENCO 備忘</small></button>
     </div>
     <div class="row" style="margin-top:14px;justify-content:flex-end;gap:8px">
       <button type="button" class="btn sm ghost" id="demoSheetReset">↺ 重設示範資料</button>
