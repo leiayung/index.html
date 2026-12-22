@@ -17570,7 +17570,7 @@ const DemoServer = {
     const stSt    = { id: 'st-st',    name: '鄭姑娘', en: 'Ms. Cheng', post: '校本言語治療師', kind: '校本言語治療師', homeroom: '', subjects: [], classes: [], teach: [] };
     const stLin   = { id: 'st-lin',   name: '林班主任', en: 'Lam', post: '班主任／數學科老師', kind: '一般老師', homeroom: '3B', subjects: ['數學'], classes: ['3B'], teach: [{ cls: '3B', subs: ['數學'], mode: 'class', groups: [] }] };
     const stWong  = { id: 'st-wong',  name: '黃老師', en: 'Wong', post: '英文科老師', kind: '一般老師', homeroom: '', subjects: ['英文'], classes: ['1A', '6A'], teach: [{ cls: '1A', subs: ['英文'], mode: 'class', groups: [] }, { cls: '6A', subs: ['英文'], mode: 'class', groups: [] }] };
-    const stHoT   = { id: 'st-ho-t',  name: '何老師', en: 'Ho', post: '常識科老師', kind: '一般老師', homeroom: '', subjects: ['常識'], classes: ['3B', '6A'], teach: [{ cls: '3B', subs: ['常識'], mode: 'class', groups: [] }] };
+    const stHoT   = { id: 'st-ho-t',  name: '何老師', en: 'Ho', post: '人文／科學科老師', kind: '一般老師', homeroom: '', subjects: ['人文', '科學', '常識'], classes: ['1A', '3B', '6A'], teach: [{ cls: '1A', subs: ['人文', '科學'], mode: 'class', groups: [] }, { cls: '3B', subs: ['常識'], mode: 'class', groups: [] }] };
     const stChau  = { id: 'st-chau',  name: '周合約老師', en: 'Chau', post: '合約教師（非編制）', kind: '其他', homeroom: '', subjects: ['視藝'], classes: ['1A'], teach: [] };
     S.vault.staff = [stSenco, stLee, stSup, stLin, stWong, stHoT, stChau, stTa, stEp, stSt];
     adminRec.staffId = stSenco.id;
@@ -17835,7 +17835,7 @@ const DemoServer = {
         { d: 1, p: 'P2', t: '李老師', c: '1A', s: '中文', r: '1A室' },
         { d: 1, p: 'P3', t: '黃老師', c: '1A', s: '英文', r: '1A室' },
         { d: 1, p: 'P5', t: '何老師', c: '1A', s: '數學', r: '1A室' },
-        { d: 1, p: 'P6', t: '張支援', c: '1A', s: '常識', r: '1A室' },
+        { d: 1, p: 'P6', t: '張支援', c: '1A', s: '小學人文', r: '1A室' },
         { d: 1, p: 'P1', t: '林班主任', c: '3B', s: '中文', r: '3B室' },
         { d: 1, p: 'P2', t: '陳主任', c: '3B', s: '支援協調', r: '輔導室' },
         { d: 1, p: 'P3', t: '張支援', c: '3B', s: '社交小組', r: '資源室' },
@@ -17862,7 +17862,7 @@ const DemoServer = {
         { d: 4, p: 'P7', t: '李老師', c: '1A', s: '中文', r: '1A室' },
         { d: 5, p: 'P1', t: '李老師', c: '6A', s: '中文', r: '6A室' },
         { d: 5, p: 'P2', t: '黃老師', c: '3B', s: '英文', r: '3B室' },
-        { d: 5, p: 'P3', t: '林班主任', c: '1A', s: '常識', r: '1A室' },
+        { d: 5, p: 'P3', t: '林班主任', c: '1A', s: '小學科學', r: '1A室' },
         { d: 5, p: 'P4', t: '何老師', c: '6A', s: '數學', r: '6A室' },
         { d: 5, p: 'P5', t: '張支援', c: '3B', s: '專注訓練', r: '資源室' },
         { d: 5, p: 'P6', t: '陳主任', c: '1A', s: '班務', r: '1A室' }
