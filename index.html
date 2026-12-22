@@ -1704,9 +1704,17 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
     padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
   }
   html:not(.demo-embed) #toast {
-    top: calc(12px + env(safe-area-inset-top, 0px)) !important;
-    bottom: auto !important;
-    transform: translate(-50%, -14px);
+    top: auto !important;
+    bottom: calc(118px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 7px 14px !important;
+    border-radius: 999px !important;
+    font-size: 12.5px !important;
+    line-height: 1.35 !important;
+    max-width: calc(100vw - 24px) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    transform: translate(-50%, 10px);
     z-index: 950;
   }
   html:not(.demo-embed) #toast.on {
@@ -1789,7 +1797,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         <button class="btn block" type="submit">開啟並解鎖</button>
       </form>
     </div>
-    <div class="gfoot">示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP 互動示範版 · 純虛構資料</span></div>
+    <div class="gfoot">示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.4 互動示範版 · 純虛構資料</span></div>
   </div>
 </section>
 
@@ -2211,8 +2219,8 @@ window.__DEMO_SUBTLE__ = {
    ============================================================ */
 'use strict';
 const LS_KEY = 'keep.filecabinet.v1';
-const APP_VERSION = 'v2.1';
-const APP_BUILD = '2026-12-21';
+const APP_VERSION = 'v2.4';
+const APP_BUILD = '2026-12-23';
 const ITER = 250000;
 const enc = new TextEncoder(), dec = new TextDecoder();
 const $ = (s, r) => (r || document).querySelector(s);
@@ -13833,10 +13841,11 @@ const BAT_SHORT = { none: '未修讀', studying: '修讀中', applying: '認證�
 const BAT_STATE_LABEL = Object.fromEntries(BAT_STATES);
 const BAT_COURSES = [
   { k: 'b', code: 'B', name: '基礎課程 (B)', hrs: '30 小時', defTarget: 80, hint: '本校目標 80–100%' },
-  { k: 'a', code: 'A', name: '高級課程 (A)', hrs: '90 小時', defTarget: 20, hint: '需先完成基礎課程' },
-  { k: 't', code: 'T', name: '專題課程 (T)', hrs: '120 小時', defTarget: 25, hint: '涵蓋三大特殊教育範疇' }
+  { k: 'a', code: 'A', name: '高級課程 (A)', hrs: '72 小時', defTarget: 20, hint: '需先完成基礎課程（含 12 小時實習）' },
+  { k: 't', code: 'T', name: '專題課程 (T)', hrs: '每科 60–72 小時', defTarget: 25, hint: '三大範疇建議覆蓋 ≥2 / ≥2 / ≥1 人' }
 ];
 const BAT_T_CATS = ['認知及學習', '行為、情緒及社群', '感官、溝通及肢體'];
+const BAT_T_MIN = { '認知及學習': 2, '行為、情緒及社群': 2, '感官、溝通及肢體': 1 };
 const BAT_T_SHORT = { '認知及學習': '認知學習', '行為、情緒及社群': '行為情緒', '感官、溝通及肢體': '感官溝通' };
 const BAT_SENCO_STATES = [['none', '未修讀'], ['studying', '修讀中'], ['done', '已完成']];
 const BAT_SENCO_LABEL = Object.fromEntries(BAT_SENCO_STATES);
@@ -13977,7 +13986,25 @@ function renderBat() {
         <button type="button" class="btn sm" id="batBtnExport">📊 匯出 BAT 報表 (.xlsx)</button>
         <button type="button" class="btn sm ghost" id="batBtnStaff">管理教職員名單</button>
       </div>
-    </div></div>`;
+    </div>${(() => {
+      if (stats.denom === 0) {
+        return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef6e4;border:1px solid #f0c975;color:#7a4a06;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
+          <span>⚠️ <b>基數為 0：</b>教職員名單暫無「編制內現職教師」，百分比未能計算。</span>
+          <span class="grow"></span>
+          <button type="button" class="btn sm ghost" id="batBtnCheckStaff">前往核對名單</button>
+          <button type="button" class="btn sm ghost" id="batBtnCheckSet">手動設定編制</button>
+        </div>`;
+      }
+      if (!stats.isOverride && (stats.denom < 15 || stats.activeNonBase.length >= stats.denom)) {
+        return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef9ec;border:1px solid #ecd496;color:#724a0a;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
+          <span>💡 <b>基數核對提醒：</b>現正以名單內 <b>${stats.denom}</b> 位編制內教師計算達標率（另 ${stats.activeNonBase.length} 位為編制外／非教師）。如全校名單尚未齊全，百分比容易失真，建議先核對名單或手動指定核准編制人數。</span>
+          <span class="grow"></span>
+          <button type="button" class="btn sm ghost" id="batBtnCheckStaff">核對教職員名單</button>
+          <button type="button" class="btn sm ghost" id="batBtnCheckSet">指定編制人數</button>
+        </div>`;
+      }
+      return '';
+    })()}</div>`;
 
   const kpiCards = `<div class="bat-kpis">${BAT_COURSES.map(c => {
     const d = stats.courses[c.k];
@@ -14003,8 +14030,8 @@ function renderBat() {
         ${d.pending > 0 ? `<br>進行中：修讀中 ${d.studying} · 申請認證中 ${d.applying} → <b>預計 ${batFmtPct(d.projPct)}</b>` : ''}
       </div>
       ${c.k === 't' ? `<div class="bat-tcats">${BAT_T_CATS.map(cat => {
-        const n = stats.tCatCounts[cat] || 0;
-        return `<span class="bat-tcat${n === 0 ? ' gap' : ''}">${esc(cat)}：${n}</span>`;
+        const n = stats.tCatCounts[cat] || 0, min = BAT_T_MIN[cat] || 1;
+        return `<span class="bat-tcat${n < min ? ' gap' : ''}" title="建議覆蓋至少 ${min} 位編制內教師">${esc(cat)}：${n}/${min}</span>`;
       }).join('')}</div>` : ''}
       <div class="row" style="margin-top:auto;padding-top:4px;justify-content:space-between;align-items:center">
         <span class="hint" style="margin:0">${esc(c.k === 'b' && d.targetPct === 80 ? c.hint : c.hint)}</span>
@@ -14016,7 +14043,7 @@ function renderBat() {
   const sencoBox = `<section class="bat-senco-box${stats.sencoRows.some(x => !(batIsQualified(x.r.b) && batIsQualified(x.r.a) && batIsQualified(x.r.t) && x.r.sencoCourse === 'done')) ? ' warn' : ''}" id="batSencoBox">
     <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px">
       <b style="font-size:13.5px;color:#143d32">🎓 SENCO 專業培訓備忘</b>
-      <span class="small muted">供檢視特殊教育需要統籌主任之 B / A / T 及 SENCO 課程進度</span>
+      <span class="small muted">供檢視特殊教育需要統籌主任之 B / A / T 及約 120 小時 SENCO 課程進度</span>
     </div>
     ${stats.sencoRows.length ? stats.sencoRows.map(({ s, r }) => {
       const idx = staffList().indexOf(s);
@@ -14126,6 +14153,8 @@ function renderBat() {
   $('#batBtnImport')?.addEventListener('click', openBatImportDialog);
   $('#batBtnExport')?.addEventListener('click', exportBatXlsx);
   $('#batBtnStaff')?.addEventListener('click', () => go('users'));
+  $('#batBtnCheckStaff')?.addEventListener('click', () => go('users'));
+  $('#batBtnCheckSet')?.addEventListener('click', openBatSettingsModal);
   $$('[data-bat-qf]', wrap).forEach(b => b.onclick = () => { S.bat.f = b.dataset.batQf; renderBat(); });
   $$('[data-bat-f]', wrap).forEach(b => b.onclick = () => { S.bat.f = b.dataset.batF; renderBat(); });
   $$('#batSencoBox [data-bat-det]', wrap).forEach(b => b.onclick = () => batDetailModal(staffList()[Number(b.dataset.batDet)]));
@@ -14152,8 +14181,8 @@ function batDetailModal(s) {
       <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdInBase"${r.inBase ? ' checked' : ''}><span>計入 BAT 編制內基數（分母）</span></label>
     </div>
     ${cBlock('b', '基礎課程 (B · 30 小時)')}
-    ${cBlock('a', '高級課程 (A · 90 小時)')}
-    ${cBlock('t', '專題課程 (T · 120 小時)')}
+    ${cBlock('a', '高級課程 (A · 72 小時)')}
+    ${cBlock('t', '專題課程 (T · 每科 60–72 小時)')}
     <div class="p1blk" style="margin-top:8px;border-color:#d4c2fb;background:#faf7ff">
       <h4 style="margin:0 0 6px;color:#5b21b6">🎓 SENCO 專業培訓課程備忘</h4>
       <div class="grid2">
@@ -17593,7 +17622,7 @@ renderGate = function() {
       nostore.parentNode.insertBefore(ban, nostore.nextSibling);
     }
   }
-  if (gfoot) gfoot.innerHTML = '示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP 互動示範版 · 純虛構資料</span>';
+  if (gfoot) gfoot.innerHTML = '示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.4 互動示範版 · 純虛構資料</span>';
   if (S.vault) {
     $('#gTabs').innerHTML = '<button data-t="login" class="on">登入</button>';
     $('#gTitle').textContent = (S.vault.school ? S.vault.school + ' · ' : '') + 'KEEP';
@@ -18466,7 +18495,7 @@ renderSettings = function() {
   const r = __demoOrigRenderSettings.apply(this, arguments);
   const noteEl = document.getElementById('storeNote');
   if (noteEl) {
-    const honestLine = '<p class="small"><b>示範模式說明（' + (typeof APP_VERSION === 'string' ? APP_VERSION : 'v2.1') + '）</b> 此線上示範頁以記憶體模擬加密流程（非真實加密），關閉分頁即清空；正式下載版使用原生 WebCrypto AES-256-GCM＋PBKDF2-SHA256 真加密。</p>';
+    const honestLine = '<p class="small"><b>示範模式說明（' + (typeof APP_VERSION === 'string' ? APP_VERSION : 'v2.4') + '）</b> 此線上示範頁以記憶體模擬加密流程（非真實加密），關閉分頁即清空；正式下載版使用原生 WebCrypto AES-256-GCM＋PBKDF2-SHA256 真加密。</p>';
     if (/<p class="small"><b>加密<\/b>[^<]*<\/p>/.test(noteEl.innerHTML)) {
       noteEl.innerHTML = noteEl.innerHTML.replace(/<p class="small"><b>加密<\/b>[^<]*<\/p>/, honestLine);
     } else if (!noteEl.innerHTML.includes('記憶體模擬加密')) {
