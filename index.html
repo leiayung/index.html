@@ -12657,9 +12657,351 @@ function parseTtClassCell(txt) {
   if (sp.length >= 2) return { s: sp[0].trim(), t: sp[1].trim(), r: sp[2] || '' };
   return { s: raw, t: '', r: '' };
 }
+function parseWebSamsMasterClassTimetable(cleanRows, tt) {
+  if (!Array.isArray(cleanRows) || !cleanRows.length) return null;
+  const rxPeriodHdr = /^\((\d+)\)\s*(\d{1,2}:\d{2})\s*[-–—]\s*(\d{1,2}:\d{2})$/;
+  const rxPageChrome = /^第\s*\d+\s*頁\s*[/／]\s*共\s*\d+\s*頁$|^Page\s+\d+\s+of\s+\d+$/i;
+  const rxReportCode = /^R-TSI\d+/i;
+  const padHHMM = t => {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(t || '').trim());
+    return m ? `${String(Number(m[1])).padStart(2, '0')}:${m[2]}` : String(t || '').trim();
+  };
+  const cjkDayNum = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10 };
+  const parseWsDay = val => {
+    const s = String(val || '').trim();
+    if (!s) return 0;
+    const dm = /(\d{1,2})/.exec(s);
+    if (dm) { const n = Number(dm[1]); if (n >= 1 && n <= 10) return n; }
+    for (const [k, v] of Object.entries(cjkDayNum)) {
+      if (s.includes(k)) return v;
+    }
+    const en = { mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+    for (const [k, v] of Object.entries(en)) {
+      if (s.toLowerCase().includes(k)) return v;
+    }
+    return 0;
+  };
+  const splitNameCode = raw => {
+    const s = String(raw || '').trim();
+    if (!s) return { name: '', code: '' };
+    const m = /^(.*?)\s*[\(（]([^()（）]+)[\)）]\s*$/.exec(s);
+    if (m) return { name: m[1].trim(), code: m[2].trim() };
+    return { name: s, code: '' };
+  };
+  const normSess = raw => String(raw || '').replace(/\*+$/, '').trim();
+  const nonEmptyCols = row => {
+    const out = [];
+    for (let c = 1; c < row.length; c++) {
+      const v = String(row[c] ?? '').trim();
+      if (v !== '') out.push({ c, v });
+    }
+    return out;
+  };
+
+  // Detect WebSAMS Master Class Timetable signatures (R-TSI001-C / -E)
+  let hasCodeOrTitle = false;
+  let hasPeriodHdr = false;
+  for (let i = 0; i < cleanRows.length; i++) {
+    const cells = nonEmptyCols(cleanRows[i]);
+    let pHits = 0;
+    for (const { v } of cells) {
+      if (rxReportCode.test(v) || /總班別時間表|Master\s+Class\s+Timetable/i.test(v)) hasCodeOrTitle = true;
+      if (rxPeriodHdr.test(v)) pHits++;
+    }
+    if (pHits >= 3) hasPeriodHdr = true;
+    if (hasCodeOrTitle && hasPeriodHdr) break;
+  }
+  if (!hasPeriodHdr && !hasCodeOrTitle) return null;
+  if (!hasPeriodHdr) return null;
+
+  // Pass 1: Dynamically collect legends, day-scoped sub-tables, period headers, and raw grid items
+  const subjMap = new Map();
+  const tchrMap = new Map();
+  const roomMap = new Map();
+  const daySubMap = new Map();
+  const globalSubMap = new Map();
+  const periodsSeen = new Map();
+  const rawGridItems = [];
+  let curDay = 0, maxDay = 0;
+  let dayVotes = { week: 0, cycle: 0 };
+  let sec = null;
+  let legCols = null;
+  let subCols = null, curSess = '', curSubCls = '';
+  let curPcols = null, firstPeriodCol = 999, curRowCls = '';
+
+  const isChromeRow = cells => {
+    if (!cells.length) return true;
+    return cells.some(({ v }) =>
+      rxPageChrome.test(v) ||
+      rxReportCode.test(v) ||
+      /總班別時間表|Master\s+Class\s+Timetable|^學年$|^Academic\s+Year$|^有效日期|^Effective\s+Date|^日期\s*[:：]|^Date\s*[:：]/i.test(v)
+    );
+  };
+
+  for (let i = 0; i < cleanRows.length; i++) {
+    const cells = nonEmptyCols(cleanRows[i]);
+    if (!cells.length) continue;
+
+    // 1. Day header row (e.g. "上課日 : 循環日 一" / "Cycle Day : Day 1" / "星期 : 星期一")
+    const dayLbl = cells.find(({ v }) => /^(上課日|循環日|星期|Day|Cycle\s*Day)$/i.test(v));
+    if (dayLbl) {
+      let foundDay = 0;
+      let rowIsWeek = /星期/.test(dayLbl.v);
+      let rowIsCycle = /上課日|循環|Cycle/i.test(dayLbl.v);
+      for (const { c, v } of cells) {
+        if (c <= dayLbl.c || /^[:：]$/.test(v) || /有效日期|Effective/i.test(v)) continue;
+        if (/星期|Mon|Tue|Wed|Thu|Fri/i.test(v)) rowIsWeek = true;
+        if (/循環|Day\s*\d/i.test(v)) rowIsCycle = true;
+        const dn = parseWsDay(v);
+        if (dn) { foundDay = dn; break; }
+      }
+      if (foundDay) {
+        curDay = foundDay;
+        if (foundDay > maxDay) maxDay = foundDay;
+        if (rowIsWeek && !rowIsCycle) dayVotes.week++;
+        else if (rowIsCycle || foundDay > 5) dayVotes.cycle++;
+        if (sec === 'grid') curRowCls = '';
+        continue;
+      }
+    }
+
+    // 2. Sub-table header (check BEFORE legends: sub-table has combined cell "科目名稱(科目簡稱)")
+    const hSess = cells.find(({ v }) => /課節名稱|Session\s*Name|^Session$/i.test(v));
+    const hCls = cells.find(({ v }) => /^(班別|Class)$/i.test(v));
+    if (hSess && hCls) {
+      const hSubj = cells.find(({ v }) => /科目|Subject/i.test(v));
+      const hTchr = cells.find(({ v }) => /教師|老師|Teacher/i.test(v));
+      const hRoom = cells.find(({ v }) => /房間|課室|地點|Room/i.test(v));
+      sec = 'sub';
+      subCols = {
+        sess: hSess.c,
+        cls: hCls.c,
+        subj: hSubj ? hSubj.c : 0,
+        tchr: hTchr ? hTchr.c : 0,
+        room: hRoom ? hRoom.c : 0
+      };
+      curSess = '';
+      curSubCls = '';
+      continue;
+    }
+
+    // 3. Legend table headers (code and name MUST be in distinct columns)
+    const sCode = cells.find(({ v }) => /科目簡稱|Subject\s+Short/i.test(v));
+    const sName = cells.find(({ v }) => /科目名稱|Subject\s+Name/i.test(v));
+    if (sCode && sName && sCode.c !== sName.c) { sec = 'leg_subj'; legCols = { code: sCode.c, name: sName.c }; continue; }
+    const tCode = cells.find(({ v }) => /教師簡稱|Teacher\s+Short/i.test(v));
+    const tName = cells.find(({ v }) => /教師名稱|Teacher\s+Name/i.test(v));
+    if (tCode && tName && tCode.c !== tName.c) { sec = 'leg_tchr'; legCols = { code: tCode.c, name: tName.c }; continue; }
+    const rCode = cells.find(({ v }) => /房間代碼|課室代碼|Room\s+Code/i.test(v));
+    const rName = cells.find(({ v }) => /房間名稱|課室名稱|Room\s+Name/i.test(v));
+    if (rCode && rName && rCode.c !== rName.c) { sec = 'leg_room'; legCols = { code: rCode.c, name: rName.c }; continue; }
+
+    // 4. Period header row (e.g. "(1) 08:30-09:10")
+    const pcols = [];
+    for (const { c, v } of cells) {
+      const m = rxPeriodHdr.exec(v);
+      if (m) {
+        const pnum = Number(m[1]), start = padHHMM(m[2]), end = padHHMM(m[3]);
+        pcols.push({ c, pnum, pid: 'P' + pnum });
+        if (!periodsSeen.has(pnum)) periodsSeen.set(pnum, { start, end });
+      }
+    }
+    if (pcols.length >= 3) {
+      sec = 'grid';
+      curPcols = pcols;
+      firstPeriodCol = Math.min(...pcols.map(x => x.c));
+      curRowCls = '';
+      continue;
+    }
+
+    // 5. Skip repeating page headers / chrome
+    if (isChromeRow(cells)) {
+      if (sec === 'grid') curRowCls = '';
+      continue;
+    }
+    // Also skip standalone header lines before any section begins, or lone colon rows
+    if (!sec) continue;
+    if (cells.length === 1 && /^[:：]$/.test(cells[0].v)) continue;
+    // Skip school-name / timetable-name subtitle rows (colon separator in middle)
+    if (cells.some(({ v }) => /^[:：]$/.test(v)) && (sec === 'grid' || sec === 'sub')) {
+      if (sec === 'grid') curRowCls = '';
+      continue;
+    }
+
+    const row = cleanRows[i];
+    if (sec === 'leg_subj' && legCols) {
+      const k = String(row[legCols.code] ?? '').trim();
+      const v = String(row[legCols.name] ?? '').trim();
+      if (k && v && !/簡稱|Short/i.test(k)) subjMap.set(k, v);
+      continue;
+    }
+    if (sec === 'leg_tchr' && legCols) {
+      const k = String(row[legCols.code] ?? '').trim();
+      const v = String(row[legCols.name] ?? '').trim();
+      if (k && v && !/簡稱|Short/i.test(k)) tchrMap.set(k, v);
+      continue;
+    }
+    if (sec === 'leg_room' && legCols) {
+      const k = String(row[legCols.code] ?? '').trim();
+      const v = String(row[legCols.name] ?? '').trim();
+      if (k && v && !/代碼|Code/i.test(k)) roomMap.set(k, v);
+      continue;
+    }
+    if (sec === 'sub' && subCols) {
+      const sv = String(row[subCols.sess] ?? '').trim();
+      if (sv && !/[:：]$/.test(sv) && !/課節名稱|Session/i.test(sv)) {
+        curSess = normSess(sv);
+      }
+      const cv = String(row[subCols.cls] ?? '').trim();
+      if (cv && !/^(班別|Class)$/i.test(cv)) curSubCls = cv;
+      const subjRaw = subCols.subj ? String(row[subCols.subj] ?? '').trim() : '';
+      const tchrRaw = subCols.tchr ? String(row[subCols.tchr] ?? '').trim() : '';
+      const roomRaw = subCols.room ? String(row[subCols.room] ?? '').trim() : '';
+      if (curSess && (subjRaw || tchrRaw)) {
+        const tp = splitNameCode(tchrRaw);
+        const sp = splitNameCode(subjRaw);
+        const rp = splitNameCode(roomRaw);
+        if (tp.code && tp.name && !tchrMap.has(tp.code)) tchrMap.set(tp.code, tp.name);
+        if (sp.code && sp.name && !subjMap.has(sp.code)) subjMap.set(sp.code, sp.name);
+        if (rp.code && rp.name && !roomMap.has(rp.code)) roomMap.set(rp.code, rp.name);
+        const entry = {
+          cls: curSubCls,
+          sName: sp.name || sp.code,
+          tName: tp.name || tp.code,
+          tCode: tp.code,
+          rmName: rp.name || rp.code
+        };
+        const dKey = `${curDay || 1}|${curSess}`;
+        if (!daySubMap.has(dKey)) daySubMap.set(dKey, []);
+        daySubMap.get(dKey).push(entry);
+        if (!globalSubMap.has(curSess)) globalSubMap.set(curSess, []);
+        globalSubMap.get(curSess).push(entry);
+      }
+      continue;
+    }
+    if (sec === 'grid' && curPcols) {
+      const leftCell = cells.find(({ c }) => c < firstPeriodCol);
+      if (leftCell) {
+        if (/[:：]$/.test(leftCell.v) || /^時間表|^備註|^註/.test(leftCell.v)) {
+          curRowCls = '';
+          continue;
+        }
+        curRowCls = leftCell.v;
+      }
+      if (!curRowCls) continue;
+      const dayNum = curDay || 1;
+      for (const pc of curPcols) {
+        const raw = String(row[pc.c] ?? '').trim();
+        if (!raw) continue;
+        rawGridItems.push({ d: dayNum, p: pc.pid, cls: curRowCls, raw });
+      }
+    }
+  }
+
+  if (!rawGridItems.length && !periodsSeen.size) return null;
+
+  // Pass 2: Resolve all grid items using complete legends and sub-tables
+  const slotMap = new Map();
+  const teacherSet = new Set();
+  const classSet = new Set();
+  const warnings = [];
+  let skipped = 0;
+
+  const addSlot = (d, p, t, c, s, r) => {
+    const tFinal = String(t || '').trim();
+    if (!tFinal) return;
+    const cFinal = String(c || '').trim();
+    const sFinal = String(s || '').trim();
+    const rFinal = String(r || '').trim();
+    teacherSet.add(tFinal);
+    if (cFinal) classSet.add(cFinal);
+    const key = `${d}|${p}|${tFinal}|${cFinal}|${sFinal}`;
+    if (!slotMap.has(key) || (rFinal && !slotMap.get(key).r)) {
+      slotMap.set(key, { d, p, t: tFinal, c: cFinal, s: sFinal, r: rFinal });
+    }
+  };
+
+  for (const item of rawGridItems) {
+    const { d, p, cls, raw } = item;
+    classSet.add(cls);
+    const parts = raw.split(',').map(x => x.trim()).filter((_, idx, arr) => idx < 3 || arr[idx] !== '');
+    if (parts.length === 1) {
+      const tok = normSess(parts[0]);
+      if (!tok) continue;
+      const subList = daySubMap.get(`${d}|${tok}`) || globalSubMap.get(tok);
+      if (subList && subList.length) {
+        let matched = subList.filter(e => !e.cls || e.cls === cls);
+        if (!matched.length) matched = subList;
+        matched.forEach(e => addSlot(d, p, tchrMap.get(e.tCode) || e.tName || e.tCode, cls, e.sName, e.rmName));
+      } else if (/^\d+$/.test(tok) || roomMap.has(tok)) {
+        // Line-wrapped room code/number from Crystal Reports export — safely ignore
+      } else {
+        skipped++;
+        if (warnings.length < 15) warnings.push(`未能辨識分組課節代碼「${tok}」（Day ${d} ${p} · ${cls}）`);
+      }
+      continue;
+    }
+
+    const p0 = normSess(parts[0]);
+    const p1 = (parts[1] || '').trim();
+    const p2 = (parts[2] || '').trim();
+    const subList = daySubMap.get(`${d}|${p0}`) || globalSubMap.get(p0);
+    if (subList && subList.length) {
+      let matched = subList.filter(e => (!e.cls || e.cls === cls) && (!p1 || e.tCode === p1));
+      if (!matched.length) matched = subList.filter(e => !e.cls || e.cls === cls);
+      if (matched.length) {
+        matched.forEach(e => addSlot(d, p, tchrMap.get(e.tCode) || e.tName || e.tCode, cls, e.sName, e.rmName || roomMap.get(p2) || p2));
+        continue;
+      }
+    }
+    const tFinal = tchrMap.get(p1) || p1;
+    const sFinal = subjMap.get(p0) || p0;
+    const rFinal = roomMap.get(p2) || p2;
+    if (tFinal) addSlot(d, p, tFinal, cls, sFinal, rFinal);
+    else skipped++;
+  }
+
+  // Infer bell schedule with recess & lunch gaps
+  const detectedPeriods = [];
+  const pNums = [...periodsSeen.keys()].sort((a, b) => a - b);
+  let recN = 0, lunN = 0;
+  for (let idx = 0; idx < pNums.length; idx++) {
+    const n = pNums[idx];
+    const { start, end } = periodsSeen.get(n);
+    if (idx > 0) {
+      const prev = periodsSeen.get(pNums[idx - 1]);
+      const gap = timeMin(start) - timeMin(prev.end);
+      if (gap >= 35) {
+        lunN++;
+        detectedPeriods.push({ id: lunN === 1 ? 'LUNCH' : `LUNCH${lunN}`, label: '午膳', start: prev.end, end: start, kind: 'lunch' });
+      } else if (gap >= 5) {
+        recN++;
+        detectedPeriods.push({ id: `R${recN}`, label: '小息', start: prev.end, end: start, kind: 'recess' });
+      }
+    }
+    detectedPeriods.push({ id: `P${n}`, label: `第${n}節`, start, end, kind: 'lesson' });
+  }
+
+  const slots = [...slotMap.values()];
+  const detectedMode = (maxDay > 5 || dayVotes.cycle >= dayVotes.week) ? 'cycle' : 'week';
+  const detectedCycleDays = Math.max(4, Math.min(10, maxDay || tt.cycleDays || 6));
+  return {
+    formatLabel: 'WebSAMS 總班別時間表 (R-TSI001)',
+    detectedMode,
+    detectedCycleDays,
+    detectedPeriods,
+    teachers: [...teacherSet].sort((a, b) => a.localeCompare(b, 'zh-HK')),
+    classes: [...classSet].sort((a, b) => a.localeCompare(b, 'zh-HK', { numeric: true })),
+    slots,
+    warnings,
+    skipped
+  };
+}
 function parseTimetableGrid(rows, tt, sheetName = '') {
   const clean = (rows || []).filter(r => r && r.some(x => String(x || '').trim() !== ''));
   if (!clean.length) return { formatLabel: '空白工作表', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['檔案沒有可讀取的資料列。'], skipped: 0 };
+  const wsParsed = parseWebSamsMasterClassTimetable(clean, tt);
+  if (wsParsed) return wsParsed;
   const hdrIdx = clean.findIndex(r => r.some(x => /教師|老師|姓名|teacher|班別|class/i.test(String(x || ''))));
   const hIdx = hdrIdx >= 0 ? hdrIdx : 0;
   const h1 = clean[hIdx] || [], h2 = clean[hIdx + 1] || [];
@@ -12754,7 +13096,8 @@ function parseTimetableGrid(rows, tt, sheetName = '') {
       slots, warnings, skipped
     };
   }
-  return { formatLabel: '未辨識格式', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['未能辨識時間表欄位。請先下載「KEEP 校本時間表範本 (.xlsx)」核對標題格式（支援直表、教師橫向矩陣或班別橫向矩陣）。'], skipped: 0 };
+  const extraHint = clean.length > 100 ? ' 如上載的是 WebSAMS 報表，請確認為「總班別時間表 (R-TSI001-C)」原始匯出檔；其他報表格式可改用「KEEP 校本時間表範本 (.xlsx)」。' : '';
+  return { formatLabel: '未辨識格式', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['未能辨識時間表欄位。請先下載「KEEP 校本時間表範本 (.xlsx)」核對標題格式（支援 WebSAMS 總班別時間表、直表、教師橫向矩陣或班別橫向矩陣）。' + extraHint], skipped: 0 };
 }
 async function parseTimetableFile(file) {
   const tt = getTimetable();
@@ -12795,7 +13138,7 @@ async function parseTimetableFile(file) {
     const arrRows = rawRows.map(rowObjToArray);
     const parsed = parseTimetableGrid(arrRows, tt, c.name);
     if (!best || parsed.slots.length > best.slots.length) best = parsed;
-    if (parsed.slots.length > 0 && /教師橫向|直表|清單/.test(parsed.formatLabel)) return parsed;
+    if (parsed.slots.length > 0 && /WebSAMS|教師橫向|直表|清單/.test(parsed.formatLabel)) return parsed;
   }
   return best || { formatLabel: '空白檔案', detectedMode: tt.mode, detectedCycleDays: tt.cycleDays, teachers: [], classes: [], slots: [], warnings: ['找不到任何工作表資料。'], skipped: 0 };
 }
@@ -12844,6 +13187,10 @@ function openTimetableImportDialog(onDone) {
     const f = inp.files && inp.files[0]; if (!f) return;
     try {
       const res = await parseTimetableFile(f);
+      const dp = Array.isArray(res.detectedPeriods) ? res.detectedPeriods : [];
+      const dpLessonCnt = dp.filter(x => x.kind === 'lesson').length;
+      const dpRecCnt = dp.filter(x => x.kind === 'recess').length;
+      const dpLunCnt = dp.filter(x => x.kind === 'lunch').length;
       const warnHtml = res.warnings.length
         ? `<div class="imp-errs"><b>提示／異常（顯示首 ${Math.min(15, res.warnings.length)} 項）：</b><ul>${res.warnings.slice(0, 15).map(w => `<li>${esc(w)}</li>`).join('')}</ul></div>`
         : '';
@@ -12860,6 +13207,7 @@ function openTimetableImportDialog(onDone) {
           <label><input type="radio" name="ttImpMode" value="merge"> 合併至現有時間表（只補入未重複的課節）</label>
         </div>
         <label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="ttImpSyncMode" checked><span>同時將時間表模式設為建議值（${res.detectedMode === 'cycle' ? `Cycle ${res.detectedCycleDays} 日` : '星期制'}）</span></label>
+        ${dp.length >= 2 ? `<label class="cfgrow"><input type="checkbox" id="ttImpSyncPeriods" checked><span>同時套用報表偵測到的鐘聲時間表（${dpLessonCnt} 節課${dpRecCnt ? ` · ${dpRecCnt} 個小息` : ''}${dpLunCnt ? ` · ${dpLunCnt} 段午膳` : ''}）</span></label>` : ''}
         ${can('admin') ? '<label class="cfgrow"><input type="checkbox" id="ttImpSyncStaff"><span>同時把新教師姓名加入「教職員名單」（方便專家派便條選取）</span></label>' : ''}
       </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${res.slots.length ? '' : ' disabled'}>確認匯入時間表</button></div>`, async () => {
         if (!res.slots.length || !ttCanEdit()) return;
@@ -12877,6 +13225,9 @@ function openTimetableImportDialog(onDone) {
           cur.mode = res.detectedMode;
           if (res.detectedMode === 'cycle') cur.cycleDays = Math.max(4, Math.min(10, res.detectedCycleDays));
         }
+        if (dp.length >= 2 && $('#ttImpSyncPeriods')?.checked) {
+          cur.periods = dp.map(p => Object.assign({}, p));
+        }
         const existingPids = new Set((cur.periods || []).map(p => String(p.id)));
         cur.slots.forEach(s => {
           const pid = String(s.p || '').trim();
@@ -12888,12 +13239,19 @@ function openTimetableImportDialog(onDone) {
         });
         cur.updatedAt = nowStr();
         S.data.settings.timetable = cur;
+        let addedStaff = 0;
         if (can('admin') && $('#ttImpSyncStaff')?.checked) {
           const sl = staffList();
           const ex = new Set(sl.map(x => String(x.name || '').trim()));
-          res.teachers.forEach(nm => { if (nm && !ex.has(nm)) { ex.add(nm); sl.push({ id: uid(), name: nm, role: '科任老師', classes: [], subs: [] }); } });
+          res.teachers.forEach(nm => {
+            if (nm && !ex.has(nm)) {
+              ex.add(nm);
+              sl.push({ id: uid(), name: nm, en: '', post: '科任老師', kind: '一般老師', homeroom: '', teach: [], classes: [], subjects: [] });
+              addedStaff++;
+            }
+          });
         }
-        await audit('匯入校本時間表', `${f.name} · ${res.teachers.length} 師 · ${res.slots.length} 節`, true);
+        await audit('匯入校本時間表', `${f.name} · ${res.teachers.length} 師 · ${res.slots.length} 節`, addedStaff === 0);
         closeModal();
         if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
         if (onDone) onDone();
@@ -12970,7 +13328,12 @@ function renderTimetableView(body) {
           return `<tr><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th>${days.map(d => {
             const cell = map.get(`${d}|${p.id}`);
             if (cell.status === 'all_free') return `<td class="tt-cell-free">✓ 全員空堂</td>`;
-            const busyNames = [...new Set(cell.busy.map(b => `${b.t}${b.c ? '(' + b.c + ')' : ''}`))];
+            const byT = new Map();
+            cell.busy.forEach(b => {
+              if (!byT.has(b.t)) byT.set(b.t, new Set());
+              if (b.c) byT.get(b.t).add(b.c);
+            });
+            const busyNames = [...byT.entries()].map(([t, cs]) => cs.size ? `${t}(${[...cs].sort((a,b)=>a.localeCompare(b,'zh-HK',{numeric:true})).join('/')})` : t);
             return `<td class="${cell.status === 'one_busy' ? 'tt-cell-one' : 'tt-cell-busy'}" title="${esc(busyNames.join('、'))}">${cell.status === 'one_busy' ? '缺 1 人' : busyNames.length + ' 人有堂'}<div class="small" style="font-weight:400">${esc(busyNames.slice(0, 2).join('、'))}${busyNames.length > 2 ? '…' : ''}</div></td>`;
           }).join('')}</tr>`;
         }).join('')}
@@ -13016,6 +13379,7 @@ function renderTimetableView(body) {
     if (!opts.includes(S.gv.ttBrowsePick)) S.gv.ttBrowsePick = opts[0] || '';
     const days = Array.from({ length: ttDayCount(tt) }, (_, i) => i + 1);
     const mySlots = tt.slots.filter(sl => bType === 'class' ? ttNormClass(sl.c) === ttNormClass(S.gv.ttBrowsePick) : sl.t === S.gv.ttBrowsePick);
+    const uniqueBusyDp = new Set(mySlots.map(sl => `${sl.d}|${sl.p}`)).size;
     const totalLessons = days.length * (tt.periods || []).filter(p => p.kind === 'lesson').length;
     body.innerHTML = `${navBar}<section class="card"><div class="card-h"><h2>查詢時間表</h2><div class="grow"></div>
       <div class="seg"><button type="button" data-ttbt="teacher" class="${bType === 'teacher' ? 'on' : ''}">按教師</button><button type="button" data-ttbt="class" class="${bType === 'class' ? 'on' : ''}">按班別</button></div>
@@ -13023,8 +13387,8 @@ function renderTimetableView(body) {
       ${!sCount ? '<div class="empty"><h3>尚未匯入時間表</h3><p>請先到「課節設定與匯入」上載 Excel 或 CSV。</p></div>' : `
       <div class="kpis" style="margin-bottom:12px">
         <div class="kpi a"><div class="k">週期總節數</div><div class="v">${totalLessons}<small>節</small></div></div>
-        <div class="kpi b"><div class="k">已排課節</div><div class="v">${mySlots.length}<small>節</small></div></div>
-        <div class="kpi c"><div class="k">${bType === 'teacher' ? '空堂節數' : '未填課節'}</div><div class="v">${Math.max(0, totalLessons - mySlots.length)}<small>節</small></div></div>
+        <div class="kpi b"><div class="k">已排課節</div><div class="v">${uniqueBusyDp}<small>節</small></div></div>
+        <div class="kpi c"><div class="k">${bType === 'teacher' ? '空堂節數' : '未填課節'}</div><div class="v">${Math.max(0, totalLessons - uniqueBusyDp)}<small>節</small></div></div>
       </div>
       <div class="tw"><table class="tt-grid"><thead><tr><th class="tt-pcol">節次／時間</th>${days.map(d => `<th>${esc(ttDayLabel(d, tt))}</th>`).join('')}</tr></thead><tbody>
         ${(tt.periods || []).map(p => {
@@ -13032,7 +13396,17 @@ function renderTimetableView(body) {
           return `<tr><th class="tt-pcol">${esc(p.label)}<div class="mono small muted">${esc(p.start)}–${esc(p.end)}</div></th>${days.map(d => {
             const hits = mySlots.filter(sl => Number(sl.d) === d && String(sl.p) === String(p.id));
             if (!hits.length) return `<td class="tt-cell-free">${bType === 'teacher' ? '空堂' : '—'}</td>`;
-            return `<td class="tt-cell-slot">${hits.map(sl => bType === 'teacher' ? `<b>${esc(sl.c || '')} ${esc(sl.s || '')}</b>${sl.r ? `<div class="small muted">${esc(sl.r)}</div>` : ''}` : `<b>${esc(sl.s || '')}</b>${sl.t ? `<div class="small muted">${esc(sl.t)}</div>` : ''}`).join('<hr style="border:0;border-top:1px dashed #c8d8d2;margin:3px 0">')}</td>`;
+            let cellItems = hits;
+            if (bType === 'teacher' && hits.length > 1) {
+              const gm = new Map();
+              hits.forEach(sl => {
+                const gk = `${sl.s || ''}|${sl.r || ''}`;
+                if (!gm.has(gk)) gm.set(gk, { s: sl.s || '', r: sl.r || '', cs: new Set() });
+                if (sl.c) gm.get(gk).cs.add(sl.c);
+              });
+              cellItems = [...gm.values()].map(g => ({ c: [...g.cs].sort((a,b)=>a.localeCompare(b,'zh-HK',{numeric:true})).join('/'), s: g.s, r: g.r }));
+            }
+            return `<td class="tt-cell-slot">${cellItems.map(sl => bType === 'teacher' ? `<b>${esc(sl.c || '')} ${esc(sl.s || '')}</b>${sl.r ? `<div class="small muted">${esc(sl.r)}</div>` : ''}` : `<b>${esc(sl.s || '')}</b>${sl.t ? `<div class="small muted">${esc(sl.t)}</div>` : ''}`).join('<hr style="border:0;border-top:1px dashed #c8d8d2;margin:3px 0">')}</td>`;
           }).join('')}</tr>`;
         }).join('')}
       </tbody></table></div>`}
@@ -13051,10 +13425,11 @@ function renderTimetableView(body) {
     <button type="button" class="btn sm" id="ttImpBtn"${ed ? '' : ' disabled'}>📤 匯入時間表 (.xlsx / .csv)</button>
     ${sCount ? `<button type="button" class="btn sm danger-soft" id="ttClearSlots"${ed ? '' : ' disabled'}>🗑️ 清空課表資料</button>` : ''}</div><div class="card-b">
     <div class="call info" style="margin:0">
-      支援 3 種常見格式自動辨識（無須人手逐個輸入 80 位老師）：<br>
-      ① <b>教師橫向矩陣（80 師最推薦）</b>：A 欄為教師姓名，橫列為 <span class="mono">Day1-P1..</span> 或雙行合併標題（如 星期一／第1節），格內填「<span class="mono">1A 中文</span>」，留空即空堂；<br>
-      ② <b>教師課節清單（直表）</b>：欄位含「教師姓名、星期/Day、節次、班別、科目/職務、課室」；<br>
-      ③ <b>班別橫向矩陣</b>：A 欄為班別，格內填「<span class="mono">中文 (陳大文)</span>」或「<span class="mono">中文 / 陳老師</span>」。
+      支援 4 種常見格式自動辨識（無須人手逐個輸入 80 位老師）：<br>
+      ① <b>WebSAMS「總班別時間表 (<span class="mono">R-TSI001-C</span>)」原檔直倒</b>：支援 30 多頁循環日、分組附表自動解碼、教師／科目全名對照，並自動偵測鐘聲時間與小息／午膳；<br>
+      ② <b>教師橫向矩陣（80 師最推薦）</b>：A 欄為教師姓名，橫列為 <span class="mono">Day1-P1..</span> 或雙行合併標題（如 星期一／第1節），格內填「<span class="mono">1A 中文</span>」，留空即空堂；<br>
+      ③ <b>教師課節清單（直表）</b>：欄位含「教師姓名、星期/Day、節次、班別、科目/職務、課室」；<br>
+      ④ <b>班別橫向矩陣</b>：A 欄為班別，格內填「<span class="mono">中文 (陳大文)</span>」或「<span class="mono">中文 / 陳老師</span>」。
     </div>
   </div></section>
   <section class="card"><div class="card-h"><h2>2. 時間表制度與每日節次結構</h2><div class="grow"></div>
