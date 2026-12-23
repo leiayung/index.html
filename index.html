@@ -498,7 +498,7 @@ table.t tr:last-child td{border-bottom:0}
 @media print{
   @page{size:A4;margin:14mm 16mm}
   body{background:#fff}
-  #gate,.rail,.top,.content,#drawer,#scrim,#mbg,#toast{display:none!important}
+  #gate,.rail,.top,.content,#drawer,#scrim,#mbg,#toast,#tplStudioOverlay{display:none!important}
   #app{display:none!important}
   #printRoot{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printRoot .paper{box-shadow:none;width:auto;max-width:100%;min-height:0;padding:0;margin:0;page-break-after:always;break-after:page}
@@ -637,7 +637,11 @@ table.t tr:last-child td{border-bottom:0}
 .p1form .p1blk .call{margin:4px 0 8px}
 .p1form .p1blk .cfgrow{align-items:flex-start}
 .p1form .p1blk .cfgrow input{flex:none;margin-top:3px}
-.p1-actions{display:flex;gap:5px;flex-wrap:wrap}
+.tbl-acts{display:inline-flex;align-items:center;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+.tbl-acts .btn{flex:none;white-space:nowrap}
+th.col-acts,td.col-acts{white-space:nowrap;width:1%}
+.p1-actions{display:inline-flex;gap:5px;flex-wrap:nowrap;white-space:nowrap}
+@media (min-width:601px){.dlrow>div:last-child{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none;white-space:nowrap}}
 .p6t{table-layout:fixed}
 .p6t td{vertical-align:middle}
 .p6st{display:flex;flex-wrap:wrap;gap:3px}
@@ -1261,10 +1265,12 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 }
 
 /* v2.3 · Feature 1: Editable print documents & school templates */
-.doc-edit-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px 10px;margin:0 0 10px;background:#f2f6f4;border:1px solid #c9dcd5;border-radius:8px;font-size:12.5px}
-.doc-edit-bar .spacer{flex:1;min-width:8px}
-.doc-edit-bar .doc-edit-hint{color:#3c544b;font-size:12px}
+.doc-edit-bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding:7px 10px;margin:0 0 10px;background:#f2f6f4;border:1px solid #c9dcd5;border-radius:8px;font-size:12.5px}
+.doc-edit-bar>.btn,.doc-edit-bar .fmt-grp{flex:none;white-space:nowrap}
+.doc-edit-bar .spacer{flex:1;min-width:4px}
+.doc-edit-bar .doc-edit-hint{color:#3c544b;font-size:12px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .doc-edit-bar .fmt-grp{display:inline-flex;align-items:center;gap:4px;padding-left:6px;border-left:1px solid #c9dcd5}
+@media (max-width:720px){.doc-edit-bar .doc-edit-hint{display:none}}
 .doc-editable-on{outline:2px dashed #d9822b!important;outline-offset:4px;cursor:text}
 .doc-editable-on:focus{outline:2px solid #d9822b!important}
 .doc-tpl-list{display:flex;flex-direction:column;gap:8px}
@@ -1556,7 +1562,7 @@ html.ov-lock,body.ov-lock{overflow:hidden!important;overscroll-behavior:none!imp
   .main,.content,.card{min-width:0}
   #app.on .content{padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px)) 14px}
   #app.on #mobBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,33,29,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;align-items:stretch;justify-content:space-around}
-  body:has(#iepStudioOverlay.on) #mobBar{display:none!important}
+  body:has(#iepStudioOverlay.on) #mobBar,body:has(#tplStudioOverlay.on) #mobBar{display:none!important}
   #mobBar button{flex:1;min-width:0;min-height:46px;touch-action:manipulation;border:0;border-radius:10px;background:transparent;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;padding:4px 2px;-webkit-tap-highlight-color:transparent}
   #mobBar button svg{width:19px;height:19px;flex:none}
   #mobBar button.on{background:var(--pine-l);color:var(--pine-d)}
@@ -1631,22 +1637,41 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 /* ============================================================
    活動家長通告（A4 列印 ＋ eClass 電子通告）及回條意願紀錄
    ============================================================ */
-.act-notice-preview{background:#e9eeec;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
-.paper.act-notice-sheet{width:210mm;min-height:297mm;padding:14mm 16mm;background:#fff;color:#111;font-family:var(--sans);font-size:10.5pt;line-height:1.6;box-shadow:0 3px 14px rgba(15,35,30,.12);box-sizing:border-box}
-.act-notice-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:10pt;border-bottom:1.5px solid #17594a;padding-bottom:2mm;margin-bottom:4mm;color:#222}
-.act-notice-sheet h2.an-title{font-size:14pt;font-weight:700;text-align:center;margin:3mm 0 4mm;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
-.act-notice-sheet p{margin:0 0 2.8mm;text-align:justify}
-.act-notice-tbl{width:100%;border-collapse:collapse;margin:3.5mm 0;font-size:10pt}
-.act-notice-tbl th,.act-notice-tbl td{border:1px solid #444;padding:1.8mm 2.5mm;text-align:left;vertical-align:top;line-height:1.5}
-.act-notice-tbl th{width:26%;background:#f3f6f4;font-weight:700;white-space:nowrap}
-.act-notice-sign{margin:5mm 0 2mm;text-align:right;line-height:1.65}
-.act-notice-tear{border-top:1.5px dashed #555;margin:6mm 0 4mm;padding-top:3mm;position:relative}
-.act-notice-tear::before{content:"✂ 沿虛線剪下交回";position:absolute;top:-2.8mm;left:6mm;background:#fff;padding:0 2mm;font-size:9pt;color:#555}
-.act-notice-reply h3{font-size:12pt;font-weight:700;text-align:center;margin:0 0 3mm;letter-spacing:.04em}
-.act-notice-choice{display:flex;align-items:flex-start;gap:2mm;margin:2.2mm 0;line-height:1.55}
-.act-box{display:inline-block;flex:none;width:3.8mm;height:3.8mm;border:1.2px solid #222;margin-top:0.8mm}
-.act-reply-sign{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;margin-top:4mm;font-size:10pt}
-.act-reply-sign .ul{display:inline-block;border-bottom:1px solid #333;min-width:36mm}
+.an-nav-bar{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 10px;margin:0 0 8px;background:#f7faf8;border:1px solid var(--line);border-radius:8px;font-size:12.5px}
+.an-nav-bar>*{flex:none;white-space:nowrap}
+.an-nav-bar select{max-width:220px;padding:4px 8px;font-size:12.5px}
+.an-inline-lbl{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;margin-bottom:4px}
+.an-inline-lbl label{margin:0!important;flex:1;min-width:0;white-space:nowrap}
+.an-inline-lbl .btn{padding:2px 7px;font-size:11.5px;min-height:24px;white-space:nowrap}
+.an-mm-bar{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;margin-bottom:10px;padding:7px 10px;background:#f7faf8;border:1px solid var(--line);border-radius:8px}
+.an-mm-bar>*{flex:none;white-space:nowrap}
+.an-mm-bar .an-mm-hint{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.act-notice-preview{background:#dde3e0;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.an-pg-slot{position:relative;flex:none;overflow:hidden;box-shadow:0 4px 18px rgba(15,35,30,.16);background:#fff;border-radius:2px}
+.an-pg-slot>.paper.act-notice-sheet{position:absolute;top:0;left:0;transform-origin:top left;box-shadow:none;margin:0}
+.paper.act-notice-sheet{width:210mm;height:297mm;max-height:297mm;padding:10mm 13mm;background:#fff;color:#111;font-family:var(--sans);font-size:10pt;line-height:1.42;box-shadow:0 3px 14px rgba(15,35,30,.14);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;margin:0}
+.act-notice-body{flex:1 1 auto;min-height:0}
+.act-notice-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;font-size:9.5pt;border-bottom:1.5px solid #17594a;padding-bottom:1.5mm;margin-bottom:2.5mm;color:#222}
+.act-notice-sheet h2.an-title{font-size:12.5pt;font-weight:700;text-align:center;margin:1.8mm 0 2.4mm;line-height:1.3;text-decoration:underline;text-underline-offset:3px}
+.act-notice-sheet p{margin:0 0 1.8mm;text-align:justify}
+.act-notice-tbl{width:100%;border-collapse:collapse;margin:2.2mm 0;font-size:9.5pt;table-layout:fixed}
+.act-notice-tbl th,.act-notice-tbl td{border:1px solid #444;padding:1.1mm 2mm;text-align:left;vertical-align:top;line-height:1.36;overflow-wrap:anywhere}
+.act-notice-tbl th{width:18%;background:#f3f6f4;font-weight:700;white-space:nowrap}
+.act-notice-closing{display:flex;justify-content:space-between;align-items:flex-end;gap:10mm;margin-top:2.2mm}
+.act-notice-salute{font-size:9.8pt;line-height:1.45;text-align:left;white-space:pre-line}
+.act-notice-sign{text-align:right;line-height:1.5;font-size:9.8pt;margin:0}
+.act-notice-tear{margin-top:auto;border-top:1.3px dashed #555;padding-top:2.4mm;position:relative;flex:0 0 auto;font-size:9.5pt;line-height:1.38}
+.act-notice-tear::before{content:"✂ 沿虛線剪下交回";position:absolute;top:-2.6mm;left:5mm;background:#fff;padding:0 2mm;font-size:8.5pt;color:#555}
+.act-notice-reply h3{font-size:11.2pt;font-weight:700;text-align:center;margin:0 0 1.8mm;letter-spacing:.04em}
+.act-notice-choice{display:flex;align-items:flex-start;gap:1.8mm;margin:1.5mm 0;line-height:1.38}
+.act-box{display:inline-block;flex:none;width:3.5mm;height:3.5mm;border:1.2px solid #222;margin-top:0.6mm}
+.act-reply-sign{display:grid;grid-template-columns:1.15fr 1fr;gap:2.2mm 8mm;margin-top:2.5mm;font-size:9.5pt}
+.act-reply-sign .ul{display:inline-block;border-bottom:1px solid #333;min-width:34mm}
+.act-notice-sheet.an-tight{padding:8mm 11mm}
+.act-notice-sheet.an-tight .act-notice-tbl th,.act-notice-sheet.an-tight .act-notice-tbl td{padding:0.75mm 1.5mm}
+.act-notice-sheet.an-tight p{margin:0 0 1.1mm}
+.act-notice-sheet.an-tight .act-notice-tear{padding-top:1.8mm}
+.act-notice-sheet.an-tight .act-reply-sign{gap:1.5mm 6mm;margin-top:1.8mm}
 .act-eclass-box{width:100%;min-height:280px;font-family:var(--sans);font-size:13.5px;line-height:1.65;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fafcfb;color:var(--ink)}
 .act-c-row{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;margin-bottom:8px;display:grid;grid-template-columns:minmax(130px,1.2fr) 110px 136px 138px minmax(150px,1.8fr) auto;gap:8px;align-items:center}
 .act-c-row.is-disagree{background:#fdf4f3;border-color:#e5beb9}
@@ -1654,13 +1679,48 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 @media (max-width:900px){
   .act-c-row{grid-template-columns:1fr 1fr;align-items:stretch}
   .act-c-row .act-c-stu,.act-c-row .act-c-note,.act-c-row .act-c-act{grid-column:1 / -1}
-  .paper.act-notice-sheet{width:100%;min-height:0;padding:14px 12px;font-size:12.5px}
-  .act-reply-sign{grid-template-columns:1fr}
+  .an-mm-bar .an-mm-hint{display:none}
+  .act-notice-closing{flex-direction:column;align-items:stretch;gap:3mm}
 }
 @media print{
-  .paper.act-notice-sheet{width:auto;min-height:0;padding:12mm 14mm;margin:0;box-shadow:none;page-break-after:always;break-after:page}
-  .paper.act-notice-sheet:last-child{page-break-after:auto;break-after:auto}
+  @page keepActNotice{size:A4 portrait;margin:10mm 13mm}
+  #printRoot .act-notice-sheet.paper{page:keepActNotice;width:auto;height:275mm;max-height:275mm;min-height:0;padding:0;margin:0;box-shadow:none;overflow:hidden;break-inside:avoid;page-break-inside:avoid;page-break-after:always;break-after:page}
+  #printRoot .act-notice-sheet.paper:last-child{page-break-after:auto;break-after:auto}
+  #printRoot .an-pg-slot{width:auto!important;height:auto!important;box-shadow:none;overflow:visible}
+  #printRoot .an-pg-slot>.paper.act-notice-sheet{position:static!important;transform:none!important}
   .act-notice-preview{background:transparent;border:0;padding:0;max-height:none;overflow:visible}
+}
+
+/* ============================================================
+   文件範本即時排版預覽工作台（#tplStudioOverlay · 全套 8 款範本）
+   ============================================================ */
+#tplStudioOverlay{position:fixed;inset:0;z-index:1250;background:var(--paper);display:none;flex-direction:column;overflow:hidden}
+#tplStudioOverlay.on{display:flex}
+#tplStudioOverlay .tpls-top{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--card);border-bottom:2px solid var(--pine);flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto}
+#tplStudioOverlay .tpls-title{display:inline-flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;font-size:15px;font-weight:700;color:var(--pine-d);white-space:nowrap}
+#tplStudioOverlay .tpls-title select{max-width:390px;min-width:160px;padding:5px 9px;font-size:13.5px;font-weight:600;border-color:#b7cbc4}
+#tplStudioOverlay .tpls-mob-tabs{display:none;border-bottom:1px solid var(--line);background:var(--paper-2);flex:0 0 auto}
+#tplStudioOverlay .tpls-mob-tabs button{flex:1;padding:10px 12px;border:0;border-bottom:3px solid transparent;background:transparent;font-weight:700;font-size:13.5px;color:var(--ink-2);cursor:pointer}
+#tplStudioOverlay .tpls-mob-tabs button.on{background:var(--card);color:var(--pine-d);border-bottom-color:var(--pine)}
+#tplStudioOverlay .tpls-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(420px,510px) 1fr;overflow:hidden}
+#tplStudioOverlay .tpls-left{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:14px 16px 28px;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tplStudioOverlay .tpls-right{background:#d7dfdc;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#tplStudioOverlay .tpls-prev-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:7px 14px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);font-size:12.5px}
+#tplStudioOverlay .tpls-prev-bar>*{flex:none;white-space:nowrap}
+#tplStudioOverlay .tpls-prev-scroll{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tplStudioOverlay .tpls-scale-slot{position:relative;flex:none;overflow:hidden;box-shadow:0 6px 24px rgba(18,36,31,.16);background:#fff;border-radius:2px}
+#tplStudioOverlay .tpls-scale-inner{position:absolute;top:0;left:0;transform-origin:top left}
+#tplStudioOverlay .tpls-scale-inner>.paper{margin:0!important;box-shadow:none!important}
+#tplStudioOverlay .tpl-eclass-prev{width:min(680px,100%);background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;white-space:pre-wrap;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:#111;box-shadow:0 4px 16px rgba(18,36,31,.1);margin:0}
+#tplStudioOverlay .tpls-tok-toggle{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--pine-d);background:transparent;border:0;padding:0;cursor:pointer;font-weight:600}
+@media (max-width:980px){
+  #tplStudioOverlay .tpls-top{flex-wrap:wrap;gap:6px 8px}
+  #tplStudioOverlay .tpls-title{flex:1 1 100%}
+  #tplStudioOverlay .tpls-title select{flex:1;max-width:none;min-width:0}
+  #tplStudioOverlay .tpls-mob-tabs{display:flex}
+  #tplStudioOverlay .tpls-main{grid-template-columns:1fr}
+  #tplStudioOverlay[data-mob="edit"] .tpls-right{display:none}
+  #tplStudioOverlay[data-mob="prev"] .tpls-left{display:none}
 }
 .act-consent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;background:#f4f8f6;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
 .act-consent-audit{margin-top:8px;padding:8px 10px;border:1px solid #e6c6c2;background:#fcf5f4;border-radius:7px;font-size:12.5px}
@@ -1724,7 +1784,8 @@ html.demo-embed #demoSheet { display: none !important; }
   html:not(.demo-embed) body.demo-bar-on .main { padding-top: 44px; }
   html:not(.demo-embed) body.demo-bar-on #drawer { top: 44px; height: calc(100vh - 44px); }
   html:not(.demo-embed) body.demo-bar-on #mbg { padding-top: 56px; }
-  html:not(.demo-embed) body.demo-bar-on #iepStudioOverlay { top: 44px; }
+  html:not(.demo-embed) body.demo-bar-on #iepStudioOverlay,
+  html:not(.demo-embed) body.demo-bar-on #tplStudioOverlay { top: 44px; }
   html:not(.demo-embed) body.demo-stage-open #demoStage { display: flex; }
   html:not(.demo-embed) body.demo-stage-open #app,
   html:not(.demo-embed) body.demo-stage-open #gate { display: none !important; }
@@ -2171,6 +2232,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 <div id="toast" role="status"></div>
 <div id="iepStudioOverlay" class="iep-studio-overlay" aria-hidden="true"></div>
 <div id="iepSmartModal" class="iep-smart-modal" aria-hidden="true"></div>
+<div id="tplStudioOverlay" class="tpl-studio-overlay" aria-hidden="true"></div>
 <div id="printRoot"></div>
 <script id="keepDemoCryptoShim">
 (function(){
@@ -3027,6 +3089,7 @@ function lock(reason) {
   S.vk = null; S.vkRaw = null; S.data = null; S.me = null; S.selected = null; S.sumId = null;
   $('#app').classList.remove('on'); $('#gate').style.display = 'grid';
   closeDrawer(true); closeModal();
+  if (typeof closeDocTemplateEditor === 'function') closeDocTemplateEditor();
   if (typeof closeIepStudio === 'function') closeIepStudio(true);
   $('#schoolStats').replaceChildren();
   $('#grpWrap').replaceChildren(); $('#printRoot').replaceChildren();
@@ -3086,6 +3149,7 @@ function closeOverlays() {
   if (typeof closeModal === 'function') closeModal();
   if (typeof closeDrawer === 'function') closeDrawer(true);
   const ds = $('#demoSheet'); if (ds) ds.classList.remove('on');
+  if (typeof closeDocTemplateEditor === 'function') closeDocTemplateEditor();
   if ($('#iepSmartModal')?.classList.contains('on') && typeof closeIepSmartModal === 'function') closeIepSmartModal();
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { closeOverlays(); go(b.dataset.view); } });
@@ -3208,7 +3272,7 @@ function renderP1() {
     <div class="card-b">
       <div class="call info" style="margin-bottom:14px"><b>先確認家長是否同意把學生資料輸入 SEMIS。</b>已收學前報告／CAC 資料或曾接受第一層支援服務，請跟進家長意願。可於學生一欄開啟家長同意書（須有列印權限）。家長同意後，在 SEMIS 輸入及列印「幼小銜接支援概要」，並於每學年 10 月下旬或之前派給家長。派發逾期提示以 ${esc(p1Deadline())} 為界。</div>
       ${rows.length ? `<div class="tw"><table class="t p1t"><thead><tr>
-        <th>學生</th><th>學前報告</th><th>CAC 資料</th><th>第一層服務</th><th>家長同意輸入 SEMIS</th><th>支援概要</th><th>EII 量表</th><th>操作</th></tr></thead><tbody>
+        <th>學生</th><th>學前報告</th><th>CAC 資料</th><th>第一層服務</th><th>家長同意輸入 SEMIS</th><th>支援概要</th><th>EII 量表</th><th class="col-acts">操作</th></tr></thead><tbody>
         ${rows.map(x => {
           const d = p1Data(x), n = p1Needs(x), pre = d.pre || {}, cac = d.cac || {}, t1 = d.t1 || {}, eii = d.eii || {}, br = d.brief || {};
           const cats = (pre.cats || []).map(c => `<span class="p1c">${esc(c)}</span>`).join('');
@@ -3220,7 +3284,7 @@ function renderP1() {
            <td>${n.consent ? `<span class="b ${n.brief?'ok':'sus'}">${n.brief?'同意':'不同意'}</span>${d.consent?.date?`<div class="small muted">${esc(d.consent.date)}</div>`:''}` : n.pending ? `<span class="b plain">${pre.consent && !d.consent?'舊紀錄待核對':'待確認'}</span>` : '<span class="small muted">—</span>'}</td>
            <td>${n.brief ? `<span class="b ${br.semis?'ok':'sus'}">${br.semis?'已輸入 SEMIS':'未輸入 SEMIS'}</span><div style="margin-top:4px">${br.date?`<span class="b ${p1LateDate(br.date,p1Deadline())?'sus':'ok'}">${p1LateDate(br.date,p1Deadline())?'逾期派發':'已派發'}</span><div class="small muted">${esc(br.date)}</div>`:`<span class="b sus">${today()>p1Deadline()?'逾期未派發':'未派發'}</span>`}</div>` : n.consent==='disagree' ? '<span class="small muted">不需輸入概要</span>' : n.pending ? '<span class="small muted">待確認家長意願</span>' : '<span class="small muted">—</span>'}</td>
            <td>${n.eii ? (eii.state === 'done' ? `<span class="b ok">已完成</span><div class="small muted">${P1_EII_RESULTS.includes(eii.result)?esc(eii.result):'待補結果'}</div>${eii.date?`<div class="small muted">${esc(eii.date)}</div>`:''}` : '<span class="b sus">待完成</span>') : '<span class="small muted">未標記</span>'}</td>
-           <td><div class="p1-actions"><button class="btn sm ghost" data-p1="${esc(x.id)}">${canEdit('p1')?'填寫':'查看'}</button>${canSee('p1')&&canSee('exp')?`<button class="btn sm ghost" data-p1-consent="${esc(x.id)}">家長同意書</button>`:''}${canEdit('p1')?`<button class="btn sm ghost danger" data-p1del="${esc(x.id)}">刪除</button>`:''}</div></td>
+           <td class="col-acts"><div class="p1-actions"><button class="btn sm ghost" data-p1="${esc(x.id)}">${canEdit('p1')?'填寫':'查看'}</button>${canSee('p1')&&canSee('exp')?`<button class="btn sm ghost" data-p1-consent="${esc(x.id)}">家長同意書</button>`:''}${canEdit('p1')?`<button class="btn sm ghost danger" data-p1del="${esc(x.id)}">刪除</button>`:''}</div></td>
         </tr>`; }).join('')}
       </tbody></table></div>` : `<div class="empty"><h3>${esc(S.year)} 未有小一學生</h3><p>小一學生（班別以 1 開頭）會自動出現在這裡。也可在學生的詳細資料把「新小一」標記開啟。</p></div>`}
       <p class="small muted" style="margin:12px 0 0">「小一學生之學習情況量表」（EII）是獨立的後續工作；如懷疑其他小一學生有學習困難，可在個別紀錄標記跟進。</p>
@@ -5553,7 +5617,7 @@ function renderVisitSchedule(body){
     ${visitCanEdit(d)?'<div class="cal-actions" style="margin:0 0 10px"><span class="small muted">所選人員的這次到校</span><button class="btn sm ghost" id="visitEditOne">更改日期</button><button class="btn sm ghost" id="visitCancelOne">取消這次到校</button></div>':''}
     <div class="visitmarks"><span class="visitmark ${v.type}">${VISIT_TYPES[v.type]}</span><span class="small muted">${esc(syOfDate(d))} 學年 · 只列出可查看的學生</span></div>
     ${isOff(d)?`<p class="call warn">校曆標記：${esc(blockTxt(d))}。請確認當日適合安排面見。</p>`:''}
-    ${rows.length?`<div class="tw"><table class="t visit-table"><thead><tr><th>時段</th><th>學生／班別／學號</th><th>地點</th><th>通知科任</th><th>操作</th></tr></thead><tbody>${rows.map(({s,m})=>`<tr${conflictIds.has(m.id)?' class="visit-clash-row"':''}><td>${esc(m.start)}–${esc(m.end)}</td><td><b>${esc(s.name)}</b><div class="small muted">${esc(s.cls)} · 學號 ${esc(s.no||'未填')}</div></td><td>${esc(m.room)}</td><td>${esc(m.teacher||'待確認')}</td><td>${conflictIds.has(m.id)?'<button class="cwarn" type="button" data-meet-conflict>撞期</button> ':''}${visitCanEdit(d)?`<button class="btn sm ghost" data-meet-edit="${esc(m.id)}">編輯</button>`:''} ${m.teacher&&canSee('exp')?`<button class="btn sm ghost" data-meet-note="${esc(m.id)}">預覽便條</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><h3>未有可查看的面見</h3><p>可先排面見，毋須匯入全校課表。</p></div>'}`}</div></section>`;
+    ${rows.length?`<div class="tw"><table class="t visit-table"><thead><tr><th>時段</th><th>學生／班別／學號</th><th>地點</th><th>通知科任</th><th class="col-acts">操作</th></tr></thead><tbody>${rows.map(({s,m})=>`<tr${conflictIds.has(m.id)?' class="visit-clash-row"':''}><td>${esc(m.start)}–${esc(m.end)}</td><td><b>${esc(s.name)}</b><div class="small muted">${esc(s.cls)} · 學號 ${esc(s.no||'未填')}</div></td><td>${esc(m.room)}</td><td>${esc(m.teacher||'待確認')}</td><td class="col-acts"><div class="tbl-acts">${conflictIds.has(m.id)?'<button class="cwarn" type="button" data-meet-conflict>撞期</button>':''}${visitCanEdit(d)?`<button class="btn sm ghost" data-meet-edit="${esc(m.id)}">編輯</button>`:''}${m.teacher&&canSee('exp')?`<button class="btn sm ghost" data-meet-note="${esc(m.id)}">預覽便條</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><h3>未有可查看的面見</h3><p>可先排面見，毋須匯入全校課表。</p></div>'}`}</div></section>`;
   const changeView=(next,date,focus)=>{S.gv.visitMode=next; S.gv.visitDate=date; renderGroups(); if(focus)$(focus)?.focus();};
   $$('[data-visit-mode]',body).forEach(b=>b.onclick=()=>changeView(b.dataset.visitMode,d,`[data-visit-mode="${b.dataset.visitMode}"]`));
   const move=n=> mode==='year'?visitMoveMonth(start,12*n):mode==='month'?visitMoveMonth(start,n):isoAdd(d,(mode==='week'?7:1)*n);
@@ -6410,7 +6474,7 @@ function renderUsers() {
         style="max-width:210px;overflow:hidden;text-overflow:ellipsis;display:block">
         ${esc(scopeText(u))}</button></div>
       <div>${needs ? '<span class="b plain">待設密碼</span>' : u.active === false ? '<span class="b plain">已停用</span>' : '<span class="b ok">使用中</span>'}</div>
-      <div class="row" style="gap:6px;justify-content:flex-end">
+      <div class="tbl-acts" style="justify-content:flex-end">
         <button class="btn sm ghost" data-perm="${esc(u.u)}" title="${esc(permWord(u))}">欄位權限${u.perm ? '<span style="color:var(--rust)"> •</span>' : ''}</button>
         <button class="btn sm ghost" data-pw="${esc(u.u)}">${needs ? '設定密碼' : '重設密碼'}</button>
         ${me ? '' : `<button class="btn sm ghost" data-toggle="${esc(u.u)}">${u.active === false ? '啟用' : '停用'}</button>
@@ -6934,13 +6998,13 @@ function openModal(html, onOk) {
 }
 function closeModal() { $('#mbg').classList.remove('on'); $('#mbox').innerHTML = ''; const md = $('#mbg .modal'); if (md) md.classList.remove('wide'); syncOverlayLock(); }
 function syncOverlayLock() {
-  const locked = !!($('#mbg.on') || $('#drawer.on'));
+  const locked = !!($('#tplStudioOverlay.on') || $('#mbg.on') || $('#drawer.on'));
   document.documentElement.classList.toggle('ov-lock', locked);
   document.body.classList.toggle('ov-lock', locked);
 }
 (() => {
   const mo = new MutationObserver(syncOverlayLock);
-  ['#mbg', '#drawer'].forEach(sel => { const el = $(sel); if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  ['#tplStudioOverlay', '#mbg', '#drawer'].forEach(sel => { const el = $(sel); if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
   let ty = 0, tx = 0;
   document.addEventListener('touchstart', e => {
     if (!document.body.classList.contains('ov-lock') || !e.touches || !e.touches.length) return;
@@ -6955,10 +7019,10 @@ function syncOverlayLock() {
     ty = cy; tx = cx;
     if (el0 && el0.closest('button,a,input,select,label') && Math.abs(dy) < 4 && Math.abs(dx) < 4) return;
     if (!el0 || el0.closest('#mobBar')) { e.preventDefault(); return; }
-    const overlay = $('#mbg.on') || $('#drawer.on');
+    const overlay = $('#tplStudioOverlay.on') || $('#mbg.on') || $('#drawer.on');
     if (!overlay || !overlay.contains(el0)) { e.preventDefault(); return; }
     if (Math.abs(dx) > Math.abs(dy)) {
-      const hScr = el0.closest('.tw, .tt-pick-box');
+      const hScr = el0.closest('.tw, .tt-pick-box, .tbl-acts, .doc-edit-bar, .an-nav-bar, .an-mm-bar');
       if (hScr && overlay.contains(hScr) && hScr.scrollWidth > hScr.clientWidth + 2) return;
     }
     let cur = el0, canScroll = false;
@@ -6976,21 +7040,23 @@ function syncOverlayLock() {
 })();
 
 document.addEventListener('keydown', e => {
+  const tplOpen = $('#tplStudioOverlay')?.classList.contains('on');
   const smartOpen = $('#iepSmartModal')?.classList.contains('on');
   const iepOpen = $('#iepStudioOverlay')?.classList.contains('on');
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || '');
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-    if (smartOpen || iepOpen) return;
+    if (tplOpen || smartOpen || iepOpen) return;
     e.preventDefault();
     if (S.me) { go('students'); $('#qGlobal').focus(); $('#qGlobal').select(); }
     return;
   }
   if (e.key === 'Escape') {
+    if (tplOpen && typeof closeDocTemplateEditor === 'function') { closeDocTemplateEditor(); return; }
     if (smartOpen && typeof closeIepSmartModal === 'function') { closeIepSmartModal(); return; }
     if (iepOpen && typeof closeIepStudio === 'function') { closeIepStudio(false); return; }
     closeModal(); closeDrawer(); return;
   }
-  if (smartOpen || iepOpen) return;
+  if (tplOpen || smartOpen || iepOpen) return;
   if (!typing && S.me && e.key.toLowerCase() === 'n' && canEdit('stu')) { e.preventDefault(); studentForm(null); }
 });
 $('#qGlobal').addEventListener('input', e => {
@@ -7331,7 +7397,7 @@ function renderP6() {
     </div>
     <div class="card-b">${rows.length ? `<div class="tw"><table class="t p6t"><thead><tr>
       <th style="width:132px">學生</th><th>派位中學</th>
-      <th style="width:112px">家長意願</th><th style="width:86px">SEMIS</th><th style="width:104px">交中學</th><th style="width:188px">操作</th>
+      <th style="width:108px">家長意願</th><th style="width:82px">SEMIS</th><th style="width:98px">交中學</th><th class="col-acts">操作</th>
       </tr></thead><tbody>
       ${rows.map(s => { const d = p6d(s); return `<tr>
         <td><b>${esc(s.name)}</b><div class="small muted mono">${esc(s.cls || '—')}${s.no ? ' · ' + esc(s.no) : ''}</div></td>
@@ -7339,7 +7405,7 @@ function renderP6() {
         <td>${d.intent === 'yes' ? '<span class="b ok">同意</span>' : d.intent === 'no' ? '<span class="b sus">不同意</span>' : '<span class="b plain">未收</span>'}${d.cd ? `<div class="small muted mono">${esc(shortDate(d.cd))}</div>` : ''}</td>
         <td>${d.semis === 'done' ? '<span class="b ok">已輸入</span>' : (d.intent === 'yes' ? '<span class="b sus">未輸入</span>' : '<span class="small muted">—</span>')}</td>
         <td>${d.hd === 'done' ? `<span class="b ok">已交${d.hdate ? ' ' + esc(shortDate(d.hdate)) : ''}</span>` : (d.intent === 'yes' ? '<span class="b plain">未交</span>' : '<span class="small muted">—</span>')}</td>
-        <td><div class="p6acts">${can('editor') ? `<button class="btn sm ghost" data-p6="${s.id}">記錄</button>` : ''}
+        <td class="col-acts"><div class="p6acts">${can('editor') ? `<button class="btn sm ghost" data-p6="${s.id}">記錄</button>` : ''}
           ${canSee('exp') ? `<button class="btn sm ghost" data-pc="${s.id}">同意書</button>` : ''}
           ${canEdit('p6') ? `<button class="btn sm ghost danger" data-p6del="${s.id}">刪除</button>` : ''}</div></td></tr>`; }).join('')}
       </tbody></table></div>` : '<div class="empty"><h3>本學年沒有小六學生</h3><p>名冊上「6」字頭班別的學生會自動出現在這裏。</p></div>'}
@@ -7884,6 +7950,39 @@ function tplRenderPlain(str, vars = {}) {
   Object.keys(vars).forEach(k => { out = out.split('{{' + k + '}}').join(String(vars[k] ?? '')); });
   return out;
 }
+function fitActNoticeSheets(root) {
+  if (!root || typeof root.querySelectorAll !== 'function') return;
+  const sheets = root.querySelectorAll('.act-notice-sheet');
+  if (!sheets.length) return;
+  const isPrintRoot = root.id === 'printRoot' || (root.closest && !!root.closest('#printRoot'));
+  let maxPx = 0;
+  if (isPrintRoot && typeof document !== 'undefined' && document.body) {
+    const probe = document.createElement('div');
+    probe.style.cssText = 'position:absolute;visibility:hidden;height:274mm;width:1px;pointer-events:none';
+    root.appendChild(probe);
+    maxPx = probe.getBoundingClientRect().height || 0;
+    probe.remove();
+  }
+  sheets.forEach(el => {
+    el.classList.remove('an-tight');
+    el.style.fontSize = '';
+    el.style.lineHeight = '';
+    const limit = maxPx > 0 ? maxPx : (el.clientHeight || 0);
+    if (!limit) return;
+    let pt = 9.75;
+    while (el.scrollHeight > limit + 1 && pt >= 8.25) {
+      el.style.fontSize = pt + 'pt';
+      el.style.lineHeight = pt < 9.0 ? '1.28' : '1.36';
+      if (pt <= 9.0) el.classList.add('an-tight');
+      pt -= 0.25;
+    }
+    if (el.scrollHeight > limit + 1) {
+      el.classList.add('an-tight');
+      el.style.fontSize = '8pt';
+      el.style.lineHeight = '1.24';
+    }
+  });
+}
 function actNoticeSheetHTML(g, s, meta = {}) {
   const tpl = getDocTpl('actNotice');
   const v = actNoticeVars(g, s, meta);
@@ -7893,43 +7992,49 @@ function actNoticeSheetHTML(g, s, meta = {}) {
   const showTbl = !/^(否|false|0|n|no)$/i.test(String(tpl.showTable || '是').trim());
   const introParas = String(tpl.intro || '').split(/\r?\n\s*\r?\n/).map(x => x.trim()).filter(Boolean);
   const notesLines = String(tpl.notes || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-  const contactHtml = tplRender(tpl.contactLine, escVars).replace(/\r?\n/g, '<br>');
+  const contactBlocks = String(tpl.contactLine || '').split(/\r?\n\s*\r?\n/).map(x => x.trim()).filter(Boolean);
+  const contactMain = contactBlocks.length ? tplRender(contactBlocks[0], escVars).replace(/\r?\n/g, '<br>') : '';
+  const saluteTail = contactBlocks.length > 1 ? tplRender(contactBlocks.slice(1).join('\n'), escVars).replace(/\r?\n/g, '<br>') : '';
   const stuTag = s ? `${esc(s.cls || '')}${s.no ? '（' + esc(s.no) + '）' : ''} ${esc(s.name)}` : '';
-  const tblHtml = showTbl ? `<table class="act-notice-tbl"><tbody>
-    <tr><th>活動名稱</th><td><b>${esc(v.actName)}</b></td></tr>
-    <tr><th>上課星期及時間</th><td>${esc(v.weekday)}　${esc(v.time)}</td></tr>
-    <tr><th>日期及總節數</th><td>${esc(v.dateRange)}（共 ${esc(v.sessions)} 節）${v.allDates && v.allDates !== '待定' ? `<div style="font-size:9.2pt;color:#444;margin-top:1mm">各節日期：${esc(v.allDates)}</div>` : ''}</td></tr>
-    <tr><th>活動地點</th><td>${esc(v.venue)}</td></tr>
-    <tr><th>負責人員／機構</th><td>${esc(v.staff)}${v.org ? `（${esc(v.org)}）` : ''}</td></tr>
-    <tr><th>活動費用</th><td>${esc(v.fee)}</td></tr>
-    ${v.remark ? `<tr><th>備註</th><td>${esc(v.remark)}</td></tr>` : ''}
+  const tblHtml = showTbl ? `<table class="act-notice-tbl"><colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup><tbody>
+    <tr><th>活動名稱</th><td colspan="3"><b>${esc(v.actName)}</b></td></tr>
+    <tr><th>星期及時間</th><td>${esc(v.weekday)}　${esc(v.time)}</td><th>總節數</th><td>共 ${esc(v.sessions)} 節</td></tr>
+    <tr><th>活動日期</th><td colspan="3">${esc(v.dateRange)}${v.allDates && v.allDates !== '待定' ? `<span style="font-size:9pt;color:#444">（各節：${esc(v.allDates)}）</span>` : ''}</td></tr>
+    <tr><th>活動地點</th><td>${esc(v.venue)}</td><th>活動費用</th><td>${esc(v.fee)}</td></tr>
+    <tr><th>負責人員</th><td colspan="3">${esc(v.staff)}${v.org ? `（${esc(v.org)}）` : ''}</td></tr>
+    ${v.remark ? `<tr><th>備註</th><td colspan="3">${esc(v.remark)}</td></tr>` : ''}
   </tbody></table>` : '';
   const headerHtml = logo
     ? printBrandHeaderHTML(esc(tpl.headerSub || '家長通告'), { school: v.school, org: '', logo, compact: true })
-    : `<div style="text-align:center;margin-bottom:2mm"><div style="font-size:15.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div>${tpl.headerSub ? `<div style="font-size:11pt;color:#333;margin-top:1mm">${esc(tpl.headerSub)}</div>` : ''}</div>`;
+    : `<div style="text-align:center;margin-bottom:1.5mm"><div style="font-size:14.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div>${tpl.headerSub ? `<div style="font-size:10pt;color:#333;margin-top:0.5mm">${esc(tpl.headerSub)}</div>` : ''}</div>`;
   return `<article class="paper act-notice-sheet" lang="zh-Hant-HK">
-    ${headerHtml}
-    <div class="act-notice-meta">
-      <div>通告編號：<b class="mono">${esc(v.noticeNo)}</b>${stuTag ? `　·　學生：<b>${stuTag}</b>` : ''}</div>
-      <div>發信日期：${esc(v.issueDate)}</div>
-    </div>
-    <h2 class="an-title">${tplRender(tpl.title, escVars)}</h2>
-    <p>${tplRender(tpl.salutation, escVars)}</p>
-    ${introParas.map(p => `<p>${tplRender(p, escVars).replace(/\r?\n/g, '<br>')}</p>`).join('')}
-    ${tblHtml}
-    ${notesLines.map(ln => `<p style="margin-bottom:1.6mm">${tplRender(ln, escVars)}</p>`).join('')}
-    <p style="margin-top:4mm">${contactHtml}</p>
-    <div class="act-notice-sign">
-      <div>${tplRender(tpl.signRole, escVars)}</div>
-      <div style="font-size:10pt;color:#333">日　　期：${esc(v.issueDate)}</div>
+    <div class="act-notice-body">
+      ${headerHtml}
+      <div class="act-notice-meta">
+        <div>通告編號：<b class="mono">${esc(v.noticeNo)}</b>${stuTag ? `　·　學生：<b>${stuTag}</b>` : ''}</div>
+        <div>發信日期：${esc(v.issueDate)}</div>
+      </div>
+      <h2 class="an-title">${tplRender(tpl.title, escVars)}</h2>
+      <p>${tplRender(tpl.salutation, escVars)}</p>
+      ${introParas.map(p => `<p>${tplRender(p, escVars).replace(/\r?\n/g, '<br>')}</p>`).join('')}
+      ${tblHtml}
+      ${notesLines.map(ln => `<p style="margin-bottom:1.2mm">${tplRender(ln, escVars)}</p>`).join('')}
+      ${contactMain ? `<p style="margin-top:2.2mm">${contactMain}</p>` : ''}
+      <div class="act-notice-closing">
+        <div class="act-notice-salute">${saluteTail || '&nbsp;'}</div>
+        <div class="act-notice-sign">
+          <div>${tplRender(tpl.signRole, escVars)}</div>
+          <div style="font-size:9.3pt;color:#333">日　　期：${esc(v.issueDate)}</div>
+        </div>
+      </div>
     </div>
     <div class="act-notice-tear act-notice-reply">
       <h3>${tplRender(tpl.replyTitle, escVars)}</h3>
-      <p style="margin-bottom:2.2mm">${esc(v.school || '本校')} 校長：</p>
-      <p style="margin-bottom:2.5mm">${tplRender(tpl.replyIntro, escVars)}</p>
+      <p style="margin-bottom:1.4mm">${esc(v.school || '本校')} 校長：</p>
+      <p style="margin-bottom:1.6mm">${tplRender(tpl.replyIntro, escVars)}</p>
       <div class="act-notice-choice"><span class="act-box"></span><div>${tplRender(tpl.replyAgree, escVars)}</div></div>
-      <div class="act-notice-choice"><span class="act-box"></span><div>${tplRender(tpl.replyDisagree, escVars)}<span style="display:inline-block;border-bottom:1px solid #333;min-width:52mm">&nbsp;</span></div></div>
-      ${String(tpl.replyExtra || '').trim() ? `<p style="margin-top:3mm;font-size:9.8pt">${tplRender(tpl.replyExtra, escVars).replace(/\r?\n/g, '<br>')}</p>` : ''}
+      <div class="act-notice-choice"><span class="act-box"></span><div>${tplRender(tpl.replyDisagree, escVars)}<span style="display:inline-block;border-bottom:1px solid #333;min-width:46mm">&nbsp;</span></div></div>
+      ${String(tpl.replyExtra || '').trim() ? `<p style="margin-top:2mm;font-size:9.2pt">${tplRender(tpl.replyExtra, escVars).replace(/\r?\n/g, '<br>')}</p>` : ''}
       <div class="act-reply-sign">
         <div>學生姓名：<b>${esc(v.student)}</b>（${esc(v.cls)} 班）</div>
         <div>家長／監護人簽署：<span class="ul">&nbsp;</span></div>
@@ -8059,11 +8164,13 @@ function openActNoticeModal(gid) {
       <div class="f"><label for="anFee">活動費用</label><input id="anFee" maxlength="30" value="${esc(nm.fee || '全免')}"></div>
     </div>
     <div class="grid2">
-      <div class="f"><label for="anContact">查詢聯絡人</label><input id="anContact" maxlength="60" value="${esc(initContact)}">
-        <div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap">
+      <div class="f">
+        <div class="an-inline-lbl">
+          <label for="anContact">查詢聯絡人</label>
           <button type="button" class="btn sm ghost" id="anUseSenco">帶入 SENCO</button>
-          <button type="button" class="btn sm ghost" id="anUseStaff">帶入活動負責老師</button>
+          <button type="button" class="btn sm ghost" id="anUseStaff">帶入負責老師</button>
         </div>
+        <input id="anContact" maxlength="60" value="${esc(initContact)}">
       </div>
       <div class="f"><label for="anPhone">查詢電話</label><input id="anPhone" type="tel" maxlength="30" value="${esc(nm.phone || schoolDefaultPhone())}" placeholder="例：2300 0000"></div>
     </div>
@@ -8078,18 +8185,27 @@ function openActNoticeModal(gid) {
       const c = actConsentOf(g, s);
       return `<label class="p1-brow"><input type="checkbox" class="anChk" value="${esc(s.id)}" checked><span class="grow"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span></span>${actConsentBadge(c.st)}</label>`;
     }).join('') : '<div class="small muted" style="padding:8px">此活動尚未加入學生；你仍可複製 eClass 文字或修改範本。</div>'}</div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:8px 10px;background:#f7faf8;border:1px solid var(--line);border-radius:8px">
+    <div class="an-mm-bar">
       <span class="small" style="font-weight:700">自家範本 Mail Merge：</span>
-      <button type="button" class="btn sm ghost" id="anExpXlsx">📊 匯出 Mail Merge (.xlsx)</button>
-      <button type="button" class="btn sm ghost" id="anExpCsv">📄 匯出 Mail Merge (.csv)</button>
-      <span class="small muted">25 個合併欄位，可直接匯入 Word 合併列印或對照 eClass。</span>
+      <button type="button" class="btn sm ghost" id="anExpXlsx">📊 匯出 (.xlsx)</button>
+      <button type="button" class="btn sm ghost" id="anExpCsv">📄 匯出 (.csv)</button>
+      <span class="small muted an-mm-hint">25 個合併欄位，可直接匯入 Word 合併列印或對照 eClass。</span>
     </div>
-    <div class="sc-tabs" role="tablist" style="margin-bottom:10px">
-      <button type="button" id="anTabPaper" class="on" role="tab">🖨️ A4 實體通告預覽（可即場微調列印）</button>
+    <div class="sc-tabs" role="tablist" style="margin-bottom:8px">
+      <button type="button" id="anTabPaper" class="on" role="tab">🖨️ A4 實體通告預覽（嚴格單頁）</button>
       <button type="button" id="anTabEclass" role="tab">📋 eClass／電子通告純文字</button>
     </div>
     <div id="anPaperPane">
       <div id="anEditBar"></div>
+      <div class="an-nav-bar" id="anNavBar">
+        <span class="small" style="font-weight:700">預覽頁：</span>
+        <button type="button" class="btn sm ghost" id="anPrevPg" style="padding:2px 8px;min-height:26px" aria-label="上一頁">‹</button>
+        <select id="anPageIdx" aria-label="選擇預覽頁"></select>
+        <button type="button" class="btn sm ghost" id="anNextPg" style="padding:2px 8px;min-height:26px" aria-label="下一頁">›</button>
+        <label class="small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer"><input type="checkbox" id="anFitPage" checked style="width:auto"> 整頁 A4 一覽</label>
+        <span class="grow" style="flex:1"></span>
+        <span class="b ok">✓ 單頁 A4 自動鎖定</span>
+      </div>
       <div id="anPreview" class="act-notice-preview"></div>
     </div>
     <div id="anEclassPane" hidden>
@@ -8137,20 +8253,107 @@ function openActNoticeModal(gid) {
       allBox.indeterminate = n > 0 && n < bs.length;
     }
   };
+  let pgIdx = 0;
+  const applyPreviewScale = () => {
+    const fitBox = $('#anFitPage');
+    const isEditing = !!editBar.querySelector('[data-doc-edit-toggle].on');
+    const useFit = !!(fitBox && fitBox.checked && !isEditing);
+    const sheets = [...prevEl.querySelectorAll('.act-notice-sheet')];
+    sheets.forEach(sh => {
+      const slot = sh.parentElement;
+      if (!slot || !slot.classList.contains('an-pg-slot')) return;
+      if (!useFit) {
+        slot.style.width = '';
+        slot.style.height = '';
+        slot.style.boxShadow = 'none';
+        slot.style.background = 'transparent';
+        sh.style.position = 'static';
+        sh.style.transform = '';
+      } else {
+        const wPx = 794, hPx = 1123;
+        const availW = Math.max(240, (prevEl.clientWidth || 720) - 28);
+        const availH = Math.max(360, Math.min(window.innerHeight * 0.56, 560));
+        const sc = Math.max(0.28, Math.min(1, availW / wPx, availH / hPx));
+        slot.style.width = Math.round(wPx * sc) + 'px';
+        slot.style.height = Math.round(hPx * sc) + 'px';
+        slot.style.boxShadow = '';
+        slot.style.background = '#fff';
+        sh.style.position = 'absolute';
+        sh.style.transform = `scale(${sc})`;
+      }
+    });
+  };
+  const renderPreviewPages = (pickedStu, meta) => {
+    const navBar = $('#anNavBar'), sel = $('#anPageIdx'), prevB = $('#anPrevPg'), nextB = $('#anNextPg');
+    const total = pickedStu.length;
+    if (pgIdx >= total && pgIdx !== -1) pgIdx = Math.max(0, total - 1);
+    if (sel) {
+      if (total > 0) {
+        sel.innerHTML = pickedStu.map((s, i) => `<option value="${i}"${pgIdx === i ? ' selected' : ''}>第 ${i + 1} / ${total} 頁 · ${esc(s.cls || '')} ${esc(s.name)}</option>`).join('')
+          + (total > 1 ? `<option value="-1"${pgIdx === -1 ? ' selected' : ''}>顯示全部 ${total} 頁</option>` : '');
+      } else {
+        sel.innerHTML = '<option value="0">示範頁（未選學生）</option>';
+      }
+      sel.disabled = total <= 1;
+    }
+    if (prevB) prevB.disabled = total <= 1 || pgIdx <= 0;
+    if (nextB) nextB.disabled = total <= 1 || pgIdx === -1 || pgIdx >= total - 1;
+    if (navBar) navBar.style.display = 'flex';
+    const list = total ? (pgIdx === -1 ? pickedStu : [pickedStu[Math.min(pgIdx, total - 1)]]) : (mem.length ? [] : [null]);
+    prevEl.innerHTML = list.length
+      ? list.map(s => `<div class="an-pg-slot">${actNoticeSheetHTML(g, s, meta)}</div>`).join('')
+      : '<div class="small muted" style="padding:20px">請在上方勾選最少一位學生以預覽個人化通告。</div>';
+    fitActNoticeSheets(prevEl);
+    if (prevEl._editCtl) prevEl._editCtl.sync();
+    applyPreviewScale();
+  };
   const refresh = () => {
     updateCount();
     const meta = getMeta();
     const ids = pickedIds();
     const pickedStu = mem.filter(s => ids.includes(s.id));
     delete prevEl.dataset.edited;
-    prevEl.innerHTML = pickedStu.length
-      ? pickedStu.map(s => actNoticeSheetHTML(g, s, meta)).join('')
-      : (mem.length ? '<div class="small muted" style="padding:20px">請在上方勾選最少一位學生以預覽個人化通告。</div>' : actNoticeSheetHTML(g, null, meta));
-    if (prevEl._editCtl) prevEl._editCtl.sync();
+    renderPreviewPages(pickedStu, meta);
     const ecEl = $('#anEclassText');
     if (ecEl) ecEl.value = actNoticeEclassText(g, meta);
   };
-  prevEl._editCtl = mountDocEditToolbar(editBar, prevEl, { sheetSelector: '.act-notice-sheet', onReset: refresh, tplKey: 'actNotice', onTplSaved: refresh });
+  prevEl._editCtl = mountDocEditToolbar(editBar, prevEl, {
+    sheetSelector: '.act-notice-sheet',
+    onReset: refresh,
+    tplKey: 'actNotice',
+    onTplSaved: refresh,
+    getTplCtx: () => {
+      const ids = pickedIds();
+      const firstStu = mem.find(s => ids.includes(s.id)) || mem[0] || null;
+      return { group: g, student: firstStu, meta: getMeta() };
+    }
+  });
+  editBar.querySelector('[data-doc-edit-toggle]')?.addEventListener('click', () => {
+    const isEditing = !!editBar.querySelector('[data-doc-edit-toggle].on');
+    const fb = $('#anFitPage');
+    if (isEditing && fb) fb.checked = false;
+    applyPreviewScale();
+  });
+  $('#anFitPage')?.addEventListener('change', applyPreviewScale);
+  $('#anPageIdx')?.addEventListener('change', e => {
+    pgIdx = Number(e.target.value);
+    const ids = pickedIds();
+    renderPreviewPages(mem.filter(s => ids.includes(s.id)), getMeta());
+  });
+  $('#anPrevPg')?.addEventListener('click', () => {
+    if (pgIdx > 0) {
+      pgIdx--;
+      const ids = pickedIds();
+      renderPreviewPages(mem.filter(s => ids.includes(s.id)), getMeta());
+    }
+  });
+  $('#anNextPg')?.addEventListener('click', () => {
+    const ids = pickedIds(), picked = mem.filter(s => ids.includes(s.id));
+    if (pgIdx >= 0 && pgIdx < picked.length - 1) {
+      pgIdx++;
+      renderPreviewPages(picked, getMeta());
+    }
+  });
   $('#anTabPaper')?.addEventListener('click', () => {
     mode = 'paper';
     $('#anTabPaper').classList.add('on'); $('#anTabEclass').classList.remove('on');
@@ -8170,7 +8373,7 @@ function openActNoticeModal(gid) {
     if (!g.staff) return toast('此活動尚未填寫負責人。');
     $('#anContact').value = g.staff; refresh();
   });
-  $('#anEditTpl')?.addEventListener('click', () => openDocTemplateEditor('actNotice', refresh));
+  $('#anEditTpl')?.addEventListener('click', () => { const ids = pickedIds(); openDocTemplateEditor('actNotice', refresh, { group: g, student: mem.find(s => ids.includes(s.id)) || mem[0] || null, meta: getMeta() }); });
   ['anNo', 'anIssued', 'anDue', 'anSchool', 'anPrincipal', 'anFee', 'anContact', 'anPhone', 'anRemark'].forEach(id => {
     $('#' + id)?.addEventListener('input', refresh);
   });
@@ -8195,11 +8398,15 @@ function openActNoticeModal(gid) {
     const ids = pickedIds();
     const pickedStu = mem.filter(s => ids.includes(s.id));
     if (mem.length && !pickedStu.length) return toast('請先勾選最少一位學生。');
-    const html = (mode === 'paper' && prevEl.dataset.edited === '1')
-      ? extractEditedPrintHTML(prevEl, '.act-notice-sheet')
-      : (pickedStu.length ? pickedStu.map(s => actNoticeSheetHTML(g, s, meta)).join('') : actNoticeSheetHTML(g, null, meta));
+    let html = '';
+    if (mode === 'paper' && prevEl.dataset.edited === '1') {
+      const edited = extractEditedPrintHTML(prevEl, '.act-notice-sheet');
+      html = (pickedStu.length <= 1 || pgIdx === -1) ? edited : pickedStu.map((s, i) => i === pgIdx ? edited : actNoticeSheetHTML(g, s, meta)).join('');
+    } else {
+      html = pickedStu.length ? pickedStu.map(s => actNoticeSheetHTML(g, s, meta)).join('') : actNoticeSheetHTML(g, null, meta);
+    }
     audit('列印活動家長通告', `${g.name} · ${pickedStu.length || 1} 份`);
-    printDoc(html);
+    printDoc(html, fitActNoticeSheets);
   });
   refresh();
 }
@@ -8608,7 +8815,7 @@ function renderFollow() {
     <div class="card-b">${list.length ? `<div class="tw"><table class="t"><thead><tr>
       <th style="width:88px">日期</th><th style="width:64px">班別</th><th style="width:82px">學生</th>
       <th style="width:86px">類別</th><th>內容 / 下一步</th><th style="width:80px">記錄人</th>
-      <th style="width:80px">跟進人</th><th style="width:86px">期限</th><th style="width:78px">狀態</th>${canEdit('log') ? '<th style="width:124px">操作</th>' : ''}</tr></thead><tbody>
+      <th style="width:80px">跟進人</th><th style="width:86px">期限</th><th style="width:78px">狀態</th>${canEdit('log') ? '<th class="col-acts">操作</th>' : ''}</tr></thead><tbody>
       ${list.map(l => `<tr class="clickable" data-sid="${esc(l.rid)}">
         <td class="mono small">${esc(shortDate(l.date))}</td>
         <td class="mono small">${esc(l.cls || '')}</td>
@@ -8618,7 +8825,7 @@ function renderFollow() {
         <td class="small">${esc(l.by || '')}</td>
         <td class="small">${esc(l.own && l.own !== l.by ? l.own : '—')}</td>
         <td class="mono small${l.status !== 'done' && l.due && l.due < today() ? ' ' : ''}" style="${l.status !== 'done' && l.due && l.due < today() ? 'color:var(--rust);font-weight:600' : ''}">${esc(l.due ? shortDate(l.due) : '—')}</td>
-        <td>${l.status === 'done' ? '<span class="b ok">已結案</span>' : `<span class="b sus">待跟進</span>`}</td>${canEdit('log') ? `<td><div class="row" style="gap:5px;flex-wrap:nowrap"><button type="button" class="btn sm ghost" data-fedit="${esc(l.rid)}|${esc(l.id)}">修改</button><button type="button" class="btn sm danger-soft" data-fdel="${esc(l.rid)}|${esc(l.id)}">刪除</button></div></td>` : ''}</tr>`).join('')}
+        <td>${l.status === 'done' ? '<span class="b ok">已結案</span>' : `<span class="b sus">待跟進</span>`}</td>${canEdit('log') ? `<td class="col-acts"><div class="tbl-acts"><button type="button" class="btn sm ghost" data-fedit="${esc(l.rid)}|${esc(l.id)}">修改</button><button type="button" class="btn sm danger-soft" data-fdel="${esc(l.rid)}|${esc(l.id)}">刪除</button></div></td>` : ''}</tr>`).join('')}
       </tbody></table></div>` : '<div class="empty"><h3>沒有符合的記錄</h3><p>在任何學生的檔案內按「＋ 記錄」，事件、家長聯絡與會議都會自動匯集到這裏。</p></div>'}
     </div></div>`;
   const ah = $('#fuAddHl'); if (ah) ah.addEventListener('click', quickHighlightModal);
@@ -8853,7 +9060,7 @@ function staffRow(s,i){ const home=s.homeroom?staffClassKey(s.homeroom):''; cons
   <td class="small">${s.post?`${esc(s.post)}<div class="hint">${esc(staffKind(s))}</div>`:`<span class="muted">${esc(staffKind(s)||'—')}</span>`}</td>
   <td class="small">${home?`<span class="b ok">${esc(home)}</span>`:'<span class="muted">非班主任</span>'}</td>
   <td class="small">${esc(staffPairText(s))}</td>
-  <td><div class="row" style="gap:5px;flex-wrap:wrap">
+  <td class="col-acts"><div class="tbl-acts">
     ${acct?'':`<button type="button" class="btn sm" data-staffacct="${i}">建立帳戶</button>`}
     <button type="button" class="btn sm ghost" data-staffedit="${i}">編輯</button>
     <button type="button" class="btn sm danger-soft" data-staffdel="${i}">移除</button>
@@ -8863,7 +9070,7 @@ function renderStaff(){
   const st=staffList();
   if(!st.length){ box.innerHTML=`<div class="empty"><h3>尚未匯入教職員</h3><p>貼上名單即可一次建立：每行一位，格式「姓名, 英文名, 職位, 班別及科目」。班別及科目寫成「1A:中文|2A:英文」，即可分辨同一老師在不同班教不同科。</p></div>`; return; }
   box.innerHTML=`<div class="tw"><table class="t"><thead><tr>
-    <th style="min-width:135px;width:160px">姓名</th><th style="min-width:132px;width:140px">職位</th><th style="min-width:78px;width:88px">班主任</th><th style="min-width:180px">任教班別及科目</th><th style="min-width:160px;width:210px">操作</th>
+    <th style="min-width:130px;width:155px">姓名</th><th style="min-width:128px;width:142px">職位</th><th style="min-width:76px;width:84px">班主任</th><th style="min-width:160px">任教班別及科目</th><th class="col-acts">操作</th>
     </tr></thead><tbody>${st.map(staffRow).join('')}</tbody></table></div>
     <p class="small muted" style="margin:10px 0 0">共 ${st.length} 位${st.some(staffAccount)?`，其中 <b>${st.filter(staffAccount).length}</b> 位已有登入帳戶（見姓名旁「已有帳戶」）`:''}。尚未建立登入帳戶的教職員可按右側「<b>建立帳戶</b>」，系統會自動帶入職級及任教班別。</p>`;
   $$('[data-staffacct]',box).forEach(b=>b.onclick=()=>{ const r=st[Number(b.dataset.staffacct)]; if(r) userForm(r); });
@@ -10285,7 +10492,7 @@ function renderYearEnd(){
       </div>
       <div class="card-b">
         ${teacherRows.length ? `<div class="tw"><table class="t"><thead><tr>
-          <th>老師（班別／科目）</th><th style="width:92px">待派發</th><th style="width:62px">已派</th><th style="width:62px">已交</th><th style="width:62px">未交</th><th>最早未交／最近催交</th><th style="width:240px">操作</th>
+          <th>老師（班別／科目）</th><th style="width:86px">待派發</th><th style="width:58px">已派</th><th style="width:58px">已交</th><th style="width:58px">未交</th><th>最早未交／最近催交</th><th class="col-acts">操作</th>
         </tr></thead><tbody>${teacherRows.map((m, i) => {
           const pendN = m.planEntry ? m.planEntry.items.length : 0;
           return `<tr>
@@ -10295,7 +10502,7 @@ function renderYearEnd(){
             <td class="mono">${m.done}</td>
             <td class="mono">${m.open ? `<b style="color:var(--rust)">${m.open}</b>` : '0'}</td>
             <td class="small">${m.open ? esc(m.oldest) + `<span class="hint">（已 ${m.maxDays} 日）</span>` : (m.issued ? '<span class="b ok">已齊</span>' : '—')}${m.lastChase ? `<div class="hint">催交 ${esc(m.lastChase)}</div>` : ''}</td>
-            <td><div class="row" style="gap:5px;flex-wrap:wrap">
+            <td class="col-acts"><div class="tbl-acts">
               ${pendN && canEdit('sum') ? `<button type="button" class="btn sm" data-ye-send-one="${i}">派發（${pendN} 份）</button>` : ''}
               ${m.issued > 0 ? `<button type="button" class="btn sm ghost" data-ye-manage-t="${esc(m.teacher)}">明細／刪除</button>` : ''}
               ${m.open > 0 && canSee('exp') ? `<button type="button" class="btn sm ghost" data-chase="${esc(m.teacher)}">催交</button>` : ''}
@@ -10314,9 +10521,9 @@ function renderYearEnd(){
         ${canSee('exp') ? '<button class="btn ghost sm" id="yeBatchParent">批量預覽家長意見書</button>' : ''}
         ${rows.some(yeEdit) ? '<button class="btn ghost sm" id="yeImportBtn" type="button">批量匯入教師回覆</button><input id="yeImport" type="file" accept=".kreview,.json" multiple style="display:none">' : ''}
       </div>
-      <div class="card-b"><div class="tw"><table class="t"><thead><tr><th>學生</th><th>教師問卷</th><th>家長意見書</th><th>檢討狀態</th><th>操作</th></tr></thead><tbody>${list.map((s, i) => {
+      <div class="card-b"><div class="tw"><table class="t"><thead><tr><th>學生</th><th>教師問卷</th><th>家長意見書</th><th>檢討狀態</th><th class="col-acts">操作</th></tr></thead><tbody>${list.map((s, i) => {
         const d = yeData(s), count = (d.responses || []).length, issued = (d.tickets || []).length;
-        return `<tr><td><b>${esc(s.cls)} ${esc(s.name)}</b></td><td>${count}／${issued} 份</td><td>${d.fields?.parentReceived === '有' ? '已收' : d.fields?.parentReceived === '沒有' ? '沒有' : '未登記'}</td><td>${d.fields?.status === '已覆核' ? '<span class="b ok">已覆核</span>' : d.fields ? '<span class="b plain">草稿</span>' : '<span class="small muted">未開始</span>'}</td><td class="ye-status"><button class="btn sm ghost" data-ye="${i}">${yeEdit(s) ? '開啟檢討' : '查看檢討'}</button>${canSee('exp') ? `<button class="btn sm ghost" data-yep="${i}">家長意見書</button>` : ''}</td></tr>`;
+        return `<tr><td><b>${esc(s.cls)} ${esc(s.name)}</b></td><td>${count}／${issued} 份</td><td>${d.fields?.parentReceived === '有' ? '已收' : d.fields?.parentReceived === '沒有' ? '沒有' : '未登記'}</td><td>${d.fields?.status === '已覆核' ? '<span class="b ok">已覆核</span>' : d.fields ? '<span class="b plain">草稿</span>' : '<span class="small muted">未開始</span>'}</td><td class="col-acts"><div class="tbl-acts"><button class="btn sm ghost" data-ye="${i}">${yeEdit(s) ? '開啟檢討' : '查看檢討'}</button>${canSee('exp') ? `<button class="btn sm ghost" data-yep="${i}">家長意見書</button>` : ''}</div></td></tr>`;
       }).join('') || '<tr><td colspan="5">沒有可見的小一至小六學生。</td></tr>'}</tbody></table></div>
       <p class="hint" id="yeImportResult" aria-live="polite">${window.LAN && LAN.active ? '校內共享模式：老師登入後直接於「個別年終檢討」頁面填寫與提交，學生支援組即時收到；亦可批量匯入 .kreview 離線回覆檔。' : '離線模式：老師填妥問卷後交回加密回覆檔，學校在此匯入；不會自動接收電郵或網上提交。'}</p></div>
     </div>`;
@@ -13307,10 +13514,13 @@ const DOC_TPL_DEFS = {
     ]
   }
 };
+let _DOC_TPL_DRAFT = null;
 function getDocTpl(key) {
   const def = DOC_TPL_DEFS[key];
   if (!def) return {};
-  const saved = (S.data && S.data.settings && S.data.settings.docTemplates && S.data.settings.docTemplates[key]) || {};
+  const saved = (_DOC_TPL_DRAFT && _DOC_TPL_DRAFT.key === key && _DOC_TPL_DRAFT.values)
+    ? _DOC_TPL_DRAFT.values
+    : ((S.data && S.data.settings && S.data.settings.docTemplates && S.data.settings.docTemplates[key]) || {});
   const out = {};
   def.fields.forEach(f => { out[f.key] = Object.prototype.hasOwnProperty.call(saved, f.key) ? String(saved[f.key] ?? '') : f.def; });
   return out;
@@ -13324,51 +13534,287 @@ function tplRender(str, vars = {}) {
   Object.keys(vars).forEach(k => { html = html.split('{{' + k + '}}').join(vars[k]); });
   return html;
 }
-function openDocTemplateEditor(key, onSaved) {
+function buildSampleDocPreviewData(ctx = null) {
+  const yr = (S && (S.year || S.liveYear)) || '2026/27';
+  const sch = schoolDefaultName() || '香城小學';
+  const principal = schoolDefaultPrincipal() || '王校長';
+  const phone = schoolDefaultPhone() || '2300 0000';
+  const contact = schoolDefaultContact() || '陳主任';
+  const stu = (ctx && ctx.student) || {
+    id: 'tpl-sample-stu', sid: 'tpl-sample-sid', year: yr, cls: '3A', no: '01',
+    name: '陳小明', en: 'Chan Siu Ming', sex: '男', dob: '2017-05-12', strn: 'S1234567',
+    tier: '2', codes: ['SPLD'], sen: { SPLD: { v: '讀寫障礙' } },
+    p6d: { school: '香城中學', intent: 'yes' },
+    adapt: {
+      class: '安排前排座位，配合視覺提示卡及分段指令。',
+      hwp: { 中文: ['減少抄寫量'] },
+      dp: { 中文: ['分段默書'] },
+      ep: { 中文: ['延長作答時間 25%'], 英文: ['延長作答時間 25%'] },
+      summary: { from: yr.slice(0, 4) + '-09', to: String(Number(yr.slice(0, 4)) + 1) + '-06', out: ['教育心理服務'], parent: ['伴讀', '多鼓勵和讚賞子女的進步'], exam: ['搬往其他課室進行考試'], groups: [{ name: '讀寫策略支援小組', kind: '學習支援', from: yr.slice(0, 4) + '-09', to: String(Number(yr.slice(0, 4)) + 1) + '-06', minutes: 45, total: 10 }] }
+    }
+  };
+  const p6Stu = {
+    id: 'tpl-sample-p6', sid: 'tpl-sample-p6-sid', year: yr, cls: '6A', no: '05',
+    name: '陳小明', sex: '男', dob: '2014-04-08', strn: 'S2345678',
+    codes: ['SPLD'], sen: { SPLD: { v: '讀寫障礙' } },
+    p6d: { school: '香城中學', intent: 'yes' },
+    adapt: { ep: { 中文: ['延長作答時間 25%'], 英文: ['延長作答時間 25%'] }, summary: { exam: ['搬往其他課室進行考試'] } }
+  };
+  const grp = (ctx && ctx.group) || {
+    id: 'tpl-sample-grp', year: yr, name: '讀寫策略支援小組', svc: '4', day: '3',
+    start: '15:30', end: '16:15', venue: '輔導室', staff: '張支援、陳主任', org: '學生支援組',
+    sessions: '4', sdate: '2026-10-07', edate: '2026-10-28',
+    dates: ['2026-10-07', '2026-10-14', '2026-10-21', '2026-10-28'], members: [stu.id]
+  };
+  const meta = Object.assign({
+    noticeNo: '2627-S01', issued: today(), due: isoAdd(today(), 7),
+    school: sch, principal, fee: '全免', contact, phone, remark: '請自備文具，於有蓋操場集合。'
+  }, (ctx && ctx.meta) || {});
+  const shared = { school: sch, principal, contact, phone, date: today() };
+  return { yr, sch, principal, phone, contact, stu, p6Stu, grp, meta, shared };
+}
+function renderDocTplLivePreview(key, draftValues, opts = {}) {
   const def = DOC_TPL_DEFS[key];
-  if (!def) return;
+  if (!def) return { html: '<div class="small muted">找不到範本。</div>', paperWidth: 794, isPlain: false };
+  const s = buildSampleDocPreviewData(opts.ctx);
+  const subMode = opts.subMode || 'paper';
+  _DOC_TPL_DRAFT = { key, values: draftValues || {} };
+  try {
+    if (key === 'actNotice') {
+      if (subMode === 'eclass') {
+        return { html: `<pre class="tpl-eclass-prev">${esc(actNoticeEclassText(s.grp, s.meta))}</pre>`, paperWidth: 680, isPlain: true };
+      }
+      return { html: actNoticeSheetHTML(s.grp, s.stu, s.meta), paperWidth: 794, isPlain: false, fit: 'actNotice' };
+    }
+    if (key === 'consentA') {
+      const inner = consentSheetHTML(CONSENT_A, { name: s.stu.name, school: s.sch, principal: s.principal, issued: today(), due: isoAdd(today(), 7) });
+      return { html: `<div class="paper" style="width:210mm;min-height:297mm;padding:12mm 14mm;background:#fff;box-sizing:border-box">${inner}</div>`, paperWidth: 794, isPlain: false, fit: 'p1' };
+    }
+    if (key === 'consentB') {
+      const inner = consentSheetHTML(CONSENT_B, { name: s.p6Stu.name, school: s.sch, principal: s.principal, issued: today(), due: isoAdd(today(), 7) });
+      return { html: `<div class="paper" style="width:210mm;min-height:297mm;padding:12mm 14mm;background:#fff;box-sizing:border-box">${inner}</div>`, paperWidth: 794, isPlain: false, fit: 'p1' };
+    }
+    if (key === 'p6Cover') {
+      return { html: p6CoverHTML([s.p6Stu], s.shared), paperWidth: 794, isPlain: false };
+    }
+    if (key === 'p6Test') {
+      const r = typeof p6TestDraft === 'function' ? p6TestDraft(s.p6Stu) : { codes: ['SPLD'], other: '', pct: ['25', '25', ''], zh: false, en: false, large: false, room: false, seatRoom: true, seatNear: false, seat: true, seatText: '', otherOn: false, otherText: '', none: false };
+      return { html: p6TestHTML(s.p6Stu, s.shared, r), paperWidth: 794, isPlain: false };
+    }
+    if (key === 'yeParent') {
+      return { html: yeParentPaper(s.stu), paperWidth: 794, isPlain: false };
+    }
+    if (key === 'summary') {
+      return { html: paperHTML(s.stu), paperWidth: 794, isPlain: false };
+    }
+    if (key === 'visitNote') {
+      const tpl = getDocTpl('visitNote');
+      const baseVars = schoolTplBaseVars();
+      const note = `<div class="paper" style="width:165mm;min-height:0;padding:12mm 14mm;background:#fff;box-sizing:border-box"><section class="visit-note" style="margin:0"><h4>${tplRender(tpl.title, baseVars)}</h4><p>致：李老師（1A 中文科）</p><p>學生：${esc(s.stu.name)}　班別：${esc(s.stu.cls)}　學號：${esc(s.stu.no)}</p><p>時段：${esc(today())}　10:20–10:55（第4節）</p><p>地點：輔導室</p><p>備註：請學生於小息後直接到輔導室。</p>${tpl.footer ? `<p class="small muted">${tplRender(tpl.footer, baseVars)}</p>` : ''}</section></div>`;
+      return { html: note, paperWidth: 624, isPlain: false };
+    }
+    return { html: '<div class="small muted">暫無預覽。</div>', paperWidth: 794, isPlain: true };
+  } finally {
+    _DOC_TPL_DRAFT = null;
+  }
+}
+let _TPL_STUDIO_RO = null;
+function closeDocTemplateEditor() {
+  const ov = $('#tplStudioOverlay');
+  if (!ov) return;
+  ov.classList.remove('on');
+  ov.setAttribute('aria-hidden', 'true');
+  ov.innerHTML = '';
+  _DOC_TPL_DRAFT = null;
+  if (_TPL_STUDIO_RO) { try { _TPL_STUDIO_RO.disconnect(); } catch (e) {} _TPL_STUDIO_RO = null; }
+}
+function openDocTemplateEditor(key, onSaved, ctx = null) {
+  if (!DOC_TPL_DEFS[key]) return;
   if (!(can('admin') || canEdit('cfg'))) return toast('只有管理員或具設定權限者可修改本校預設範本。');
-  const cur = getDocTpl(key);
-  const fieldsHtml = def.fields.map(f => {
-    const tokBar = (f.tokens && f.tokens.length)
-      ? `<div class="tpl-tok-bar"><span class="small muted" style="align-self:center">點按插入自動欄位：</span>${f.tokens.map(tk => `<button type="button" class="tpl-tok" data-ins-for="${esc(f.key)}" data-tok="${esc(tk)}">${esc(tk)}</button>`).join('')}</div>`
-      : '';
-    return `<div class="f"><label for="dtpl_${esc(f.key)}">${esc(f.label)}</label>${tokBar}${
-      f.multiline
-        ? `<textarea id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" rows="${f.rows || 3}">${esc(cur[f.key])}</textarea>`
-        : `<input id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" value="${esc(cur[f.key])}">`
-    }</div>`;
-  }).join('');
-  openModal(`<h3>📝 編輯本校範本 · ${esc(def.label)}</h3><div class="mb">
-    <div class="call info" style="margin-bottom:10px">${esc(def.desc)}。儲存後將加密寫入本校檔案櫃，全校所有同工預覽及列印時即時套用。</div>
-    ${fieldsHtml}
-  </div><div class="mf"><button type="button" class="btn danger-soft" id="dtplReset" style="margin-right:auto">↺ 還原系統預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存為本校預設範本</button></div>`, async () => {
-    if (!(can('admin') || canEdit('cfg'))) return;
-    S.data.settings.docTemplates = S.data.settings.docTemplates || {};
-    const next = { updatedAt: nowStr(), updatedBy: S.me ? (S.me.name || S.me.u) : '' };
-    def.fields.forEach(f => {
-      const el = $(`[data-dtpl="${f.key}"]`, $('#mbox'));
-      next[f.key] = el ? el.value : f.def;
+  const ov = $('#tplStudioOverlay');
+  if (!ov) return;
+  let curKey = key;
+  let subMode = 'paper';
+  let mobMode = 'edit';
+  let draftVals = {};
+
+  const renderStudio = () => {
+    const def = DOC_TPL_DEFS[curKey];
+    draftVals = getDocTpl(curKey);
+    const custom = isDocTplCustom(curKey);
+    const optsHtml = Object.entries(DOC_TPL_DEFS).map(([k, d]) => `<option value="${esc(k)}"${k === curKey ? ' selected' : ''}>${esc(d.label)}</option>`).join('');
+    const fieldsHtml = def.fields.map(f => {
+      const hasTok = f.tokens && f.tokens.length;
+      const isMany = hasTok && f.tokens.length > 6;
+      const tokBar = hasTok
+        ? (isMany
+          ? `<details style="margin:2px 0 6px"><summary class="small" style="cursor:pointer;color:var(--pine-d);font-weight:600">＋ 插入自動欄位（${f.tokens.length} 個）</summary><div class="tpl-tok-bar">${f.tokens.map(tk => `<button type="button" class="tpl-tok" data-ins-for="${esc(f.key)}" data-tok="${esc(tk)}">${esc(tk)}</button>`).join('')}</div></details>`
+          : `<div class="tpl-tok-bar"><span class="small muted" style="align-self:center">點按插入：</span>${f.tokens.map(tk => `<button type="button" class="tpl-tok" data-ins-for="${esc(f.key)}" data-tok="${esc(tk)}">${esc(tk)}</button>`).join('')}</div>`)
+        : '';
+      return `<div class="f" style="margin-bottom:11px"><label for="dtpl_${esc(f.key)}">${esc(f.label)}</label>${tokBar}${
+        f.multiline
+          ? `<textarea id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" rows="${f.rows || 3}">${esc(draftVals[f.key])}</textarea>`
+          : `<input id="dtpl_${esc(f.key)}" data-dtpl="${esc(f.key)}" value="${esc(draftVals[f.key])}">`
+      }</div>`;
+    }).join('');
+    ov.dataset.mob = mobMode;
+    ov.innerHTML = `<div class="tpls-top">
+      <div class="tpls-title">
+        <span>📝 編輯本校範本</span>
+        <select id="dtplKeyPick" aria-label="選擇範本">${optsHtml}</select>
+        <span class="b ${custom ? 'ok' : 'plain'}">${custom ? '本校自訂' : '系統預設'}</span>
+      </div>
+      <div class="tbl-acts">
+        <button type="button" class="btn sm danger-soft" id="dtplReset">↺ 還原系統預設</button>
+        <button type="button" class="btn sm ghost" id="dtplCancel">取消</button>
+        <button type="button" class="btn sm" id="dtplSave">儲存為本校預設範本</button>
+      </div>
+    </div>
+    <div class="tpls-mob-tabs">
+      <button type="button" id="dtplMobEdit" class="${mobMode === 'edit' ? 'on' : ''}">✏️ 編輯欄目</button>
+      <button type="button" id="dtplMobPrev" class="${mobMode === 'prev' ? 'on' : ''}">👁️ 實時信件預覽</button>
+    </div>
+    <div class="tpls-main">
+      <div class="tpls-left">
+        <div class="call info" style="margin-bottom:12px;font-size:12.5px">${esc(def.desc)}。右側即時反映修改效果，按「儲存」後加密寫入檔案櫃。</div>
+        ${fieldsHtml}
+      </div>
+      <div class="tpls-right">
+        <div class="tpls-prev-bar">
+          <b>👁️ 實時預覽</b>
+          <span class="small muted">（使用${ctx ? '目前活動' : '虛構示範'}資料）</span>
+          ${curKey === 'actNotice' ? `<div class="sc-tabs" style="padding:2px;margin-left:6px"><button type="button" id="dtplSubPaper" class="${subMode === 'paper' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">🖨️ A4 實體信</button><button type="button" id="dtplSubEclass" class="${subMode === 'eclass' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">📋 eClass 文字</button></div>` : ''}
+          <span class="grow" style="flex:1"></span>
+          <span class="small muted mono" id="dtplScaleTxt">A4 比例</span>
+        </div>
+        <div class="tpls-prev-scroll" id="dtplPrevScroll">
+          <div id="dtplPreviewStage"></div>
+        </div>
+      </div>
+    </div>`;
+
+    const scrollEl = $('#dtplPrevScroll', ov);
+    const stageEl = $('#dtplPreviewStage', ov);
+    const scaleTxt = $('#dtplScaleTxt', ov);
+
+    const applyScale = (paperWidth, isPlain) => {
+      if (!scrollEl || !stageEl) return;
+      if (isPlain) {
+        if (scaleTxt) scaleTxt.textContent = '純文字';
+        return;
+      }
+      const slot = stageEl.querySelector('.tpls-scale-slot');
+      const inner = stageEl.querySelector('.tpls-scale-inner');
+      if (!slot || !inner) return;
+      const wPx = paperWidth || 794;
+      const availW = Math.max(240, (scrollEl.clientWidth || 640) - 36);
+      const sc = Math.max(0.28, Math.min(1, availW / wPx));
+      inner.style.width = wPx + 'px';
+      inner.style.transform = `scale(${sc})`;
+      const hPx = inner.scrollHeight || inner.offsetHeight || 1123;
+      slot.style.width = Math.round(wPx * sc) + 'px';
+      slot.style.height = Math.round(hPx * sc) + 'px';
+      if (scaleTxt) scaleTxt.textContent = `${Math.round(sc * 100)}%`;
+    };
+
+    const updateLivePreview = () => {
+      const res = renderDocTplLivePreview(curKey, draftVals, { ctx: curKey === key ? ctx : null, subMode });
+      if (res.isPlain) {
+        stageEl.innerHTML = res.html;
+        applyScale(res.paperWidth, true);
+      } else {
+        stageEl.innerHTML = `<div class="tpls-scale-slot"><div class="tpls-scale-inner">${res.html}</div></div>`;
+        if (res.fit === 'p1' && typeof fitP1Sheet === 'function') fitP1Sheet(stageEl);
+        if (res.fit === 'actNotice' && typeof fitActNoticeSheets === 'function') fitActNoticeSheets(stageEl);
+        applyScale(res.paperWidth, false);
+      }
+      ov._lastPreviewArgs = [res.paperWidth, res.isPlain];
+    };
+
+    $$('[data-dtpl]', ov).forEach(el => {
+      el.addEventListener('input', () => {
+        draftVals[el.dataset.dtpl] = el.value;
+        updateLivePreview();
+      });
     });
-    S.data.settings.docTemplates[key] = next;
-    await audit('更新文件範本', def.label, true);
-    if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
-    closeModal();
-    if (onSaved) onSaved();
-    toast('已儲存本校預設範本：' + def.label);
-  });
-  $('#mbg .modal').classList.add('wide');
-  $$('[data-ins-for]', $('#mbox')).forEach(btn => btn.onclick = () => {
-    const el = $('#dtpl_' + btn.dataset.insFor);
-    if (!el) return;
-    const tk = btn.dataset.tok, s0 = el.selectionStart ?? el.value.length, e0 = el.selectionEnd ?? el.value.length;
-    el.value = el.value.slice(0, s0) + tk + el.value.slice(e0);
-    el.focus();
-    el.setSelectionRange(s0 + tk.length, s0 + tk.length);
-  });
-  $('#dtplReset')?.addEventListener('click', async () => {
-    await resetDocTemplate(key, () => { closeModal(); if (onSaved) onSaved(); });
-  });
+    $$('[data-ins-for]', ov).forEach(btn => btn.onclick = () => {
+      const el = $('#dtpl_' + btn.dataset.insFor, ov);
+      if (!el) return;
+      const tk = btn.dataset.tok, s0 = el.selectionStart ?? el.value.length, e0 = el.selectionEnd ?? el.value.length;
+      el.value = el.value.slice(0, s0) + tk + el.value.slice(e0);
+      draftVals[btn.dataset.insFor] = el.value;
+      el.focus();
+      el.setSelectionRange(s0 + tk.length, s0 + tk.length);
+      updateLivePreview();
+    });
+    $('#dtplKeyPick', ov)?.addEventListener('change', e => {
+      curKey = e.target.value;
+      subMode = 'paper';
+      renderStudio();
+    });
+    $('#dtplSubPaper', ov)?.addEventListener('click', () => {
+      subMode = 'paper';
+      $('#dtplSubPaper', ov)?.classList.add('on');
+      $('#dtplSubEclass', ov)?.classList.remove('on');
+      updateLivePreview();
+    });
+    $('#dtplSubEclass', ov)?.addEventListener('click', () => {
+      subMode = 'eclass';
+      $('#dtplSubEclass', ov)?.classList.add('on');
+      $('#dtplSubPaper', ov)?.classList.remove('on');
+      updateLivePreview();
+    });
+    $('#dtplMobEdit', ov)?.addEventListener('click', () => {
+      mobMode = 'edit';
+      ov.dataset.mob = 'edit';
+      $('#dtplMobEdit', ov)?.classList.add('on');
+      $('#dtplMobPrev', ov)?.classList.remove('on');
+    });
+    $('#dtplMobPrev', ov)?.addEventListener('click', () => {
+      mobMode = 'prev';
+      ov.dataset.mob = 'prev';
+      $('#dtplMobPrev', ov)?.classList.add('on');
+      $('#dtplMobEdit', ov)?.classList.remove('on');
+      updateLivePreview();
+    });
+    $('#dtplCancel', ov)?.addEventListener('click', closeDocTemplateEditor);
+    $('#dtplReset', ov)?.addEventListener('click', async () => {
+      await resetDocTemplate(curKey, () => {
+        if (onSaved) onSaved();
+        renderStudio();
+      });
+    });
+    $('#dtplSave', ov)?.addEventListener('click', async () => {
+      if (!(can('admin') || canEdit('cfg'))) return;
+      const curDef = DOC_TPL_DEFS[curKey];
+      S.data.settings.docTemplates = S.data.settings.docTemplates || {};
+      const next = { updatedAt: nowStr(), updatedBy: S.me ? (S.me.name || S.me.u) : '' };
+      curDef.fields.forEach(f => {
+        const el = $(`[data-dtpl="${f.key}"]`, ov);
+        next[f.key] = el ? el.value : f.def;
+      });
+      S.data.settings.docTemplates[curKey] = next;
+      await audit('更新文件範本', curDef.label, true);
+      if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
+      const cb = onSaved;
+      closeDocTemplateEditor();
+      if (cb) cb();
+      toast('已儲存本校預設範本：' + curDef.label);
+    });
+
+    if (_TPL_STUDIO_RO) { try { _TPL_STUDIO_RO.disconnect(); } catch (e) {} }
+    if (typeof ResizeObserver === 'function' && scrollEl) {
+      _TPL_STUDIO_RO = new ResizeObserver(() => {
+        if (ov._lastPreviewArgs) applyScale(ov._lastPreviewArgs[0], ov._lastPreviewArgs[1]);
+      });
+      _TPL_STUDIO_RO.observe(scrollEl);
+    }
+    updateLivePreview();
+  };
+
+  ov.classList.add('on');
+  ov.setAttribute('aria-hidden', 'false');
+  renderStudio();
 }
 async function resetDocTemplate(key, onDone) {
   const def = DOC_TPL_DEFS[key];
@@ -13389,7 +13835,7 @@ function renderDocTplSettings() {
     const custom = isDocTplCustom(k);
     return `<div class="doc-tpl-row">
       <div class="info"><b>${esc(def.label)}</b> <span class="b ${custom ? 'ok' : 'plain'}" style="margin-left:6px">${custom ? '本校自訂' : '系統預設'}</span><div class="d">${esc(def.desc)}</div></div>
-      <div class="row" style="gap:6px">
+      <div class="tbl-acts">
         <button type="button" class="btn sm ghost" data-dtpl-edit="${esc(k)}"${editable ? '' : ' disabled'}>編輯範本</button>
         ${custom ? `<button type="button" class="btn sm danger-soft" data-dtpl-reset="${esc(k)}"${editable ? '' : ' disabled'}>還原預設</button>` : ''}
       </div>
@@ -13423,7 +13869,7 @@ function mountDocEditToolbar(barEl, previewEl, opts = {}) {
     const hint = $('[data-doc-hint]', barEl);
     if (hint) hint.textContent = editing
       ? '直接點按下方文件修改字句、換行或縮放字體（只影響本次列印）。'
-      : (previewEl.dataset.edited === '1' ? '已套用本次微調內容，列印時將保留你的修改。' : '如需臨場修改個別字句或排版，按左側「微調內文／排版」。');
+      : (previewEl.dataset.edited === '1' ? '已保留本次微調內容。' : '按左掣即場改字或縮放（僅套用本次列印）');
   };
   barEl.innerHTML = `<div class="doc-edit-bar no-print">
     <button type="button" class="btn sm ghost" data-doc-edit-toggle>✏️ 微調內文／排版</button>
@@ -13436,7 +13882,6 @@ function mountDocEditToolbar(barEl, previewEl, opts = {}) {
     </span>
     <button type="button" class="btn sm ghost" data-doc-reset>↺ 還原本次改動</button>
     <span class="doc-edit-hint" data-doc-hint></span>
-    <span class="spacer"></span>
     ${canTpl ? '<button type="button" class="btn sm ghost" data-doc-tpl>📝 修改本校範本</button>' : ''}
   </div>`;
   $('[data-doc-edit-toggle]', barEl).onclick = () => { editing = !editing; sync(); };
@@ -13466,7 +13911,7 @@ function mountDocEditToolbar(barEl, previewEl, opts = {}) {
     editing = false; scalePct = 100; delete previewEl.dataset.edited;
     if (opts.onTplSaved) opts.onTplSaved();
     sync();
-  }));
+  }, typeof opts.getTplCtx === 'function' ? opts.getTplCtx() : null));
   previewEl.addEventListener('input', () => {
     if (editing) { previewEl.dataset.edited = '1'; sync(); }
   });
@@ -16435,7 +16880,7 @@ function renderIepHub() {
           ? '<div class="small muted">沒有符合篩選條件的 T3 學生。</div>'
           : '<div class="tw"><table class="t"><thead><tr>'
             + '<th style="width:90px">班別／學號</th><th>學生姓名</th><th>SEN 類別</th><th style="width:105px">IEP 狀態</th>'
-            + '<th style="width:115px">目標／檢討</th><th style="width:175px">施行時段</th><th style="width:130px">最近更新</th><th style="width:230px">操作</th>'
+            + '<th style="width:108px">目標／檢討</th><th style="width:150px">施行時段</th><th style="width:120px">最近更新</th><th class="col-acts">操作</th>'
             + '</tr></thead><tbody>' + list.map(s => {
               const has = !!s.iep;
               const v2 = has ? normalizeIepV2(s) : null;
@@ -16454,7 +16899,7 @@ function renderIepHub() {
                 + '<td class="small">' + (has ? (gCount + ' 目標（' + rCount + ' 已評）') : '—') + '</td>'
                 + '<td class="small mono">' + esc(period) + '</td>'
                 + '<td class="small muted">' + esc(upd) + '</td>'
-                + '<td><div class="row" style="gap:6px;flex-wrap:wrap">'
+                + '<td class="col-acts"><div class="tbl-acts">'
                 + (ed ? '<button type="button" class="btn sm" data-iep-edit="' + esc(s.id) + '">' + (has ? '編輯 IEP' : '建立 IEP') + '</button>'
                     : (has ? '<button type="button" class="btn sm ghost" data-iep-view="' + esc(s.id) + '">查看 IEP</button>' : '<span class="small muted">唯讀</span>'))
                 + (expOk ? '<button type="button" class="btn sm ghost" data-iep-word="' + esc(s.id) + '">Word</button><button type="button" class="btn sm ghost" data-iep-print="' + esc(s.id) + '">PDF</button>' : '')
