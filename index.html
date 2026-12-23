@@ -219,7 +219,7 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
 .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}
 .kpi.a::after{background:var(--pine)} .kpi.b::after{background:var(--l2)}
 .kpi.c::after{background:var(--amber)} .kpi.d::after{background:var(--l3)}
-.kpi.e::after{background:var(--blue)}
+.kpi.e::after{background:var(--blue)} .kpi.f::after{background:#7a5ea8} .kpis>.kpi,.kpi.f{margin-bottom:0}
 
 /* filter bar */
 .filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -264,6 +264,12 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
 .b.role{background:var(--blue-l);border-color:#d5e2ea;color:var(--blue);font-family:var(--mono);font-size:var(--fs-1);
   letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .b.danger{background:var(--rust);border-color:var(--rust);color:#fff}
+.b.zero-sup{background:#fdecea;border-color:#f1b0a7;color:#b42318;font-weight:700}
+.b.sp-ep{background:#f3effb;border-color:#d5c8f0;color:#553592;font-weight:600}
+.b.sp-st{background:#e7f4f8;border-color:#bddde8;color:#145870;font-weight:600}
+.stu-callout{border:0;background:transparent;padding:0;margin:0;font:inherit;font-weight:700;color:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:rgba(20,108,92,.32);text-underline-offset:3px;border-radius:3px;transition:color .13s,text-decoration-color .13s}
+.stu-callout:hover{color:var(--pine-d);text-decoration-color:var(--pine)}
+.stu-callout.inline{font-weight:600}
 
 /* ============================================================
    TABLE
@@ -283,19 +289,38 @@ table.t tr:last-child td{border-bottom:0}
 /* ============================================================
    DRAWER (student detail)
    ============================================================ */
-#scrim{position:fixed;inset:0;background:rgba(12,24,20,.34);opacity:0;pointer-events:none;transition:opacity .22s;
+#scrim{position:fixed;inset:0;background:rgba(12,24,20,.36);opacity:0;pointer-events:none;transition:opacity .22s;
   z-index:40;backdrop-filter:blur(1px);touch-action:none;overscroll-behavior:none}
+#scrim.is-light{background:rgba(12,24,20,.14);backdrop-filter:none}
 #scrim.on{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,94vw);background:#fbfcfa;border-left:1px solid var(--line);
-  box-shadow:-20px 0 60px -30px rgba(12,24,20,.6);transform:translateX(101%);transition:transform .26s var(--ease);
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(530px,94vw);background:#fbfcfa;border-left:1px solid var(--line);
+  box-shadow:-20px 0 60px -30px rgba(12,24,20,.6);transform:translateX(101%);transition:transform .24s var(--ease),opacity .18s ease;
   z-index:50;display:flex;flex-direction:column;overscroll-behavior:contain}
 #drawer.on{transform:none}
-.dh{padding:18px 22px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
-.dh .top-row{display:flex;align-items:flex-start;gap:10px}
+.dh{padding:16px 20px 13px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.dh .top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.dh .dh-tools{display:inline-flex;align-items:center;gap:5px;flex:none;flex-wrap:nowrap}
+.dh .dh-nav{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;background:#f7f9f7;overflow:hidden}
+.dh .dh-nav button{border:0;background:transparent;padding:3px 8px;font-size:13px;color:var(--ink-2);cursor:pointer;line-height:1.2}
+.dh .dh-nav button:hover:not(:disabled){background:#e9f0ec;color:var(--pine-d)}
+.dh .dh-nav button:disabled{opacity:.38;cursor:default}
+.dh .dh-nav span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 5px;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
 .dh h2{font-size:var(--fs-4);line-height:1.25}
 .dh .meta{font-size:var(--fs-2);color:var(--ink-3);margin-top:3px}
-.dh .acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
-.dh .close{position:absolute;right:14px;top:14px}
+.dh .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.db-cols{display:flex;flex-direction:column;gap:0}
+.adapt-grid{display:flex;flex-direction:column;gap:10px}
+@media (min-width:861px){
+  #drawer.is-float{top:50%;left:50%;right:auto;bottom:auto;width:min(1040px,94vw);height:min(86vh,860px);max-height:calc(100vh - 36px);
+    border:1px solid var(--line);border-radius:12px;box-shadow:0 28px 75px -20px rgba(12,24,20,.58);
+    transform:translate(-50%,-48%) scale(.97);opacity:0;pointer-events:none;overflow:hidden}
+  #drawer.is-float.on{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+  #drawer.is-float .db-cols{display:grid;grid-template-columns:minmax(310px,380px) minmax(0,1fr);gap:22px;align-items:start}
+  #drawer.is-float .adapt-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+}
+@media (max-width:860px){
+  #drawer .dh-mode-btn{display:none}
+}
 .db{overflow-y:auto;min-height:0;padding:18px 22px 40px;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .dsec{margin-bottom:18px}
 .cal-section + .cal-section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
@@ -642,7 +667,7 @@ table.t tr:last-child td{border-bottom:0}
 th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .p1-actions{display:inline-flex;gap:5px;flex-wrap:nowrap;white-space:nowrap}
 @media (min-width:601px){.dlrow>div:last-child{display:inline-flex;gap:6px;flex-wrap:nowrap;flex:none;white-space:nowrap}}
-.p6t{table-layout:fixed}
+.p6t{table-layout:auto}
 .p6t td{vertical-align:middle}
 .p6st{display:flex;flex-wrap:wrap;gap:3px}
 .p6acts{display:flex;gap:5px;flex-wrap:nowrap;justify-content:flex-start}
@@ -1702,25 +1727,38 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #tplStudioOverlay .tpls-mob-tabs{display:none;border-bottom:1px solid var(--line);background:var(--paper-2);flex:0 0 auto}
 #tplStudioOverlay .tpls-mob-tabs button{flex:1;padding:10px 12px;border:0;border-bottom:3px solid transparent;background:transparent;font-weight:700;font-size:13.5px;color:var(--ink-2);cursor:pointer}
 #tplStudioOverlay .tpls-mob-tabs button.on{background:var(--card);color:var(--pine-d);border-bottom-color:var(--pine)}
-#tplStudioOverlay .tpls-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(420px,510px) 1fr;overflow:hidden}
+#tplStudioOverlay .tpls-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(390px,470px) 1fr;overflow:hidden}
+#tplStudioOverlay[data-layout="direct"] .tpls-main{grid-template-columns:1fr}
+#tplStudioOverlay[data-layout="direct"] .tpls-left{display:none}
 #tplStudioOverlay .tpls-left{background:var(--card);border-right:1px solid var(--line);overflow-y:auto;padding:14px 16px 28px;min-height:0;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #tplStudioOverlay .tpls-right{background:#d7dfdc;display:flex;flex-direction:column;min-height:0;overflow:hidden}
-#tplStudioOverlay .tpls-prev-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:7px 14px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);font-size:12.5px}
+#tplStudioOverlay .tpls-prev-bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:7px 14px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);font-size:12.5px}
 #tplStudioOverlay .tpls-prev-bar>*{flex:none;white-space:nowrap}
-#tplStudioOverlay .tpls-prev-scroll{flex:1;min-height:0;overflow:auto;padding:16px;display:flex;flex-direction:column;align-items:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-#tplStudioOverlay .tpls-scale-slot{position:relative;flex:none;overflow:hidden;box-shadow:0 6px 24px rgba(18,36,31,.16);background:#fff;border-radius:2px}
+#tplStudioOverlay .tpls-tok-strip{flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding:6px 14px;background:#f4f8f6;border-bottom:1px solid var(--line);font-size:12px}
+#tplStudioOverlay .tpls-tok-strip>*{flex:none;white-space:nowrap}
+#tplStudioOverlay .tpls-tok-strip .ez-active-lbl{font-weight:700;color:var(--pine-d);padding:2px 8px;background:#e4efe9;border-radius:4px}
+#tplStudioOverlay .tpls-prev-scroll{flex:1;min-height:0;overflow:auto;padding:18px 16px 36px;display:flex;flex-direction:column;align-items:center;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#tplStudioOverlay .tpls-scale-slot{position:relative;flex:none;overflow:visible;box-shadow:0 8px 28px rgba(18,36,31,.18);background:#fff;border-radius:3px}
 #tplStudioOverlay .tpls-scale-inner{position:absolute;top:0;left:0;transform-origin:top left}
 #tplStudioOverlay .tpls-scale-inner>.paper{margin:0!important;box-shadow:none!important}
 #tplStudioOverlay .tpl-eclass-prev{width:min(680px,100%);background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;white-space:pre-wrap;font-family:var(--sans);font-size:13.5px;line-height:1.7;color:#111;box-shadow:0 4px 16px rgba(18,36,31,.1);margin:0}
-#tplStudioOverlay .tpls-tok-toggle{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--pine-d);background:transparent;border:0;padding:0;cursor:pointer;font-weight:600}
+#tplStudioOverlay .tpl-ez{outline:1.5px dashed rgba(194,120,32,.62);outline-offset:2px;background:rgba(255,248,225,.42);border-radius:3px;cursor:text;white-space:pre-wrap;transition:background .12s,outline-color .12s,box-shadow .12s;min-width:28px;min-height:1.25em}
+#tplStudioOverlay span.tpl-ez{display:inline-block;padding:0 3px;vertical-align:baseline}
+#tplStudioOverlay div.tpl-ez{display:block;padding:2px 5px}
+#tplStudioOverlay .tpl-ez:hover{background:rgba(255,244,204,.72);outline-color:#c27820}
+#tplStudioOverlay .tpl-ez:focus{outline:2px solid var(--pine);background:#fffdf5;box-shadow:0 0 0 3px rgba(23,89,74,.14)}
+#tplStudioOverlay .tpl-ez:empty::before{content:attr(data-ez-ph);color:#8c9b94;font-style:italic;font-weight:400;pointer-events:none}
+#tplStudioOverlay .tpl-chip{display:inline-flex;align-items:baseline;gap:3px;padding:0 6px;margin:0 1px;border-radius:4px;background:#e7f2ed;border:1px solid #9fc5b5;color:#114a3c;font-size:.92em;line-height:1.35;font-weight:600;user-select:all;cursor:pointer;white-space:nowrap;vertical-align:baseline}
+#tplStudioOverlay .tpl-chip small{font-size:.76em;color:#3d6f61;font-weight:500;opacity:.9}
+#tplStudioOverlay .tpl-tbl-toggle-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2mm 0 1mm;padding:3px 8px;background:#f3f7f5;border:1px dashed #9fc5b5;border-radius:5px;font-size:9pt;color:#17594a;user-select:none}
 @media (max-width:980px){
   #tplStudioOverlay .tpls-top{flex-wrap:wrap;gap:6px 8px}
   #tplStudioOverlay .tpls-title{flex:1 1 100%}
   #tplStudioOverlay .tpls-title select{flex:1;max-width:none;min-width:0}
-  #tplStudioOverlay .tpls-mob-tabs{display:flex}
+  #tplStudioOverlay:not([data-layout="direct"]) .tpls-mob-tabs{display:flex}
   #tplStudioOverlay .tpls-main{grid-template-columns:1fr}
-  #tplStudioOverlay[data-mob="edit"] .tpls-right{display:none}
-  #tplStudioOverlay[data-mob="prev"] .tpls-left{display:none}
+  #tplStudioOverlay:not([data-layout="direct"])[data-mob="edit"] .tpls-right{display:none}
+  #tplStudioOverlay:not([data-layout="direct"])[data-mob="prev"] .tpls-left{display:none}
 }
 .act-consent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;background:#f4f8f6;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
 .act-consent-audit{margin-top:8px;padding:8px 10px;border:1px solid #e6c6c2;background:#fcf5f4;border-radius:7px;font-size:12.5px}
@@ -1782,7 +1820,8 @@ html.demo-embed #demoSheet { display: none !important; }
   html:not(.demo-embed) body.demo-bar-on .rail { top: 44px; height: calc(100vh - 44px); }
   html:not(.demo-embed) body.demo-bar-on .top { top: 44px; }
   html:not(.demo-embed) body.demo-bar-on .main { padding-top: 44px; }
-  html:not(.demo-embed) body.demo-bar-on #drawer { top: 44px; height: calc(100vh - 44px); }
+  html:not(.demo-embed) body.demo-bar-on #drawer:not(.is-float) { top: 44px; height: calc(100vh - 44px); }
+  html:not(.demo-embed) body.demo-bar-on #drawer.is-float { top: calc(50% + 22px); max-height: calc(100vh - 76px); }
   html:not(.demo-embed) body.demo-bar-on #mbg { padding-top: 56px; }
   html:not(.demo-embed) body.demo-bar-on #iepStudioOverlay,
   html:not(.demo-embed) body.demo-bar-on #tplStudioOverlay { top: 44px; }
@@ -2463,12 +2502,96 @@ function printBrandHeaderHTML(docTitle, opts = {}) {
   const line2 = `<div class="doc-brand-title">${esc(docTitle || '')}</div>`;
   return `<div class="${cls}">${logo ? `<div class="doc-brand-logo"><img src="${esc(logo)}" alt="校徽"></div>` : ''}<div class="doc-brand-text">${line1}${line2}</div></div>`;
 }
-/* ---------- Task 2: Unassigned group helpers ---------- */
+/* ---------- Task 2: Support items, EP/ST visit badges & universal callout helpers ---------- */
 function activeGroupsOf(id, year) {
   return groupsOf(id).filter(g => !g.year || g.year === year);
 }
+function fmtDdMmYyyy(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '').trim());
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : '';
+}
+function studentVisitStats(s) {
+  const empty = () => ({ count: 0, nextIso: '', nextFmt: '', list: [] });
+  if (!s || !S.data) return { ep: empty(), st: empty() };
+  const days = S.data.visitDays || [];
+  const byId = new Map(days.map(v => [v.id, v]));
+  const ep = [], st = [];
+  for (const m of (s.visitMeetings || [])) {
+    const v = byId.get(m.visit);
+    if (!v || !v.date) continue;
+    if (s.year && syOfDate(v.date) !== s.year) continue;
+    const item = { v, m };
+    if (v.type === 'ep') ep.push(item);
+    else if (v.type === 'st') st.push(item);
+  }
+  const cmp = (a, b) => a.v.date.localeCompare(b.v.date) || String(a.m.start || '').localeCompare(String(b.m.start || ''));
+  ep.sort(cmp); st.sort(cmp);
+  const td = today();
+  const pack = list => {
+    const up = list.find(r => r.v.date >= td);
+    const nextIso = up ? up.v.date : '';
+    return { count: list.length, nextIso, nextFmt: nextIso ? fmtDdMmYyyy(nextIso) : '', list };
+  };
+  return { ep: pack(ep), st: pack(st) };
+}
+function studentSupportItems(s) {
+  if (!s) return [];
+  const vs = studentVisitStats(s);
+  const seen = new Set();
+  const norm = v => String(v || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  const items = [];
+  activeGroupsOf(s.id, s.year).forEach(g => {
+    const lb = String(g.name || '未命名支援項目').trim();
+    if (lb) seen.add(norm(lb));
+    items.push({ kind: 'act', id: g.id, label: lb, g });
+  });
+  const sum = (s.adapt && s.adapt.summary) || {};
+  (sum.groups || []).forEach(r => {
+    if (!r || r.link) return;
+    const lb = String(r.name || r.kind || '').trim();
+    if (!lb || seen.has(norm(lb))) return;
+    if (vs.ep.count > 0 && /^(教育心理服務|教育心理學家|ep)$/i.test(lb)) return;
+    if (vs.st.count > 0 && /^(言語治療|校本言語治療服務|言語治療師|st)$/i.test(lb)) return;
+    seen.add(norm(lb));
+    items.push({ kind: 'manual', label: lb, mode: r.supportMode || '', raw: r });
+  });
+  (sum.out || []).forEach(o => {
+    const lb = String(o || '').trim();
+    if (!lb || seen.has(norm(lb))) return;
+    if (lb === '教育心理服務' && vs.ep.count > 0) return;
+    if ((lb === '言語治療' || lb === '校本言語治療服務') && vs.st.count > 0) return;
+    seen.add(norm(lb));
+    items.push({ kind: 'out', label: lb });
+  });
+  return items;
+}
+function studentHasAnySupport(s) {
+  const vs = studentVisitStats(s);
+  return studentSupportItems(s).length > 0 || vs.ep.count > 0 || vs.st.count > 0;
+}
+function supportBadgeHTML(s) {
+  const n = studentSupportItems(s).length;
+  return n > 0
+    ? `<span class="b ok" title="本學年已安排 ${n} 項支援／小組／個別訓練">${n} 支援項目</span>`
+    : '<span class="b zero-sup" title="本學年尚未安排支援小組或個別訓練">0 支援項目</span>';
+}
+function specialistBadgesHTML(s) {
+  const vs = studentVisitStats(s);
+  const out = [];
+  if (vs.ep.count > 0) {
+    out.push(`<span class="b sp-ep" title="本學年已安排 ${vs.ep.count} 節教育心理學家面見${vs.ep.nextFmt ? '｜下一次面見：' + vs.ep.nextFmt : ''}">${vs.ep.count} EP${vs.ep.nextFmt ? '（' + vs.ep.nextFmt + '）' : ''}</span>`);
+  }
+  if (vs.st.count > 0) {
+    out.push(`<span class="b sp-st" title="本學年已安排 ${vs.st.count} 節言語治療師面見${vs.st.nextFmt ? '｜下一次面見：' + vs.st.nextFmt : ''}">${vs.st.count} ST${vs.st.nextFmt ? '（' + vs.st.nextFmt + '）' : ''}</span>`);
+  }
+  return out.join('');
+}
+function stuCalloutBtn(id, innerHtml, clsExtra = '') {
+  if (!id) return innerHtml;
+  return `<button type="button" class="stu-callout${clsExtra ? ' ' + clsExtra : ''}" data-callout-stu="${esc(id)}" title="點按開啟此學生的個案檔案">${innerHtml}</button>`;
+}
 function unassignedGroupStudents() {
-  return yearRows().filter(s => activeGroupsOf(s.id, s.year).length === 0);
+  return yearRows().filter(s => !studentHasAnySupport(s));
 }
 function unassignedBannerHTML() {
   const yr = yearRows();
@@ -2476,12 +2599,12 @@ function unassignedBannerHTML() {
   const n = unassignedGroupStudents().length;
   if (n > 0) {
     return `<div class="unassigned-alert" role="status" data-unassigned-count="${n}">
-      <div class="ua-txt">⚠️ <span>目前有 <b>${n}</b> 位學生尚未編配任何支援小組</span></div>
+      <div class="ua-txt">⚠️ <span>目前有 <b>${n}</b> 位學生尚未編配任何支援項目</span></div>
       <button type="button" class="btn sm" data-act="filter-unassigned">檢視名單</button>
     </div>`;
   }
   return `<div class="unassigned-alert ok" role="status" data-unassigned-count="0">
-    <div class="ua-txt">✓ <span>本學年全部 ${yr.length} 位學生已編配支援小組</span></div>
+    <div class="ua-txt">✓ <span>本學年全部 ${yr.length} 位學生已編配支援項目</span></div>
   </div>`;
 }
 function applyUnassignedFilter() {
@@ -3277,7 +3400,7 @@ function renderP1() {
           const d = p1Data(x), n = p1Needs(x), pre = d.pre || {}, cac = d.cac || {}, t1 = d.t1 || {}, eii = d.eii || {}, br = d.brief || {};
           const cats = (pre.cats || []).map(c => `<span class="p1c">${esc(c)}</span>`).join('');
           return `<tr>
-          <td><b>${esc(x.name)}</b><div class="small muted">${esc(x.cls)}${x.no ? ' · ' + esc(x.no) : ''}</div></td>
+          <td>${stuCalloutBtn(x.id, esc(x.name))}<div class="small muted">${esc(x.cls)}${x.no ? ' · ' + esc(x.no) : ''}</div></td>
           <td>${pre.got ? (cats || '<span class="b plain">已收</span>') : '<span class="small muted">—</span>'}</td>
           <td>${cac.got ? '✓ ' + esc(cac.date || '') : '<span class="small muted">—</span>'}</td>
           <td>${t1.got ? '✓ ' + esc(t1.from || '') : '<span class="small muted">—</span>'}</td>
@@ -3660,7 +3783,7 @@ function renderFilters() {
     `<button class="fchip${S.f.tier === v ? ' on' : ''}" data-ft="tier" data-v="${v}">${t}</button>`).join('')}
       <div class="sep"></div>
       <button class="fchip${S.f.rep === '1' ? ' on' : ''}" data-ft="rep" data-v="${S.f.rep === '1' ? '' : '1'}">留級</button>
-      <button class="fchip${S.f.nogrp === '1' ? ' on' : ''}" data-ft="nogrp" data-v="${S.f.nogrp === '1' ? '' : '1'}">未編配小組</button>
+      <button class="fchip${S.f.nogrp === '1' ? ' on' : ''}" data-ft="nogrp" data-v="${S.f.nogrp === '1' ? '' : '1'}">未編配支援項目</button>
       <div class="sep"></div>
       <span class="small muted">EDB</span>
       ${[['', '全部'], ['pending', '待交'], ['done', '已交']].map(([v, t]) =>
@@ -3687,7 +3810,7 @@ function filtered() {
     if (S.f.tier && x.tier !== S.f.tier) return false;
     if (S.f.edb && (x.edb || {}).s !== S.f.edb) return false;
     if (S.f.rep === '1' && !isRepeat(x)) return false;
-    if (S.f.nogrp === '1' && activeGroupsOf(x.id, x.year).length > 0) return false;
+    if (S.f.nogrp === '1' && studentHasAnySupport(x)) return false;
     if (S.f.cls && x.cls !== S.f.cls) return false;
     const extra = [(x.cat || ''), codesText(x.codes), senLines(x).join(' '), x.status, x.notes,
       (x.adapt || {}).class, (x.adapt || {}).exam, (x.edb || {}).ym, x.review].join(' ');
@@ -3757,7 +3880,7 @@ function renderStudents() {
   const list = filtered(), yr = yearRows();
   renderUnassignedBanner();
   const activeBarHTML = S.f.nogrp === '1'
-    ? `<div class="active-filter-bar" id="activeFilterBar"><span>篩選中：未編配支援小組（共 ${list.length} 人）</span><button type="button" class="btn sm ghost" id="btnClearUnassignedF">清除篩選 / 顯示全部</button></div>`
+    ? `<div class="active-filter-bar" id="activeFilterBar"><span>篩選中：未編配支援項目（共 ${list.length} 人）</span><button type="button" class="btn sm ghost" id="btnClearUnassignedF">清除篩選 / 顯示全部</button></div>`
     : '';
   const bindActiveClear = () => {
     const cb = $('#btnClearUnassignedF');
@@ -3787,26 +3910,27 @@ function renderStudents() {
   }
   if (S.mode === 'grid') {
     box.innerHTML = activeBarHTML + `<div class="cases">${list.map(x => {
-      const g = groupsOf(x.id).length, sv = sevOf(x);
+      const sv = sevOf(x);
       return `<button class="case lv${sv || 1}" data-id="${x.id}">
         <span class="tab">${esc(x.cls || '未分班')}${x.no ? ' · ' + esc(x.no) : ''}</span>
         <div class="in">
           <h4>${esc(x.name)}</h4>
           <div class="cat">${esc(senLines(x).join('　·　') || '未分類')}</div>
-          <div class="tags">${tierBadge(x)}${repBadge(x)}${hlBadge(x)}${logBadge(x)}${g ? `<span class="b ok">${g} 小組</span>` : ''}${edbBadge(x)}</div>
+          <div class="tags">${tierBadge(x)}${repBadge(x)}${hlBadge(x)}${logBadge(x)}${supportBadgeHTML(x)}${specialistBadgesHTML(x)}${edbBadge(x)}</div>
         </div>
         <div class="ft"><span>${x.review ? '覆診 ' + esc(x.review) : (x.adapt && (x.adapt.class || x.adapt.exam) ? '已設調適' : '未設調適')}</span><span>更新 ${esc((x.updatedAt || '').slice(5, 10) || '—')}</span></div>
       </button>`;
     }).join('')}</div>`;
   } else {
     box.innerHTML = activeBarHTML + `<div class="tw"><table class="t"><thead><tr>
-      <th style="width:78px">班別</th><th style="width:84px">姓名</th><th>需要類別</th><th style="width:52px">層級</th>
-      <th style="width:92px">EDB</th><th style="width:88px">覆診</th><th style="width:78px">更新</th></tr></thead><tbody>
+      <th style="width:78px">班別</th><th style="width:94px">姓名</th><th>需要類別</th><th style="width:52px">層級</th>
+      <th>支援安排</th><th style="width:92px">EDB</th><th style="width:88px">覆診</th><th style="width:78px">更新</th></tr></thead><tbody>
       ${list.map(x => `<tr class="clickable" data-id="${x.id}">
         <td class="mono small">${esc(x.cls || '—')}${x.no ? ' · ' + esc(x.no) : ''}</td>
         <td><b>${esc(x.name)}</b>${isRepeat(x) ? ' <span class="b rep">留級</span>' : ''}${hlBadge(x)}${logBadge(x)}</td>
         <td class="small">${esc(senLines(x).join('；') || '—')}</td>
         <td>${x.tier ? `<span class="b tier t${x.tier}">T${x.tier}</span>` : '—'}</td>
+        <td><div class="row" style="gap:4px">${supportBadgeHTML(x)}${specialistBadgesHTML(x)}</div></td>
         <td>${edbBadge(x) || '<span class="small muted">—</span>'}</td>
         <td class="mono small">${esc(x.review || '—')}</td>
         <td class="mono small muted">${esc((x.updatedAt || '').slice(5, 10) || '—')}</td></tr>`).join('')}
@@ -3823,28 +3947,87 @@ $('#segList').addEventListener('click', () => { S.mode = 'list'; $('#segList').c
 /* ============================================================
    DRAWER
    ============================================================ */
-function openDrawer(id) {
+function drawerNavPool(s) {
+  let pool = [];
+  if (S.view === 'students') pool = filtered();
+  else if (S.view === 'p1') pool = p1Rows();
+  else if (S.view === 'p6') pool = p6Rows();
+  else if (S.view === 'iep') pool = yearRows().filter(x => x.tier === '3');
+  else pool = yearRows();
+  if (!pool.some(x => x.id === s.id)) pool = [s];
+  return pool;
+}
+function drawerSupportSectionHTML(s) {
+  const supItems = studentSupportItems(s);
+  const vs = studentVisitStats(s);
+  const parts = [];
+  supItems.forEach(it => {
+    if (it.kind === 'act') {
+      const g = it.g;
+      const cs = actConsentSummary(g), c = actConsentOf(g, s);
+      const showBadge = cs.tracked || c.st || c.no || c.date;
+      const metaTxt = [c.no ? '通告 ' + c.no : '', c.date || '', c.ch ? actConsentChannelLabel(c.ch) : ''].filter(Boolean).join(' · ');
+      parts.push(`<div class="gitem"><span class="dot"></span><div style="flex:1;min-width:0"><b>${esc(g.name)}</b>${showBadge ? ' ' + actConsentBadge(c.st) : ''}<div class="small muted">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.staff ? ' · ' + esc(g.staff) : ''} · ${esc(gDateText(g))}</div>${(c.st === 'disagree' || c.note || metaTxt) ? `<div class="small" style="margin-top:2px;color:${c.st === 'disagree' ? 'var(--rust)' : 'var(--ink-3)'}">${metaTxt ? esc(metaTxt) : ''}${c.note ? (metaTxt ? '　｜　' : '') + '家長備註：' + esc(c.note) : ''}</div>` : ''}</div></div>`);
+    } else {
+      const tag = it.kind === 'manual' ? (it.mode === 'individual' ? '個別支援' : '額外支援') : '校外／專業支援';
+      parts.push(`<div class="gitem"><span class="dot" style="background:var(--blue)"></span><div style="flex:1;min-width:0"><b>${esc(it.label)}</b> <span class="b plain">${tag}</span></div></div>`);
+    }
+  });
+  [['ep', '教育心理學家 (EP)', 'sp-ep'], ['st', '言語治療師 (ST)', 'sp-st']].forEach(([k, title, cls]) => {
+    const info = vs[k];
+    if (!info || !info.count) return;
+    const names = [...new Set(info.list.map(r => r.v.name).filter(Boolean))].join('、');
+    const allDates = info.list.map(r => `${fmtDdMmYyyy(r.v.date)} ${r.m.start}–${r.m.end}`).join('；');
+    parts.push(`<div class="gitem"><span class="dot" style="background:${k === 'ep' ? '#553592' : '#145870'}"></span><div style="flex:1;min-width:0"><b>${title}</b> <span class="b ${cls}">${info.count} 節${info.nextFmt ? '｜下次 ' + info.nextFmt : ''}</span><div class="small muted">${names ? esc(names) + ' · ' : ''}${esc(allDates)}</div></div></div>`);
+  });
+  if (!parts.length) {
+    parts.push('<div class="small" style="color:#b42318;font-weight:600">尚未編配任何支援項目或到校專業面見（0 支援項目）。</div>');
+  }
+  return parts.join('') + drawerActConsentAuditHTML(s);
+}
+function openDrawer(id, opts = {}) {
   const s = S.data.students.find(x => x.id === id); if (!s) return;
   S.selected = id;
-  const gs = groupsOf(id), A = s.adapt || {};
+  const drawerEl = $('#drawer'), scrimEl = $('#scrim');
+  const wasOpen = drawerEl.classList.contains('on');
+  const useFloat = (opts && (opts.mode === 'float' || opts.mode === 'side'))
+    ? opts.mode === 'float'
+    : (wasOpen ? drawerEl.classList.contains('is-float') : S.view === 'students');
+  const A = s.adapt || {};
   const blk = v => v ? `<div class="quote">${esc(v)}</div>` : '<div class="quote empty">未填寫</div>';
   const hist = S.data.students.filter(x => x.sid === s.sid).sort((a, b) => String(b.year).localeCompare(String(a.year)));
   const logs = sidLogs(s.sid);
   const openN = logs.filter(l => l.status !== 'done').length;
-  $('#drawer').innerHTML = `
+  const navPool = drawerNavPool(s);
+  const navIdx = navPool.findIndex(x => x.id === s.id);
+  const prevStu = navIdx > 0 ? navPool[navIdx - 1] : null;
+  const nextStu = (navIdx >= 0 && navIdx < navPool.length - 1) ? navPool[navIdx + 1] : null;
+  drawerEl.classList.toggle('is-float', useFloat);
+  scrimEl.classList.toggle('is-light', !useFloat);
+  drawerEl.innerHTML = `
     <div class="dh">
-      <button class="btn icon quiet close" id="dClose" aria-label="關閉">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <div class="top-row"><div>
-        <h2>${esc(s.name)}</h2>
-        <div class="meta">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''} · ${esc(displayCat(s) || '未分類')}</div>
-      </div></div>
+      <div class="top-row">
+        <div style="min-width:0">
+          <h2>${esc(s.name)}</h2>
+          <div class="meta">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''} · ${esc(displayCat(s) || '未分類')}</div>
+        </div>
+        <div class="dh-tools">
+          ${navPool.length > 1 ? `<div class="dh-nav" aria-label="切換上／下一位學生">
+            <button type="button" id="dPrevStu"${prevStu ? ` title="上一位：${esc(prevStu.name)}"` : ' disabled'}>‹</button>
+            <span>${navIdx + 1}/${navPool.length}</span>
+            <button type="button" id="dNextStu"${nextStu ? ` title="下一位：${esc(nextStu.name)}"` : ' disabled'}>›</button>
+          </div>` : ''}
+          <button type="button" class="btn sm ghost dh-mode-btn" id="dModeToggle" title="切換浮動視窗／側邊欄檢視">${useFloat ? '⇥ 側邊欄' : '⤢ 浮動視窗'}</button>
+          <button type="button" class="btn icon quiet" id="dClose" aria-label="關閉">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
       <div class="acts">
         <span class="b plain">${esc(levelLabel(s.level))}</span>
         ${s.year ? `<span class="b plain">${esc(s.year)}</span>` : ''}
-        ${tierBadge(s)}${repBadge(s)}
+        ${tierBadge(s)}${repBadge(s)}${supportBadgeHTML(s)}${specialistBadgesHTML(s)}
       </div>
-      <div class="acts" style="margin-top:10px">
+      <div class="acts" style="margin-top:9px">
         ${canSee('sum') ? '<button class="btn sm" data-act="sum">預覽摘要</button>' : ''}
         ${summaryEditable(s) ? '<button class="btn sm ghost" data-act="sum-edit">編輯支援摘要</button>' : ''}
         ${(canSee('exp') && S.keys && S.keys.cls && S.keys.cls[BK(s.year, s.cls)]) ? '<button class="btn sm ghost" data-act="kvault">匯出個案 (.kvault)</button>' : ''}
@@ -3853,61 +4036,63 @@ function openDrawer(id) {
       </div>
     </div>
     <div class="db">
-      ${openN ? `<div class="call" style="margin-bottom:16px"><b>${openN} 項待跟進</b>：最後記錄於 ${esc(logs[0] && logs[0].date || '—')}，請看下方時間線。</div>` : ''}
-      <div class="dsec"><div class="h">基本</div>
-        <dl class="kv">
-          <dt>檔案編號</dt><dd class="mono" style="font-weight:600">${esc(refOf(s))}</dd>
-          ${stuEname(s) ? `<dt>英文姓名</dt><dd>${esc(stuEname(s))}</dd>` : ''}
-          ${s.strn ? `<dt>STRN</dt><dd class="mono small">${esc(s.strn)}</dd>` : ''}
-          <dt>性別／出生日期</dt><dd>${esc(s.sex || '—')}${s.dob ? '　·　' + esc(s.dob) : ''}</dd>
-          <dt>程度</dt><dd>${esc(levelLabel(s.level))}</dd>
-          <dt>最近更新</dt><dd class="small muted">${esc(s.updatedAt || '—')}${s.updatedBy ? ' · ' + esc(s.updatedBy) : ''}</dd>
-        </dl>
+      ${openN ? `<div class="call" style="margin-bottom:16px"><b>${openN} 項待跟進</b>：最後記錄於 ${esc(logs[0] && logs[0].date || '—')}，請看事件時間線。</div>` : ''}
+      <div class="db-cols">
+        <div class="db-col-l">
+          <div class="dsec"><div class="h">基本</div>
+            <dl class="kv">
+              <dt>檔案編號</dt><dd class="mono" style="font-weight:600">${esc(refOf(s))}</dd>
+              ${stuEname(s) ? `<dt>英文姓名</dt><dd>${esc(stuEname(s))}</dd>` : ''}
+              ${s.strn ? `<dt>STRN</dt><dd class="mono small">${esc(s.strn)}</dd>` : ''}
+              <dt>性別／出生日期</dt><dd>${esc(s.sex || '—')}${s.dob ? '　·　' + esc(s.dob) : ''}</dd>
+              <dt>程度</dt><dd>${esc(levelLabel(s.level))}</dd>
+              <dt>最近更新</dt><dd class="small muted">${esc(s.updatedAt || '—')}${s.updatedBy ? ' · ' + esc(s.updatedBy) : ''}</dd>
+            </dl>
+          </div>
+          ${isP6(s) ? `<div class="dsec"><div class="h">升中轉交</div>
+            <dl class="kv">
+              <dt>派位中學</dt><dd>${esc(p6d(s).school || '未填')}</dd>
+              <dt>家長意願</dt><dd>${p6d(s).intent === 'yes' ? '<span class="b ok">同意轉交</span>' : p6d(s).intent === 'no' ? '<span class="b sus">不同意</span>' : '<span class="b plain">未收同意書</span>'}</dd>
+              <dt>SEMIS</dt><dd>${p6d(s).semis === 'done' ? '已輸入' : '未輸入'}</dd>
+              <dt>交中學</dt><dd>${p6d(s).hd === 'done' ? '已交' + (p6d(s).hdate ? ' · ' + esc(p6d(s).hdate) : '') : '未交'}</dd>
+            </dl>
+            <div class="row" style="gap:6px;margin-top:8px">${canEdit('p6') ? '<button class="btn sm ghost" data-act="p6">記錄轉交</button>' : ''}${canSee('exp') ? '<button class="btn sm ghost" data-act="consent">家長同意書</button>' : ''}</div>
+          </div>` : ''}
+          <div class="dsec"><div class="h">支援項目、到校面見及通告意願</div>
+            ${drawerSupportSectionHTML(s)}
+          </div>
+          <div class="dsec"><div class="h">🌟 強項、才藝與獎項 ${(canEdit('stu') || canEdit('sup') || canEdit('log')) ? '<button class="btn sm hl-btn" data-act="addhl">＋ 記錄亮點</button>' : ''}</div>
+            ${drawerHighlightsHTML(s)}
+          </div>
+        </div>
+        <div class="db-col-r">
+          <div class="dsec"><div class="h">調適安排</div>
+            <div class="adapt-grid">
+              <div><div class="small muted" style="margin-bottom:4px">一般課堂</div>${blk(A.class)}</div>
+              <div><div class="small muted" style="margin-bottom:4px">功課</div>${blk(A.hw)}</div>
+              <div><div class="small muted" style="margin-bottom:4px">默書調適</div>${blk(A.dict)}</div>
+              <div><div class="small muted" style="margin-bottom:4px">測考調適</div>${blk(A.exam)}</div>
+            </div>
+          </div>
+          <div class="dsec"><div class="h">學業成績、LAMK 與跟進結論</div>${drawerScoresHTML(s)}</div>
+          <div class="dsec"><div class="h">事件與跟進 ${canEdit('log') ? '<button class="btn sm ghost" data-act="addlog">＋ 記錄</button>' : ''}</div>
+            ${logs.length ? `<div class="tl">${logs.map(l => `<div class="tli${l.status === 'done' ? ' done' : ''}">
+              <div class="tld">${esc(l.date || '—')} · ${esc(l.type || '其他')}${l.year && l.year !== s.year ? ` <span class="b plain">${esc(l.year)}</span>` : ''}</div>
+              <div class="tlt">${esc(l.txt || '')}</div>
+              ${l.next ? `<div class="small" style="color:var(--pine-d)">下一步：${esc(l.next)}</div>` : ''}
+              <div class="tlm small muted">記錄 ${esc(l.by || '—')}${l.own && l.own !== l.by ? '　·　跟進 ' + esc(l.own) : ''}${l.due ? '　·　期限 ' + esc(l.due) : ''}${l.status === 'done' ? '　·　已結案' + (l.doneBy ? '（' + esc(l.doneBy) + '）' : '') : ''}</div>
+              ${canEdit('log') ? `<div class="row" style="gap:6px;margin-top:5px">${l.status !== 'done' ? `<button class="btn sm ghost" data-fin="${l.id}" data-rid="${l.rid}">標記完成</button>` : ''}<button class="btn sm ghost" data-ledit="${l.id}" data-rid="${l.rid}">修改</button><button class="btn sm danger-soft" data-ldel="${l.id}" data-rid="${l.rid}">刪除</button></div>` : ''}
+            </div>`).join('')}</div>` : '<div class="small muted">未有記錄。事件、與家長聯絡、會議摘要都可記在這裏，其他老師一開檔案就見到。</div>'}
+          </div>
+          <div class="dsec"><div class="h">備註</div>${blk(s.notes)}</div>
+          ${hist.length > 1 ? `<div class="dsec"><div class="h">歷年記錄</div>
+            <div class="tw"><table class="t"><thead><tr><th>學年</th><th>班別</th><th>類別</th><th>程度</th></tr></thead><tbody>
+            ${hist.map(h => `<tr${h.year === s.year ? ' style="background:#f4f6f3"' : ''}><td class="mono small">${esc(h.year)}</td><td>${esc(h.cls)}${h.no ? ' · ' + esc(h.no) : ''}${isRepeat(h) ? ' <span class="b rep">留級</span>' : ''}</td><td class="small">${esc(displayCat(h) || '—')}</td><td>${h.level ? esc(levelLabel(h.level)) : '—'}</td></tr>`).join('')}
+            </tbody></table></div></div>` : ''}
+        </div>
       </div>
-      ${isP6(s) ? `<div class="dsec"><div class="h">升中轉交</div>
-        <dl class="kv">
-          <dt>派位中學</dt><dd>${esc(p6d(s).school || '未填')}</dd>
-          <dt>家長意願</dt><dd>${p6d(s).intent === 'yes' ? '<span class="b ok">同意轉交</span>' : p6d(s).intent === 'no' ? '<span class="b sus">不同意</span>' : '<span class="b plain">未收同意書</span>'}</dd>
-          <dt>SEMIS</dt><dd>${p6d(s).semis === 'done' ? '已輸入' : '未輸入'}</dd>
-          <dt>交中學</dt><dd>${p6d(s).hd === 'done' ? '已交' + (p6d(s).hdate ? ' · ' + esc(p6d(s).hdate) : '') : '未交'}</dd>
-        </dl>
-        <div class="row" style="gap:6px;margin-top:8px">${canEdit('p6') ? '<button class="btn sm ghost" data-act="p6">記錄轉交</button>' : ''}${canSee('exp') ? '<button class="btn sm ghost" data-act="consent">家長同意書</button>' : ''}</div>
-      </div>` : ''}
-      <div class="dsec"><div class="h">🌟 強項、才藝與獎項 ${(canEdit('stu') || canEdit('sup') || canEdit('log')) ? '<button class="btn sm hl-btn" data-act="addhl">＋ 記錄亮點</button>' : ''}</div>
-        ${drawerHighlightsHTML(s)}
-      </div>
-      <div class="dsec"><div class="h">事件與跟進 ${canEdit('log') ? '<button class="btn sm ghost" data-act="addlog">＋ 記錄</button>' : ''}</div>
-        ${logs.length ? `<div class="tl">${logs.map(l => `<div class="tli${l.status === 'done' ? ' done' : ''}">
-          <div class="tld">${esc(l.date || '—')} · ${esc(l.type || '其他')}${l.year && l.year !== s.year ? ` <span class="b plain">${esc(l.year)}</span>` : ''}</div>
-          <div class="tlt">${esc(l.txt || '')}</div>
-          ${l.next ? `<div class="small" style="color:var(--pine-d)">下一步：${esc(l.next)}</div>` : ''}
-          <div class="tlm small muted">記錄 ${esc(l.by || '—')}${l.own && l.own !== l.by ? '　·　跟進 ' + esc(l.own) : ''}${l.due ? '　·　期限 ' + esc(l.due) : ''}${l.status === 'done' ? '　·　已結案' + (l.doneBy ? '（' + esc(l.doneBy) + '）' : '') : ''}</div>
-          ${canEdit('log') ? `<div class="row" style="gap:6px;margin-top:5px">${l.status !== 'done' ? `<button class="btn sm ghost" data-fin="${l.id}" data-rid="${l.rid}">標記完成</button>` : ''}<button class="btn sm ghost" data-ledit="${l.id}" data-rid="${l.rid}">修改</button><button class="btn sm danger-soft" data-ldel="${l.id}" data-rid="${l.rid}">刪除</button></div>` : ''}
-        </div>`).join('')}</div>` : '<div class="small muted">未有記錄。事件、與家長聯絡、會議摘要都可記在這裏，其他老師一開檔案就見到。</div>'}
-      </div>
-      <div class="dsec"><div class="h">參與小組及家長通告意願</div>
-        ${gs.length ? gs.map(g => {
-          const cs = actConsentSummary(g), c = actConsentOf(g, s);
-          const showBadge = cs.tracked || c.st || c.no || c.date;
-          const metaTxt = [c.no ? '通告 ' + c.no : '', c.date || '', c.ch ? actConsentChannelLabel(c.ch) : ''].filter(Boolean).join(' · ');
-          return `<div class="gitem"><span class="dot"></span><div style="flex:1;min-width:0"><b>${esc(g.name)}</b>${showBadge ? ' ' + actConsentBadge(c.st) : ''}<div class="small muted">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.staff ? ' · ' + esc(g.staff) : ''} · ${esc(gDateText(g))}</div>${(c.st === 'disagree' || c.note || metaTxt) ? `<div class="small" style="margin-top:2px;color:${c.st === 'disagree' ? 'var(--rust)' : 'var(--ink-3)'}">${metaTxt ? esc(metaTxt) : ''}${c.note ? (metaTxt ? '　｜　' : '') + '家長備註：' + esc(c.note) : ''}</div>` : ''}</div></div>`;
-        }).join('') : '<div class="small muted">未加入任何小組。</div>'}
-        ${drawerActConsentAuditHTML(s)}
-      </div>
-      <div class="dsec"><div class="h">調適安排</div>
-        <div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:4px">一般課堂</div>${blk(A.class)}</div>
-        <div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:4px">功課</div>${blk(A.hw)}</div>
-        <div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:4px">默書調適</div>${blk(A.dict)}</div>
-        <div><div class="small muted" style="margin-bottom:4px">測考調適</div>${blk(A.exam)}</div>
-      </div>
-      <div class="dsec"><div class="h">學業成績、LAMK 與跟進結論</div>${drawerScoresHTML(s)}</div>
-      <div class="dsec"><div class="h">備註</div>${blk(s.notes)}</div>
-      ${hist.length > 1 ? `<div class="dsec"><div class="h">歷年記錄</div>
-        <div class="tw"><table class="t"><thead><tr><th>學年</th><th>班別</th><th>類別</th><th>程度</th></tr></thead><tbody>
-        ${hist.map(h => `<tr${h.year === s.year ? ' style="background:#f4f6f3"' : ''}><td class="mono small">${esc(h.year)}</td><td>${esc(h.cls)}${h.no ? ' · ' + esc(h.no) : ''}${isRepeat(h) ? ' <span class="b rep">留級</span>' : ''}</td><td class="small">${esc(displayCat(h) || '—')}</td><td>${h.level ? esc(levelLabel(h.level)) : '—'}</td></tr>`).join('')}
-        </tbody></table></div></div>` : ''}
     </div>`;
-  $('#drawer').classList.add('on'); $('#scrim').classList.add('on');
+  drawerEl.classList.add('on'); scrimEl.classList.add('on');
   const act = $('#drawer [data-act="sum"]');
   const actRow = (act && act.parentElement) || $('#drawer .dhead .acts:nth-of-type(2)');
   if (actRow && s.tier === '3' && canSee('sup')) {
@@ -3925,6 +4110,14 @@ function openDrawer(id) {
     }
   }
   $('#dClose').addEventListener('click', () => closeDrawer());
+  $('#dModeToggle')?.addEventListener('click', () => {
+    const nextFloat = !$('#drawer').classList.contains('is-float');
+    $('#drawer').classList.toggle('is-float', nextFloat);
+    $('#scrim').classList.toggle('is-light', !nextFloat);
+    $('#dModeToggle').textContent = nextFloat ? '⇥ 側邊欄' : '⤢ 浮動視窗';
+  });
+  $('#dPrevStu')?.addEventListener('click', () => { if (prevStu) openDrawer(prevStu.id, { mode: useFloat ? 'float' : 'side' }); });
+  $('#dNextStu')?.addEventListener('click', () => { if (nextStu) openDrawer(nextStu.id, { mode: useFloat ? 'float' : 'side' }); });
   $$('#drawer [data-act]').forEach(b => b.addEventListener('click', () => {
     const a = b.dataset.act;
     if (a === 'edit') { if (!guardEditable('stu', '學生基本資料')) return; return studentForm(s); }
@@ -3944,10 +4137,20 @@ function openDrawer(id) {
   $$('#drawer [data-ldel]').forEach(b => b.addEventListener('click', () => deleteLog(b.dataset.rid, b.dataset.ldel)));
 }
 function closeDrawer(silent) {
-  $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on');
-  if (!silent) setTimeout(() => { if (!$('#drawer').classList.contains('on')) $('#drawer').innerHTML = ''; }, 260);
+  $('#drawer').classList.remove('on'); $('#scrim').classList.remove('on', 'is-light');
+  if (!silent) setTimeout(() => { if (!$('#drawer').classList.contains('on')) { $('#drawer').classList.remove('is-float'); $('#drawer').innerHTML = ''; } }, 260);
 }
 $('#scrim').addEventListener('click', () => closeDrawer());
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-callout-stu]');
+  if (!b || !S.data) return;
+  if (!canSee('stu')) { toast('你的帳戶未有查看學生檔案權限。'); return; }
+  const sid = b.dataset.calloutStu;
+  if (!S.data.students.some(x => x.id === sid)) return;
+  e.stopPropagation();
+  if ($('#mbg')?.classList.contains('on')) closeModal();
+  openDrawer(sid, { mode: S.view === 'students' ? 'float' : 'side' });
+});
 function confirmDel(s) {
   if (!guardEditable('stu', '學生基本資料')) return;
   openModal(`<h3>刪除學生</h3><div class="mb">
@@ -4719,7 +4922,7 @@ function renderDay(body) {
       <div class="nm"><b>${esc(g.name)}</b>
         <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:6px">${kindOf(g) === 'dept' ? esc(g.tag || '科組') : '支援組'}</span>${cChip}
         <div class="small muted">${esc(g.staff || '負責人未填')}${g.venue ? ' · ' + esc(g.venue) : ''} · ${(g.members || []).length} 人${g.org ? ' · ' + esc(g.org) : ''}</div>
-        <div class="small" style="margin-top:3px">${(g.members || []).map(id => esc(nm(id))).join('、') || '<span class="muted">未加入學生</span>'}</div></div>
+        <div class="small" style="margin-top:3px">${(g.members || []).map(id => stuCalloutBtn(id, esc(nm(id)), 'inline')).join('、') || '<span class="muted">未加入學生</span>'}</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${!noAtt(g) && (canEditAtt(g) || canSee('att')) ? `<button class="btn sm" data-gatt="${g.id}">點名</button>` : ''}${(canSee('exp') || canEditAct(g)) ? `<button class="btn sm ghost" data-gnotice="${g.id}">通告</button>` : ''}<button class="btn sm ghost" data-gview="${g.id}">詳情</button></div></div>`;
     }).join('') + '</div>';
   h += '</div></div>';
@@ -4734,7 +4937,7 @@ function renderDay(body) {
         const vrs = visitRows(v);
         const badgeCls = v.type === 'ep' ? 'ep' : 'st';
         const listHtml = vrs.length
-          ? `<div class="small" style="margin-top:5px;display:flex;flex-direction:column;gap:4px">${vrs.map(({ s, m }) => `<div><span class="mono" style="font-weight:700">${esc(m.start)}–${esc(m.end)}</span> · <b>${esc(s.cls || '')} ${esc(s.name)}</b>${m.room ? ' · ' + esc(m.room) : ''}${m.teacher ? ` <span class="muted">（原堂：${esc(m.teacher)}）</span>` : ''}</div>`).join('')}</div>`
+          ? `<div class="small" style="margin-top:5px;display:flex;flex-direction:column;gap:4px">${vrs.map(({ s, m }) => `<div><span class="mono" style="font-weight:700">${esc(m.start)}–${esc(m.end)}</span> · ${stuCalloutBtn(s.id, esc((s.cls ? s.cls + ' ' : '') + s.name))}${m.room ? ' · ' + esc(m.room) : ''}${m.teacher ? ` <span class="muted">（原堂：${esc(m.teacher)}）</span>` : ''}</div>`).join('')}</div>`
           : `<div class="small muted" style="margin-top:4px">${canSee('stu') ? '尚未編排學生面見時段。' : '（無權查看個別學生面見名單）'}</div>`;
         return `<div class="visit-day-row"><div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><span class="visitmark ${badgeCls}">${esc(VISIT_TYPES[v.type] || '專業人員')}</span><b>${esc(v.name)}</b><span class="small muted">${vrs.length} 節面見</span></div>${listHtml}</div>`;
       }).join('');
@@ -5617,7 +5820,7 @@ function renderVisitSchedule(body){
     ${visitCanEdit(d)?'<div class="cal-actions" style="margin:0 0 10px"><span class="small muted">所選人員的這次到校</span><button class="btn sm ghost" id="visitEditOne">更改日期</button><button class="btn sm ghost" id="visitCancelOne">取消這次到校</button></div>':''}
     <div class="visitmarks"><span class="visitmark ${v.type}">${VISIT_TYPES[v.type]}</span><span class="small muted">${esc(syOfDate(d))} 學年 · 只列出可查看的學生</span></div>
     ${isOff(d)?`<p class="call warn">校曆標記：${esc(blockTxt(d))}。請確認當日適合安排面見。</p>`:''}
-    ${rows.length?`<div class="tw"><table class="t visit-table"><thead><tr><th>時段</th><th>學生／班別／學號</th><th>地點</th><th>通知科任</th><th class="col-acts">操作</th></tr></thead><tbody>${rows.map(({s,m})=>`<tr${conflictIds.has(m.id)?' class="visit-clash-row"':''}><td>${esc(m.start)}–${esc(m.end)}</td><td><b>${esc(s.name)}</b><div class="small muted">${esc(s.cls)} · 學號 ${esc(s.no||'未填')}</div></td><td>${esc(m.room)}</td><td>${esc(m.teacher||'待確認')}</td><td class="col-acts"><div class="tbl-acts">${conflictIds.has(m.id)?'<button class="cwarn" type="button" data-meet-conflict>撞期</button>':''}${visitCanEdit(d)?`<button class="btn sm ghost" data-meet-edit="${esc(m.id)}">編輯</button>`:''}${m.teacher&&canSee('exp')?`<button class="btn sm ghost" data-meet-note="${esc(m.id)}">預覽便條</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><h3>未有可查看的面見</h3><p>可先排面見，毋須匯入全校課表。</p></div>'}`}</div></section>`;
+    ${rows.length?`<div class="tw"><table class="t visit-table"><thead><tr><th>時段</th><th>學生／班別／學號</th><th>地點</th><th>通知科任</th><th class="col-acts">操作</th></tr></thead><tbody>${rows.map(({s,m})=>`<tr${conflictIds.has(m.id)?' class="visit-clash-row"':''}><td>${esc(m.start)}–${esc(m.end)}</td><td>${stuCalloutBtn(s.id, esc(s.name))}<div class="small muted">${esc(s.cls)} · 學號 ${esc(s.no||'未填')}</div></td><td>${esc(m.room)}</td><td>${esc(m.teacher||'待確認')}</td><td class="col-acts"><div class="tbl-acts">${conflictIds.has(m.id)?'<button class="cwarn" type="button" data-meet-conflict>撞期</button>':''}${visitCanEdit(d)?`<button class="btn sm ghost" data-meet-edit="${esc(m.id)}">編輯</button>`:''}${m.teacher&&canSee('exp')?`<button class="btn sm ghost" data-meet-note="${esc(m.id)}">預覽便條</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><h3>未有可查看的面見</h3><p>可先排面見，毋須匯入全校課表。</p></div>'}`}</div></section>`;
   const changeView=(next,date,focus)=>{S.gv.visitMode=next; S.gv.visitDate=date; renderGroups(); if(focus)$(focus)?.focus();};
   $$('[data-visit-mode]',body).forEach(b=>b.onclick=()=>changeView(b.dataset.visitMode,d,`[data-visit-mode="${b.dataset.visitMode}"]`));
   const move=n=> mode==='year'?visitMoveMonth(start,12*n):mode==='month'?visitMoveMonth(start,n):isoAdd(d,(mode==='week'?7:1)*n);
@@ -7054,7 +7257,8 @@ document.addEventListener('keydown', e => {
     if (tplOpen && typeof closeDocTemplateEditor === 'function') { closeDocTemplateEditor(); return; }
     if (smartOpen && typeof closeIepSmartModal === 'function') { closeIepSmartModal(); return; }
     if (iepOpen && typeof closeIepStudio === 'function') { closeIepStudio(false); return; }
-    closeModal(); closeDrawer(); return;
+    if ($('#mbg')?.classList.contains('on')) { closeModal(); return; }
+    closeDrawer(); return;
   }
   if (tplOpen || smartOpen || iepOpen) return;
   if (!typing && S.me && e.key.toLowerCase() === 'n' && canEdit('stu')) { e.preventDefault(); studentForm(null); }
@@ -7400,8 +7604,8 @@ function renderP6() {
       <th style="width:108px">家長意願</th><th style="width:82px">SEMIS</th><th style="width:98px">交中學</th><th class="col-acts">操作</th>
       </tr></thead><tbody>
       ${rows.map(s => { const d = p6d(s); return `<tr>
-        <td><b>${esc(s.name)}</b><div class="small muted mono">${esc(s.cls || '—')}${s.no ? ' · ' + esc(s.no) : ''}</div></td>
-        <td class="small">${esc(d.school || '—')}</td>
+        <td>${stuCalloutBtn(s.id, esc(s.name))}<div class="small muted mono">${esc(s.cls || '—')}${s.no ? ' · ' + esc(s.no) : ''}</div></td>
+        <td class="small wrap">${esc(d.school || '—')}</td>
         <td>${d.intent === 'yes' ? '<span class="b ok">同意</span>' : d.intent === 'no' ? '<span class="b sus">不同意</span>' : '<span class="b plain">未收</span>'}${d.cd ? `<div class="small muted mono">${esc(shortDate(d.cd))}</div>` : ''}</td>
         <td>${d.semis === 'done' ? '<span class="b ok">已輸入</span>' : (d.intent === 'yes' ? '<span class="b sus">未輸入</span>' : '<span class="small muted">—</span>')}</td>
         <td>${d.hd === 'done' ? `<span class="b ok">已交${d.hdate ? ' ' + esc(shortDate(d.hdate)) : ''}</span>` : (d.intent === 'yes' ? '<span class="b plain">未交</span>' : '<span class="small muted">—</span>')}</td>
@@ -7416,7 +7620,7 @@ function renderP6() {
     const palette = ['#17594a','#2f6d8f','#7a5ea8','#b06a2c','#4b7a45','#8f4a5a','#3f6f6a','#6b5b8f'];
     const card = (k, list, i) => `<div class="p6g" style="--ac:${palette[i % palette.length]}">
       <h4>${esc(k)}<span class="n">${list.length} 人</span></h4>
-      <div class="mem">${list.map(s => esc(s.name) + '（' + esc(s.cls || '') + '）' + (p6d(s).hd === 'done' ? ' ✓' : '')).join('、')}</div>
+      <div class="mem">${list.map(s => stuCalloutBtn(s.id, esc(s.name) + '（' + esc(s.cls || '') + '）', 'inline') + (p6d(s).hd === 'done' ? ' ✓' : '')).join('、')}</div>
        ${canSee('exp') ? `<div class="acts"><button class="btn sm ghost" data-p6g="${esc(k)}">同意書（${list.length}）</button><button class="btn sm ghost" data-p6-transfer="${esc(k)}">附件 7</button><button class="btn sm ghost" data-p6-test="${esc(k)}">附件 7b</button></div>` : ''}</div>`;
     return `<div class="sec-title"><h2>按派位中學分組</h2><span class="cnt">同意轉交 ${yes.length} 人 · ${keys.length} 間中學</span></div>
     <div class="p6groups">${keys.map((k, i) => card(k, bySchool[k], i)).join('')}
@@ -8819,7 +9023,7 @@ function renderFollow() {
       ${list.map(l => `<tr class="clickable" data-sid="${esc(l.rid)}">
         <td class="mono small">${esc(shortDate(l.date))}</td>
         <td class="mono small">${esc(l.cls || '')}</td>
-        <td><b>${esc(l.name || '')}</b></td>
+        <td>${stuCalloutBtn(l.rid, esc(l.name || ''))}</td>
         <td><span class="b plain">${esc(l.type || '其他')}</span></td>
         <td class="small wrap">${esc(l.txt || '')}${l.next ? `<div class="small" style="color:var(--pine-d);margin-top:2px">→ ${esc(l.next)}</div>` : ''}</td>
         <td class="small">${esc(l.by || '')}</td>
@@ -10343,7 +10547,7 @@ function yeTeacherTicketsModal(teacherName){
       ${rows.length ? `<div class="tw"><table class="t"><thead><tr>
         <th>班別／學生</th><th>科目／角色</th><th style="width:94px">發出日期</th><th style="width:76px">狀態</th>${canDelAny ? '<th style="width:136px">操作</th>' : ''}</tr></thead><tbody>
         ${rows.map((r, i) => `<tr>
-          <td><b>${esc(r.s.cls)} ${esc(r.s.name)}</b></td>
+          <td>${stuCalloutBtn(r.s.id, esc(r.s.cls + ' ' + r.s.name))}</td>
           <td class="small">${esc(r.subject)}</td>
           <td class="mono small">${esc(r.issued || '—')}</td>
           <td>${r.done ? '<span class="b ok">已交</span>' : '<span class="b sus">待填</span>'}</td>
@@ -10523,7 +10727,7 @@ function renderYearEnd(){
       </div>
       <div class="card-b"><div class="tw"><table class="t"><thead><tr><th>學生</th><th>教師問卷</th><th>家長意見書</th><th>檢討狀態</th><th class="col-acts">操作</th></tr></thead><tbody>${list.map((s, i) => {
         const d = yeData(s), count = (d.responses || []).length, issued = (d.tickets || []).length;
-        return `<tr><td><b>${esc(s.cls)} ${esc(s.name)}</b></td><td>${count}／${issued} 份</td><td>${d.fields?.parentReceived === '有' ? '已收' : d.fields?.parentReceived === '沒有' ? '沒有' : '未登記'}</td><td>${d.fields?.status === '已覆核' ? '<span class="b ok">已覆核</span>' : d.fields ? '<span class="b plain">草稿</span>' : '<span class="small muted">未開始</span>'}</td><td class="col-acts"><div class="tbl-acts"><button class="btn sm ghost" data-ye="${i}">${yeEdit(s) ? '開啟檢討' : '查看檢討'}</button>${canSee('exp') ? `<button class="btn sm ghost" data-yep="${i}">家長意見書</button>` : ''}</div></td></tr>`;
+        return `<tr><td>${stuCalloutBtn(s.id, esc(s.cls + ' ' + s.name))}</td><td>${count}／${issued} 份</td><td>${d.fields?.parentReceived === '有' ? '已收' : d.fields?.parentReceived === '沒有' ? '沒有' : '未登記'}</td><td>${d.fields?.status === '已覆核' ? '<span class="b ok">已覆核</span>' : d.fields ? '<span class="b plain">草稿</span>' : '<span class="small muted">未開始</span>'}</td><td class="col-acts"><div class="tbl-acts"><button class="btn sm ghost" data-ye="${i}">${yeEdit(s) ? '開啟檢討' : '查看檢討'}</button>${canSee('exp') ? `<button class="btn sm ghost" data-yep="${i}">家長意見書</button>` : ''}</div></td></tr>`;
       }).join('') || '<tr><td colspan="5">沒有可見的小一至小六學生。</td></tr>'}</tbody></table></div>
       <p class="hint" id="yeImportResult" aria-live="polite">${window.LAN && LAN.active ? '校內共享模式：老師登入後直接於「個別年終檢討」頁面填寫與提交，學生支援組即時收到；亦可批量匯入 .kreview 離線回覆檔。' : '離線模式：老師填妥問卷後交回加密回覆檔，學校在此匯入；不會自動接收電郵或網上提交。'}</p></div>
     </div>`;
@@ -11765,7 +11969,7 @@ function renderScores() {
         const tk = 't' + t, r = ex[tk] || {};
         return ['c', 'e', 'm', 'rank'].map(k => `<td><input class="sc-inp" data-sid="${esc(orig.id)}" data-term="${tk}" data-k="${k}" data-col="${tk}-${k}" data-row="${rIdx}" inputmode="${k === 'rank' ? 'text' : 'decimal'}" maxlength="${k === 'rank' ? 14 : 6}" value="${esc(r[k] || '')}"${dis}></td>`).join('');
       }).join('');
-      return `<tr><td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>${cells}</tr>`;
+      return `<tr><td class="sc-sticky">${stuCalloutBtn(orig.id, esc(orig.name))}<div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>${cells}</tr>`;
     }).join('');
     tableHTML = `
       <div class="sc-bar" style="margin-bottom:10px">
@@ -11788,7 +11992,7 @@ function renderScores() {
       const s = scDraft(orig), lk = s.lamk || {}, res = evalLamk(s);
       const pVal = String(lk.paper || '').toLowerCase();
       return `<tr data-lrow="${esc(orig.id)}">
-        <td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
+        <td class="sc-sticky">${stuCalloutBtn(orig.id, esc(orig.name))}<div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
         <td><select class="sc-sel" data-sid="${esc(orig.id)}" data-lk="paper"${dis}><option value="">—</option>${'abcdef'.split('').map(p => `<option value="${p}"${pVal === p ? ' selected' : ''}>${p} (${paperToLevel(p)})</option>`).join('')}</select></td>
         <td><input class="sc-inp" data-sid="${esc(orig.id)}" data-lk="c" data-col="lk-c" data-row="${rIdx}" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.c))}"${dis}></td>
         <td><input class="sc-inp" data-sid="${esc(orig.id)}" data-lk="e" data-col="lk-e" data-row="${rIdx}" inputmode="numeric" maxlength="4" value="${esc(cleanNumStr(lk.e))}"${dis}></td>
@@ -11816,7 +12020,7 @@ function renderScores() {
     const rows = list.map((orig, rIdx) => {
       const s = scDraft(orig);
       return `<tr>
-        <td class="sc-sticky"><b>${esc(orig.name)}</b><div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
+        <td class="sc-sticky">${stuCalloutBtn(orig.id, esc(orig.name))}<div class="small muted mono">${esc(orig.cls)}${orig.no ? ' · ' + esc(orig.no) : ''}</div></td>
         <td>${tierBadge(orig) || '<span class="muted">—</span>'}</td>
         <td><select class="sc-sel" data-sid="${esc(orig.id)}" data-fl="followStatus"${dis}>${FOLLOW_OPTS.map(([k, lb]) => `<option value="${k}"${(s.followStatus || '') === k ? ' selected' : ''}>${esc(lb)}</option>`).join('')}</select></td>
         <td><input class="sc-inp wide" data-sid="${esc(orig.id)}" data-fl="nonAcademic" data-col="nonAcad" data-row="${rIdx}" maxlength="300" placeholder="選填：體藝獎項、服務、校隊或非學業強項" value="${esc(s.nonAcademic || '')}"${dis}></td>
@@ -13573,50 +13777,272 @@ function buildSampleDocPreviewData(ctx = null) {
   const shared = { school: sch, principal, contact, phone, date: today() };
   return { yr, sch, principal, phone, contact, stu, p6Stu, grp, meta, shared };
 }
-function renderDocTplLivePreview(key, draftValues, opts = {}) {
+const TPL_TOKEN_LABELS = {
+  '{{student}}': '學生姓名', '{{due}}': '交回日期', '{{school}}': '學校名稱', '{{cls}}': '班別', '{{no}}': '學號',
+  '{{phone}}': '學校電話', '{{contact}}': '聯絡人', '{{principal}}': '校長姓名', '{{senco}}': 'SENCO姓名',
+  '{{from}}': '開始年月', '{{to}}': '結束年月', '{{noticeNo}}': '通告編號', '{{issueDate}}': '發信日期',
+  '{{dueDate}}': '回條截止日', '{{actName}}': '活動名稱', '{{svcLabel}}': '服務類別', '{{weekday}}': '星期',
+  '{{time}}': '時間', '{{dateRange}}': '日期範圍', '{{allDates}}': '各節日期', '{{sessions}}': '總節數',
+  '{{venue}}': '地點', '{{staff}}': '負責人員', '{{org}}': '主辦組別', '{{fee}}': '費用', '{{remark}}': '活動備註'
+};
+function buildTplTokenSampleMap(s) {
+  const chineseDate = v => validVisitDate(v) ? v.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`) : String(v || '');
+  const av = typeof actNoticeVars === 'function' ? actNoticeVars(s.grp, s.stu, s.meta) : {};
+  const yr = String(s.yr || '2026/27');
+  return Object.assign({}, av, {
+    student: s.stu.name || '陳小明',
+    due: chineseDate(s.meta.due || isoAdd(today(), 7)),
+    school: s.sch || '香城小學',
+    cls: s.stu.cls || '3A',
+    no: s.stu.no || '01',
+    phone: s.phone || '2300 0000',
+    contact: s.contact || '陳主任',
+    principal: s.principal || '王校長',
+    senco: schoolDefaultSenco() || s.contact || '陳主任',
+    from: `${yr.slice(0, 4)} 年 9 月`,
+    to: `${Number(yr.slice(0, 4)) + 1} 年 6 月`
+  });
+}
+function tplChipHTML(tok, sampleMap = {}) {
+  const k = String(tok || '').replace(/^\{\{|\}\}$/g, '');
+  const val = sampleMap[k] !== undefined && sampleMap[k] !== '' ? String(sampleMap[k]) : tok;
+  const lbl = TPL_TOKEN_LABELS[tok] || k;
+  return `<span class="tpl-chip" contenteditable="false" data-tok="${esc(tok)}" title="自動帶入欄位 ${esc(tok)}（按 Backspace 可刪除此標籤）">${esc(val)}<small>${esc(lbl)}</small></span>`;
+}
+function ezInnerFromRaw(rawVal, sampleMap = {}) {
+  const str = String(rawVal ?? '');
+  if (!str) return '';
+  const re = /\{\{([a-zA-Z0-9_]+)\}\}/g;
+  let out = '', last = 0, m;
+  while ((m = re.exec(str)) !== null) {
+    if (m.index > last) out += esc(str.slice(last, m.index));
+    out += tplChipHTML(m[0], sampleMap);
+    last = re.lastIndex;
+  }
+  if (last < str.length) out += esc(str.slice(last));
+  return out;
+}
+function ezFieldHTML(def, fieldKey, rawVal, sampleMap = {}, opts = {}) {
+  const f = (def && def.fields && def.fields.find(x => x.key === fieldKey)) || { key: fieldKey, label: fieldKey };
+  const tag = opts.block ? 'div' : 'span';
+  const ml = f.multiline || opts.multiline ? '1' : '0';
+  const ph = opts.placeholder || f.label || '點擊直接輸入文字…';
+  const cls = 'tpl-ez' + (opts.cls ? ' ' + opts.cls : '');
+  const style = opts.style ? ` style="${opts.style}"` : '';
+  return `<${tag} class="${cls}" contenteditable="true" spellcheck="false" data-ez-key="${esc(fieldKey)}" data-ez-ml="${ml}" data-ez-ph="${esc(ph)}"${style}>${ezInnerFromRaw(rawVal, sampleMap)}</${tag}>`;
+}
+function serializeEzValue(el) {
+  if (!el) return '';
+  let out = '';
+  const walk = node => {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      out += String(node.nodeValue || '').replace(/\u00a0/g, ' ').replace(/\u200b/g, '');
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (node.dataset && node.dataset.tok) {
+      out += node.dataset.tok;
+      return;
+    }
+    const tag = node.tagName;
+    if (tag === 'BR') {
+      if (!(node.dataset && node.dataset.ezFiller)) out += '\n';
+      return;
+    }
+    const isBlk = tag === 'DIV' || tag === 'P';
+    if (isBlk && out.length > 0 && !out.endsWith('\n')) out += '\n';
+    node.childNodes.forEach(walk);
+  };
+  el.childNodes.forEach(walk);
+  return out.replace(/\r/g, '');
+}
+function renderDocTplEditableLetter(key, draftValues, opts = {}) {
   const def = DOC_TPL_DEFS[key];
-  if (!def) return { html: '<div class="small muted">找不到範本。</div>', paperWidth: 794, isPlain: false };
+  if (!def) return { html: '<div class="small muted">找不到範本。</div>', paperWidth: 794, isPlain: true };
   const s = buildSampleDocPreviewData(opts.ctx);
   const subMode = opts.subMode || 'paper';
+  const sampleMap = buildTplTokenSampleMap(s);
   _DOC_TPL_DRAFT = { key, values: draftValues || {} };
   try {
+    const tpl = getDocTpl(key);
+    const ez = (fk, o = {}) => ezFieldHTML(def, fk, tpl[fk], sampleMap, o);
     if (key === 'actNotice') {
       if (subMode === 'eclass') {
-        return { html: `<pre class="tpl-eclass-prev">${esc(actNoticeEclassText(s.grp, s.meta))}</pre>`, paperWidth: 680, isPlain: true };
+        return { html: `<pre class="tpl-eclass-prev">${esc(actNoticeEclassText(s.grp, s.meta))}</pre>`, paperWidth: 680, isPlain: true, sampleMap };
       }
-      return { html: actNoticeSheetHTML(s.grp, s.stu, s.meta), paperWidth: 794, isPlain: false, fit: 'actNotice' };
+      const v = actNoticeVars(s.grp, s.stu, s.meta);
+      const logo = (S.data && S.data.settings && S.data.settings.logo) || '';
+      const showTbl = !/^(否|false|0|n|no)$/i.test(String(tpl.showTable || '是').trim());
+      const stuTag = `${esc(s.stu.cls || '')}${s.stu.no ? '（' + esc(s.stu.no) + '）' : ''} ${esc(s.stu.name)}`;
+      const tblToggleBar = `<div class="tpl-tbl-toggle-bar" contenteditable="false"><label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:700"><input type="checkbox" data-ez-toggle-table="showTable"${showTbl ? ' checked' : ''}> <span>在通告內顯示結構化「活動詳情表」</span></label><span style="font-size:8.5pt;color:#4f6860">${showTbl ? '已開啟（取消勾選即可改為純段落信件）' : '已隱藏活動詳情表'}</span></div>`;
+      const tblHtml = showTbl ? `<table class="act-notice-tbl"><colgroup><col style="width:18%"><col style="width:32%"><col style="width:18%"><col style="width:32%"></colgroup><tbody>
+        <tr><th>活動名稱</th><td colspan="3"><b>${esc(v.actName)}</b></td></tr>
+        <tr><th>星期及時間</th><td>${esc(v.weekday)}　${esc(v.time)}</td><th>總節數</th><td>共 ${esc(v.sessions)} 節</td></tr>
+        <tr><th>活動日期</th><td colspan="3">${esc(v.dateRange)}${v.allDates && v.allDates !== '待定' ? `<span style="font-size:9pt;color:#444">（各節：${esc(v.allDates)}）</span>` : ''}</td></tr>
+        <tr><th>活動地點</th><td>${esc(v.venue)}</td><th>活動費用</th><td>${esc(v.fee)}</td></tr>
+        <tr><th>負責人員</th><td colspan="3">${esc(v.staff)}${v.org ? `（${esc(v.org)}）` : ''}</td></tr>
+        ${v.remark ? `<tr><th>備註</th><td colspan="3">${esc(v.remark)}</td></tr>` : ''}
+      </tbody></table>` : '';
+      const headerHtml = logo
+        ? `<div class="doc-brand-head compact"><div class="doc-brand-logo"><img src="${esc(logo)}" alt="校徽"></div><div class="doc-brand-text"><div class="doc-brand-school">${esc(v.school)}</div><div class="doc-brand-title">${ez('headerSub', { placeholder: '表頭副標題（可留空）' })}</div></div></div>`
+        : `<div style="text-align:center;margin-bottom:1.5mm"><div style="font-size:14.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div><div style="font-size:10pt;color:#333;margin-top:0.5mm">${ez('headerSub', { placeholder: '表頭副標題（留空則不印）' })}</div></div>`;
+      const html = `<article class="paper act-notice-sheet" lang="zh-Hant-HK">
+        <div class="act-notice-body">
+          ${headerHtml}
+          <div class="act-notice-meta">
+            <div>通告編號：<b class="mono">${esc(v.noticeNo)}</b>　·　學生：<b>${stuTag}</b></div>
+            <div>發信日期：${esc(v.issueDate)}</div>
+          </div>
+          <h2 class="an-title">${ez('title')}</h2>
+          <p>${ez('salutation')}</p>
+          ${ez('intro', { block: true, style: 'margin-bottom:1.6mm' })}
+          ${tblToggleBar}${tblHtml}
+          ${ez('notes', { block: true, style: 'margin-top:1.2mm;margin-bottom:1.4mm' })}
+          <div class="act-notice-closing" style="align-items:flex-end">
+            <div style="flex:1;min-width:0">${ez('contactLine', { block: true })}</div>
+            <div class="act-notice-sign">
+              <div>${ez('signRole')}</div>
+              <div style="font-size:9.3pt;color:#333">日　　期：${esc(v.issueDate)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="act-notice-tear act-notice-reply">
+          <h3>${ez('replyTitle')}</h3>
+          <p style="margin-bottom:1.4mm">${esc(v.school || '本校')} 校長：</p>
+          <p style="margin-bottom:1.6mm">${ez('replyIntro')}</p>
+          <div class="act-notice-choice"><span class="act-box"></span><div style="flex:1">${ez('replyAgree')}</div></div>
+          <div class="act-notice-choice"><span class="act-box"></span><div style="flex:1">${ez('replyDisagree')}<span style="display:inline-block;border-bottom:1px solid #333;min-width:36mm">&nbsp;</span></div></div>
+          <div style="margin-top:1.8mm;font-size:9.2pt">${ez('replyExtra', { block: true, placeholder: '點擊可加入回條額外欄目（例如放學方式／聯絡電話；留空則列印時自動隱藏）' })}</div>
+          <div class="act-reply-sign">
+            <div>學生姓名：<b>${esc(v.student)}</b>（${esc(v.cls)} 班）</div>
+            <div>家長／監護人簽署：<span class="ul">&nbsp;</span></div>
+            <div>家長姓名：<span class="ul">&nbsp;</span></div>
+            <div>簽署日期：<span class="ul">&nbsp;</span></div>
+          </div>
+        </div>
+      </article>`;
+      return { html, paperWidth: 794, isPlain: false, sampleMap };
     }
-    if (key === 'consentA') {
-      const inner = consentSheetHTML(CONSENT_A, { name: s.stu.name, school: s.sch, principal: s.principal, issued: today(), due: isoAdd(today(), 7) });
-      return { html: `<div class="paper" style="width:210mm;min-height:297mm;padding:12mm 14mm;background:#fff;box-sizing:border-box">${inner}</div>`, paperWidth: 794, isPlain: false, fit: 'p1' };
-    }
-    if (key === 'consentB') {
-      const inner = consentSheetHTML(CONSENT_B, { name: s.p6Stu.name, school: s.sch, principal: s.principal, issued: today(), due: isoAdd(today(), 7) });
-      return { html: `<div class="paper" style="width:210mm;min-height:297mm;padding:12mm 14mm;background:#fff;box-sizing:border-box">${inner}</div>`, paperWidth: 794, isPlain: false, fit: 'p1' };
+    if (key === 'consentA' || key === 'consentB') {
+      const targetStu = key === 'consentA' ? s.stu : s.p6Stu;
+      const sampleMapC = Object.assign({}, sampleMap, { student: targetStu.name });
+      const ezC = (fk, o = {}) => ezFieldHTML(def, fk, tpl[fk], sampleMapC, o);
+      const line = v => `<span class="line">${esc(String(v || '').trim()) || '&nbsp;'}</span>`;
+      const choice = text => `<div class="choice"><span class="box" aria-hidden="true"></span><div style="flex:1">${text}</div></div>`;
+      const chineseDate = v => validVisitDate(v) ? v.replace(/^(\d{4})-(\d{2})-(\d{2})$/, (_, y, m, d) => `${y}年${Number(m)}月${Number(d)}日`) : '';
+      const inner = `<article class="p1-consent-sheet" lang="zh-Hant-HK">
+        <div class="appendix">${ezC('appendix')}</div>
+        <header class="consent-title"><h2>${ezC('title', { block: true })}</h2><div>${ezC('subtitle')}</div></header>
+        <p>${line(targetStu.name)} 家長／監護人：</p>
+        ${ezC('body', { block: true, cls: 'letter', style: 'margin-bottom:3mm;text-indent:0' })}
+        <table class="sign-block"><colgroup><col style="width:48mm"><col style="width:58mm"><col></colgroup><tbody>
+          <tr class="field-row"><td class="stamp-cell" rowspan="4"><div class="stamp">學校<br>印鑑</div></td>
+            <td class="label-cell">校長簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
+          <tr class="field-row"><td class="label-cell">校長姓名：</td><td class="fill-cell"><span class="ul">${esc(s.principal)}</span></td></tr>
+          <tr class="field-row"><td class="label-cell">學校名稱：</td><td class="fill-cell"><span class="ul">${esc(s.sch)}</span></td></tr>
+          <tr class="field-row"><td class="label-cell">日　　期：</td><td class="fill-cell"><span class="ul">${esc(chineseDate(today()))}</span></td></tr>
+        </tbody></table>
+        <section class="reply"><h3>回條</h3><p>${line(s.sch)} 校長：</p>
+          ${choice(`本人<b>同意</b> 貴校把 ${ezC('agree')}`)}
+          ${choice(`本人<b>不同意</b> 貴校把 ${ezC('disagree')}`)}
+          <div class="reasons">${choice('子女不需要接受特殊教育支援')}${choice('對透露子女有特殊教育需要有保留')}${choice('其他：' + line(''))}</div>
+          <table class="parent-block"><colgroup><col style="width:106mm"><col></colgroup><tbody>
+            <tr class="field-row"><td class="label-cell">家長／監護人簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
+            <tr class="field-row"><td class="label-cell">家長／監護人姓名：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
+            <tr class="field-row"><td class="label-cell">日　　期：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
+          </tbody></table>
+          <p class="instruction">${ezC('instruction')}</p>
+        </section>
+      </article>`;
+      return { html: `<div class="paper" style="width:210mm;min-height:297mm;padding:12mm 14mm;background:#fff;box-sizing:border-box">${inner}</div>`, paperWidth: 794, isPlain: false, sampleMap: sampleMapC };
     }
     if (key === 'p6Cover') {
-      return { html: p6CoverHTML([s.p6Stu], s.shared), paperWidth: 794, isPlain: false };
+      const k = p6SchoolOf(s.p6Stu) || '香城中學';
+      const { codes, other } = p6TransferSEN(s.p6Stu);
+      const cats = codes.map(c => SEN_MAP[c].tag).concat(other ? [`其他：${other}`] : []);
+      const html = `<section class="paper transfer-paper transfer-7">${p6TransferMark()}
+        ${p6TransferAddressee(k)}<h2>${ez('title')}</h2>
+        ${ez('intro', { block: true, style: 'margin:2mm 0 3mm' })}
+        <table class="transfer-table"><colgroup>${[13,15,7,13,14,15,13,10].map(w => `<col style="width:${w}%">`).join('')}</colgroup><thead><tr>
+        <th rowspan="2">學生編號<br>（STRN）</th><th rowspan="2">學生姓名</th><th rowspan="2">性別</th><th rowspan="2">出生日期</th><th rowspan="2">特殊教育<br>需要類別*</th><th colspan="3">隨附的文件（請在適當的格內加上「✓」號）</th></tr>
+        <tr><th>醫療報告／專家評估報告</th><th>其他<br>（請以代號填寫#）</th><th>家長<br>同意書</th></tr></thead><tbody>
+          <tr>${[s.p6Stu.strn, s.p6Stu.name, s.p6Stu.sex, s.p6Stu.dob, cats.join('、')].map(v => `<td>${esc(v || '')}</td>`).join('')}<td></td><td></td><td></td></tr>
+        </tbody></table>
+        <div class="transfer-key">${ez('keyNote', { block: true })}</div>
+        <p style="margin-top:2.5mm">${ez('contactLine')}</p>${p6TransferSign(s.shared)}</section>`;
+      return { html, paperWidth: 794, isPlain: false, sampleMap };
     }
     if (key === 'p6Test') {
+      const f = p6TransferLine, box = on => on ? '☑' : '□';
       const r = typeof p6TestDraft === 'function' ? p6TestDraft(s.p6Stu) : { codes: ['SPLD'], other: '', pct: ['25', '25', ''], zh: false, en: false, large: false, room: false, seatRoom: true, seatNear: false, seat: true, seatText: '', otherOn: false, otherText: '', none: false };
-      return { html: p6TestHTML(s.p6Stu, s.shared, r), paperWidth: 794, isPlain: false };
+      const circ = (on, label) => on ? `<span class="transfer-circled">${label}</span>` : label;
+      const seats = EXAM_SEAT_OPTIONS.filter(([k2]) => k2 !== 'room' && r[k2]).map(([, label]) => label).concat(r.seatText || []).join('；');
+      const html = `<section class="paper transfer-paper transfer-7b">${p6TransferMark()}
+        <h2>${ez('title', { block: true })}</h2><div style="text-align:center">${ez('subtitle')}</div>
+        <div class="transfer-bnotes">
+          <p><b>家長／監護人應注意的事宜：</b>${ez('parentNote')}</p>
+          <p><b>小學應注意的事宜：</b>${ez('priNote')}</p>
+          <p><b>中學應注意的事宜：</b>${ez('secNote')}</p>
+        </div>
+        ${p6TransferAddressee(p6SchoolOf(s.p6Stu))}<p>學生姓名：${f(s.p6Stu.name)}　　學生編號（STRN）：${f(s.p6Stu.strn)}</p>
+        <h3>甲部　學生的特殊教育需要</h3><div>${ez('partAIntro', { block: true })}</div>
+        <div class="transfer-bgrid">${P6_TRANSFER_CODES.map(k2 => `<div>${box(r.codes.includes(k2))} ${SEN_LABEL[k2]}</div>`).join('')}</div><div>${box(Boolean(r.other))} 其他（請註明）：${f(r.other)}</div>
+        <h3>乙部　中一入學前香港學科測驗的特別安排建議</h3><div>${ez('partBIntro', { block: true })}</div>
+        <div class="transfer-bchecks"><p>${box(r.pct.some(Boolean))} 延長測驗時間（加時上限一般不應多於原定時間的 25%，並請作出適當座位安排，以免學生在加時期間受到騷擾）</p>
+        <div class="transfer-bgrid">${P6_TEST_SUBS.map((sub, i) => `<div>${sub}科 ${f(r.pct[i])}% 測驗時間</div>`).join('')}</div>
+        <p>${box(r.zh || r.en)} 豁免 * ${circ(r.zh, '中文')} ／ ${circ(r.en, '英文')}科聆聽測驗　　${box(r.large)} 放大測驗卷以便閱讀和書寫</p>
+        <p>${box(r.room)} 在獨立房間進行測驗</p><p>${box(r.seat)} 特別座位安排<span style="white-space:nowrap">（請註明）：</span>${f(r.seat ? seats : '')}</p>
+        <p>${box(r.otherOn)} 其他（請註明）：${f(r.otherOn ? r.otherText : '')}</p>
+        <p>${box(r.none)} 上述學生不需要特別測驗安排</p></div>
+        <h3>丙部　轉交有特殊教育需要的學生的資料</h3><div>${ez('partCIntro', { block: true })}</div>
+        <p>聯絡人：${f(s.shared.contact)}　　電話：${f(s.shared.phone)}</p>${p6TransferSign(s.shared)}</section>`;
+      return { html, paperWidth: 794, isPlain: false, sampleMap };
     }
     if (key === 'yeParent') {
-      return { html: yeParentPaper(s.stu), paperWidth: 794, isPlain: false };
+      const lines = '<div class="ye-write"></div>'.repeat(3);
+      const html = `<article class="paper ye-paper ye-parent-paper">
+        <div style="text-align:center">（${esc(s.stu.year)} 年度）</div>
+        <h2>${ez('title', { block: true })}</h2>
+        ${ez('intro', { block: true, style: 'margin:3mm 0' })}
+        ${ez('prompt', { block: true, style: 'margin:3mm 0' })}
+        <p>${YE_PARENT.map(x => '□ ' + x).join('　　')}</p><h3>原因：</h3>${lines}<h3>其他意見：</h3>${lines}
+        <div class="ye-docsign"><p>家長簽名：_____________________</p><p>家長姓名：_____________________</p><p>聯絡電話：_____________________</p><p>日　　期：_____________________</p><p>${ez('footer')}</p></div>
+      </article>`;
+      return { html, paperWidth: 794, isPlain: false, sampleMap };
     }
     if (key === 'summary') {
-      return { html: paperHTML(s.stu), paperWidth: 794, isPlain: false };
+      const d = summaryContent(s.stu), st = (S.data && S.data.settings) || {}, lines = t => `<p class="sum-lines">${esc(t)}</p>`;
+      const block = item => Array.isArray(item) ? `<div class="sum-group">${item.map(lines).join('')}</div>` : typeof item === 'object' ? `<h3 class="sum-subheading">${esc(item.heading)}</h3><div class="sum-subbody">${item.lines.map(block).join('')}</div>` : lines(item);
+      const html = `<div class="paper summary-sheet">
+        ${printBrandHeaderHTML(d.title, { school: d.school, org: st.org, logo: st.logo })}
+        <h2 class="sum-chapter">學生資料</h2><div class="sum-student">${d.identity.map(lines).join('')}</div>
+        ${d.profile.length ? `<div class="sum-meta">${d.profile.map(lines).join('')}</div>` : ''}
+        <p class="sum-lines">${ez('periodLine')}</p>
+        ${d.sections.filter(sec => sec.length).map((sec, n) => `<h2 class="sum-chapter">${esc(`（${SUM_NUM[n]}）${SUM_TITLES[d.sections.indexOf(sec)]}`)}</h2>${sec.map(block).join('')}`).join('')}
+        <div class="sum-foot">${ez('footer')}</div>
+      </div>`;
+      return { html, paperWidth: 794, isPlain: false, sampleMap };
     }
     if (key === 'visitNote') {
-      const tpl = getDocTpl('visitNote');
-      const baseVars = schoolTplBaseVars();
-      const note = `<div class="paper" style="width:165mm;min-height:0;padding:12mm 14mm;background:#fff;box-sizing:border-box"><section class="visit-note" style="margin:0"><h4>${tplRender(tpl.title, baseVars)}</h4><p>致：李老師（1A 中文科）</p><p>學生：${esc(s.stu.name)}　班別：${esc(s.stu.cls)}　學號：${esc(s.stu.no)}</p><p>時段：${esc(today())}　10:20–10:55（第4節）</p><p>地點：輔導室</p><p>備註：請學生於小息後直接到輔導室。</p>${tpl.footer ? `<p class="small muted">${tplRender(tpl.footer, baseVars)}</p>` : ''}</section></div>`;
-      return { html: note, paperWidth: 624, isPlain: false };
+      const note = `<div class="paper" style="width:165mm;min-height:0;padding:12mm 14mm;background:#fff;box-sizing:border-box"><section class="visit-note" style="margin:0">
+        <h4>${ez('title')}</h4>
+        <p>致：李老師（1A 中文科）</p>
+        <p>學生：${esc(s.stu.name)}　班別：${esc(s.stu.cls)}　學號：${esc(s.stu.no)}</p>
+        <p>時段：${esc(today())}　10:20–10:55（第4節）</p>
+        <p>地點：輔導室</p>
+        <p>備註：請學生於小息後直接到輔導室。</p>
+        <p class="small muted">${ez('footer', { placeholder: '點擊輸入便條頁尾備註（留空則不印）' })}</p>
+      </section></div>`;
+      return { html: note, paperWidth: 624, isPlain: false, sampleMap };
     }
-    return { html: '<div class="small muted">暫無預覽。</div>', paperWidth: 794, isPlain: true };
+    return { html: '<div class="small muted">暫無預覽。</div>', paperWidth: 794, isPlain: true, sampleMap };
   } finally {
     _DOC_TPL_DRAFT = null;
   }
+}
+function renderDocTplLivePreview(key, draftValues, opts = {}) {
+  return renderDocTplEditableLetter(key, draftValues, opts);
 }
 let _TPL_STUDIO_RO = null;
 function closeDocTemplateEditor() {
@@ -13635,12 +14061,18 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
   if (!ov) return;
   let curKey = key;
   let subMode = 'paper';
-  let mobMode = 'edit';
+  let mobMode = 'prev';
+  let layoutMode = 'direct';
+  let zoomMul = 1;
   let draftVals = {};
+  let activeFieldKey = '';
+  let savedRange = null;
 
   const renderStudio = () => {
     const def = DOC_TPL_DEFS[curKey];
     draftVals = getDocTpl(curKey);
+    activeFieldKey = (def.fields.find(f => f.tokens && f.tokens.length) || def.fields[0] || {}).key || '';
+    savedRange = null;
     const custom = isDocTplCustom(curKey);
     const optsHtml = Object.entries(DOC_TPL_DEFS).map(([k, d]) => `<option value="${esc(k)}"${k === curKey ? ' selected' : ''}>${esc(d.label)}</option>`).join('');
     const fieldsHtml = def.fields.map(f => {
@@ -13658,6 +14090,7 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
       }</div>`;
     }).join('');
     ov.dataset.mob = mobMode;
+    ov.dataset.layout = layoutMode;
     ov.innerHTML = `<div class="tpls-top">
       <div class="tpls-title">
         <span>📝 編輯本校範本</span>
@@ -13665,28 +14098,34 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
         <span class="b ${custom ? 'ok' : 'plain'}">${custom ? '本校自訂' : '系統預設'}</span>
       </div>
       <div class="tbl-acts">
+        <button type="button" class="btn sm ghost" id="dtplLayoutToggle" title="切換「直接於信件修改」或「左側欄位表單並排」">${layoutMode === 'direct' ? '⚙️ 並排欄位表單' : '📄 全幅信件直接改'}</button>
         <button type="button" class="btn sm danger-soft" id="dtplReset">↺ 還原系統預設</button>
         <button type="button" class="btn sm ghost" id="dtplCancel">取消</button>
         <button type="button" class="btn sm" id="dtplSave">儲存為本校預設範本</button>
       </div>
     </div>
     <div class="tpls-mob-tabs">
-      <button type="button" id="dtplMobEdit" class="${mobMode === 'edit' ? 'on' : ''}">✏️ 編輯欄目</button>
-      <button type="button" id="dtplMobPrev" class="${mobMode === 'prev' ? 'on' : ''}">👁️ 實時信件預覽</button>
+      <button type="button" id="dtplMobPrev" class="${mobMode === 'prev' ? 'on' : ''}">✏️ 信件直接改</button>
+      <button type="button" id="dtplMobEdit" class="${mobMode === 'edit' ? 'on' : ''}">⚙️ 欄位表單</button>
     </div>
     <div class="tpls-main">
       <div class="tpls-left">
-        <div class="call info" style="margin-bottom:12px;font-size:12.5px">${esc(def.desc)}。右側即時反映修改效果，按「儲存」後加密寫入檔案櫃。</div>
+        <div class="call info" style="margin-bottom:12px;font-size:12.5px">${esc(def.desc)}。右側信件與此表單雙向即時同步，可直接點信件文字修改。</div>
         ${fieldsHtml}
       </div>
       <div class="tpls-right">
         <div class="tpls-prev-bar">
-          <b>👁️ 實時預覽</b>
-          <span class="small muted">（使用${ctx ? '目前活動' : '虛構示範'}資料）</span>
-          ${curKey === 'actNotice' ? `<div class="sc-tabs" style="padding:2px;margin-left:6px"><button type="button" id="dtplSubPaper" class="${subMode === 'paper' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">🖨️ A4 實體信</button><button type="button" id="dtplSubEclass" class="${subMode === 'eclass' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">📋 eClass 文字</button></div>` : ''}
+          <b>✏️ 直接點選信件虛線框即可修改文字</b>
+          <span class="small muted">（綠底標籤為自動帶入欄位，按 Backspace 可刪除）</span>
+          ${curKey === 'actNotice' ? `<div class="sc-tabs" style="padding:2px;margin-left:6px"><button type="button" id="dtplSubPaper" class="${subMode === 'paper' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">🖨️ A4 實體信（直接改）</button><button type="button" id="dtplSubEclass" class="${subMode === 'eclass' ? 'on' : ''}" style="padding:3px 9px;font-size:12px">📋 eClass 純文字預覽</button></div>` : ''}
           <span class="grow" style="flex:1"></span>
-          <span class="small muted mono" id="dtplScaleTxt">A4 比例</span>
+          <div class="tbl-acts">
+            <button type="button" class="btn sm ghost" id="dtplZoomOut" style="padding:2px 7px" title="縮小">−</button>
+            <span class="small muted mono" id="dtplScaleTxt" style="min-width:42px;text-align:center">100%</span>
+            <button type="button" class="btn sm ghost" id="dtplZoomIn" style="padding:2px 7px" title="放大">＋</button>
+          </div>
         </div>
+        <div class="tpls-tok-strip" id="dtplTokStrip"></div>
         <div class="tpls-prev-scroll" id="dtplPrevScroll">
           <div id="dtplPreviewStage"></div>
         </div>
@@ -13696,19 +14135,18 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
     const scrollEl = $('#dtplPrevScroll', ov);
     const stageEl = $('#dtplPreviewStage', ov);
     const scaleTxt = $('#dtplScaleTxt', ov);
+    const tokStrip = $('#dtplTokStrip', ov);
+    let lastSampleMap = {};
 
-    const applyScale = (paperWidth, isPlain) => {
+    const syncSlotSize = () => {
       if (!scrollEl || !stageEl) return;
-      if (isPlain) {
-        if (scaleTxt) scaleTxt.textContent = '純文字';
-        return;
-      }
       const slot = stageEl.querySelector('.tpls-scale-slot');
       const inner = stageEl.querySelector('.tpls-scale-inner');
       if (!slot || !inner) return;
-      const wPx = paperWidth || 794;
-      const availW = Math.max(240, (scrollEl.clientWidth || 640) - 36);
-      const sc = Math.max(0.28, Math.min(1, availW / wPx));
+      const wPx = Number(ov._lastPaperWidth) || 794;
+      const availW = Math.max(260, (scrollEl.clientWidth || 720) - 36);
+      const fitSc = Math.min(1.08, availW / wPx);
+      const sc = Math.max(0.32, Math.min(1.35, fitSc * zoomMul));
       inner.style.width = wPx + 'px';
       inner.style.transform = `scale(${sc})`;
       const hPx = inner.scrollHeight || inner.offsetHeight || 1123;
@@ -13717,24 +14155,173 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
       if (scaleTxt) scaleTxt.textContent = `${Math.round(sc * 100)}%`;
     };
 
+    const renderTokStrip = () => {
+      if (!tokStrip) return;
+      if (subMode === 'eclass') {
+        tokStrip.innerHTML = '<span class="small muted">目前為 eClass 電子通告純文字預覽；切回「🖨️ A4 實體信（直接改）」即可直接在信上點擊修改。</span>';
+        return;
+      }
+      const f = def.fields.find(x => x.key === activeFieldKey) || def.fields[0];
+      if (!f) { tokStrip.innerHTML = ''; return; }
+      const toks = f.tokens || [];
+      if (!toks.length) {
+        tokStrip.innerHTML = `<span class="ez-active-lbl">正在編輯：${esc(f.label)}</span><span class="small muted">此欄為固定文字欄（直接打字修改即可）</span>`;
+        return;
+      }
+      tokStrip.innerHTML = `<span class="ez-active-lbl">正在編輯：${esc(f.label)}</span><span class="small muted">點按插入自動欄位：</span>` +
+        toks.map(tk => `<button type="button" class="tpl-tok" data-ez-ins="${esc(tk)}" title="插入 ${esc(tk)}">${esc(TPL_TOKEN_LABELS[tk] || tk)} <span class="mono" style="opacity:.7">${esc(tk)}</span></button>`).join('');
+      $$('[data-ez-ins]', tokStrip).forEach(btn => {
+        btn.addEventListener('mousedown', e => e.preventDefault());
+        btn.addEventListener('click', () => insertTokenIntoActiveEz(btn.dataset.ezIns));
+      });
+    };
+
+    const insertTokenIntoActiveEz = tok => {
+      const targetEz = stageEl.querySelector(`.tpl-ez[data-ez-key="${CSS.escape(activeFieldKey)}"]`) || stageEl.querySelector('.tpl-ez');
+      if (!targetEz) return;
+      targetEz.focus();
+      const tmp = document.createElement('span');
+      tmp.innerHTML = tplChipHTML(tok, lastSampleMap);
+      const chipNode = tmp.firstElementChild;
+      if (!chipNode) return;
+      const sel = window.getSelection();
+      let range = (savedRange && targetEz.contains(savedRange.commonAncestorContainer)) ? savedRange : null;
+      if (!range && sel && sel.rangeCount && targetEz.contains(sel.anchorNode)) {
+        range = sel.getRangeAt(0);
+      }
+      if (range) {
+        range.deleteContents();
+        range.insertNode(chipNode);
+        const after = document.createRange();
+        after.setStartAfter(chipNode);
+        after.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(after);
+        savedRange = after.cloneRange();
+      } else {
+        targetEz.appendChild(chipNode);
+      }
+      const val = serializeEzValue(targetEz);
+      draftVals[targetEz.dataset.ezKey] = val;
+      const formInp = $(`[data-dtpl="${targetEz.dataset.ezKey}"]`, ov);
+      if (formInp) formInp.value = val;
+      syncSlotSize();
+    };
+
+    const bindEditableZones = () => {
+      $$('.tpl-ez', stageEl).forEach(ez => {
+        const fk = ez.dataset.ezKey;
+        const saveCaret = () => {
+          const sel = window.getSelection();
+          if (sel && sel.rangeCount && ez.contains(sel.anchorNode)) {
+            savedRange = sel.getRangeAt(0).cloneRange();
+          }
+        };
+        ez.addEventListener('focus', () => {
+          if (activeFieldKey !== fk) {
+            activeFieldKey = fk;
+            renderTokStrip();
+          }
+          saveCaret();
+        });
+        ez.addEventListener('keyup', saveCaret);
+        ez.addEventListener('mouseup', saveCaret);
+        ez.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (ez.dataset.ezMl !== '1') { ez.blur(); return; }
+            const sel = window.getSelection();
+            if (!sel || !sel.rangeCount) return;
+            const r = sel.getRangeAt(0);
+            r.deleteContents();
+            const nl = document.createTextNode('\n');
+            r.insertNode(nl);
+            const after = document.createRange();
+            after.setStartAfter(nl);
+            after.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(after);
+            savedRange = after.cloneRange();
+            ez.dispatchEvent(new Event('input', { bubbles: true }));
+          }
+        });
+        ez.addEventListener('paste', e => {
+          e.preventDefault();
+          let txt = (e.clipboardData || window.clipboardData).getData('text/plain') || '';
+          txt = txt.replace(/\r\n?/g, '\n');
+          if (ez.dataset.ezMl !== '1') txt = txt.replace(/\n+/g, ' ');
+          const sel = window.getSelection();
+          if (!sel || !sel.rangeCount) return;
+          const r = sel.getRangeAt(0);
+          r.deleteContents();
+          const frag = document.createDocumentFragment();
+          const tmp = document.createElement('span');
+          tmp.innerHTML = ezInnerFromRaw(txt, lastSampleMap);
+          while (tmp.firstChild) frag.appendChild(tmp.firstChild);
+          const lastChild = frag.lastChild;
+          r.insertNode(frag);
+          if (lastChild) {
+            const after = document.createRange();
+            after.setStartAfter(lastChild);
+            after.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(after);
+            savedRange = after.cloneRange();
+          }
+          ez.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        ez.addEventListener('input', () => {
+          const val = serializeEzValue(ez);
+          draftVals[fk] = val;
+          const formInp = $(`[data-dtpl="${fk}"]`, ov);
+          if (formInp && formInp.value !== val) formInp.value = val;
+          saveCaret();
+          syncSlotSize();
+        });
+      });
+      $$('[data-ez-toggle-table]', stageEl).forEach(cb => {
+        cb.addEventListener('change', () => {
+          draftVals.showTable = cb.checked ? '是' : '否';
+          const formInp = $('[data-dtpl="showTable"]', ov);
+          if (formInp) formInp.value = draftVals.showTable;
+          updateLivePreview();
+        });
+      });
+    };
+
     const updateLivePreview = () => {
-      const res = renderDocTplLivePreview(curKey, draftVals, { ctx: curKey === key ? ctx : null, subMode });
+      const res = renderDocTplEditableLetter(curKey, draftVals, { ctx: curKey === key ? ctx : null, subMode });
+      lastSampleMap = res.sampleMap || {};
+      ov._lastPaperWidth = res.paperWidth || 794;
+      ov._lastIsPlain = !!res.isPlain;
       if (res.isPlain) {
         stageEl.innerHTML = res.html;
-        applyScale(res.paperWidth, true);
+        if (scaleTxt) scaleTxt.textContent = '純文字';
       } else {
         stageEl.innerHTML = `<div class="tpls-scale-slot"><div class="tpls-scale-inner">${res.html}</div></div>`;
-        if (res.fit === 'p1' && typeof fitP1Sheet === 'function') fitP1Sheet(stageEl);
-        if (res.fit === 'actNotice' && typeof fitActNoticeSheets === 'function') fitActNoticeSheets(stageEl);
-        applyScale(res.paperWidth, false);
+        bindEditableZones();
+        syncSlotSize();
       }
-      ov._lastPreviewArgs = [res.paperWidth, res.isPlain];
+      renderTokStrip();
     };
 
     $$('[data-dtpl]', ov).forEach(el => {
+      el.addEventListener('focus', () => {
+        activeFieldKey = el.dataset.dtpl;
+        renderTokStrip();
+      });
       el.addEventListener('input', () => {
-        draftVals[el.dataset.dtpl] = el.value;
-        updateLivePreview();
+        const fk = el.dataset.dtpl;
+        draftVals[fk] = el.value;
+        if (fk === 'showTable' || subMode === 'eclass') {
+          updateLivePreview();
+          return;
+        }
+        const ez = stageEl.querySelector(`.tpl-ez[data-ez-key="${CSS.escape(fk)}"]`);
+        if (ez && document.activeElement !== ez) {
+          ez.innerHTML = ezInnerFromRaw(el.value, lastSampleMap);
+          syncSlotSize();
+        }
       });
     });
     $$('[data-ins-for]', ov).forEach(btn => btn.onclick = () => {
@@ -13745,11 +14332,23 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
       draftVals[btn.dataset.insFor] = el.value;
       el.focus();
       el.setSelectionRange(s0 + tk.length, s0 + tk.length);
-      updateLivePreview();
+      const ez = stageEl.querySelector(`.tpl-ez[data-ez-key="${CSS.escape(btn.dataset.insFor)}"]`);
+      if (ez) ez.innerHTML = ezInnerFromRaw(el.value, lastSampleMap);
+      syncSlotSize();
     });
+    $('#dtplLayoutToggle', ov)?.addEventListener('click', () => {
+      layoutMode = layoutMode === 'direct' ? 'split' : 'direct';
+      ov.dataset.layout = layoutMode;
+      const lb = $('#dtplLayoutToggle', ov);
+      if (lb) lb.textContent = layoutMode === 'direct' ? '⚙️ 並排欄位表單' : '📄 全幅信件直接改';
+      setTimeout(syncSlotSize, 30);
+    });
+    $('#dtplZoomOut', ov)?.addEventListener('click', () => { zoomMul = Math.max(0.6, +(zoomMul - 0.1).toFixed(2)); syncSlotSize(); });
+    $('#dtplZoomIn', ov)?.addEventListener('click', () => { zoomMul = Math.min(1.4, +(zoomMul + 0.1).toFixed(2)); syncSlotSize(); });
     $('#dtplKeyPick', ov)?.addEventListener('change', e => {
       curKey = e.target.value;
       subMode = 'paper';
+      zoomMul = 1;
       renderStudio();
     });
     $('#dtplSubPaper', ov)?.addEventListener('click', () => {
@@ -13786,12 +14385,14 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
     });
     $('#dtplSave', ov)?.addEventListener('click', async () => {
       if (!(can('admin') || canEdit('cfg'))) return;
+      $$('.tpl-ez', stageEl).forEach(ez => {
+        if (ez.dataset.ezKey) draftVals[ez.dataset.ezKey] = serializeEzValue(ez);
+      });
       const curDef = DOC_TPL_DEFS[curKey];
       S.data.settings.docTemplates = S.data.settings.docTemplates || {};
       const next = { updatedAt: nowStr(), updatedBy: S.me ? (S.me.name || S.me.u) : '' };
       curDef.fields.forEach(f => {
-        const el = $(`[data-dtpl="${f.key}"]`, ov);
-        next[f.key] = el ? el.value : f.def;
+        next[f.key] = Object.prototype.hasOwnProperty.call(draftVals, f.key) ? String(draftVals[f.key] ?? '') : f.def;
       });
       S.data.settings.docTemplates[curKey] = next;
       await audit('更新文件範本', curDef.label, true);
@@ -13805,7 +14406,7 @@ function openDocTemplateEditor(key, onSaved, ctx = null) {
     if (_TPL_STUDIO_RO) { try { _TPL_STUDIO_RO.disconnect(); } catch (e) {} }
     if (typeof ResizeObserver === 'function' && scrollEl) {
       _TPL_STUDIO_RO = new ResizeObserver(() => {
-        if (ov._lastPreviewArgs) applyScale(ov._lastPreviewArgs[0], ov._lastPreviewArgs[1]);
+        if (!ov._lastIsPlain) syncSlotSize();
       });
       _TPL_STUDIO_RO.observe(scrollEl);
     }
