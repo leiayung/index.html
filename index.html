@@ -1561,6 +1561,8 @@ html.ov-lock,body.ov-lock{overflow:hidden!important;overscroll-behavior:none!imp
   #mobBar button svg{width:19px;height:19px;flex:none}
   #mobBar button.on{background:var(--pine-l);color:var(--pine-d)}
   #mobBar button.mob-act{background:var(--pine);color:#fff}
+  #mobBar button{position:relative;white-space:nowrap}
+  #mobBar .mob-badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--rust);color:#fff;font-size:10px;font-weight:700;line-height:16px;text-align:center;font-family:var(--mono)}
   #mobBar button.mob-act:active{background:var(--pine-d)}
   #app.on input,#app.on select,#app.on textarea,#mbg input,#mbg select,#mbg textarea{font-size:16px}
   #scrim{bottom:var(--mob-bar-h)}
@@ -1625,6 +1627,45 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 .sc-savebar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:#f7faf8;border-top:1px solid var(--line)}
 .sc-savebar.dirty{background:#fff8eb;border-top-color:#ebd49c}
 .lamk-status-box{background:#f8fafb;border:1px solid var(--line);border-radius:8px;padding:11px 13px;margin-bottom:12px;font-size:13px;line-height:1.6}
+
+/* ============================================================
+   活動家長通告（A4 列印 ＋ eClass 電子通告）及回條意願紀錄
+   ============================================================ */
+.act-notice-preview{background:#e9eeec;border:1px solid var(--line);border-radius:8px;padding:12px;max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:14px;align-items:center}
+.paper.act-notice-sheet{width:210mm;min-height:297mm;padding:14mm 16mm;background:#fff;color:#111;font-family:var(--sans);font-size:10.5pt;line-height:1.6;box-shadow:0 3px 14px rgba(15,35,30,.12);box-sizing:border-box}
+.act-notice-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;font-size:10pt;border-bottom:1.5px solid #17594a;padding-bottom:2mm;margin-bottom:4mm;color:#222}
+.act-notice-sheet h2.an-title{font-size:14pt;font-weight:700;text-align:center;margin:3mm 0 4mm;line-height:1.35;text-decoration:underline;text-underline-offset:3px}
+.act-notice-sheet p{margin:0 0 2.8mm;text-align:justify}
+.act-notice-tbl{width:100%;border-collapse:collapse;margin:3.5mm 0;font-size:10pt}
+.act-notice-tbl th,.act-notice-tbl td{border:1px solid #444;padding:1.8mm 2.5mm;text-align:left;vertical-align:top;line-height:1.5}
+.act-notice-tbl th{width:26%;background:#f3f6f4;font-weight:700;white-space:nowrap}
+.act-notice-sign{margin:5mm 0 2mm;text-align:right;line-height:1.65}
+.act-notice-tear{border-top:1.5px dashed #555;margin:6mm 0 4mm;padding-top:3mm;position:relative}
+.act-notice-tear::before{content:"✂ 沿虛線剪下交回";position:absolute;top:-2.8mm;left:6mm;background:#fff;padding:0 2mm;font-size:9pt;color:#555}
+.act-notice-reply h3{font-size:12pt;font-weight:700;text-align:center;margin:0 0 3mm;letter-spacing:.04em}
+.act-notice-choice{display:flex;align-items:flex-start;gap:2mm;margin:2.2mm 0;line-height:1.55}
+.act-box{display:inline-block;flex:none;width:3.8mm;height:3.8mm;border:1.2px solid #222;margin-top:0.8mm}
+.act-reply-sign{display:grid;grid-template-columns:1fr 1fr;gap:4mm 8mm;margin-top:4mm;font-size:10pt}
+.act-reply-sign .ul{display:inline-block;border-bottom:1px solid #333;min-width:36mm}
+.act-eclass-box{width:100%;min-height:280px;font-family:var(--sans);font-size:13.5px;line-height:1.65;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fafcfb;color:var(--ink)}
+.act-c-row{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff;margin-bottom:8px;display:grid;grid-template-columns:minmax(130px,1.2fr) 110px 136px 138px minmax(150px,1.8fr) auto;gap:8px;align-items:center}
+.act-c-row.is-disagree{background:#fdf4f3;border-color:#e5beb9}
+.act-c-row.is-removed{background:#f8f5f5;border-style:dashed;border-color:#d8b4b0}
+@media (max-width:900px){
+  .act-c-row{grid-template-columns:1fr 1fr;align-items:stretch}
+  .act-c-row .act-c-stu,.act-c-row .act-c-note,.act-c-row .act-c-act{grid-column:1 / -1}
+  .paper.act-notice-sheet{width:100%;min-height:0;padding:14px 12px;font-size:12.5px}
+  .act-reply-sign{grid-template-columns:1fr}
+}
+@media print{
+  .paper.act-notice-sheet{width:auto;min-height:0;padding:12mm 14mm;margin:0;box-shadow:none;page-break-after:always;break-after:page}
+  .paper.act-notice-sheet:last-child{page-break-after:auto;break-after:auto}
+  .act-notice-preview{background:transparent;border:0;padding:0;max-height:none;overflow:visible}
+}
+.act-consent-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:9px 12px;background:#f4f8f6;border:1px solid var(--line);border-radius:8px;margin-bottom:10px}
+.act-consent-audit{margin-top:8px;padding:8px 10px;border:1px solid #e6c6c2;background:#fcf5f4;border-radius:7px;font-size:12.5px}
+.visit-day-row{border-bottom:1px solid var(--line-2);padding:8px 0}
+.visit-day-row:last-child{border-bottom:0;padding-bottom:0}
 @media(max-width:700px){.sc-inp{width:56px;min-height:38px}.sc-sel{min-height:38px}}
 </style>
 <style id="keepDemoCss">
@@ -2021,6 +2062,17 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
               <div class="f"><label for="setLiveYear">現行學年</label><input id="setLiveYear" maxlength="7" autocomplete="off" spellcheck="false" aria-describedby="setLiveYearHint" placeholder="2026/27"><p id="setLiveYearHint" class="hint">格式如 2026/27。儲存後各頁預設切換至此學年；不會搬移、複製或改寫歷年紀錄。跨年升班仍須另行操作。</p></div>
               <div class="f"><label for="setSchool">學校名稱（列印表頭）</label><input id="setSchool" maxlength="40" placeholder="例：香城小學"></div>
               <div class="f"><label for="setOrg">表頭第二行（部門／組別，選填）</label><input id="setOrg" maxlength="60" placeholder="例：學生支援組"><p class="hint">只印在家長版摘要及批量封面，獨立一行置於學校名稱之下（例如「學生支援組」）。留空即不印這一行；建議保持中性名稱，避免放入敏感標籤。</p></div>
+              <datalist id="setStaffDatalist"></datalist>
+              <div class="grid2">
+                <div class="f"><label for="setPhone">學校電話（列印預設，選填）</label><input id="setPhone" type="tel" maxlength="30" placeholder="例：2300 0000" autocomplete="off"></div>
+                <div class="f"><label for="setPrincipal">校長姓名（列印預設，選填）</label><input id="setPrincipal" maxlength="40" list="setStaffDatalist" placeholder="例：王校長" autocomplete="off"></div>
+                <div class="f"><label for="setSenco">特殊教育需要統籌主任（SENCO）姓名</label><input id="setSenco" maxlength="40" list="setStaffDatalist" placeholder="例：陳主任" autocomplete="off"></div>
+                <div class="f"><label for="setContact">對外文件預設查詢聯絡人（選填）</label><input id="setContact" maxlength="60" list="setStaffDatalist" placeholder="留空則自動使用 SENCO 姓名" autocomplete="off"></div>
+              </div>
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px">
+                <button class="btn sm ghost" type="button" id="btnSyncSchoolStaff">🔄 從教職員名單帶入校長／SENCO</button>
+                <span class="hint">設定一次後會自動帶入同意書、升中附件 7／7b、活動家長通告及 IEP；每次列印前仍可手動修改。</span>
+              </div>
               <div class="f"><label for="setLogo">校徽（選填）</label>
                 <div class="logo-row"><div id="logoPrev" class="logo-prev">未上載</div><input id="setLogo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn sm ghost" type="button" id="btnLogoClear">移除校徽</button></div>
                 <p class="hint">JPG 或 PNG。上載後自動縮至 480 像素並存進加密檔案櫃；頁首及所有 A4 列印版面均固定跨佔右側兩行標題高度並自動等比縮放（不變形）。校徽屬學校資產，請先確認已獲授權使用。</p></div>
@@ -2964,7 +3016,7 @@ function applyRole() {
   show('#btnExportXlsx', editor && canSee('exp')); show('#btnExportLamkXlsx', editor && canSee('exp'));
   show('#btnStuExportXlsx', editor && canSee('exp')); show('#btnStuExportCsv', editor && canSee('exp'));
   show('#btnAddHandover', editor); show('#btnAuditCsv', admin);
-  ['setLiveYear', 'setSchool', 'setOrg', 'setExamTerms'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
+  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
   show('#btnSaveSettings', admin);
   show('#btnUploadLamkXlsx', admin); show('#btnResetLamkTable', admin);
   try { renderMobBar(); } catch (e) {}
@@ -3038,24 +3090,47 @@ function closeOverlays() {
 }
 $('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { closeOverlays(); go(b.dataset.view); } });
 
+function openFollowCount() {
+  if (!S.data) return 0;
+  let n = 0;
+  yearRows().forEach(r => (r.log || []).forEach(l => { if (l.status !== 'done') n++; }));
+  return n;
+}
 function renderMobBar() {
   const bar = $('#mobBar');
   if (!bar) return;
   if (!S.me || !S.data) { bar.replaceChildren(); return; }
+  const openN = canSee('log') ? openFollowCount() : 0;
   const items = [];
   if (canSee('stu')) items.push({ k: 'students', label: '名冊', on: S.view === 'students', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' });
-  if (canSee('act')) items.push({ k: 'today', label: '今日點名', on: S.view === 'groups' && S.gv && S.gv.mode === 'day', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M9 14l2 2 4-4"/></svg>' });
-  if (canEdit('log')) items.push({ k: 'quicklog', label: '＋ 跟進', cls: 'mob-act', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>' });
-  if (canSee('log')) items.push({ k: 'follow', label: '跟進', on: S.view === 'follow', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 10-3 6.2"/><path d="M20 4v5h-5"/></svg>' });
-  if (canSee('sup')) items.push({ k: 'iep', label: 'IEP', on: S.view === 'iep', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>' });
-  bar.innerHTML = items.map(it => `<button type="button" data-mob="${it.k}" class="${[it.on ? 'on' : '', it.cls || ''].filter(Boolean).join(' ')}">${it.ic}<span>${it.label}</span></button>`).join('');
+  if (canSee('act')) items.push({ k: 'today', label: '今日活動', on: S.view === 'groups' && S.gv && S.gv.mode === 'day', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M9 14l2 2 4-4"/></svg>' });
+  if (canEdit('log')) items.push({ k: 'quicklog', label: '＋ 記事件', cls: 'mob-act', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>' });
+  if (canSee('log')) items.push({ k: 'follow', label: '待跟進', badge: openN, on: S.view === 'follow', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12a8 8 0 10-3 6.2"/><path d="M20 4v5h-5"/></svg>' });
+  if (canSee('act')) items.push({ k: 'tt', label: '查空堂', aria: '查空堂／時間表', on: S.view === 'groups' && S.gv && S.gv.mode === 'tt', ic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 4v16M15 4v16"/></svg>' });
+  bar.innerHTML = items.map(it => `<button type="button" data-mob="${it.k}"${it.aria ? ` aria-label="${esc(it.aria)}"` : ''} class="${[it.on ? 'on' : '', it.cls || ''].filter(Boolean).join(' ')}">${it.ic}${it.badge ? `<span class="mob-badge">${it.badge > 99 ? '99+' : it.badge}</span>` : ''}<span>${it.label}</span></button>`).join('');
   if (!bar._bound) {
     bar._bound = true;
     bar.addEventListener('click', e => {
       const b = e.target.closest('button[data-mob]'); if (!b) return;
       const k = b.dataset.mob;
       closeOverlays();
-      if (k === 'today') { S.gv.mode = 'day'; S.gv.anchor = today(); go('groups'); window.scrollTo(0, 0); return; }
+      if (k === 'today') {
+        S.gv = S.gv || {};
+        S.gv.mode = 'day';
+        S.gv.anchor = syOfDate(today()) === S.year ? today() : anchorForYear(S.year);
+        S.gv.anchorFor = S.year;
+        go('groups');
+        window.scrollTo(0, 0);
+        return;
+      }
+      if (k === 'tt') {
+        S.gv = S.gv || {};
+        if (S.gv.mode !== 'visit' && S.gv.mode !== 'tt') S.gv.actMode = S.gv.mode || 'month';
+        S.gv.mode = 'tt';
+        go('groups');
+        window.scrollTo(0, 0);
+        return;
+      }
       if (k === 'quicklog') { if (typeof quickLogModal === 'function') quickLogModal(); else logPick(); return; }
       go(k);
       window.scrollTo(0, 0);
@@ -3167,15 +3242,16 @@ function consentSheetHTML(cfg, data, sizes = {}) {
   const titleHtml = esc(tpl.title).replace(/\r?\n/g, '<br>');
   const subtitleHtml = esc(tpl.subtitle);
   const bodyParas = String(tpl.body || '').split(/\r?\n\s*\r?\n/).map(p => p.trim()).filter(Boolean);
-  const agreeHtml = tplRender(tpl.agree, { student: line(data.name) });
-  const disagreeHtml = tplRender(tpl.disagree, { student: line(data.name) });
+  const baseTplVars = schoolTplBaseVars({ student: line(data.name), due: line(data.due) });
+  const agreeHtml = tplRender(tpl.agree, baseTplVars);
+  const disagreeHtml = tplRender(tpl.disagree, baseTplVars);
   return `<article class="p1-consent-sheet" lang="zh-Hant-HK">
     <div class="appendix">${esc(tpl.appendix)}</div>
     ${(S.data && S.data.settings && S.data.settings.logo)
       ? printBrandHeaderHTML(titleHtml, { school: S.data.settings.school || (S.vault && S.vault.school) || '', org: subtitleHtml, logo: S.data.settings.logo, compact: true })
       : `<header class="consent-title"><h2>${titleHtml}</h2><div>${subtitleHtml}</div></header>`}
     <p>${line(data.name)} 家長／監護人：</p>
-    ${bodyParas.map(p => `<p class="letter">${tplRender(p, { due: line(data.due), student: line(data.name) })}</p>`).join('\n    ')}
+    ${bodyParas.map(p => `<p class="letter">${tplRender(p, baseTplVars)}</p>`).join('\n    ')}
     <table class="sign-block"><colgroup><col style="width:48mm"><col style="width:58mm"><col></colgroup><tbody>
       <tr class="field-row"><td class="stamp-cell" rowspan="4"><div class="stamp">學校<br>印鑑</div></td>
         <td class="label-cell">校長簽署：</td><td class="fill-cell"><span class="ul">&nbsp;</span></td></tr>
@@ -3244,7 +3320,7 @@ function batchP1Consent() {
     <p class="hint" style="margin:0 0 10px">勾選要列印的學生，每位一頁。姓名取自學生紀錄；學校名稱等資料只套用於本次列印，不會改動紀錄或家長意願。</p>
     <div class="grid2">
       <div class="f"><label for="p1BatchSchool">學校名稱</label><input id="p1BatchSchool" value="${esc(school)}" maxlength="160" required></div>
-      <div class="f"><label for="p1BatchPrincipal">校長姓名（選填）</label><input id="p1BatchPrincipal" maxlength="100"></div>
+      <div class="f"><label for="p1BatchPrincipal">校長姓名（選填）</label><input id="p1BatchPrincipal" value="${esc(schoolDefaultPrincipal())}" maxlength="100"></div>
       <div class="f"><label for="p1BatchIssued">發信日期（選填）</label><input id="p1BatchIssued" type="date"></div>
       <div class="f"><label for="p1BatchDue">回條交回日期（選填）</label><input id="p1BatchDue" type="date"></div>
     </div>
@@ -3290,7 +3366,7 @@ function previewConsentSheet(cfg, student, heading) {
     <div class="grid2">
       <div class="f"><label for="p1PrintStudent">學生姓名</label><input id="p1PrintStudent" value="${esc(student.name)}" maxlength="100" required></div>
       <div class="f"><label for="p1PrintSchool">學校名稱</label><input id="p1PrintSchool" value="${esc(school)}" maxlength="160" required></div>
-      <div class="f"><label for="p1PrintPrincipal">校長姓名（選填）</label><input id="p1PrintPrincipal" maxlength="100"></div>
+      <div class="f"><label for="p1PrintPrincipal">校長姓名（選填）</label><input id="p1PrintPrincipal" value="${esc(schoolDefaultPrincipal())}" maxlength="100"></div>
       <div class="f"><label for="p1PrintIssued">發信日期（選填）</label><input id="p1PrintIssued" type="date"></div>
       <div class="f"><label for="p1PrintDue">回條交回日期（選填）</label><input id="p1PrintDue" type="date"></div>
     </div>
@@ -3745,9 +3821,14 @@ function openDrawer(id) {
           ${canEdit('log') ? `<div class="row" style="gap:6px;margin-top:5px">${l.status !== 'done' ? `<button class="btn sm ghost" data-fin="${l.id}" data-rid="${l.rid}">標記完成</button>` : ''}<button class="btn sm ghost" data-ledit="${l.id}" data-rid="${l.rid}">修改</button><button class="btn sm danger-soft" data-ldel="${l.id}" data-rid="${l.rid}">刪除</button></div>` : ''}
         </div>`).join('')}</div>` : '<div class="small muted">未有記錄。事件、與家長聯絡、會議摘要都可記在這裏，其他老師一開檔案就見到。</div>'}
       </div>
-      <div class="dsec"><div class="h">參與小組</div>
-        ${gs.length ? gs.map(g => `<div class="gitem"><span class="dot"></span><div><b>${esc(g.name)}</b><div class="small muted">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.staff ? ' · ' + esc(g.staff) : ''} · ${esc(gDateText(g))}</div></div></div>`).join('')
-      : '<div class="small muted">未加入任何小組。</div>'}
+      <div class="dsec"><div class="h">參與小組及家長通告意願</div>
+        ${gs.length ? gs.map(g => {
+          const cs = actConsentSummary(g), c = actConsentOf(g, s);
+          const showBadge = cs.tracked || c.st || c.no || c.date;
+          const metaTxt = [c.no ? '通告 ' + c.no : '', c.date || '', c.ch ? actConsentChannelLabel(c.ch) : ''].filter(Boolean).join(' · ');
+          return `<div class="gitem"><span class="dot"></span><div style="flex:1;min-width:0"><b>${esc(g.name)}</b>${showBadge ? ' ' + actConsentBadge(c.st) : ''}<div class="small muted">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.staff ? ' · ' + esc(g.staff) : ''} · ${esc(gDateText(g))}</div>${(c.st === 'disagree' || c.note || metaTxt) ? `<div class="small" style="margin-top:2px;color:${c.st === 'disagree' ? 'var(--rust)' : 'var(--ink-3)'}">${metaTxt ? esc(metaTxt) : ''}${c.note ? (metaTxt ? '　｜　' : '') + '家長備註：' + esc(c.note) : ''}</div>` : ''}</div></div>`;
+        }).join('') : '<div class="small muted">未加入任何小組。</div>'}
+        ${drawerActConsentAuditHTML(s)}
       </div>
       <div class="dsec"><div class="h">調適安排</div>
         <div style="margin-bottom:10px"><div class="small muted" style="margin-bottom:4px">一般課堂</div>${blk(A.class)}</div>
@@ -4305,6 +4386,7 @@ function renderGroups() {
   else if (m === 'tt') renderTimetableView(body);
   else renderYear(body);
   if (m !== 'visit' && m !== 'tt') renderActCards(body);
+  try { renderMobBar(); } catch (e) {}
 }
 
 /* ---------- 月 ---------- */
@@ -4423,6 +4505,7 @@ function actCardHTML(g, opt) {
     <div class="astat"><span><b>${st.dates}</b> 節</span><span><b>${st.mem}</b> 人</span>
       ${st.noatt ? '<span>不需點名</span>' : `<span>出席 <b>${st.rate === null ? '—' : st.rate + '%'}</b></span>`}
       ${!st.noatt && st.abs ? `<span style="color:var(--rust)">缺席 <b>${st.abs}</b></span>` : ''}
+      ${(() => { const cs = actConsentSummary(g); if (!cs.tracked) return ''; return `<span>回條 <b>${cs.agree}/${cs.total}</b> 同意</span>` + (cs.disagree ? `<span style="color:var(--rust)">不同意 <b>${cs.disagree}</b></span>` : ''); })()}
       ${!st.dates ? '<span style="color:var(--rust)">未排日期</span>' : ''}</div>
     <div class="mem">${mem.length ? mem.map(m => esc(m.name)).join('、') : '<span class="muted">未加入學生</span>'}</div>`;
   if (!arch && !end) return `<button class="gcard act" data-open="${g.id}">${inner}</button>`;
@@ -4562,14 +4645,38 @@ function renderDay(body) {
     <button class="btn sm ghost" id="dCal" style="margin-left:8px">修改</button></div>`;
   h += `<div class="card"><div class="card-h"><h2>當日安排</h2><span class="hint">${acts.length ? acts.length + ' 項活動' : '沒有活動'}</span></div><div class="card-b">`;
   if (!acts.length) h += '<div class="empty"><h3>這日沒有活動</h3><p>支援組小組、科組補課、課後班都會顯示在這裏。</p></div>';
-  else h += '<div class="dl">' + acts.map(g => `<div class="dlrow">
+  else h += '<div class="dl">' + acts.map(g => {
+      const cs = actConsentSummary(g);
+      const cChip = cs.tracked
+        ? (cs.disagree ? ` <span class="b sus" title="有家長不同意參加">不同意 ${cs.disagree}</span>` : ` <span class="b plain">回條 ${cs.agree}/${cs.total}</span>`)
+        : '';
+      return `<div class="dlrow">
       <div class="tm">${esc(g.start)}–${esc(g.end)}</div>
       <div class="nm"><b>${esc(g.name)}</b>
-        <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:6px">${kindOf(g) === 'dept' ? esc(g.tag || '科組') : '支援組'}</span>
+        <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:6px">${kindOf(g) === 'dept' ? esc(g.tag || '科組') : '支援組'}</span>${cChip}
         <div class="small muted">${esc(g.staff || '負責人未填')}${g.venue ? ' · ' + esc(g.venue) : ''} · ${(g.members || []).length} 人${g.org ? ' · ' + esc(g.org) : ''}</div>
         <div class="small" style="margin-top:3px">${(g.members || []).map(id => esc(nm(id))).join('、') || '<span class="muted">未加入學生</span>'}</div></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${!noAtt(g) && (canEditAtt(g) || canSee('att')) ? `<button class="btn sm" data-gatt="${g.id}">點名</button>` : ''}<button class="btn sm ghost" data-gview="${g.id}">詳情</button></div></div>`).join('') + '</div>';
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${!noAtt(g) && (canEditAtt(g) || canSee('att')) ? `<button class="btn sm" data-gatt="${g.id}">點名</button>` : ''}${(canSee('exp') || canEditAct(g)) ? `<button class="btn sm ghost" data-gnotice="${g.id}">通告</button>` : ''}<button class="btn sm ghost" data-gview="${g.id}">詳情</button></div></div>`;
+    }).join('') + '</div>';
   h += '</div></div>';
+  if (canSee('visit')) {
+    const dayVisits = visits().filter(v => v.date === d);
+    const printableIds = dayVisits.flatMap(v => visitRows(v).filter(r => r.m && r.m.teacher).map(r => r.m.id));
+    h += `<div class="card" style="margin-top:14px"><div class="card-h"><h2>當日專業人員到校面見</h2><span class="hint">${dayVisits.length ? dayVisits.length + ' 位專業人員到校' : '今日無到校安排'}</span><div class="grow"></div>${(printableIds.length && canSee('exp')) ? '<button class="btn sm ghost" type="button" id="dVisitNotes">列印離堂便條</button>' : ''}<button class="btn sm ghost" type="button" id="dVisitGo">前往到校日程</button></div><div class="card-b">`;
+    if (!dayVisits.length) {
+      h += '<div class="small muted">這日未有教育心理學家或言語治療師到校面見紀錄。</div>';
+    } else {
+      h += dayVisits.map(v => {
+        const vrs = visitRows(v);
+        const badgeCls = v.type === 'ep' ? 'ep' : 'st';
+        const listHtml = vrs.length
+          ? `<div class="small" style="margin-top:5px;display:flex;flex-direction:column;gap:4px">${vrs.map(({ s, m }) => `<div><span class="mono" style="font-weight:700">${esc(m.start)}–${esc(m.end)}</span> · <b>${esc(s.cls || '')} ${esc(s.name)}</b>${m.room ? ' · ' + esc(m.room) : ''}${m.teacher ? ` <span class="muted">（原堂：${esc(m.teacher)}）</span>` : ''}</div>`).join('')}</div>`
+          : `<div class="small muted" style="margin-top:4px">${canSee('stu') ? '尚未編排學生面見時段。' : '（無權查看個別學生面見名單）'}</div>`;
+        return `<div class="visit-day-row"><div class="row" style="gap:6px;align-items:center;flex-wrap:wrap"><span class="visitmark ${badgeCls}">${esc(VISIT_TYPES[v.type] || '專業人員')}</span><b>${esc(v.name)}</b><span class="small muted">${vrs.length} 節面見</span></div>${listHtml}</div>`;
+      }).join('');
+    }
+    h += '</div></div>';
+  }
   h += `<div class="kpis" style="margin-top:14px">
     <div class="kpi a"><div class="k">支援組抽離</div><div class="v">${senM.size}<small>人</small></div></div>
     <div class="kpi e"><div class="k">科組／課後</div><div class="v">${depM.size}<small>人</small></div></div>
@@ -4578,7 +4685,14 @@ function renderDay(body) {
   if (both.length) h += `<div class="call" style="margin-top:12px"><b>搶人提示</b>：${both.map(id => esc(nm(id))).join('、')} 同日同時段既要上支援組，又被科組／課後班抽走。請與有關科組協調。</div>`;
   body.innerHTML = h;
   $$('[data-gatt]', body).forEach(b => b.addEventListener('click', () => attSheet(b.dataset.gatt, d)));
+  $$('[data-gnotice]', body).forEach(b => b.addEventListener('click', () => openActNoticeModal(b.dataset.gnotice)));
   $$('[data-gview]', body).forEach(b => b.addEventListener('click', () => actPanel(S.data.groups.find(g => g.id === b.dataset.gview))));
+  $('#dVisitGo')?.addEventListener('click', () => goVisit(d));
+  $('#dVisitNotes')?.addEventListener('click', () => {
+    const dvs = visits().filter(v => v.date === d);
+    const ids = dvs.flatMap(v => visitRows(v).filter(r => r.m && r.m.teacher).map(r => r.m.id));
+    visitPreview(dvs, ids);
+  });
   const dc = $('#dCal'); if (dc) dc.addEventListener('click', () => dayPanel(d));
 }
 
@@ -4895,15 +5009,21 @@ function actPanel(g) {
       : '',
     calD.length ? `另有 ${calD.length} 節落在假期／考試日：${calD.slice(0, 6).map(d => esc(shortDate(d))).join('、')}。` : ''
   ].filter(Boolean).join('　');
+  const cs = actConsentSummary(g);
   const stuRows = mem.map(m => {
     const a = attStat(g, m.id);
+    const c = actConsentOf(g, m);
     return `<tr><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.cls || '')}</td>
+      <td style="text-align:center">${actConsentBadge(c.st)}${c.date ? `<div class="small muted mono">${esc(shortDate(c.date))}</div>` : ''}</td>
       <td class="mono small" style="text-align:center">${a.n}</td>
       <td class="mono small" style="text-align:center">${a.p}</td><td class="mono small" style="text-align:center">${a.l}</td>
       <td class="mono small" style="text-align:center">${a.e}</td>
       <td class="mono small" style="text-align:center;${a.a ? 'color:var(--rust);font-weight:600' : ''}">${a.a}</td>
       <td class="mono small" style="text-align:center">${a.rate === null ? '—' : a.rate + '%'}</td></tr>`;
   }).join('');
+  const exDeclinedHtml = cs.exDeclined.length
+    ? `<div class="act-consent-audit"><b>已移出點名名單，但保留「家長不同意」紀錄（${cs.exDeclined.length} 人）</b>：${cs.exDeclined.map(x => `<div style="margin-top:3px">• <b>${esc(x.stu ? x.stu.cls + ' ' + x.stu.name : x.sid)}</b>${x.c.no ? `（通告 ${esc(x.c.no)}）` : ''}${x.c.date ? ` · ${esc(x.c.date)}` : ''}${x.c.ch ? ` · ${esc(actConsentChannelLabel(x.c.ch))}` : ''}${x.c.note ? `　原因：${esc(x.c.note)}` : ''}</div>`).join('')}</div>`
+    : '';
   openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span></h3>
   <div class="mb">
     <dl class="kv" style="margin-bottom:14px">
@@ -4920,12 +5040,24 @@ function actPanel(g) {
         ${na ? '<th style="width:96px">出席</th>' : '<th style="width:88px">已記出席</th><th>缺席</th>'}</tr></thead><tbody>${dayRows}</tbody></table></div>`
       : '<div class="call">尚未排期。按下方「編輯」設定開始／結束日期，或逐節輸入。</div>'}
     </div>
+    <div class="dsec"><div class="h">家長通告及參與意願</div>
+      <div class="act-consent-bar">
+        <span class="b ok">同意 ${cs.agree}</span>
+        <span class="b ${cs.disagree ? 'sus' : 'plain'}">不同意 ${cs.disagree}</span>
+        <span class="b plain">未交 ${cs.pending}</span>
+        ${(g.noticeMeta && g.noticeMeta.noticeNo) ? `<span class="small muted mono">通告編號：${esc(g.noticeMeta.noticeNo)}</span>` : ''}
+        <div class="grow"></div>
+        ${(canSee('exp') || canEditAct(g)) ? '<button type="button" class="btn sm ghost" id="apNotice">📨 家長通告／Mail Merge</button>' : ''}
+        <button type="button" class="btn sm" id="apConsent">📝 登記回條意願</button>
+      </div>
+      ${exDeclinedHtml}
+    </div>
     <div class="dsec"><div class="h">參與者${na ? '（不需點名）' : '與出席'}</div>
-      ${mem.length ? (na ? `<div><table class="t"><thead><tr><th>姓名</th><th style="width:64px">班別</th><th style="width:150px">SEN 類別</th></tr></thead>
-        <tbody>${mem.map(m => `<tr><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.cls || '')}</td><td class="small">${esc(codesText(m.codes) || m.cat || '—')}</td></tr>`).join('')}</tbody></table></div>`
+      ${mem.length ? (na ? `<div><table class="t"><thead><tr><th>姓名</th><th style="width:64px">班別</th><th style="width:92px;text-align:center">家長意願</th><th style="width:150px">SEN 類別</th></tr></thead>
+        <tbody>${mem.map(m => { const c = actConsentOf(g, m); return `<tr><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.cls || '')}</td><td style="text-align:center">${actConsentBadge(c.st)}${c.date ? `<div class="small muted mono">${esc(shortDate(c.date))}</div>` : ''}</td><td class="small">${esc(codesText(m.codes) || m.cat || '—')}</td></tr>`; }).join('')}</tbody></table></div>`
         : `<div><table class="t"><thead><tr>
-        <th>姓名</th><th style="width:58px">班別</th><th style="width:54px">已記</th><th style="width:48px">出席</th>
-        <th style="width:48px">遲到</th><th style="width:48px">請假</th><th style="width:48px">缺席</th><th style="width:64px">出席率</th></tr></thead>
+        <th>姓名</th><th style="width:58px">班別</th><th style="width:82px;text-align:center">家長意願</th><th style="width:50px">已記</th><th style="width:46px">出席</th>
+        <th style="width:46px">遲到</th><th style="width:46px">請假</th><th style="width:46px">缺席</th><th style="width:60px">出席率</th></tr></thead>
         <tbody>${stuRows}</tbody></table></div>`) : '<div class="small muted">未加入學生。</div>'}
     </div>
   </div>
@@ -4936,6 +5068,8 @@ function actPanel(g) {
     ${can('editor') ? '<button class="btn" id="apEdit">編輯</button>' : ''}</div>`);
   const md = $('#mbg .modal'); if (md) md.classList.add('wide');
   const attB = $('#apAtt'); if (attB) attB.addEventListener('click', () => { closeModal(); attSheet(g.id); });
+  $('#apNotice')?.addEventListener('click', () => { closeModal(); openActNoticeModal(g.id); });
+  $('#apConsent')?.addEventListener('click', () => { closeModal(); openActConsentModal(g.id); });
   $('#apPrint').addEventListener('click', () => { printAtt(g.id); });
   const ed = $('#apEdit'); if (ed) ed.addEventListener('click', () => { closeModal(); groupForm(g); });
   const dl = $('#apDel'); if (dl) dl.addEventListener('click', () => deleteAct(g));
@@ -5664,7 +5798,8 @@ function visitPreview(v,ids){
   const rows=[v].flat().flatMap(x=>visitRows(x).map(r=>({...r,date:x.date}))).filter(({m})=>m.teacher&&ids.includes(m.id)).sort((a,b)=>a.m.start.localeCompare(b.m.start));if(!rows.length)return;
   const buildNotes=()=>{
     const tpl=getDocTpl('visitNote');
-    return rows.map(({s,m,date})=>`<section class="visit-note"><h4>${esc(tpl.title)}</h4><p>致：${esc(m.teacher)}</p><p>學生：${esc(s.name)}　班別：${esc(s.cls)}　學號：${esc(s.no||'未填')}</p><p>時段：${esc(date)}　${esc(m.start)}–${esc(m.end)}${m.lessonInfo?`（${esc(m.lessonInfo)}）`:''}</p><p>地點：${esc(m.room)}</p>${m.handoff?`<p>備註：${esc(m.handoff)}</p>`:''}${tpl.footer?`<p class="small muted">${esc(tpl.footer)}</p>`:''}</section>`).join('');
+    const baseVars=schoolTplBaseVars();
+    return rows.map(({s,m,date})=>`<section class="visit-note"><h4>${tplRender(tpl.title,baseVars)}</h4><p>致：${esc(m.teacher)}</p><p>學生：${esc(s.name)}　班別：${esc(s.cls)}　學號：${esc(s.no||'未填')}</p><p>時段：${esc(date)}　${esc(m.start)}–${esc(m.end)}${m.lessonInfo?`（${esc(m.lessonInfo)}）`:''}</p><p>地點：${esc(m.room)}</p>${m.handoff?`<p>備註：${esc(m.handoff)}</p>`:''}${tpl.footer?`<p class="small muted">${tplRender(tpl.footer,baseVars)}</p>`:''}</section>`).join('');
   };
   openModal(`<h3>預覽通知便條（${rows.length} 張）</h3><div class="mb"><div id="visitEditBar"></div><div id="visitNotesWrap">${buildNotes()}</div><p class="hint">只供指定老師查閱；列印不會自動通知。</p></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="printVisit">列印便條</button></div>`);
   const wrap=$('#visitNotesWrap');
@@ -5754,7 +5889,7 @@ function groupForm(rec, preset) {
       kind: ((($('#gSvc .kpick.on') || {}).dataset || {}).s === '10') ? 'dept' : 'sen',
       day: $('#gDay').value, start: $('#gStart').value, end: $('#gEnd').value,
       venue: $('#gVenue').value.trim(), sessions: dates.length ? String(dates.length) : (g.sessions || ''),
-      sdate, edate, dates, att: g.att || {}, members: [...mem],
+      sdate, edate, dates, att: g.att || {}, ...(g.attTs ? { attTs: g.attTs } : {}), consent: g.consent || {}, ...(g.noticeMeta ? { noticeMeta: g.noticeMeta } : {}), members: [...mem],
       by: (g && g.by) || S.me.u,
       updatedAt: nowStr(), updatedBy: S.me.u
     };
@@ -6040,8 +6175,8 @@ function summaryContent(s) {
     school:S.data.settings.school || S.vault?.school || '', title:`學生支援摘要（${s.year || '未填'} 學年）`,
     identity:[`姓名：${s.name || '—'}`,`班別：${s.cls || '—'}`,...(layout.number && s.no != null && String(s.no).trim() ? [`學號：${s.no}`] : [])],
     profile:[categories.length ? `特殊教育需要類別：${[...new Set(categories)].join('、')}` : '',tier ? `支援層級：${tier[1]}` : ''].filter(Boolean),
-    period: tplRender(getDocTpl('summary').periodLine, { from: months(D.from), to: months(D.to) }),
-    footer: getDocTpl('summary').footer,
+    period: tplRender(getDocTpl('summary').periodLine, schoolTplBaseVars({ from: months(D.from), to: months(D.to) })),
+    footer: String(getDocTpl('summary').footer || '').replace(/\{\{(school|phone|principal|senco|contact)\}\}/g, (_, k) => ({ school: schoolDefaultName(), phone: schoolDefaultPhone(), principal: schoolDefaultPrincipal(), senco: schoolDefaultSenco(), contact: schoolDefaultContact() })[k] || ''),
     sections:[[A.class], [general,groups].map((items,i)=>items.length ? {heading:SUM_OUT_HEADS[i],lines:items} : null), hw,
       [dict.length ? {heading:'默書調適',lines:dict} : null,exam.length ? {heading:'測考調適',lines:exam} : null], [join(D.parent), D.parentText], [D.notes], [combinedNonAcademic(s)]].map((items,i) => layout[SUM_PARENT_SECTIONS[i]] ? items.filter(item => typeof item === 'string' ? item.trim() : item) : [])
   };
@@ -6437,6 +6572,16 @@ function renderSettings() {
   $('#setLiveYear').disabled = !can('admin');
   $('#setSchool').value = st.school || S.vault.school || '';
   $('#setOrg').value = st.org || '';
+  if ($('#setPhone')) $('#setPhone').value = st.phone || '';
+  if ($('#setPrincipal')) $('#setPrincipal').value = st.principal || '';
+  if ($('#setSenco')) $('#setSenco').value = st.senco || '';
+  if ($('#setContact')) $('#setContact').value = st.contact || '';
+  const dlSt = $('#setStaffDatalist');
+  if (dlSt) {
+    const names = [...new Set((typeof staffList === 'function' ? staffList() : []).map(r => String(r && r.name || '').trim()).filter(Boolean))];
+    dlSt.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
+  }
+  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !can('admin'); });
   if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !can('admin'); }
   if (typeof renderLamkSettings === 'function') renderLamkSettings();
   if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
@@ -6496,6 +6641,16 @@ $('#btnLogoClear').addEventListener('click', async () => {
   if (S.view === 'summary') { try { renderSum(); } catch (err) {} }
   toast('已移除校徽。');
 });
+$('#btnSyncSchoolStaff')?.addEventListener('click', () => {
+  if (!can('admin')) return;
+  const list = typeof staffList === 'function' ? staffList() : [];
+  const pRec = list.find(r => typeof staffKind === 'function' && staffKind(r) === '校長');
+  const sRec = list.find(r => typeof staffIsSenco === 'function' && staffIsSenco(r));
+  const hit = [];
+  if (pRec && pRec.name && $('#setPrincipal')) { $('#setPrincipal').value = pRec.name.trim(); hit.push('校長：' + pRec.name.trim()); }
+  if (sRec && sRec.name && $('#setSenco')) { $('#setSenco').value = sRec.name.trim(); hit.push('SENCO：' + sRec.name.trim()); }
+  toast(hit.length ? '已帶入 ' + hit.join('、') + '，請按「儲存設定」保存。' : '教職員名單未見職位為「校長」或「SENCO」的紀錄。');
+});
 $('#btnSaveSettings').addEventListener('click', async e => {
   if (!can('admin')) return;
   const btn = e.currentTarget, field = $('#setLiveYear');
@@ -6505,6 +6660,10 @@ $('#btnSaveSettings').addEventListener('click', async e => {
   const previous = S.liveYear, changed = year !== previous;
   btn.disabled = true;
   st.school = $('#setSchool').value.trim(); st.org = $('#setOrg').value.trim();
+  if ($('#setPhone')) st.phone = $('#setPhone').value.trim();
+  if ($('#setPrincipal')) st.principal = $('#setPrincipal').value.trim();
+  if ($('#setSenco')) st.senco = $('#setSenco').value.trim();
+  if ($('#setContact')) st.contact = $('#setContact').value.trim();
   if ($('#setExamTerms')) st.examTerms = Number($('#setExamTerms').value) === 2 ? 2 : 3;
   st.liveYear = year;
   S.vault.school = st.school; renderRailBrand();
@@ -6993,7 +7152,7 @@ function attSheet(gid, focusDate) {
         const st = attStat(g, s.id);
         return `<div class="att-tcard" data-sid="${s.id}">
           <div class="att-tcard-h">
-            <div><span class="att-tcard-name">${esc(s.name)}</span> <span class="b plain">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''}</span></div>
+            <div><span class="att-tcard-name">${esc(s.name)}</span> <span class="b plain">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''}</span>${(() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus">家長不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交回條</span>'; return ''; })()}</div>
             <span class="mono small muted" id="trate_${s.id}">全期 ${st.rate === null ? '—' : st.rate + '%'}</span>
           </div>
           <div class="att-tbtns">${ATT_ST.map(([code, lbl]) =>
@@ -7047,7 +7206,7 @@ function attSheet(gid, focusDate) {
     }
 
     const head = ds.map(d => `<th title="${esc(d)}">${esc(shortDate(d))}<div class="small muted" style="font-weight:400">${DAY_SHORT[isoDow(d) - 1]}</div></th>`).join('');
-    const body = mem.map(s => `<tr><td class="sn"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.cls || '')}</span></td>
+    const body = mem.map(s => `<tr><td class="sn"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.cls || '')}</span>${(() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus" title="家長不同意參加">不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交</span>'; return ''; })()}</td>
       ${ds.map(d => `<td><select class="attsel" data-d="${esc(d)}" data-sid="${s.id}"${editable ? '' : ' disabled'}>
         <option value=""${!attOf(g, d, s.id) ? ' selected' : ''}>–</option>
         ${ATT_ST.map(a => `<option value="${a[0]}"${attOf(g, d, s.id) === a[0] ? ' selected' : ''}>${ATT_CH[a[0]]} ${a[1]}</option>`).join('')}
@@ -7360,7 +7519,7 @@ function p6TransferDialog(kind, school = null) {
   openModal(`<h3>附件 ${kind}｜${is7 ? '按派位中學分組' : '按學生列印'}${school ? ' · '+esc(school) : ''}</h3><div class="mb sum-editor" id="p6TransferBody">
     <p class="hint">${is7 ? '只列已獲家長同意且有派位中學的學生。請只選已在該校辦理入學註冊的學生。隨附文件欄一律留白。' : '姓名、學生編號、學校資料和可對應的校內紀錄已帶入。請逐名核對；空白不代表不需要安排。列印後交家長／監護人。'}</p>
     <p class="hint">補填或修訂只用於本次列印，不會改動學生檔案。</p>
-    <div id="p6TransferShared" class="grid2">${input('school','本校名稱',p6SchoolName())}${input('principal','校長姓名')}${input('contact','聯絡人')}${input('phone','電話','','tel')}${input('date','日期','','date')}</div>
+    <div id="p6TransferShared" class="grid2">${input('school','本校名稱',p6SchoolName())}${input('principal','校長姓名',schoolDefaultPrincipal())}${input('contact','聯絡人',schoolDefaultContact())}${input('phone','電話',schoolDefaultPhone(),'tel')}${input('date','日期','','date')}</div>
     <div class="transfer-editchecks">${check('all','全選／全不選',is7)}</div>
     ${list.map((s,i)=>`<div class="sum-group-edit transfer-editrow" data-t-index="${i}">${check('pick',`<b>${esc(s.name)}</b>　${esc(s.cls || '')} · ${esc(p6SchoolOf(s) || '未填派位中學')}`,is7)}${!s.strn ? ' <span class="hint">未填學生編號</span>' : ''}${is7 ? '' : edit(s)}</div>`).join('')}
     <div class="transfer-editchecks">${check('confirm',is7 ? '已核對名單、類別及入學註冊情況' : '已逐名核對甲、乙部所選資料')}</div>
@@ -7488,7 +7647,7 @@ function consentDialog(cfg, list, title, school, onPrint) {
     <p class="hint" style="margin:0 0 10px">勾選要列印的學生，每位一頁。姓名取自學生紀錄；學校名稱等資料只套用於本次列印，不會改動紀錄或家長意願。</p>
     <div class="grid2">
       <div class="f"><label for="cSchool">學校名稱</label><input id="cSchool" value="${esc(school)}" maxlength="160" required></div>
-      <div class="f"><label for="cPrincipal">校長姓名（選填）</label><input id="cPrincipal" maxlength="100"></div>
+      <div class="f"><label for="cPrincipal">校長姓名（選填）</label><input id="cPrincipal" value="${esc(schoolDefaultPrincipal())}" maxlength="100"></div>
       <div class="f"><label for="cIssued">發信日期（選填）</label><input id="cIssued" type="date"></div>
       <div class="f"><label for="cDue">回條交回日期（選填）</label><input id="cDue" type="date"></div>
     </div>
@@ -7526,7 +7685,726 @@ function consentDialog(cfg, list, title, school, onPrint) {
     onPrint(sheets.join(''));
   };
 }
-function p6SchoolName() { return String(S.data.settings?.school || S.vault?.school || '').trim(); }
+function schoolDefaultName() { return String(S.data?.settings?.school || S.vault?.school || '').trim(); }
+function schoolDefaultPhone() { return String(S.data?.settings?.phone || '').trim(); }
+function schoolDefaultPrincipal() {
+  const s = String(S.data?.settings?.principal || '').trim();
+  if (s) return s;
+  const r = (typeof staffList === 'function' ? staffList() : []).find(x => typeof staffKind === 'function' && staffKind(x) === '校長');
+  return r ? String(r.name || '').trim() : '';
+}
+function schoolDefaultSenco() {
+  const s = String(S.data?.settings?.senco || '').trim();
+  if (s) return s;
+  const r = (typeof staffList === 'function' ? staffList() : []).find(x => typeof staffIsSenco === 'function' && staffIsSenco(x));
+  return r ? String(r.name || '').trim() : '';
+}
+function schoolDefaultContact(preferStaff = '') {
+  return String(S.data?.settings?.contact || '').trim() || schoolDefaultSenco() || String(preferStaff || '').trim();
+}
+function schoolTplBaseVars(extra = {}) {
+  return Object.assign({
+    school: esc(schoolDefaultName()),
+    phone: esc(schoolDefaultPhone()),
+    principal: esc(schoolDefaultPrincipal()),
+    senco: esc(schoolDefaultSenco()),
+    contact: esc(schoolDefaultContact())
+  }, extra);
+}
+function p6SchoolName() { return schoolDefaultName(); }
+
+/* ---------- 活動家長通告（實體信 / eClass / Mail Merge）與回條意願留痕 ---------- */
+const ACT_CONSENT_STATES = [['', '未交'], ['agree', '同意'], ['disagree', '不同意']];
+const ACT_CONSENT_CHANNELS = [
+  ['eclass', 'eClass 電子通告'],
+  ['paper', '實體回條'],
+  ['grwth', 'GRWTH／電子平台'],
+  ['phone', '電話／面談核實']
+];
+const ACT_CONSENT_CH_MAP = Object.fromEntries(ACT_CONSENT_CHANNELS);
+function actConsentChannelLabel(ch) { return ACT_CONSENT_CH_MAP[ch] || ch || ''; }
+function actConsentBadge(st) {
+  if (st === 'agree') return '<span class="b ok">同意</span>';
+  if (st === 'disagree') return '<span class="b sus">不同意</span>';
+  return '<span class="b plain">未交</span>';
+}
+function actConsentOf(g, sOrId) {
+  const sid = typeof sOrId === 'string' ? sOrId : (sOrId && sOrId.id) || '';
+  const stu = (typeof sOrId === 'object' && sOrId) ? sOrId : (S.data?.students || []).find(x => x.id === sid);
+  const gc = (g && g.consent && g.consent[sid]) || null;
+  const sc = (stu && stu.actConsents && g && stu.actConsents[g.id]) || null;
+  const gAt = Number((gc && gc.at) || 0), sAt = Number((sc && sc.at) || 0);
+  const win = sAt >= gAt ? (sc || gc) : (gc || sc);
+  const defCh = (g && g.noticeMeta && g.noticeMeta.defaultCh) || 'eclass';
+  return {
+    st: win && (win.st === 'agree' || win.st === 'disagree') ? win.st : '',
+    date: String((win && win.date) || ''),
+    ch: String((win && win.ch) || defCh),
+    no: String((win && win.no) || ''),
+    note: String((sc && sc.note) || ''),
+    at: Math.max(gAt, sAt),
+    by: String((win && win.by) || '')
+  };
+}
+function setActConsent(g, stu, patch = {}, opts = {}) {
+  if (!g || !stu || !stu.id) return;
+  const ts = Date.now() + Math.floor(Math.random() * 10);
+  const st = (patch.st === 'agree' || patch.st === 'disagree') ? patch.st : '';
+  const date = String(patch.date || '').trim();
+  const ch = ACT_CONSENT_CH_MAP[patch.ch] ? patch.ch : 'eclass';
+  const no = String(patch.no || '').trim();
+  const note = String(patch.note || '').trim();
+  const who = S.me ? (S.me.name || S.me.u) : '';
+  const uId = S.me ? S.me.u : '';
+
+  g.consent = g.consent || {};
+  g.consent[stu.id] = { st, date, ch, no, at: ts, by: uId };
+  g.updatedAt = nowStr();
+  g.updatedBy = uId;
+
+  stu.actConsents = stu.actConsents || {};
+  stu.actConsents[g.id] = {
+    gid: g.id,
+    actName: String(g.name || ''),
+    year: actYear(g),
+    svc: svcOf(g),
+    st, date, ch, no, note,
+    at: ts,
+    by: who
+  };
+  stu.updatedAt = nowStr();
+  stu.updatedBy = who;
+
+  if (opts.removeFromMembers && st === 'disagree') {
+    g.members = (g.members || []).filter(id => id !== stu.id);
+  }
+}
+function actConsentSummary(g) {
+  if (!g) return { total: 0, agree: 0, disagree: 0, pending: 0, tracked: false, exDeclined: [] };
+  const memIds = new Set(g.members || []);
+  const mem = (g.members || []).map(id => (S.data?.students || []).find(s => s.id === id)).filter(Boolean);
+  let agree = 0, disagree = 0, pending = 0, anyEntry = false;
+  mem.forEach(s => {
+    const c = actConsentOf(g, s);
+    if (c.st || c.date || c.no || c.note) anyEntry = true;
+    if (c.st === 'agree') agree++;
+    else if (c.st === 'disagree') disagree++;
+    else pending++;
+  });
+  const exDeclined = [];
+  const seenSid = new Set();
+  Object.keys(g.consent || {}).forEach(sid => {
+    if (memIds.has(sid)) return;
+    const stu = (S.data?.students || []).find(s => s.id === sid) || null;
+    const c = actConsentOf(g, stu || sid);
+    if (c.st === 'disagree') {
+      seenSid.add(sid);
+      anyEntry = true;
+      exDeclined.push({ sid, stu, c });
+    }
+  });
+  (S.data?.students || []).forEach(s => {
+    if (memIds.has(s.id) || seenSid.has(s.id)) return;
+    const sc = s.actConsents && s.actConsents[g.id];
+    if (sc && sc.st === 'disagree') {
+      seenSid.add(s.id);
+      anyEntry = true;
+      exDeclined.push({ sid: s.id, stu: s, c: actConsentOf(g, s) });
+    }
+  });
+  const tracked = anyEntry || !!(g.noticeMeta && (g.noticeMeta.noticeNo || g.noticeMeta.issued));
+  return { total: mem.length, agree, disagree, pending, tracked, exDeclined };
+}
+function drawerActConsentAuditHTML(s) {
+  if (!s) return '';
+  const activeGids = new Set(groupsOf(s.id).map(g => g.id));
+  const map = s.actConsents || {};
+  const records = Object.values(map).filter(r => r && r.gid && (r.st === 'disagree' || (!activeGids.has(r.gid) && r.st)));
+  if (!records.length) return '';
+  records.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.at || 0) - Number(a.at || 0)));
+  return `<div class="act-consent-audit">
+    <div style="font-weight:700;margin-bottom:4px">📋 家長通告意願留痕（含未參加／不同意紀錄）</div>
+    ${records.map(r => {
+      const lbl = r.st === 'disagree' ? '不同意參加' : '已同意（已不在名單）';
+      const meta = [r.year || '', r.no ? '通告 ' + r.no : '', r.date || '', r.ch ? actConsentChannelLabel(r.ch) : ''].filter(Boolean).join(' · ');
+      return `<div style="margin-top:4px;padding-top:4px;border-top:1px dashed #e2c4bf">
+        <b>${esc(r.actName || '未命名活動')}</b>　${r.st === 'disagree' ? `<span class="b sus">${lbl}</span>` : `<span class="b plain">${lbl}</span>`}
+        ${meta ? `<div class="small muted">${esc(meta)}</div>` : ''}
+        ${r.note ? `<div class="small" style="color:var(--ink-2)">備註／原因：${esc(r.note)}</div>` : ''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+function actNoticeDateText(g) {
+  const ds = datesOf(g);
+  if (ds.length > 1) return `${ds[0]} 至 ${ds[ds.length - 1]}`;
+  if (ds.length === 1) return ds[0];
+  if (g.sdate && g.edate) return `${g.sdate} 至 ${g.edate}`;
+  return g.sdate || g.edate || '待定';
+}
+function actNoticeChiDate(v) {
+  const s = String(v || '').trim();
+  const m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${m[1]}年${Number(m[2])}月${Number(m[3])}日` : s;
+}
+function actNoticeVars(g, s, meta = {}) {
+  const ds = datesOf(g);
+  const issueRaw = meta.issued || '';
+  const dueRaw = meta.due || '';
+  const allDatesStr = ds.length ? ds.map(d => shortDate(d)).join('、') : '待定';
+  const orgTxt = String(g.org || '').trim();
+  return {
+    school: String(meta.school || schoolDefaultName() || '').trim(),
+    noticeNo: String(meta.noticeNo || '').trim() || '—',
+    issueDate: actNoticeChiDate(issueRaw) || '＿＿＿＿',
+    dueDate: actNoticeChiDate(dueRaw) || '＿＿＿＿',
+    student: s ? String(s.name || '').trim() : '貴子女',
+    cls: s ? String(s.cls || '').trim() : '',
+    no: s && s.no != null ? String(s.no).trim() : '',
+    actName: String(g.name || '').trim(),
+    svcLabel: String(SVC_LABEL[svcOf(g)] || '').trim(),
+    weekday: dayFull(g.day),
+    time: `${g.start || ''}–${g.end || ''}`,
+    dateRange: actNoticeDateText(g),
+    allDates: allDatesStr,
+    sessions: String(ds.length || g.sessions || '待定'),
+    venue: String(g.venue || '待定').trim(),
+    staff: String(g.staff || '—').trim(),
+    org: orgTxt,
+    fee: String(meta.fee || '全免').trim(),
+    remark: String(meta.remark || '').trim(),
+    contact: String(meta.contact || schoolDefaultContact(g.staff) || '').trim() || '負責老師',
+    phone: String(meta.phone || schoolDefaultPhone() || '').trim() || '＿＿＿＿',
+    principal: String(meta.principal || schoolDefaultPrincipal() || '').trim(),
+    senco: schoolDefaultSenco()
+  };
+}
+function tplRenderPlain(str, vars = {}) {
+  let out = String(str ?? '');
+  Object.keys(vars).forEach(k => { out = out.split('{{' + k + '}}').join(String(vars[k] ?? '')); });
+  return out;
+}
+function actNoticeSheetHTML(g, s, meta = {}) {
+  const tpl = getDocTpl('actNotice');
+  const v = actNoticeVars(g, s, meta);
+  const escVars = {};
+  Object.keys(v).forEach(k => { escVars[k] = esc(v[k]); });
+  const logo = (S.data && S.data.settings && S.data.settings.logo) || '';
+  const showTbl = !/^(否|false|0|n|no)$/i.test(String(tpl.showTable || '是').trim());
+  const introParas = String(tpl.intro || '').split(/\r?\n\s*\r?\n/).map(x => x.trim()).filter(Boolean);
+  const notesLines = String(tpl.notes || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const contactHtml = tplRender(tpl.contactLine, escVars).replace(/\r?\n/g, '<br>');
+  const stuTag = s ? `${esc(s.cls || '')}${s.no ? '（' + esc(s.no) + '）' : ''} ${esc(s.name)}` : '';
+  const tblHtml = showTbl ? `<table class="act-notice-tbl"><tbody>
+    <tr><th>活動名稱</th><td><b>${esc(v.actName)}</b></td></tr>
+    <tr><th>上課星期及時間</th><td>${esc(v.weekday)}　${esc(v.time)}</td></tr>
+    <tr><th>日期及總節數</th><td>${esc(v.dateRange)}（共 ${esc(v.sessions)} 節）${v.allDates && v.allDates !== '待定' ? `<div style="font-size:9.2pt;color:#444;margin-top:1mm">各節日期：${esc(v.allDates)}</div>` : ''}</td></tr>
+    <tr><th>活動地點</th><td>${esc(v.venue)}</td></tr>
+    <tr><th>負責人員／機構</th><td>${esc(v.staff)}${v.org ? `（${esc(v.org)}）` : ''}</td></tr>
+    <tr><th>活動費用</th><td>${esc(v.fee)}</td></tr>
+    ${v.remark ? `<tr><th>備註</th><td>${esc(v.remark)}</td></tr>` : ''}
+  </tbody></table>` : '';
+  const headerHtml = logo
+    ? printBrandHeaderHTML(esc(tpl.headerSub || '家長通告'), { school: v.school, org: '', logo, compact: true })
+    : `<div style="text-align:center;margin-bottom:2mm"><div style="font-size:15.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div>${tpl.headerSub ? `<div style="font-size:11pt;color:#333;margin-top:1mm">${esc(tpl.headerSub)}</div>` : ''}</div>`;
+  return `<article class="paper act-notice-sheet" lang="zh-Hant-HK">
+    ${headerHtml}
+    <div class="act-notice-meta">
+      <div>通告編號：<b class="mono">${esc(v.noticeNo)}</b>${stuTag ? `　·　學生：<b>${stuTag}</b>` : ''}</div>
+      <div>發信日期：${esc(v.issueDate)}</div>
+    </div>
+    <h2 class="an-title">${tplRender(tpl.title, escVars)}</h2>
+    <p>${tplRender(tpl.salutation, escVars)}</p>
+    ${introParas.map(p => `<p>${tplRender(p, escVars).replace(/\r?\n/g, '<br>')}</p>`).join('')}
+    ${tblHtml}
+    ${notesLines.map(ln => `<p style="margin-bottom:1.6mm">${tplRender(ln, escVars)}</p>`).join('')}
+    <p style="margin-top:4mm">${contactHtml}</p>
+    <div class="act-notice-sign">
+      <div>${tplRender(tpl.signRole, escVars)}</div>
+      <div style="font-size:10pt;color:#333">日　　期：${esc(v.issueDate)}</div>
+    </div>
+    <div class="act-notice-tear act-notice-reply">
+      <h3>${tplRender(tpl.replyTitle, escVars)}</h3>
+      <p style="margin-bottom:2.2mm">${esc(v.school || '本校')} 校長：</p>
+      <p style="margin-bottom:2.5mm">${tplRender(tpl.replyIntro, escVars)}</p>
+      <div class="act-notice-choice"><span class="act-box"></span><div>${tplRender(tpl.replyAgree, escVars)}</div></div>
+      <div class="act-notice-choice"><span class="act-box"></span><div>${tplRender(tpl.replyDisagree, escVars)}<span style="display:inline-block;border-bottom:1px solid #333;min-width:52mm">&nbsp;</span></div></div>
+      ${String(tpl.replyExtra || '').trim() ? `<p style="margin-top:3mm;font-size:9.8pt">${tplRender(tpl.replyExtra, escVars).replace(/\r?\n/g, '<br>')}</p>` : ''}
+      <div class="act-reply-sign">
+        <div>學生姓名：<b>${esc(v.student)}</b>（${esc(v.cls)} 班）</div>
+        <div>家長／監護人簽署：<span class="ul">&nbsp;</span></div>
+        <div>家長姓名：<span class="ul">&nbsp;</span></div>
+        <div>簽署日期：<span class="ul">&nbsp;</span></div>
+      </div>
+    </div>
+  </article>`;
+}
+function actNoticeEclassText(g, meta = {}) {
+  const tpl = getDocTpl('actNotice');
+  const v = actNoticeVars(g, null, meta);
+  v.student = '貴子女';
+  v.cls = '';
+  const showTbl = !/^(否|false|0|n|no)$/i.test(String(tpl.showTable || '是').trim());
+  const lines = [];
+  if (v.school) lines.push(v.school + (tpl.headerSub ? '｜' + tpl.headerSub : ''));
+  lines.push(`通告編號：${v.noticeNo}　｜　發信日期：${v.issueDate}`);
+  lines.push(`主旨：${tplRenderPlain(tpl.title, v)}`);
+  lines.push('');
+  lines.push(tplRenderPlain(tpl.salutation, v));
+  lines.push('');
+  lines.push(tplRenderPlain(tpl.intro, v));
+  if (showTbl) {
+    lines.push('');
+    lines.push('【活動詳情】');
+    lines.push(`• 活動名稱：${v.actName}`);
+    lines.push(`• 上課星期及時間：${v.weekday} ${v.time}`);
+    lines.push(`• 日期及總節數：${v.dateRange}（共 ${v.sessions} 節）`);
+    if (v.allDates && v.allDates !== '待定') lines.push(`• 各節日期：${v.allDates}`);
+    lines.push(`• 活動地點：${v.venue}`);
+    lines.push(`• 負責人員／機構：${v.staff}${v.org ? `（${v.org}）` : ''}`);
+    lines.push(`• 活動費用：${v.fee}`);
+    if (v.remark) lines.push(`• 備註：${v.remark}`);
+  }
+  lines.push('');
+  lines.push(tplRenderPlain(tpl.notes, v));
+  lines.push('');
+  lines.push(tplRenderPlain(tpl.contactLine, v));
+  lines.push('');
+  lines.push(tplRenderPlain(tpl.signRole, v));
+  lines.push(v.issueDate);
+  lines.push('');
+  lines.push('────────────────────');
+  lines.push('【電子回條選項建議（供貼上 eClass）】');
+  lines.push(`○ 本人同意敝子女依時參加「${v.actName}」。`);
+  lines.push(`○ 本人不同意敝子女參加「${v.actName}」（請於備註欄註明原因）。`);
+  if (String(tpl.replyExtra || '').trim()) {
+    lines.push(tplRenderPlain(tpl.replyExtra, v).replace(/＿＿＿＿＿＿＿＿/g, '（請填寫）'));
+  }
+  return lines.join('\n');
+}
+const ACT_MERGE_HEADERS = [
+  '通告編號', '發信日期', '回條截止日期', '學年', '班別', '學號',
+  '學生中文名', '學生英文名', 'STRN', '活動名稱', '服務類別',
+  '星期', '時間', '日期範圍', '全部上課日期', '總節數', '地點',
+  '負責老師', '機構', '活動費用', '補充備註',
+  '查詢聯絡人', '學校電話', '校長姓名', '目前同意狀態'
+];
+function buildActMailMergeRows(g, pickedIds, meta = {}) {
+  const ds = datesOf(g);
+  const idSet = pickedIds ? new Set(pickedIds) : new Set(g.members || []);
+  const mem = (g.members || []).filter(id => idSet.has(id)).map(id => (S.data?.students || []).find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const vBase = actNoticeVars(g, null, meta);
+  return mem.map(s => {
+    const c = actConsentOf(g, s);
+    const stTxt = c.st === 'agree' ? '同意' : c.st === 'disagree' ? '不同意' : '未交';
+    return [
+      meta.noticeNo || '', meta.issued || '', meta.due || '', actYear(g),
+      s.cls || '', s.no || '', s.name || '', stuEname(s), s.strn || '',
+      g.name || '', vBase.svcLabel, vBase.weekday, vBase.time, vBase.dateRange,
+      ds.join(', '), String(ds.length || g.sessions || ''), g.venue || '',
+      g.staff || '', g.org || '', meta.fee || '全免', meta.remark || '',
+      vBase.contact, meta.phone || schoolDefaultPhone(), meta.principal || schoolDefaultPrincipal(), stTxt
+    ];
+  });
+}
+function exportActMailMergeXlsx(g, pickedIds, meta = {}) {
+  const rows = buildActMailMergeRows(g, pickedIds, meta);
+  if (!rows.length) return toast('請先勾選最少一位學生。');
+  const cells = ACT_MERGE_HEADERS.map((h, i) => ({ r: 1, c: i + 1, v: h, s: 3 }));
+  rows.forEach((row, ri) => row.forEach((val, ci) => cells.push({ r: ri + 2, c: ci + 1, v: String(val ?? ''), s: 7 })));
+  const widths = [14, 13, 13, 10, 8, 8, 12, 18, 13, 22, 18, 10, 14, 22, 34, 8, 14, 16, 16, 10, 20, 16, 14, 12, 12];
+  const sheet = {
+    name: 'MailMerge資料',
+    tabSelected: true,
+    freezeRow: 1,
+    cols: ACT_MERGE_HEADERS.map((_, i) => ({ min: i + 1, max: i + 1, w: widths[i] || 14 })),
+    merges: [],
+    rowHeights: { 1: 26 },
+    cells
+  };
+  const safeName = String(g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
+  const fn = `活動通告合併資料_${safeName}_${today()}.xlsx`;
+  triggerBlobDownload(assembleXlsxWorkbook([sheet]), fn);
+  audit('匯出活動 Mail Merge', `${g.name} · ${rows.length} 人 (xlsx)`);
+  toast(`已匯出 Mail Merge Excel（${rows.length} 位學生）。`);
+}
+function exportActMailMergeCsv(g, pickedIds, meta = {}) {
+  const rows = buildActMailMergeRows(g, pickedIds, meta);
+  if (!rows.length) return toast('請先勾選最少一位學生。');
+  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+  const csv = '\ufeff' + [ACT_MERGE_HEADERS.map(q).join(',')].concat(rows.map(r => r.map(q).join(','))).join('\r\n');
+  const safeName = String(g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
+  const fn = `活動通告合併資料_${safeName}_${today()}.csv`;
+  triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), fn);
+  audit('匯出活動 Mail Merge', `${g.name} · ${rows.length} 人 (csv)`);
+  toast(`已匯出 Mail Merge CSV（${rows.length} 位學生）。`);
+}
+function openActNoticeModal(gid) {
+  const g = (S.data?.groups || []).find(x => x.id === gid);
+  if (!g) return;
+  if (!canSee('exp') && !canEditAct(g)) return toast('沒有產生通告權限。');
+  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const nm = g.noticeMeta || {};
+  const initContact = nm.contact || schoolDefaultContact(g.staff);
+  openModal(`<h3>📨 活動家長通告／Mail Merge · ${esc(g.name)}</h3><div class="mb">
+    <p class="hint" style="margin:0 0 10px">預設自動帶入「設定」頁的學校資料與活動詳情；可即場修改後列印實體通告、複製 eClass 電子通告文字，或匯出 Excel / CSV 供自家 Word 範本做 Mail Merge。</p>
+    <div class="grid3">
+      <div class="f"><label for="anNo">通告編號</label><input id="anNo" maxlength="40" value="${esc(nm.noticeNo || '')}" placeholder="例：2627-S01"></div>
+      <div class="f"><label for="anIssued">發信日期</label><input id="anIssued" type="date" value="${esc(nm.issued || today())}"></div>
+      <div class="f"><label for="anDue">回條截止日期</label><input id="anDue" type="date" value="${esc(nm.due || '')}"></div>
+    </div>
+    <div class="grid3">
+      <div class="f"><label for="anSchool">學校名稱</label><input id="anSchool" maxlength="60" value="${esc(nm.school || schoolDefaultName())}"></div>
+      <div class="f"><label for="anPrincipal">校長姓名</label><input id="anPrincipal" maxlength="40" value="${esc(nm.principal || schoolDefaultPrincipal())}"></div>
+      <div class="f"><label for="anFee">活動費用</label><input id="anFee" maxlength="30" value="${esc(nm.fee || '全免')}"></div>
+    </div>
+    <div class="grid2">
+      <div class="f"><label for="anContact">查詢聯絡人</label><input id="anContact" maxlength="60" value="${esc(initContact)}">
+        <div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap">
+          <button type="button" class="btn sm ghost" id="anUseSenco">帶入 SENCO</button>
+          <button type="button" class="btn sm ghost" id="anUseStaff">帶入活動負責老師</button>
+        </div>
+      </div>
+      <div class="f"><label for="anPhone">查詢電話</label><input id="anPhone" type="tel" maxlength="30" value="${esc(nm.phone || schoolDefaultPhone())}" placeholder="例：2300 0000"></div>
+    </div>
+    <div class="f"><label for="anRemark">補充備註（選填）</label><input id="anRemark" maxlength="120" value="${esc(nm.remark || '')}" placeholder="例：請自備文具／於有蓋操場集合"></div>
+    <div class="p1-bhead">
+      <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="anAll" checked><span>全選／全不選</span></label>
+      ${(can('admin') || canEdit('cfg')) ? '<button type="button" class="btn sm ghost" id="anEditTpl" style="margin-left:8px">📝 修改本校通告範本</button>' : ''}
+      <span class="grow"></span>
+      <span class="small muted" id="anCount"></span>
+    </div>
+    <div class="p1-brows" style="max-height:135px;margin-bottom:10px">${mem.length ? mem.map(s => {
+      const c = actConsentOf(g, s);
+      return `<label class="p1-brow"><input type="checkbox" class="anChk" value="${esc(s.id)}" checked><span class="grow"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span></span>${actConsentBadge(c.st)}</label>`;
+    }).join('') : '<div class="small muted" style="padding:8px">此活動尚未加入學生；你仍可複製 eClass 文字或修改範本。</div>'}</div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:8px 10px;background:#f7faf8;border:1px solid var(--line);border-radius:8px">
+      <span class="small" style="font-weight:700">自家範本 Mail Merge：</span>
+      <button type="button" class="btn sm ghost" id="anExpXlsx">📊 匯出 Mail Merge (.xlsx)</button>
+      <button type="button" class="btn sm ghost" id="anExpCsv">📄 匯出 Mail Merge (.csv)</button>
+      <span class="small muted">25 個合併欄位，可直接匯入 Word 合併列印或對照 eClass。</span>
+    </div>
+    <div class="sc-tabs" role="tablist" style="margin-bottom:10px">
+      <button type="button" id="anTabPaper" class="on" role="tab">🖨️ A4 實體通告預覽（可即場微調列印）</button>
+      <button type="button" id="anTabEclass" role="tab">📋 eClass／電子通告純文字</button>
+    </div>
+    <div id="anPaperPane">
+      <div id="anEditBar"></div>
+      <div id="anPreview" class="act-notice-preview"></div>
+    </div>
+    <div id="anEclassPane" hidden>
+      <textarea id="anEclassText" class="act-eclass-box" rows="14"></textarea>
+      <div class="row" style="gap:8px;margin-top:8px;align-items:center">
+        <button type="button" class="btn sm" id="anCopyEclass">📋 一鍵複製 eClass 內文</button>
+        <span class="small muted">已移除實體簽名撕線，並附上電子回條選項建議，直接貼入 eClass 即可。</span>
+      </div>
+    </div>
+  </div><div class="mf">
+    <button class="btn ghost" data-close>關閉</button>
+    <button class="btn ghost" id="anSaveMeta">儲存通告設定</button>
+    <button class="btn" id="anPrint">🖨️ 列印實體通告</button>
+  </div>`);
+  $('#mbg .modal').classList.add('wide');
+  let mode = 'paper';
+  const prevEl = $('#anPreview'), editBar = $('#anEditBar'), allBox = $('#anAll'), countEl = $('#anCount');
+  const getMeta = () => ({
+    noticeNo: ($('#anNo')?.value || '').trim(),
+    issued: $('#anIssued')?.value || '',
+    due: $('#anDue')?.value || '',
+    school: ($('#anSchool')?.value || '').trim(),
+    principal: ($('#anPrincipal')?.value || '').trim(),
+    fee: ($('#anFee')?.value || '').trim() || '全免',
+    contact: ($('#anContact')?.value || '').trim(),
+    phone: ($('#anPhone')?.value || '').trim(),
+    remark: ($('#anRemark')?.value || '').trim(),
+    defaultCh: (g.noticeMeta && g.noticeMeta.defaultCh) || 'eclass'
+  });
+  const saveMeta = async (quiet = true) => {
+    const m = getMeta();
+    g.noticeMeta = Object.assign({}, g.noticeMeta || {}, m, { updatedAt: nowStr() });
+    g.updatedAt = nowStr();
+    if (S.me) g.updatedBy = S.me.u;
+    await save();
+    if (!quiet) toast('已儲存本活動通告編號及預設聯絡資料。');
+  };
+  const boxes = () => $$('#mbox .anChk');
+  const pickedIds = () => boxes().filter(b => b.checked).map(b => b.value);
+  const updateCount = () => {
+    const bs = boxes(), n = bs.filter(b => b.checked).length;
+    if (countEl) countEl.textContent = `已選 ${n} / ${bs.length} 位 · 共 ${n} 頁`;
+    if (allBox) {
+      allBox.checked = bs.length > 0 && n === bs.length;
+      allBox.indeterminate = n > 0 && n < bs.length;
+    }
+  };
+  const refresh = () => {
+    updateCount();
+    const meta = getMeta();
+    const ids = pickedIds();
+    const pickedStu = mem.filter(s => ids.includes(s.id));
+    delete prevEl.dataset.edited;
+    prevEl.innerHTML = pickedStu.length
+      ? pickedStu.map(s => actNoticeSheetHTML(g, s, meta)).join('')
+      : (mem.length ? '<div class="small muted" style="padding:20px">請在上方勾選最少一位學生以預覽個人化通告。</div>' : actNoticeSheetHTML(g, null, meta));
+    if (prevEl._editCtl) prevEl._editCtl.sync();
+    const ecEl = $('#anEclassText');
+    if (ecEl) ecEl.value = actNoticeEclassText(g, meta);
+  };
+  prevEl._editCtl = mountDocEditToolbar(editBar, prevEl, { sheetSelector: '.act-notice-sheet', onReset: refresh, tplKey: 'actNotice', onTplSaved: refresh });
+  $('#anTabPaper')?.addEventListener('click', () => {
+    mode = 'paper';
+    $('#anTabPaper').classList.add('on'); $('#anTabEclass').classList.remove('on');
+    $('#anPaperPane').hidden = false; $('#anEclassPane').hidden = true;
+  });
+  $('#anTabEclass')?.addEventListener('click', () => {
+    mode = 'eclass';
+    $('#anTabEclass').classList.add('on'); $('#anTabPaper').classList.remove('on');
+    $('#anPaperPane').hidden = true; $('#anEclassPane').hidden = false;
+  });
+  $('#anUseSenco')?.addEventListener('click', () => {
+    const sc = schoolDefaultSenco();
+    if (!sc) return toast('設定頁或教職員名單暫未填寫 SENCO 姓名。');
+    $('#anContact').value = sc; refresh();
+  });
+  $('#anUseStaff')?.addEventListener('click', () => {
+    if (!g.staff) return toast('此活動尚未填寫負責人。');
+    $('#anContact').value = g.staff; refresh();
+  });
+  $('#anEditTpl')?.addEventListener('click', () => openDocTemplateEditor('actNotice', refresh));
+  ['anNo', 'anIssued', 'anDue', 'anSchool', 'anPrincipal', 'anFee', 'anContact', 'anPhone', 'anRemark'].forEach(id => {
+    $('#' + id)?.addEventListener('input', refresh);
+  });
+  allBox?.addEventListener('change', () => { boxes().forEach(b => { b.checked = allBox.checked; }); refresh(); });
+  boxes().forEach(b => b.addEventListener('change', refresh));
+  $('#anExpXlsx')?.addEventListener('click', async () => { await saveMeta(true); exportActMailMergeXlsx(g, pickedIds(), getMeta()); });
+  $('#anExpCsv')?.addEventListener('click', async () => { await saveMeta(true); exportActMailMergeCsv(g, pickedIds(), getMeta()); });
+  $('#anSaveMeta')?.addEventListener('click', () => saveMeta(false));
+  $('#anCopyEclass')?.addEventListener('click', async () => {
+    await saveMeta(true);
+    const txt = ($('#anEclassText')?.value || '');
+    try { await navigator.clipboard.writeText(txt); toast('已複製 eClass 電子通告內文。'); }
+    catch (e) {
+      const ta = $('#anEclassText');
+      if (ta) { ta.focus(); ta.select(); }
+      toast('請按 Ctrl/Cmd + C 複製已選取的文字。');
+    }
+  });
+  $('#anPrint')?.addEventListener('click', async () => {
+    await saveMeta(true);
+    const meta = getMeta();
+    const ids = pickedIds();
+    const pickedStu = mem.filter(s => ids.includes(s.id));
+    if (mem.length && !pickedStu.length) return toast('請先勾選最少一位學生。');
+    const html = (mode === 'paper' && prevEl.dataset.edited === '1')
+      ? extractEditedPrintHTML(prevEl, '.act-notice-sheet')
+      : (pickedStu.length ? pickedStu.map(s => actNoticeSheetHTML(g, s, meta)).join('') : actNoticeSheetHTML(g, null, meta));
+    audit('列印活動家長通告', `${g.name} · ${pickedStu.length || 1} 份`);
+    printDoc(html);
+  });
+  refresh();
+}
+function parseConsentImportRows(text, mem) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+  const splitRow = ln => {
+    if (ln.indexOf('\t') > -1) return ln.split('\t').map(x => x.trim().replace(/^"|"$/g, ''));
+    const out = []; let cur = '', q = false;
+    for (let i = 0; i < ln.length; i++) {
+      const ch = ln[i];
+      if (ch === '"') { if (q && ln[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+      else if ((ch === ',' || ch === '，') && !q) { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const mapState = tok => {
+    const t = String(tok || '').trim().toLowerCase();
+    if (!t) return '';
+    if (/^(不同意|不參加|拒絕|no|n|disagree|decline|0)$/.test(t) || /不同意|不參加/.test(t)) return 'disagree';
+    if (/^(同意|參加|yes|y|agree|accept|1)$/.test(t) || /同意|參加/.test(t)) return 'agree';
+    return '';
+  };
+  const hits = [];
+  lines.forEach(ln => {
+    const cols = splitRow(ln);
+    if (cols.length < 2) return;
+    if (/^(學生|姓名|name|strn|班別)/i.test(cols[0]) && /意願|回覆|同意|status|reply/i.test(cols.join(' '))) return;
+    let stu = null;
+    for (const col of cols.slice(0, 3)) {
+      if (!col) continue;
+      stu = mem.find(s => (s.strn && s.strn.toUpperCase() === col.toUpperCase()) || s.name === col);
+      if (stu) break;
+    }
+    if (!stu && cols.length >= 3) {
+      const cls = cols[0], no = cols[1].replace(/^0+/, '');
+      stu = mem.find(s => String(s.cls || '').toUpperCase() === cls.toUpperCase() && String(s.no || '').replace(/^0+/, '') === no);
+    }
+    if (!stu) return;
+    let st = '', note = '', date = '';
+    for (let i = 1; i < cols.length; i++) {
+      if (!st) { const ms = mapState(cols[i]); if (ms) { st = ms; continue; } }
+      if (!date && /^\d{4}-\d{2}-\d{2}$/.test(cols[i])) { date = cols[i]; continue; }
+      if (st && !note && cols[i] && cols[i] !== stu.name) note = cols[i];
+    }
+    if (st) hits.push({ stu, st, date, note });
+  });
+  return hits;
+}
+function openActConsentModal(gid) {
+  const g = (S.data?.groups || []).find(x => x.id === gid);
+  if (!g) return;
+  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const cs = actConsentSummary(g);
+  const nm = g.noticeMeta || {};
+  const editable = canEditAct(g);
+  const rowHTML = (s, removed) => {
+    const c = actConsentOf(g, s);
+    return `<div class="act-c-row${c.st === 'disagree' ? ' is-disagree' : ''}${removed ? ' is-removed' : ''}" data-cid="${esc(s.id)}" data-rem="${removed ? '1' : '0'}">
+      <div class="act-c-stu"><b>${esc(s.name)}</b> <span class="small muted mono">${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span>${removed ? '<div class="small" style="color:var(--rust)">已移出點名名單 · 保留不同意紀錄</div>' : ''}</div>
+      <select data-cf="st"${editable ? '' : ' disabled'}>${ACT_CONSENT_STATES.map(([v, l]) => `<option value="${v}"${c.st === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <input type="date" data-cf="date" value="${esc(c.date)}"${editable ? '' : ' disabled'}>
+      <select data-cf="ch"${editable ? '' : ' disabled'}>${ACT_CONSENT_CHANNELS.map(([v, l]) => `<option value="${v}"${c.ch === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+      <input type="text" class="act-c-note" data-cf="note" maxlength="160" placeholder="不同意原因／備註（選填）" value="${esc(c.note)}"${editable ? '' : ' disabled'}>
+      <div class="act-c-act">
+        ${removed
+          ? (editable ? `<button type="button" class="btn sm ghost" data-readd="${esc(s.id)}">加回名單</button>` : '')
+          : `<label class="small" style="display:inline-flex;align-items:center;gap:4px;white-space:nowrap;cursor:pointer" title="勾選後會從日常點名表移出，但永久保留「家長不同意」紀錄於學生檔案及本活動備查"><input type="checkbox" data-cf="rm"${c.st === 'disagree' ? '' : ' disabled'}> 移出點名</label>`}
+      </div>
+    </div>`;
+  };
+  const exRows = cs.exDeclined.filter(x => x.stu).map(x => rowHTML(x.stu, true)).join('');
+  openModal(`<h3>📝 登記家長回條意願 · ${esc(g.name)}</h3><div class="mb">
+    <div class="grid3">
+      <div class="f"><label for="acNo">通告編號（留痕用）</label><input id="acNo" maxlength="40" value="${esc(nm.noticeNo || '')}" placeholder="例：2627-S01"${editable ? '' : ' disabled'}></div>
+      <div class="f"><label for="acDefDate">預設回條日期</label><input id="acDefDate" type="date" value="${esc(today())}"${editable ? '' : ' disabled'}></div>
+      <div class="f"><label for="acDefCh">預設渠道</label><select id="acDefCh"${editable ? '' : ' disabled'}>${ACT_CONSENT_CHANNELS.map(([v, l]) => `<option value="${v}"${(nm.defaultCh || 'eclass') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+    </div>
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center">
+      ${editable ? '<button type="button" class="btn sm ghost" id="acAllAgree">✓ 將「未交」一鍵設為同意</button>' : ''}
+      ${editable ? '<button type="button" class="btn sm ghost" id="acImpTog">📥 貼上／匯入 eClass 回條</button>' : ''}
+      <button type="button" class="btn sm ghost" id="acExpCsv">📤 匯出回條紀錄 CSV</button>
+      <span class="small muted">儲存後同步留痕於學生個人檔案；就算「移出點名」，家長不同意紀錄仍永久保留備查。</span>
+    </div>
+    <div id="acImpBox" hidden style="padding:10px;border:1px solid var(--line);border-radius:8px;background:#f7faf8;margin-bottom:10px">
+      <div class="small" style="margin-bottom:6px"><b>從 eClass／Excel 貼上回覆</b>：每行一筆，支援「姓名, 同意/不同意, 原因」或「班別, 學號, 同意/不同意, 原因」或含 STRN。</div>
+      <textarea id="acImpText" rows="4" placeholder="陳小明, 同意&#10;李小美, 不同意, 家長表示校外已有訓練"></textarea>
+      <div class="row" style="gap:8px;margin-top:6px"><button type="button" class="btn sm" id="acImpApply">解析並套用</button><button type="button" class="btn sm ghost" id="acImpClose">收起</button></div>
+    </div>
+    <div id="acRows">
+      ${mem.map(s => rowHTML(s, false)).join('') || '<div class="small muted">此活動未有組員。</div>'}
+      ${exRows ? `<div style="margin-top:12px;font-size:12.5px;font-weight:700;color:var(--rust)">已移出點名名單（永久保留家長不同意紀錄）</div>${exRows}` : ''}
+    </div>
+  </div><div class="mf">
+    <button class="btn ghost" data-close>關閉</button>
+    ${editable ? '<button class="btn" id="acSave">儲存回條紀錄</button>' : ''}
+  </div>`);
+  $('#mbg .modal').classList.add('wide');
+  const syncRow = row => {
+    const st = $('[data-cf="st"]', row)?.value || '';
+    row.classList.toggle('is-disagree', st === 'disagree');
+    const rm = $('[data-cf="rm"]', row);
+    if (rm) {
+      rm.disabled = st !== 'disagree';
+      if (st !== 'disagree') rm.checked = false;
+    }
+  };
+  $$('#acRows .act-c-row').forEach(row => {
+    $('[data-cf="st"]', row)?.addEventListener('change', () => {
+      const st = $('[data-cf="st"]', row).value;
+      const dEl = $('[data-cf="date"]', row), chEl = $('[data-cf="ch"]', row);
+      if (st && dEl && !dEl.value) dEl.value = $('#acDefDate').value || today();
+      if (st && chEl && !chEl.value) chEl.value = $('#acDefCh').value || 'eclass';
+      syncRow(row);
+    });
+  });
+  $$('#acRows [data-readd]').forEach(btn => btn.addEventListener('click', async () => {
+    const sid = btn.dataset.readd;
+    if (!(g.members || []).includes(sid)) {
+      g.members = g.members || [];
+      g.members.push(sid);
+      g.updatedAt = nowStr();
+      await save();
+      toast('已加回活動點名名單。');
+      closeModal();
+      openActConsentModal(g.id);
+    }
+  }));
+  $('#acAllAgree')?.addEventListener('click', () => {
+    const dd = $('#acDefDate').value || today(), dc = $('#acDefCh').value || 'eclass';
+    let n = 0;
+    $$('#acRows .act-c-row[data-rem="0"]').forEach(row => {
+      const sel = $('[data-cf="st"]', row);
+      if (sel && !sel.value) {
+        sel.value = 'agree';
+        const dEl = $('[data-cf="date"]', row); if (dEl && !dEl.value) dEl.value = dd;
+        const chEl = $('[data-cf="ch"]', row); if (chEl) chEl.value = dc;
+        syncRow(row);
+        n++;
+      }
+    });
+    toast(n ? `已將 ${n} 位「未交」標為同意，請記得按「儲存回條紀錄」。` : '沒有「未交」學生。');
+  });
+  $('#acImpTog')?.addEventListener('click', () => { $('#acImpBox').hidden = !$('#acImpBox').hidden; });
+  $('#acImpClose')?.addEventListener('click', () => { $('#acImpBox').hidden = true; });
+  $('#acImpApply')?.addEventListener('click', () => {
+    const hits = parseConsentImportRows($('#acImpText').value, mem);
+    if (!hits.length) return toast('未辨識到符合本活動組員的回條紀錄，請檢查格式。');
+    const dd = $('#acDefDate').value || today(), dc = $('#acDefCh').value || 'eclass';
+    hits.forEach(h => {
+      const row = $(`#acRows .act-c-row[data-cid="${h.stu.id}"]`);
+      if (!row) return;
+      $('[data-cf="st"]', row).value = h.st;
+      if (h.date || !$('[data-cf="date"]', row).value) $('[data-cf="date"]', row).value = h.date || dd;
+      $('[data-cf="ch"]', row).value = dc;
+      if (h.note) $('[data-cf="note"]', row).value = h.note;
+      syncRow(row);
+    });
+    $('#acImpBox').hidden = true;
+    toast(`已套用 ${hits.length} 筆回條，請核對後按「儲存回條紀錄」。`);
+  });
+  $('#acExpCsv')?.addEventListener('click', () => {
+    const allStus = mem.concat(cs.exDeclined.filter(x => x.stu).map(x => x.stu));
+    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const hdr = ['通告編號', '活動名稱', '班別', '學號', '姓名', '家長意願', '回條日期', '渠道', '原因／備註', '名單狀態'];
+    const lines = allStus.map(s => {
+      const c = actConsentOf(g, s);
+      const stTxt = c.st === 'agree' ? '同意' : c.st === 'disagree' ? '不同意' : '未交';
+      const inMem = (g.members || []).includes(s.id) ? '名單內' : '已移出點名';
+      return [c.no || nm.noticeNo || '', g.name, s.cls || '', s.no || '', s.name, stTxt, c.date, actConsentChannelLabel(c.ch), c.note, inMem].map(q).join(',');
+    });
+    const csv = '\ufeff' + [hdr.map(q).join(',')].concat(lines).join('\r\n');
+    const safeName = String(g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
+    triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `活動回條紀錄_${safeName}_${today()}.csv`);
+    toast('已匯出回條紀錄 CSV。');
+  });
+  $('#acSave')?.addEventListener('click', async () => {
+    const no = ($('#acNo')?.value || '').trim();
+    const defCh = $('#acDefCh')?.value || 'eclass';
+    g.noticeMeta = Object.assign({}, g.noticeMeta || {}, { noticeNo: no, defaultCh: defCh, updatedAt: nowStr() });
+    let nA = 0, nD = 0, nRm = 0;
+    $$('#acRows .act-c-row').forEach(row => {
+      const sid = row.dataset.cid;
+      const stu = (S.data?.students || []).find(s => s.id === sid);
+      if (!stu) return;
+      const st = $('[data-cf="st"]', row).value;
+      const date = $('[data-cf="date"]', row).value;
+      const ch = $('[data-cf="ch"]', row).value || defCh;
+      const note = ($('[data-cf="note"]', row).value || '').trim();
+      const rm = !!($('[data-cf="rm"]', row)?.checked);
+      if (st === 'agree') nA++;
+      if (st === 'disagree') nD++;
+      if (rm && st === 'disagree') nRm++;
+      setActConsent(g, stu, { st, date, ch, no, note }, { removeFromMembers: rm });
+    });
+    await audit('更新活動家長回條', `${g.name} · 同意 ${nA} / 不同意 ${nD}${nRm ? ' / 移出 ' + nRm : ''}`);
+    await save();
+    closeModal();
+    if (S.view === 'groups') renderGroups();
+    actPanel(g);
+    toast(`已儲存家長回條（同意 ${nA} · 不同意 ${nD}${nRm ? ` · 已移出 ${nRm} 人並保留紀錄` : ''}）。`);
+  });
+}
 function printConsent(sid) {
   if (!canSee('p6')) return;
   const s0 = p6Rows().find(x => x.id === sid); if (!s0) return;
@@ -7751,6 +8629,7 @@ function renderFollow() {
   $$('#followWrap tr[data-sid]').forEach(tr => tr.addEventListener('click', () => openDrawer(tr.dataset.sid)));
   $$('#followWrap [data-fedit]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const [rid, lid] = b.dataset.fedit.split('|'); logForm(rid, lid); }));
   $$('#followWrap [data-fdel]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const [rid, lid] = b.dataset.fdel.split('|'); deleteLog(rid, lid); }));
+  try { renderMobBar(); } catch (e) {}
 }
 
 /* ============================================================
@@ -9489,7 +10368,7 @@ function yeParentPaper(s){
   const lines='<div class="ye-write"></div>'.repeat(3);
   const _yeSt = (S.data && S.data.settings) || {}, tpl = getDocTpl('yeParent');
   const titleHtml = esc(tpl.title).replace(/\r?\n/g, '<br>');
-  const promptHtml = tplRender(tpl.prompt, { school: `<u>${esc(yeSchool()) || '＿＿＿＿'}</u>`, cls: `<u>${esc(s.cls)}</u>`, student: `<u>${esc(s.name)}</u>` });
+  const promptHtml = tplRender(tpl.prompt, schoolTplBaseVars({ school: `<u>${esc(yeSchool()) || '＿＿＿＿'}</u>`, cls: `<u>${esc(s.cls)}</u>`, student: `<u>${esc(s.name)}</u>` }));
   return `<article class="paper ye-paper ye-parent-paper">${_yeSt.logo ? printBrandHeaderHTML('家長意見書（' + s.year + ' 年度）', { school: yeSchool(), org: _yeSt.org || '學校支援有特殊教育需要學生的措施', logo: _yeSt.logo, compact: true }) : `<div style="text-align:center">（${esc(s.year)} 年度）</div><h2>${titleHtml}</h2>`}
     <p>${esc(tpl.intro)}</p>
     <p>${promptHtml}</p>
@@ -12378,19 +13257,53 @@ const DOC_TPL_DEFS = {
   },
   summary: {
     label: '學生支援摘要（家長版）',
-    desc: '支援 {{from}}、{{to}} 佔位符',
+    desc: '支援 {{from}}、{{to}}、{{phone}}、{{contact}}、{{principal}} 佔位符',
     fields: [
       { key: 'periodLine', label: '支援期引導句', tokens: ['{{from}}', '{{to}}'],
         def: '本校於 {{from}} 至 {{to}} 為上述學生提供的主要支援安排如下：' },
-      { key: 'footer', label: '頁尾註腳', def: '副本交予家長保留' }
+      { key: 'footer', label: '頁尾註腳', tokens: ['{{phone}}', '{{contact}}', '{{principal}}'], def: '副本交予家長保留' }
     ]
   },
   visitNote: {
     label: '課堂離堂通知便條（專業人員到校）',
-    desc: '派發予科任老師之抽離學生通知紙仔',
+    desc: '派發予科任老師之抽離學生通知紙仔，支援 {{phone}}、{{contact}} 佔位符',
     fields: [
       { key: 'title', label: '便條標題', def: '課堂離堂通知' },
-      { key: 'footer', label: '便條備註／頁尾（選填）', def: '如需調動時間或查詢，請與學生支援組聯絡。' }
+      { key: 'footer', label: '便條備註／頁尾（選填）', tokens: ['{{phone}}', '{{contact}}', '{{principal}}'], def: '如需調動時間或查詢，請與學生支援組聯絡。' }
+    ]
+  },
+  actNotice: {
+    label: '支援小組／活動家長通告（實體信及 eClass 範本）',
+    desc: '高自由度活動家長通告範本，支援活動詳情表開關、實體撕線回條及一鍵複製 eClass 電子通告文字',
+    fields: [
+      { key: 'headerSub', label: '表頭副標題／組別（留空則只印學校名）', def: '學生支援組通告' },
+      { key: 'title', label: '通告標題',
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '有關「{{actName}}」活動安排事宜' },
+      { key: 'salutation', label: '上款稱謂', tokens: ['{{student}}','{{cls}}','{{no}}'], def: '敬啟者：' },
+      { key: 'intro', label: '正文引言及目的（以空行分段）', multiline: true, rows: 4,
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '為協助學生提升學習效能、自信心及課堂適應，本校特別開辦「{{actName}}」，透過小組互動及策略練習，為學生提供適切的學習支援。現誠邀　貴子女參加，活動詳情臚列如下：' },
+      { key: 'showTable', label: '顯示結構化「活動詳情表」（填「是」顯示表格；填「否」則隱藏表格，可改於正文自行排句）', def: '是' },
+      { key: 'notes', label: '注意事項／備註段落（可自由增刪條款）', multiline: true, rows: 4,
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '1. 費用：{{fee}}。\n2. 請督促　貴子女依時出席；如因病或事假未能出席，請預早通知班主任或負責老師。\n3. 敬請於 {{dueDate}} 或之前簽妥回條交回本校（或透過電子通告平台回覆），以便校方落實名額及安排。' },
+      { key: 'contactLine', label: '查詢聯絡及結尾祝頌語', multiline: true, rows: 3,
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '如有任何查詢，歡迎致電 {{phone}} 與 {{contact}} 聯絡。\n\n　　此致\n貴家長' },
+      { key: 'signRole', label: '下款署名格式', tokens: ['{{school}}','{{principal}}','{{senco}}','{{contact}}'], def: '{{school}} 校長 {{principal}} 謹啟' },
+      { key: 'replyTitle', label: '回條標題', tokens: ['{{noticeNo}}','{{actName}}'], def: '回　條（通告編號：{{noticeNo}}）' },
+      { key: 'replyIntro', label: '回條確認引導句', multiline: true, rows: 2,
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '敬覆者：本人已知悉貴校有關「{{actName}}」（{{weekday}} {{time}}）之安排，並覆如下：' },
+      { key: 'replyAgree', label: '回條「同意」選項文字',
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '本人同意小兒／小女 {{student}}（{{cls}} 班）依時參加上述活動。' },
+      { key: 'replyDisagree', label: '回條「不同意」選項文字',
+        tokens: ['{{school}}','{{noticeNo}}','{{issueDate}}','{{dueDate}}','{{student}}','{{cls}}','{{no}}','{{actName}}','{{svcLabel}}','{{weekday}}','{{time}}','{{dateRange}}','{{allDates}}','{{sessions}}','{{venue}}','{{staff}}','{{org}}','{{fee}}','{{remark}}','{{contact}}','{{phone}}','{{principal}}','{{senco}}'],
+        def: '本人不同意小兒／小女 {{student}}（{{cls}} 班）參加上述活動，原因：' },
+      { key: 'replyExtra', label: '回條額外欄目（例如放學方式／聯絡電話；留空則不印）', multiline: true, rows: 2,
+        def: '放學／接送安排（如適用）：□ 依常規放學　□ 家長接送　□ 校車　｜　聯絡電話：＿＿＿＿＿＿＿＿' }
     ]
   }
 };
@@ -14879,7 +15792,7 @@ function iepFindStaffAuto(s0) {
   const visSt = stVisits.find(v => v.type === 'st' && v.name);
 
   return {
-    senco: fmtTeacher(senco),
+    senco: (typeof schoolDefaultSenco === 'function' ? schoolDefaultSenco() : '') || fmtTeacher(senco),
     ep: fmtTeacher(ep) || (visEp ? String(visEp.name).trim() : ''),
     parent: s0.name ? (s0.name + '家長') : '',
     homeroom: fmtTeacher(hm),
@@ -16692,12 +17605,33 @@ function mergeStudents(remoteList, localList) {
       delete base.iepDelAt;
     }
     if (rem.annualReview || x.annualReview) base.annualReview = mergeAnnualReview(rem.annualReview, x.annualReview);
+    if (rem.actConsents || x.actConsents) base.actConsents = mergeStudentActConsents(rem.actConsents, x.actConsents);
     base.id = id;
     map.set(id, base);
   });
   return [...map.values()];
 }
 
+function mergeStudentActConsents(remMap, locMap) {
+  const a = remMap || {}, b = locMap || {};
+  const out = {};
+  new Set([...Object.keys(a), ...Object.keys(b)]).forEach(gid => {
+    const ra = a[gid], rb = b[gid];
+    if (ra && rb) out[gid] = Number(rb.at || 0) >= Number(ra.at || 0) ? rb : ra;
+    else out[gid] = rb || ra;
+  });
+  return out;
+}
+function mergeGroupConsent(prev, cur) {
+  const pc = (prev && prev.consent) || {}, cc = (cur && cur.consent) || {};
+  const out = {};
+  new Set([...Object.keys(pc), ...Object.keys(cc)]).forEach(sid => {
+    const ra = pc[sid], rb = cc[sid];
+    if (ra && rb) out[sid] = Number(rb.at || 0) >= Number(ra.at || 0) ? rb : ra;
+    else out[sid] = rb || ra;
+  });
+  return out;
+}
 function mergeGroupAtt(prev, cur) {
   const pa = (prev && prev.att) || {}, ca = (cur && cur.att) || {};
   const pts = (prev && prev.attTs) || {}, cts = (cur && cur.attTs) || {};
@@ -16795,6 +17729,12 @@ function mergeShared(remoteS, localS) {
       const ma = mergeGroupAtt(prev, g);
       pick.att = ma.att;
       pick.attTs = ma.attTs;
+      const mc = mergeGroupConsent(prev, g);
+      if (Object.keys(mc).length) pick.consent = mc;
+      if (prev.noticeMeta || g.noticeMeta) {
+        const nmA = prev.noticeMeta || {}, nmB = g.noticeMeta || {};
+        pick.noticeMeta = String(nmB.updatedAt || '') >= String(nmA.updatedAt || '') ? nmB : nmA;
+      }
       pick.updatedAt = String(g.updatedAt || '') >= String(prev.updatedAt || '') ? (g.updatedAt || prev.updatedAt) : (prev.updatedAt || g.updatedAt);
       gMap.set(g.id, pick);
     }
@@ -18109,6 +19049,12 @@ const DemoServer = {
           [tPrev3]: { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P', ['stu-3b-01@' + yr]: 'L', ['stu-3b-02@' + yr]: 'P' },
           [t0]:     { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P' }
         },
+        noticeMeta: { noticeNo: '2627-S01', issued: tPrev3, due: tPrev1, school: '香城小學', principal: '王校長', fee: '全免', contact: '張支援、陳主任', phone: '2300 0000', remark: '', defaultCh: 'eclass', updatedAt: nowStr() },
+        consent: {
+          ['stu-1a-01@' + yr]: { st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S01', at: Date.now() - 86400000, by: 'senco' },
+          ['stu-1a-02@' + yr]: { st: 'agree', date: tPrev1, ch: 'paper', no: '2627-S01', at: Date.now() - 86400000, by: 'senco' },
+          ['stu-3b-01@' + yr]: { st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S01', at: Date.now() - 86400000, by: 'senco' }
+        },
         by: 'sup1', updatedAt: nowStr(), updatedBy: 'sup1'
       },
       {
@@ -18120,9 +19066,34 @@ const DemoServer = {
         att: {
           [tPrev3]: { ['stu-1a-01@' + yr]: 'P', ['stu-1a-02@' + yr]: 'P', ['stu-1a-03@' + yr]: 'P' }
         },
+        noticeMeta: { noticeNo: '2627-S02', issued: tPrev3, due: tPrev1, school: '香城小學', principal: '王校長', fee: '全免', contact: '李老師、張支援', phone: '2300 0000', remark: '', defaultCh: 'eclass', updatedAt: nowStr() },
+        consent: {
+          ['stu-1a-01@' + yr]: { st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S02', at: Date.now() - 86400000, by: 'senco' },
+          ['stu-1a-02@' + yr]: { st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S02', at: Date.now() - 86400000, by: 'senco' },
+          ['stu-3b-02@' + yr]: { st: 'disagree', date: tPrev1, ch: 'eclass', no: '2627-S02', at: Date.now() - 86400000, by: 'senco' }
+        },
         by: 'senco', updatedAt: nowStr(), updatedBy: 'senco'
       }
     ];
+
+    // Seed student-side consent audit trail (including 1 declined record removed from roster)
+    const _seedStu = id => students.find(x => x.id === id + '@' + yr);
+    const _s1a1 = _seedStu('stu-1a-01'), _s1a2 = _seedStu('stu-1a-02'), _s3b1 = _seedStu('stu-3b-01'), _s3b2 = _seedStu('stu-3b-02');
+    const _cAt = Date.now() - 86400000;
+    if (_s1a1) _s1a1.actConsents = {
+      'grp-demo-1': { gid: 'grp-demo-1', actName: '社交技巧訓練小組', year: yr, svc: '2', st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S01', note: '', at: _cAt, by: '陳主任' },
+      'grp-demo-2': { gid: 'grp-demo-2', actName: '課後中文讀寫支援班', year: yr, svc: '10', st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S02', note: '', at: _cAt, by: '陳主任' }
+    };
+    if (_s1a2) _s1a2.actConsents = {
+      'grp-demo-1': { gid: 'grp-demo-1', actName: '社交技巧訓練小組', year: yr, svc: '2', st: 'agree', date: tPrev1, ch: 'paper', no: '2627-S01', note: '', at: _cAt, by: '陳主任' },
+      'grp-demo-2': { gid: 'grp-demo-2', actName: '課後中文讀寫支援班', year: yr, svc: '10', st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S02', note: '', at: _cAt, by: '陳主任' }
+    };
+    if (_s3b1) _s3b1.actConsents = {
+      'grp-demo-1': { gid: 'grp-demo-1', actName: '社交技巧訓練小組', year: yr, svc: '2', st: 'agree', date: tPrev1, ch: 'eclass', no: '2627-S01', note: '', at: _cAt, by: '陳主任' }
+    };
+    if (_s3b2) _s3b2.actConsents = {
+      'grp-demo-2': { gid: 'grp-demo-2', actName: '課後中文讀寫支援班', year: yr, svc: '10', st: 'disagree', date: tPrev1, ch: 'eclass', no: '2627-S02', note: '家長透過 eClass 回覆表示該時段已有校外私人補習，暫不參加校內課後班', at: _cAt, by: '陳主任' }
+    };
 
     const demoTimetable = {
       mode: 'week',
@@ -18264,7 +19235,7 @@ const DemoServer = {
       }
     };
 
-    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組', liveYear: yr, examTerms: 3, timetable: demoTimetable, bat: demoBat } };
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, examTerms: 3, timetable: demoTimetable, bat: demoBat } };
 
     // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
     if (window.__demoIep && window.__demoIep.normalizeIepV2) {
@@ -18303,7 +19274,7 @@ const DemoServer = {
     }
 
     const sharedObj = {
-      settings: { school: '香城小學', org: '學生支援組', liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable, bat: demoBat },
+      settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable, bat: demoBat },
       groups,
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
