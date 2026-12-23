@@ -284,11 +284,11 @@ table.t tr:last-child td{border-bottom:0}
    DRAWER (student detail)
    ============================================================ */
 #scrim{position:fixed;inset:0;background:rgba(12,24,20,.34);opacity:0;pointer-events:none;transition:opacity .22s;
-  z-index:40;backdrop-filter:blur(1px)}
+  z-index:40;backdrop-filter:blur(1px);touch-action:none;overscroll-behavior:none}
 #scrim.on{opacity:1;pointer-events:auto}
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,94vw);background:#fbfcfa;border-left:1px solid var(--line);
   box-shadow:-20px 0 60px -30px rgba(12,24,20,.6);transform:translateX(101%);transition:transform .26s var(--ease);
-  z-index:50;display:flex;flex-direction:column}
+  z-index:50;display:flex;flex-direction:column;overscroll-behavior:contain}
 #drawer.on{transform:none}
 .dh{padding:18px 22px 14px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
 .dh .top-row{display:flex;align-items:flex-start;gap:10px}
@@ -296,7 +296,7 @@ table.t tr:last-child td{border-bottom:0}
 .dh .meta{font-size:var(--fs-2);color:var(--ink-3);margin-top:3px}
 .dh .acts{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
 .dh .close{position:absolute;right:14px;top:14px}
-.db{overflow:auto;padding:18px 22px 40px;flex:1}
+.db{overflow-y:auto;min-height:0;padding:18px 22px 40px;flex:1;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 .dsec{margin-bottom:18px}
 .cal-section + .cal-section{border-top:1px solid var(--line);padding-top:13px;margin-top:13px}
 .cal-section h4{font-size:var(--fs-3);margin:0 0 6px;color:var(--pine-d)}
@@ -448,7 +448,7 @@ table.t tr:last-child td{border-bottom:0}
 .onb .it.done .n{background:var(--pine);color:#fff;border-color:var(--pine)}
 
 /* modal */
-#mbg{position:fixed;inset:0;background:rgba(12,24,20,.46);display:none;z-index:70;padding:24px 16px;overflow:auto;backdrop-filter:blur(2px)}
+#mbg{position:fixed;inset:0;background:rgba(12,24,20,.46);display:none;z-index:70;padding:24px 16px;overflow:hidden;backdrop-filter:blur(2px);overscroll-behavior:none;touch-action:none}
 #mbg.on{display:flex;align-items:flex-start;justify-content:center}
 .modal{background:var(--card);border:1px solid var(--line);border-radius:12px;width:100%;max-width:680px;margin:0 auto;padding:0;box-shadow:var(--sh-2);max-height:calc(100vh - 48px);overflow-y:auto;overscroll-behavior:contain;animation:pop .18s var(--ease) both}
 @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:none}}
@@ -625,7 +625,7 @@ table.t tr:last-child td{border-bottom:0}
 #mbox>h3{flex:none}
 #mbg .modal{display:flex;flex-direction:column;max-height:calc(100vh - 48px);overflow:hidden}
 #mbg .modal>h3{flex:0 0 auto;margin:0}
-#mbg .modal .mb{flex:1 1 auto;min-height:0;overflow-y:auto;max-height:none;padding:18px 22px 22px}
+#mbg .modal .mb{flex:1 1 auto;min-height:0;overflow-y:auto;max-height:none;padding:18px 22px 22px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
 #mbg .modal .mf{flex:0 0 auto}
 .p1k{margin-bottom:16px}
 .p1t td{padding-top:10px;padding-bottom:10px}
@@ -1300,19 +1300,21 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .tt-meet-bar{background:#f3f8f6;border:1px solid #c9dfd7;border-radius:8px;padding:8px 10px;margin:8px 0}
 .tt-meet-hint{margin-top:5px;padding:6px 8px;border-radius:6px;font-size:12.5px;line-height:1.45;background:#eef6f3;color:#0e5246;border:1px solid #c6dfd6}
 .tt-meet-hint.warn{background:#fff7e6;color:#7a4604;border-color:#f0c975}
-.tt-period-tbl{width:100%;min-width:640px;border-collapse:collapse;font-size:12.5px}
+.tt-period-tbl{width:100%;min-width:690px;border-collapse:collapse;font-size:12.5px}
 .tt-period-tbl th,.tt-period-tbl td{border:1px solid var(--line);padding:5px 6px;vertical-align:middle}
-.tt-period-tbl input,.tt-period-tbl select{width:100%;box-sizing:border-box;padding:4px 6px;font-size:12.5px}
-.tt-period-tbl input[data-pf="id"]{min-width:56px}
-.tt-period-tbl input[data-pf="label"]{min-width:112px}
-.tt-period-tbl input[type="time"]{min-width:116px}
-.tt-period-tbl select[data-pf="kind"]{min-width:108px}
-@media (max-width:700px){
+.tt-period-tbl th{white-space:nowrap}
+.tt-period-tbl input,.tt-period-tbl select{width:100%;max-width:100%;box-sizing:border-box;padding:4px 6px;font-size:12.5px}
+.tt-period-tbl input[data-pf="id"]{min-width:60px}
+.tt-period-tbl input[data-pf="label"]{min-width:120px}
+.tt-period-tbl input[type="time"]{min-width:126px}
+.tt-period-tbl select[data-pf="kind"]{min-width:116px}
+@media (max-width:740px){
+  .tw:has(.tt-period-tbl){overflow:visible}
   .tt-period-tbl{min-width:0;display:block;border:0}
   .tt-period-tbl thead{display:none}
   .tt-period-tbl tbody{display:flex;flex-direction:column;gap:10px}
   .tt-period-tbl tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff)}
-  .tt-period-tbl td{display:flex;flex-direction:column;gap:3px;border:0;padding:0;min-width:0}
+  .tt-period-tbl td{display:flex;flex-direction:column;gap:3px;border:0;padding:0;min-width:0;max-width:100%;overflow:hidden}
   .tt-period-tbl td[data-lbl]::before{content:attr(data-lbl);font-size:11px;font-weight:700;color:var(--ink-3);line-height:1.2}
   .tt-period-tbl td:nth-child(1){grid-column:span 2}
   .tt-period-tbl td:nth-child(2){grid-column:span 4}
@@ -1320,7 +1322,8 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
   .tt-period-tbl td:nth-child(4){grid-column:span 3}
   .tt-period-tbl td:nth-child(5){grid-column:span 4}
   .tt-period-tbl td:nth-child(6){grid-column:span 2;justify-content:flex-end}
-  .tt-period-tbl input,.tt-period-tbl select{min-width:0!important;width:100%;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:7px}
+  #app.on .tt-period-tbl input,#app.on .tt-period-tbl select,.tt-period-tbl input,.tt-period-tbl select{min-width:0!important;max-width:100%!important;width:100%!important;min-height:38px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;box-sizing:border-box!important}
+  #app.on .tt-period-tbl input[type="time"],.tt-period-tbl input[type="time"]{-webkit-appearance:none;appearance:none;display:block}
   .tt-period-tbl td:nth-child(6) .btn{width:100%;min-height:38px}
 }
 
@@ -1547,21 +1550,27 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .att-tbtn.on-A{background:var(--rust);border-color:#7c231b;color:#fff}
 .att-tbtn:disabled{opacity:.65;cursor:default}
 
+html.ov-lock,body.ov-lock{overflow:hidden!important;overscroll-behavior:none!important}
 @media (max-width:900px){
+  :root{--mob-bar-h:calc(60px + env(safe-area-inset-bottom,0px))}
   .main,.content,.card{min-width:0}
-  #app.on .content{padding:12px 14px calc(84px + env(safe-area-inset-bottom)) 14px}
-  #app.on #mobBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,33,29,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;align-items:stretch;justify-content:space-around}
+  #app.on .content{padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px)) 14px}
+  #app.on #mobBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,33,29,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;align-items:stretch;justify-content:space-around}
   body:has(#iepStudioOverlay.on) #mobBar{display:none!important}
-  #mobBar button{flex:1;min-width:0;min-height:46px;border:0;border-radius:10px;background:transparent;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;padding:4px 2px;-webkit-tap-highlight-color:transparent}
+  #mobBar button{flex:1;min-width:0;min-height:46px;touch-action:manipulation;border:0;border-radius:10px;background:transparent;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;padding:4px 2px;-webkit-tap-highlight-color:transparent}
   #mobBar button svg{width:19px;height:19px;flex:none}
   #mobBar button.on{background:var(--pine-l);color:var(--pine-d)}
   #mobBar button.mob-act{background:var(--pine);color:#fff}
   #mobBar button.mob-act:active{background:var(--pine-d)}
   #app.on input,#app.on select,#app.on textarea,#mbg input,#mbg select,#mbg textarea{font-size:16px}
-  #mbg .modal{width:calc(100vw - 16px);max-width:calc(100vw - 16px);max-height:92dvh;padding:0}
-  #mbg .modal>h3,#mbg .modal .mf{padding:12px 16px}
-  #mbg .modal .mb{padding:14px 16px 18px}
-  #toast{bottom:calc(78px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);text-align:center}
+  #scrim{bottom:var(--mob-bar-h)}
+  #drawer{bottom:var(--mob-bar-h)}
+  #drawer .db{padding:14px 16px 28px}
+  #mbg{bottom:var(--mob-bar-h);padding:10px 8px;align-items:center}
+  #mbg .modal{width:100%;max-width:100%;max-height:100%;padding:0;margin:0}
+  #mbg .modal>h3,#mbg .modal .mf{padding:11px 14px}
+  #mbg .modal .mb{padding:13px 14px 18px}
+  #toast{bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);text-align:center}
   .btn.sm{min-height:38px;padding:6px 10px}
 }
 @media (max-width:600px){
@@ -3019,7 +3028,13 @@ function go(view) {
   if (view === 'profile') renderSchoolProfile();
   try { renderMobBar(); } catch (e) {}
 }
-$('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) go(b.dataset.view); });
+function closeOverlays() {
+  if (typeof closeModal === 'function') closeModal();
+  if (typeof closeDrawer === 'function') closeDrawer(true);
+  const ds = $('#demoSheet'); if (ds) ds.classList.remove('on');
+  if ($('#iepSmartModal')?.classList.contains('on') && typeof closeIepSmartModal === 'function') closeIepSmartModal();
+}
+$('#nav').addEventListener('click', e => { const b = e.target.closest('button[data-view]'); if (b) { closeOverlays(); go(b.dataset.view); } });
 
 function renderMobBar() {
   const bar = $('#mobBar');
@@ -3037,9 +3052,11 @@ function renderMobBar() {
     bar.addEventListener('click', e => {
       const b = e.target.closest('button[data-mob]'); if (!b) return;
       const k = b.dataset.mob;
-      if (k === 'today') { S.gv.mode = 'day'; S.gv.anchor = today(); go('groups'); return; }
+      closeOverlays();
+      if (k === 'today') { S.gv.mode = 'day'; S.gv.anchor = today(); go('groups'); window.scrollTo(0, 0); return; }
       if (k === 'quicklog') { if (typeof quickLogModal === 'function') quickLogModal(); else logPick(); return; }
       go(k);
+      window.scrollTo(0, 0);
     });
   }
 }
@@ -6754,7 +6771,47 @@ function openModal(html, onOk) {
   const first = $('#mbox input, #mbox select, #mbox textarea');
   if (first) setTimeout(() => { const mb = $('#mbox'); if (mb && !mb.contains(document.activeElement)) first.focus(); }, 60);
 }
-function closeModal() { $('#mbg').classList.remove('on'); $('#mbox').innerHTML = ''; const md = $('#mbg .modal'); if (md) md.classList.remove('wide'); }
+function closeModal() { $('#mbg').classList.remove('on'); $('#mbox').innerHTML = ''; const md = $('#mbg .modal'); if (md) md.classList.remove('wide'); syncOverlayLock(); }
+function syncOverlayLock() {
+  const locked = !!($('#mbg.on') || $('#drawer.on'));
+  document.documentElement.classList.toggle('ov-lock', locked);
+  document.body.classList.toggle('ov-lock', locked);
+}
+(() => {
+  const mo = new MutationObserver(syncOverlayLock);
+  ['#mbg', '#drawer'].forEach(sel => { const el = $(sel); if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+  let ty = 0, tx = 0;
+  document.addEventListener('touchstart', e => {
+    if (!document.body.classList.contains('ov-lock') || !e.touches || !e.touches.length) return;
+    ty = e.touches[0].clientY; tx = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!document.body.classList.contains('ov-lock') || !e.touches || !e.touches.length) return;
+    const t = e.target;
+    const el0 = t && t.nodeType === 1 ? t : (t && t.parentElement);
+    const dy = e.touches[0].clientY - ty, dx = e.touches[0].clientX - tx;
+    if (el0 && el0.closest('button,a,input,select,label') && Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+    if (!el0 || el0.closest('#mobBar')) { e.preventDefault(); return; }
+    const overlay = $('#mbg.on') || $('#drawer.on');
+    if (!overlay || !overlay.contains(el0)) { e.preventDefault(); return; }
+    if (Math.abs(dx) > Math.abs(dy)) {
+      const hScr = el0.closest('.tw, .tt-pick-box');
+      if (hScr && overlay.contains(hScr) && hScr.scrollWidth > hScr.clientWidth + 1) return;
+    }
+    let cur = el0, scroller = null;
+    while (cur && cur !== overlay) {
+      const cs = getComputedStyle(cur);
+      if ((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cur.scrollHeight > cur.clientHeight + 1) {
+        scroller = cur; break;
+      }
+      cur = cur.parentElement;
+    }
+    if (!scroller) { e.preventDefault(); return; }
+    const atTop = scroller.scrollTop <= 0;
+    const atBot = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+    if ((atTop && dy > 0) || (atBot && dy < 0)) e.preventDefault();
+  }, { passive: false });
+})();
 
 document.addEventListener('keydown', e => {
   const smartOpen = $('#iepSmartModal')?.classList.contains('on');
@@ -13680,7 +13737,7 @@ function renderTimetableView(body) {
       <div class="f" id="ttAnchorDateWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDate">Cycle 基準日（選填，用於專家排堂自動換算）</label><input id="ttAnchorDate" type="date" value="${esc(tt.cycleAnchorDate)}"${ed ? '' : ' disabled'}></div>
       <div class="f" id="ttAnchorDayWrap"${tt.mode === 'cycle' ? '' : ' hidden'}><label for="ttAnchorDay">基準日屬於 Day 幾？</label><input id="ttAnchorDay" type="number" min="1" max="10" value="${tt.cycleAnchorDay}"${ed ? '' : ' disabled'}></div>
     </div>
-    <div class="tw"><table class="tt-period-tbl"><thead><tr><th style="width:74px">代號</th><th>顯示名稱</th><th style="width:126px">開始時間</th><th style="width:126px">結束時間</th><th style="width:122px">類型</th><th style="width:76px">操作</th></tr></thead>
+    <div class="tw"><table class="tt-period-tbl"><thead><tr><th style="width:74px">代號</th><th>顯示名稱</th><th style="width:136px">開始時間</th><th style="width:136px">結束時間</th><th style="width:126px">類型</th><th style="width:76px">操作</th></tr></thead>
       <tbody id="ttPeriodRows">${(tt.periods || []).map((p, idx) => `<tr data-pi="${idx}">
         <td data-lbl="代號"><input data-pf="id" value="${esc(p.id)}"${ed ? '' : ' disabled'}></td>
         <td data-lbl="顯示名稱"><input data-pf="label" value="${esc(p.label)}"${ed ? '' : ' disabled'}></td>
