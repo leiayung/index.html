@@ -1926,6 +1926,19 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #v-lsg .lsg-workload-list li.is-stopped{background:#f8f6f5;border-style:dashed;color:#66706d}
 #v-lsg .lsg-workload-list li.is-stopped .ttl-name{text-decoration:line-through}
 #lsg-activity-section .lsg-zero-hint{margin:6px 0 10px;padding:10px 12px;border-radius:8px;border:1px solid #e7c262;background:#fef7e3;color:#6e4204;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#lsg-activity-section .lsg-zero-hint[hidden]{display:none}
+#v-lsg .lsg-act-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+#v-lsg .lsg-plan-hint{flex:1 0 100%;font-size:12px;color:var(--ink-3);line-height:1.45;margin-top:2px}
+#lsgPlanModalBody .lsg-radio-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+#lsgPlanModalBody .lsg-radio-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1.5px solid #b6c5c2;border-radius:7px;background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink-2)}
+#lsgPlanModalBody .lsg-radio-pill input{width:auto;accent-color:var(--pine)}
+#lsgPlanModalBody .lsg-radio-pill:has(input:checked){border-color:var(--pine);background:var(--pine-l);color:var(--pine-d)}
+#lsgPlanModalBody .lsg-calc-bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:9px 12px;margin:4px 0 12px;border-radius:7px;background:#e9f4f0;border:1px solid #b2d7c9;font-size:12.5px;color:var(--pine-d)}
+#lsgPlanModalBody .lsg-calc-bar b{font-variant-numeric:tabular-nums}
+#lsgPlanModalBody .lsg-na-box{padding:9px 12px;border:1px dashed #b6c5c2;border-radius:6px;background:#edf1f3;color:#5b6e68;font-size:13px}
+#lsg-activity-section .lsg-form-guide{margin-top:8px;font-size:12px;color:var(--ink-2);background:#edf6f3;border-left:3px solid var(--pine);padding:6px 10px;border-radius:4px;line-height:1.45}
+.act-dup-warn{margin-top:6px;padding:9px 12px;border-radius:8px;border:1.5px solid #e7c262;background:#fef7e3;color:#6e4204;font-size:12.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.act-dup-warn[hidden]{display:none}
 </style>
 <style id="keepDemoCss">
 html.demo-embed #demoStudioBar,
@@ -5457,9 +5470,10 @@ function actCardHTML(g, opt) {
   const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
   const statusChip = actStatusBadgeHTML(g);
   const reasonLine = (stopped && g.statusReason) ? `<div class="act-st-reason">原因：${esc(g.statusReason)}</div>` : '';
+  const slotTxt = (g.start && g.end) ? `${dayFull(g.day)} ${g.start}–${g.end}${g.venue ? ' · ' + g.venue : ''}` : (g.venue ? `待定時段 · ${g.venue}` : '待定日期／時間／課室');
   const inner = `<div class="hd"><div style="flex:1;min-width:0">
       <h4>${esc(g.name)}</h4>
-      <div class="slot">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.venue ? ' · ' + esc(g.venue) : ''}</div>
+      <div class="slot">${esc(slotTxt)}</div>
       <div class="meta">${esc(g.staff || '負責人未填')}${g.org ? ' · ' + esc(g.org) : ''}${last ? ' · 最後一節 ' + esc(last) : ''}</div>
     </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : ''}${statusChip}${!arch && !stopped && !draft && end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
       <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${g.tierS ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
@@ -5623,7 +5637,7 @@ function renderDay(body) {
         ? (cs.disagree ? ` <span class="b sus" title="有家長不同意參加">不同意 ${cs.disagree}</span>` : ` <span class="b plain">回條 ${cs.agree}/${cs.total}</span>`)
         : '';
       return `<div class="dlrow">
-      <div class="tm">${esc(g.start)}–${esc(g.end)}</div>
+      <div class="tm">${(g.start && g.end) ? `${esc(g.start)}–${esc(g.end)}` : '待定'}</div>
       <div class="nm"><b>${esc(g.name)}</b>
         <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:6px">${kindOf(g) === 'dept' ? esc(g.tag || '科組') : '支援組'}</span>${cChip}
         <div class="small muted">${esc(g.staff || '負責人未填')}${g.venue ? ' · ' + esc(g.venue) : ''} · ${(g.members || []).length} 人${g.org ? ' · ' + esc(g.org) : ''}</div>
@@ -6007,7 +6021,7 @@ function actPanel(g) {
   <div class="mb">
     ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') return ''; const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
     <dl class="kv" style="margin-bottom:14px">
-      <dt>時段</dt><dd>${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.venue ? '　·　' + esc(g.venue) : ''}</dd>
+      <dt>時段</dt><dd>${esc((g.start && g.end) ? `${dayFull(g.day)} ${g.start}–${g.end}${g.venue ? '　·　' + g.venue : ''}` : (g.venue ? `待定時段　·　${g.venue}` : '待定（可按下方「編輯」補填日期、時間及課室）'))}</dd>
       <dt>負責人</dt><dd>${esc(g.staff || '—')}${g.org ? ' · ' + esc(g.org) : ''}</dd>
       <dt>服務類別</dt><dd><b>${esc(SVC_LABEL[svcOf(g)] || '未設定')}</b>${g.tierS ? `　<span class="b tier t${g.tierS}">T${g.tierS} 支援</span>` : ''}${g.tag ? '　<span class="b plain">' + esc(g.tag) + '</span>' : ''}</dd>
       <dt>規模</dt><dd>${ds.length} 節 · ${mem.length} 人${st.rate !== null ? ' · 平均出席 ' + st.rate + '%' : ''}</dd>
@@ -6813,7 +6827,7 @@ function groupForm(rec, preset) {
         <div class="kseg3" id="gTv">${[['', '不指定'], ['1', 'T1'], ['2', 'T2'], ['3', 'T3']].map(t => `<button type="button" class="kpick sm${(g.tierS || '') === t[0] ? ' on' : ''}" data-t="${t[0]}"><b>${t[1]}</b></button>`).join('')}</div></div>
       <div class="f"><label>標籤（選填）</label><input id="gTag" maxlength="12" value="${esc(g.tag || '')}" placeholder="例：英文補底、數學拔尖"></div>
     </div>
-    <div class="f"><label>活動名稱 *</label><input id="gName" maxlength="40" value="${esc(g.name)}" placeholder="例：讀寫策略小組 A／六年級英文補課"></div>
+    <div class="f"><label>活動名稱 *</label><input id="gName" maxlength="40" value="${esc(g.name)}" placeholder="例：讀寫策略小組 A／六年級英文補課"><div id="gNameDupWarn" class="act-dup-warn" hidden aria-live="polite"></div></div>
     <div class="grid2" style="margin-bottom:4px">
       <div class="f"><label for="gStatus">活動狀態</label><select id="gStatus">${ACT_STATUS_LIST.map(([v, l]) => `<option value="${v}"${actStatusOf(g) === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
       <div class="f" id="gDeferredYearWrap"${actStatusOf(g) === 'deferred' ? '' : ' hidden'}><label for="gDeferredYear">延至學年 *</label><input id="gDeferredYear" maxlength="12" value="${esc(g.deferredToYear || '')}" placeholder="例：2027/28"></div>
@@ -6824,7 +6838,7 @@ function groupForm(rec, preset) {
       <div class="f"><label>機構（外購服務時填）</label><input id="gOrg" maxlength="30" value="${esc(g.org)}"></div>
     </div>
     <div class="grid3">
-      <div class="f"><label>星期</label><select id="gDay">${dayOpts(g.day)}</select></div>
+      <div class="f"><label>星期</label><select id="gDay">${!g.day ? '<option value="" selected>未定</option>' : ''}${dayOpts(g.day)}</select></div>
       <div class="f"><label>開始</label><input id="gStart" type="time" value="${esc(g.start)}"></div>
       <div class="f"><label>結束</label><input id="gEnd" type="time" value="${esc(g.end)}"></div>
     </div>
@@ -6868,7 +6882,10 @@ function groupForm(rec, preset) {
     const statusReason = (status === 'cancelled' || status === 'deferred') ? ($('#gStatusReason')?.value || '').trim() : '';
     if (status === 'deferred' && !deferredToYear) return toast('請填寫延至學年（例如 2027/28）。');
     if ((status === 'cancelled' || status === 'deferred') && !statusReason) return toast('請註明取消或延期原因。');
-    if (timeMin($('#gEnd').value) <= timeMin($('#gStart').value)) return toast('結束時間要遲過開始時間。');
+    const stVal = ($('#gStart').value || '').trim(), enVal = ($('#gEnd').value || '').trim();
+    if (stVal || enVal || status === 'confirmed') {
+      if (timeMin(enVal) <= timeMin(stVal)) return toast('結束時間要遲過開始時間。');
+    }
     let dates = parseDates($('#gDates').value);
     const sdate = $('#gSdate').value, edate = $('#gEdate').value;
     if (!dates.length && sdate && edate) dates = genDatesSkip({ sdate, edate, day: $('#gDay').value });
@@ -6890,8 +6907,13 @@ function groupForm(rec, preset) {
     const hasConflict=activityHitsVisit(obj);
     if (rec) { Object.assign(rec, obj); audit('修改活動', name); }
     else { S.data.groups.push(obj); audit('新增活動', name); }
-    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) window.KEEP_LSG.saveActivityFormSection(obj.id, obj);
+    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) {
+      window.KEEP_LSG.saveActivityFormSection(obj.id, obj, { skipSave: true });
+    }
     save(); closeModal(); renderGroups(); renderAll();
+    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && typeof renderLsg === 'function' && S.view !== 'lsg' && $('#lsgWrap') && $('#lsgWrap').innerHTML) {
+      renderLsg();
+    }
     toast('已儲存' + (dates.length ? '（' + dates.length + ' 節）' : '') + '。' + (hasConflict?' 有組員時段重疊，請留意。':''));
   });
   $('#gStaffPick').onchange=e=>{const person=staffList().find(x=>x.id===e.target.value), input=$('#gStaff'); if(person){const names=input.value.split(/[、;；]/).map(x=>x.trim()).filter(Boolean); if(!names.includes(person.name) && [...names,person.name].join('、').length<=240) input.value=[...names,person.name].join('、');}e.target.value='';};
@@ -6957,6 +6979,7 @@ function groupForm(rec, preset) {
   });
   $('#gPickNone').addEventListener('click', () => { mem.clear(); paint(); });
   $('#gGen').addEventListener('click', () => {
+    if (!$('#gDay').value) return toast('請先選擇星期。');
     const all2 = genDates({ sdate: $('#gSdate').value, edate: $('#gEdate').value, day: $('#gDay').value });
     const ok = genDatesSkip({ sdate: $('#gSdate').value, edate: $('#gEdate').value, day: $('#gDay').value });
     if (!all2.length) return toast('先填開始及結束日期。');
@@ -6995,6 +7018,64 @@ function groupForm(rec, preset) {
   $('#gStatus')?.addEventListener('change', _syncStatusUI);
   _syncStatusUI();
   if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) window.KEEP_LSG.bindActivityFormSection(g);
+  // 同名／相似活動防撞提示（僅新增模式觸發）
+  if (!rec) {
+    const dupWarnEl = $('#gNameDupWarn');
+    const nameEl = $('#gName');
+    const normActName = s => String(s || '').replace(/\s+/g, '').toLowerCase();
+    const lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && !!window.KEEP_LSG;
+    const findDupMatch = rawVal => {
+      const q = normActName(rawVal);
+      if (!q) return null;
+      const groups = (S.data && Array.isArray(S.data.groups)) ? S.data.groups : [];
+      let best = null;
+      groups.forEach(item => {
+        if (!item || !item.name) return;
+        const cand = normActName(item.name);
+        if (!cand) return;
+        const exact = cand === q;
+        const contains = !exact && q.length >= 2 && cand.length >= 2 && (cand.includes(q) || q.includes(cand));
+        if (!exact && !contains) return;
+        const isDraft = actStatusOf(item) === 'draft_budget';
+        const sameYear = actYear(item) === S.year;
+        const linked = lsgOn && typeof window.KEEP_LSG.getActivityLink === 'function' && !!window.KEEP_LSG.getActivityLink(item.id);
+        let rank;
+        if (isDraft) rank = exact ? 0 : 10;
+        else if (sameYear) rank = exact ? 20 : 30;
+        else rank = exact ? 40 : 50;
+        const tie = (linked ? 0 : 2) + (sameYear ? 0 : 1);
+        const lenDiff = Math.abs(cand.length - q.length);
+        const score = rank * 10000 + tie * 1000 + Math.min(lenDiff, 999);
+        if (!best || score < best.score) best = { group: item, isDraft, exact, sameYear, linked, score };
+      });
+      return best;
+    };
+    const refreshDupWarn = () => {
+      if (!dupWarnEl || !nameEl) return;
+      const hit = findDupMatch(nameEl.value);
+      if (!hit) {
+        dupWarnEl.hidden = true;
+        dupWarnEl.innerHTML = '';
+        return;
+      }
+      const msg = hit.isDraft
+        ? (lsgOn
+            ? `<span>偵測到 LSG 預算已有同名規劃活動「<b>${esc(hit.group.name)}</b>」（狀態：規劃中／待補詳情）。是否直接切換編輯該活動以補填詳情？</span>`
+            : `<span>偵測到活動列表已有同名規劃活動「<b>${esc(hit.group.name)}</b>」（狀態：規劃中／待補詳情）。是否直接切換編輯該活動以補填詳情？</span>`)
+        : `<span>偵測到活動列表已有同名或相似活動「<b>${esc(hit.group.name)}</b>」（狀態：${esc(actStatusText(hit.group))}${!hit.sameYear ? ' · ' + esc(actYear(hit.group)) : ''}）。是否直接切換編輯該活動？</span>`;
+      dupWarnEl.innerHTML = `${msg}<button type="button" class="btn sm" id="gNameDupEdit" data-dup-id="${esc(hit.group.id)}">直接編輯現有活動</button>`;
+      dupWarnEl.hidden = false;
+      const btn = $('#gNameDupEdit');
+      if (btn) btn.addEventListener('click', () => {
+        const target = (S.data.groups || []).find(x => String(x.id) === String(btn.dataset.dupId));
+        if (!target) return;
+        closeModal();
+        groupForm(target);
+      });
+    };
+    nameEl?.addEventListener('input', refreshDupWarn);
+    refreshDupWarn();
+  }
 }
 
 const byClsName = (a, b) => ((a.cls || '').localeCompare(b.cls || '')) || ((a.name || '').localeCompare(b.name || ''));
@@ -19796,9 +19877,9 @@ function saveData(data, opts) {
   if (typeof S !== 'undefined' && S) {
     S.lsgData = norm;
     S.lsgDirty = true;
+    if (lsgUi.saveTimer) { clearTimeout(lsgUi.saveTimer); lsgUi.saveTimer = null; }
     const canPersist = !!(S.vault && S.keys && S.keys.shared && typeof save === 'function');
-    if (canPersist) {
-      if (lsgUi.saveTimer) { clearTimeout(lsgUi.saveTimer); lsgUi.saveTimer = null; }
+    if (canPersist && !(opts && opts.skipSave)) {
       if (opts && opts.debounce) {
         lsgUi.saveTimer = setTimeout(() => {
           lsgUi.saveTimer = null;
@@ -19847,13 +19928,13 @@ function getActivityLink(activityId) {
   return data.activityLinks.find(x => String(x.activityId) === String(activityId)) || null;
 }
 
-function removeActivityLink(activityId) {
+function removeActivityLink(activityId, opts) {
   if (!activityId) return false;
   const data = loadData();
   const before = data.activityLinks.length;
   data.activityLinks = data.activityLinks.filter(x => String(x.activityId) !== String(activityId));
   if (data.activityLinks.length !== before) {
-    saveData(data);
+    saveData(data, opts);
     return true;
   }
   return false;
@@ -20219,6 +20300,7 @@ function renderActivityFormSection(g) {
       <label class="lsg-sec-toggle"><input type="checkbox" id="lsgActEnable"${on ? ' checked' : ''}><span>納入 LSG 財政預算與報告關聯</span></label>
       <span class="small muted">隨加密檔案櫃 (vault.lsgData) 儲存 · 不改動原有活動欄位</span>
     </div>
+    <div class="lsg-form-guide" id="lsgActFormGuide">如該活動已在 LSG 預算規劃建立，請直接到活動列表編輯補填詳情，毋須重複新增。</div>
     <div id="lsgActBody" class="lsg-sec-body"${on ? '' : ' hidden'}>
       <div class="f">
         <label>報表分類 *</label>
@@ -20372,12 +20454,12 @@ function onActivityFormStatusChange(st) {
   if (typeof lsgUi._refreshZeroHint === 'function') lsgUi._refreshZeroHint(st);
 }
 
-function saveActivityFormSection(activityId, groupObj) {
+function saveActivityFormSection(activityId, groupObj, opts) {
   if (!isEnabled() || !activityId) return;
   const chk = document.getElementById('lsgActEnable');
   if (!chk) return;
   if (!chk.checked) {
-    removeActivityLink(activityId);
+    removeActivityLink(activityId, opts);
     return;
   }
   const secEl = document.getElementById('lsg-activity-section');
@@ -20409,7 +20491,7 @@ function saveActivityFormSection(activityId, groupObj) {
   const idx = data.activityLinks.findIndex(x => String(x.activityId) === String(activityId));
   if (idx >= 0) data.activityLinks[idx] = entry;
   else data.activityLinks.push(entry);
-  saveData(data);
+  saveData(data, opts);
 }
 
 /* ============================================================
@@ -20941,6 +21023,218 @@ function openStaffModal(existing) {
   updLinkHint();
 }
 
+function lsgSupportCatToKeepSvc(supportCategory) {
+  const m = /^\s*([1-7])\b/.exec(String(supportCategory || ''));
+  return m ? m[1] : '9';
+}
+
+function openPlannedActivityModal() {
+  if (!isEnabled()) return;
+  if (typeof can === 'function' && !can('admin')) return lsgToast('只限管理員新增 LSG 規劃活動。');
+  const data = loadData();
+  const staffHtml = data.staff.length
+    ? `<div class="lsg-chk-grid">${data.staff.map(st => {
+        const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
+        const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘';
+        return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="paStaffIds" value="${lsgEsc(st.id)}"><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE${lkTag})</small></span></label>`;
+      }).join('')}</div>`
+    : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先建立規劃活動，日後再於「人手清單」新增並回來指派。</div>';
+  openModal(`<h3>新增規劃活動（LSG 預算留位）</h3><div class="mb" id="lsgPlanModalBody">
+    <div class="f"><label for="lsgPaName">活動／項目名稱 *</label><input id="lsgPaName" maxlength="40" placeholder="例：下學期專注力桌遊小組／暑期言語訓練"></div>
+    <div class="grid2">
+      <div class="f">
+        <label>報表分類 *</label>
+        <div class="lsg-radio-row">
+          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="B_outsourced" checked><span>B. 外購服務</span></label>
+          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="C_schoolBased"><span>C. 校內共融活動/小組</span></label>
+        </div>
+      </div>
+      <div class="f">
+        <label for="lsgPaStatus">初始狀態</label>
+        <select id="lsgPaStatus">
+          <option value="draft_budget" selected>規劃中／待補詳情</option>
+          <option value="confirmed">已落實／進行中</option>
+          <option value="deferred">延至指定學年</option>
+          <option value="cancelled">取消（未能成功舉辦）</option>
+        </select>
+      </div>
+    </div>
+    <div class="f" id="lsgPaDefWrap" hidden><label for="lsgPaDefYear">延至學年 *</label><input id="lsgPaDefYear" maxlength="12" placeholder="例：2027/28"></div>
+    <div class="f" id="lsgPaRsnWrap" hidden><label for="lsgPaReason">原因（請註明）*</label><input id="lsgPaReason" maxlength="180" placeholder="例：導師檔期未定／報名人數不足"></div>
+    <div class="grid2">
+      <div class="f"><label for="lsgPaItemName">項目名稱下拉 *</label><select id="lsgPaItemName">${selectOptions(LSG_ITEM_NAMES, LSG_ITEM_NAMES[3])}</select></div>
+      <div class="f"><label for="lsgPaSupportCat">支援類別 (1–8) *</label><select id="lsgPaSupportCat">${selectOptions(LSG_SUPPORT_CATEGORIES, LSG_SUPPORT_CATEGORIES[1])}</select></div>
+    </div>
+    <div class="grid2">
+      <div class="f" id="lsgPaVendorWrap"><label for="lsgPaVendorName">外購服務機構名稱（僅選 B 時適用）</label><input id="lsgPaVendorName" maxlength="80" placeholder="例：香城社區支援中心"></div>
+      <div class="f" id="lsgPaVendorNa" hidden><label>外購服務機構名稱</label><div class="lsg-na-box">不適用（C. 校內共融活動/小組）</div></div>
+      <div class="f"><label for="lsgPaPurpose">服務目的／簡介（選填）</label><input id="lsgPaPurpose" maxlength="160" placeholder="例：4/5 月預算先留位，待開學確認名單及課室"></div>
+    </div>
+    <div class="grid2">
+      <div class="f"><label for="lsgPaSessions">節數／次數</label><input id="lsgPaSessions" type="number" min="0" step="1" value="0"></div>
+      <div class="f"><label for="lsgPaHoursPer">每節時數（小時）</label><input id="lsgPaHoursPer" type="number" min="0" step="0.25" value="1"></div>
+    </div>
+    <div class="lsg-calc-bar" id="lsgPaCalcBar">
+      <span>總時數：<b id="lsgPaTotHrs">0</b> 小時</span>
+      <span>平均每小時費用（預計）：<b id="lsgPaAvgEst">—</b></span>
+      <span>平均每小時費用（實際）：<b id="lsgPaAvgAct">—</b></span>
+    </div>
+    <div class="grid2">
+      <div class="f"><label for="lsgPaEstCost">預計金額 (HK$)</label><input id="lsgPaEstCost" type="number" min="0" step="0.01" value="0"></div>
+      <div class="f"><label for="lsgPaActCost">實際金額 (HK$)</label><input id="lsgPaActCost" type="number" min="0" step="0.01" value="0"></div>
+    </div>
+    <div class="f">
+      <label>指派支援人手（可多選）</label>
+      ${staffHtml}
+      <div class="lsg-tip">＊${lsgEsc(LSG_STAFF_TIP)}</div>
+    </div>
+    <div class="hint" style="margin-top:6px">儲存後會自動在 KEEP 活動列表建立草稿（日期、時間、課室與組員留空，不影響今日活動及查空堂），並同步建立 LSG 預算關聯紀錄。</div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立規劃活動</button></div>`, async () => {
+    const name = (document.getElementById('lsgPaName')?.value || '').trim();
+    if (!name) return lsgToast('請輸入活動／項目名稱。');
+    const initStatus = LSG_ACT_STATUSES.includes(document.getElementById('lsgPaStatus')?.value) ? document.getElementById('lsgPaStatus').value : 'draft_budget';
+    const deferredToYear = initStatus === 'deferred' ? (document.getElementById('lsgPaDefYear')?.value || '').trim() : '';
+    const statusReason = (initStatus === 'cancelled' || initStatus === 'deferred') ? (document.getElementById('lsgPaReason')?.value || '').trim() : '';
+    if (initStatus === 'deferred' && !deferredToYear) return lsgToast('請填寫延至學年（例如 2027/28）。');
+    if ((initStatus === 'cancelled' || initStatus === 'deferred') && !statusReason) return lsgToast('請註明取消或延期原因。');
+
+    const secRadio = document.querySelector('#lsgPlanModalBody input[name="lsgPaSecType"]:checked');
+    const sectionType = (secRadio && secRadio.value === 'C_schoolBased') ? 'C_schoolBased' : 'B_outsourced';
+    const isB = sectionType === 'B_outsourced';
+    const itemName = document.getElementById('lsgPaItemName')?.value || LSG_ITEM_NAMES[3];
+    const supportCategory = document.getElementById('lsgPaSupportCat')?.value || LSG_SUPPORT_CATEGORIES[1];
+    const vendorName = isB ? (document.getElementById('lsgPaVendorName')?.value || '').trim() : '';
+    const servicePurpose = (document.getElementById('lsgPaPurpose')?.value || '').trim();
+    const sessions = Math.max(0, lsgNum(document.getElementById('lsgPaSessions')?.value));
+    const hoursPerSession = Math.max(0, lsgNum(document.getElementById('lsgPaHoursPer')?.value));
+    const estimatedCost = Math.max(0, lsgNum(document.getElementById('lsgPaEstCost')?.value));
+    const actualCost = Math.max(0, lsgNum(document.getElementById('lsgPaActCost')?.value));
+    const staffIds = [...document.querySelectorAll('#lsgPlanModalBody input[data-lsg-chk="paStaffIds"]:checked')].map(el => el.value);
+
+    const d2 = loadData();
+    const staffMap = new Map(d2.staff.map(x => [String(x.id), x.name]));
+    const assignedNames = staffIds.map(id => staffMap.get(String(id)) || '').filter(Boolean).join('、');
+    const activityId = (typeof uid === 'function') ? uid() : lsgId('act');
+    const curYear = (typeof S !== 'undefined' && S && (S.year || S.liveYear)) || d2.settings.academicYear || '';
+    const stamp = (typeof nowStr === 'function') ? nowStr() : new Date().toISOString();
+    const meUser = (typeof S !== 'undefined' && S && S.me && S.me.u) || '';
+
+    const draftGroup = {
+      id: activityId,
+      year: curYear,
+      status: initStatus,
+      ...(deferredToYear ? { deferredToYear } : {}),
+      ...(statusReason ? { statusReason } : {}),
+      name,
+      staff: assignedNames,
+      org: vendorName,
+      svc: lsgSupportCatToKeepSvc(supportCategory),
+      tierS: '',
+      noatt: false,
+      tag: '',
+      kind: 'sen',
+      day: '',
+      start: '',
+      end: '',
+      venue: '',
+      sessions: sessions > 0 ? String(sessions) : '',
+      sdate: '',
+      edate: '',
+      dates: [],
+      att: {},
+      consent: {},
+      members: [],
+      by: meUser,
+      updatedAt: stamp,
+      updatedBy: meUser
+    };
+    if (typeof S !== 'undefined' && S && S.data) {
+      if (!Array.isArray(S.data.groups)) S.data.groups = [];
+      S.data.groups.push(draftGroup);
+    }
+
+    d2.activityLinks.push({
+      activityId: String(activityId),
+      sectionType,
+      itemName,
+      supportCategory,
+      servicePurpose,
+      vendorName,
+      sessions,
+      hoursPerSession,
+      targetSenCategories: [],
+      targetHeadcount: 0,
+      indicator: '',
+      evaluation: '',
+      estimatedCost,
+      actualCost,
+      staffIds,
+      status: initStatus,
+      deferredToYear,
+      statusReason
+    });
+    saveData(d2, { skipSave: true });
+    if (typeof audit === 'function') audit('新增規劃活動', name);
+    if (typeof save === 'function') await save();
+
+    closeModal();
+    renderLsg();
+    if (typeof renderGroups === 'function') renderGroups();
+    if (typeof document !== 'undefined') {
+      const ct = document.getElementById('ctGroups');
+      if (ct && typeof yearGroups === 'function' && typeof actIsActive === 'function') {
+        ct.textContent = yearGroups().filter(actIsActive).length;
+      }
+    }
+    lsgToast(`已建立規劃活動「${name}」，並同步至活動列表待補詳情。`);
+  });
+
+  const md = document.querySelector('#mbg .modal');
+  if (md) md.classList.add('wide');
+
+  const syncSec = () => {
+    const r = document.querySelector('#lsgPlanModalBody input[name="lsgPaSecType"]:checked');
+    const isB = !r || r.value === 'B_outsourced';
+    const vw = document.getElementById('lsgPaVendorWrap');
+    const vn = document.getElementById('lsgPaVendorNa');
+    if (vw) vw.hidden = !isB;
+    if (vn) vn.hidden = isB;
+  };
+  const syncCalc = () => {
+    const sess = lsgNum(document.getElementById('lsgPaSessions')?.value);
+    const hrs = lsgNum(document.getElementById('lsgPaHoursPer')?.value);
+    const est = lsgNum(document.getElementById('lsgPaEstCost')?.value);
+    const act = lsgNum(document.getElementById('lsgPaActCost')?.value);
+    const tot = lsgRound2(sess * hrs);
+    const totEl = document.getElementById('lsgPaTotHrs');
+    const avgEEl = document.getElementById('lsgPaAvgEst');
+    const avgAEl = document.getElementById('lsgPaAvgAct');
+    if (totEl) totEl.textContent = lsgFmtHours(tot);
+    if (avgEEl) avgEEl.textContent = tot > 0 ? lsgMoney(est / tot, { dec: true }) : '—';
+    if (avgAEl) avgAEl.textContent = tot > 0 ? lsgMoney(act / tot, { dec: true }) : '—';
+  };
+  const syncSt = () => {
+    const st = document.getElementById('lsgPaStatus')?.value || 'draft_budget';
+    const dw = document.getElementById('lsgPaDefWrap');
+    const rw = document.getElementById('lsgPaRsnWrap');
+    const di = document.getElementById('lsgPaDefYear');
+    if (dw) dw.hidden = st !== 'deferred';
+    if (rw) rw.hidden = (st !== 'cancelled' && st !== 'deferred');
+    if (st === 'deferred' && di && !di.value.trim() && typeof nextYear === 'function') {
+      const curY = (typeof S !== 'undefined' && S && (S.year || S.liveYear)) || loadData().settings.academicYear || '';
+      di.value = nextYear(curY) || '';
+    }
+  };
+  document.querySelectorAll('#lsgPlanModalBody input[name="lsgPaSecType"]').forEach(r => r.addEventListener('change', syncSec));
+  ['lsgPaSessions', 'lsgPaHoursPer', 'lsgPaEstCost', 'lsgPaActCost'].forEach(id => {
+    document.getElementById(id)?.addEventListener('input', syncCalc);
+  });
+  document.getElementById('lsgPaStatus')?.addEventListener('change', syncSt);
+  syncSec();
+  syncCalc();
+  syncSt();
+}
+
 function openLsgActivityStatusModal(gid) {
   const g = getGroupById(gid);
   const data = loadData();
@@ -21296,11 +21590,15 @@ function renderActivitiesTab(data, sum) {
       <div class="card-h" style="flex-wrap:wrap;gap:8px">
         <h3>已關聯 LSG 的活動（B 外購服務 / C 校內共融活動）</h3>
         <div class="grow"></div>
-        <div class="lsg-filters">
-          <button type="button" class="fchip${f === 'all' ? ' on' : ''}" data-lsg-af="all">全部 (${sum.active.length})</button>
-          <button type="button" class="fchip${f === 'B_outsourced' ? ' on' : ''}" data-lsg-af="B_outsourced">B. 外購服務 (${sum.bLinks.length})</button>
-          <button type="button" class="fchip${f === 'C_schoolBased' ? ' on' : ''}" data-lsg-af="C_schoolBased">C. 校內活動 (${sum.cLinks.length})</button>
+        <div class="lsg-act-ctrl">
+          <div class="lsg-filters">
+            <button type="button" class="fchip${f === 'all' ? ' on' : ''}" data-lsg-af="all">全部 (${sum.active.length})</button>
+            <button type="button" class="fchip${f === 'B_outsourced' ? ' on' : ''}" data-lsg-af="B_outsourced">B. 外購服務 (${sum.bLinks.length})</button>
+            <button type="button" class="fchip${f === 'C_schoolBased' ? ' on' : ''}" data-lsg-af="C_schoolBased">C. 校內活動 (${sum.cLinks.length})</button>
+          </div>
+          <button type="button" class="btn sm" id="lsgBtnAddPlannedAct">+ 新增規劃活動</button>
         </div>
+        <div class="lsg-plan-hint">適合 4/5 月做預算先留位（未定日期／課室／名單亦可，建立後會自動同步至活動列表待補詳情）。</div>
       </div>
       <div class="card-b">
         ${rows.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
@@ -21336,7 +21634,7 @@ function renderActivitiesTab(data, sum) {
             <td class="lsg-num">${lsgMoney(rows.reduce((s, x) => s + lsgNum(x.link.actualCost), 0), { dec: true })}</td>
             <td></td>
           </tr></tfoot>
-        </table></div>` : '<div class="lsg-empty">此分類暫無已關聯活動。你可於下方點擊「＋ 關聯至 LSG」，或於「活動時間表」編輯活動時在底部勾選納入 LSG。</div>'}
+        </table></div>` : '<div class="lsg-empty">此分類暫無已關聯活動。你可按右上角「+ 新增規劃活動」先留位，或於下方點擊「＋ 關聯至 LSG」。</div>'}
       </div>
     </div>
     <div class="card">
@@ -21580,6 +21878,7 @@ function bindLsgEvents(wrap) {
   });
 
   // Activities tab
+  wrap.querySelector('#lsgBtnAddPlannedAct')?.addEventListener('click', openPlannedActivityModal);
   wrap.querySelectorAll('[data-lsg-af]').forEach(btn => btn.onclick = () => {
     lsgUi.actFilter = btn.dataset.lsgAf;
     renderLsg();
@@ -21672,6 +21971,7 @@ window.KEEP_LSG = {
   getLinkStatusInfo,
   getSchoolStaffList,
   resolveLinkedSchoolStaff,
+  openPlannedActivityModal,
   openLsgActivityStatusModal,
   getActivityLink,
   removeActivityLink,
