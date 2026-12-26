@@ -25,8 +25,8 @@
   --card:#ffffff;
   --ink:#14221f;
   --ink-2:#3c4f49;
-  --ink-3:#63756f;
-  --ink-4:#879892;
+  --ink-3:#4e615b;
+  --ink-4:#5e716b;
   --line:#d4dde0;
   --line-2:#e6ecef;
   --pine:#146c5c;
@@ -245,7 +245,7 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
   background:var(--l1);max-width:calc(100% - 24px);overflow:hidden;white-space:nowrap}
 .case.lv2 .tab{background:var(--l2)} .case.lv3 .tab{background:var(--l3)}
 .case .in{padding:16px 15px 12px}
-.case h4{font-size:var(--fs-4);line-height:1.3}
+.case h4{font-size:var(--fs-4);line-height:1.3;overflow-wrap:anywhere}
 .case .cat{font-size:var(--fs-2);color:var(--ink-2);margin-top:2px;min-height:19px}
 .case .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 .case .ft{margin-top:auto;padding:8px 15px 10px;border-top:1px dashed var(--line);display:flex;
@@ -305,7 +305,8 @@ table.t tr:last-child td{border-bottom:0}
 .dh .dh-nav button:hover:not(:disabled){background:#e9f0ec;color:var(--pine-d)}
 .dh .dh-nav button:disabled{opacity:.38;cursor:default}
 .dh .dh-nav span{font-family:var(--mono);font-size:11.5px;color:var(--ink-3);padding:0 5px;border-left:1px solid var(--line-2);border-right:1px solid var(--line-2)}
-.dh h2{font-size:var(--fs-4);line-height:1.25}
+.dh h2{font-size:var(--fs-4);line-height:1.25;overflow-wrap:anywhere}
+.t td b{overflow-wrap:anywhere}
 .dh .meta{font-size:var(--fs-2);color:var(--ink-3);margin-top:3px}
 .dh .acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 .db-cols{display:flex;flex-direction:column;gap:0}
@@ -466,7 +467,10 @@ table.t tr:last-child td{border-bottom:0}
 .onb p{font-size:var(--fs-2);color:var(--ink-3);margin-bottom:10px}
 .onb .items{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .onb .it{background:#fff;border:1px solid var(--line);border-radius:5px;padding:10px 12px;font-size:var(--fs-2);line-height:1.5;
-  display:flex;gap:8px;align-items:flex-start}
+  display:flex;gap:8px;align-items:flex-start;text-align:left;width:100%;transition:border-color .15s,box-shadow .15s}
+button.onb-btn:hover{border-color:var(--pine);box-shadow:0 2px 6px rgba(20,108,92,.12)}
+button.kpi.kpi-btn{text-align:left;width:100%;cursor:pointer;transition:border-color .15s,transform .12s,box-shadow .15s}
+button.kpi.kpi-btn:hover{border-color:var(--pine);transform:translateY(-1px);box-shadow:0 3px 10px rgba(20,108,92,.10)}
 .onb .it .n{font-family:var(--mono);font-size:var(--fs-1);color:var(--pine);border:1px solid #cfe0d6;border-radius:50%;
   width:17px;height:17px;display:grid;place-items:center;flex:0 0 17px;margin-top:1px}
 .onb .it.done{opacity:.62}
@@ -804,7 +808,8 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .p1-consent-sheet .reasons{margin-left:2.2em}
 .p1-consent-sheet .instruction{margin:4mm 0 0;font-size:10pt}
 @media print{
-  #printRoot .p1-consent-sheet{width:180mm;max-width:none;margin:0 auto;padding:0;break-inside:avoid;page-break-after:always;break-after:page}
+  @page keepConsent{size:A4;margin:12mm 15mm}
+  #printRoot .p1-consent-sheet{page:keepConsent;width:100%;max-width:180mm;margin:0 auto;padding:0;break-inside:avoid;page-break-after:always;break-after:page}
   #printRoot .p1-consent-sheet:last-of-type{page-break-after:auto;break-after:auto}
   #printRoot>.paper:last-child{page-break-after:auto;break-after:auto}
   #printRoot .p1-consent-sheet+.p1-consent-sheet{margin-top:0}
@@ -833,7 +838,6 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .attsheet th{background:#f4f6f3;font-weight:600;font-size:var(--fs-1)}
 .attsheet th.sn,.attsheet td.sn{text-align:left;position:sticky;left:0;background:#fff;z-index:1}
 .attsel{padding:2px 3px;font-size:var(--fs-1);border:1px solid var(--line);border-radius:4px;background:#fff;max-width:74px}
-@media print{@page{size:A4;margin:15mm}}
 </style>
 <style>
 /* v9 */
@@ -878,7 +882,6 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .blk.dept .tm{color:#4a6675}
 .tt .hd .dnum{font-family:var(--mono);font-size:var(--fs-1);margin-left:4px;color:var(--ink-3)}
 .tt .hd.off{color:#a5342a}
-@media print{@page{size:A4;margin:15mm}}
 </style>
 <style>
 /* v10 */
@@ -1251,22 +1254,41 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .logo-row input[type=file]{flex:1;min-width:190px}
 /* Task 1: Fixed 2-row school logo alignment (screen + A4 print) */
 .rail-top.has-logo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px}
-.rail-brand-logo{height:40px;max-width:56px;display:flex;align-items:center;justify-content:flex-start;flex:none;background:#fff;border-radius:6px;padding:2px}
-.rail-brand-logo img{height:36px;width:auto;max-width:52px;object-fit:contain;object-position:left center;display:block}
+.rail-brand-logo{height:40px;max-width:84px;display:flex;align-items:center;justify-content:flex-start;flex:none;background:#fff;border-radius:6px;padding:2px 4px}
+.rail-brand-logo img{height:36px;width:auto;max-width:78px;object-fit:contain;object-position:left center;display:block}
 .rail-brand-text{min-width:0}
 .rail-top.has-logo .sys{white-space:nowrap;font-size:11px;overflow:hidden;text-overflow:ellipsis}
 .doc-brand-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px;margin:0 0 4mm;padding-bottom:2.5mm;border-bottom:1.5pt solid #146c5c;break-inside:avoid;break-after:avoid}
 .doc-brand-head.no-logo{grid-template-columns:minmax(0,1fr);text-align:center}
 .doc-brand-head.compact{margin:0 0 3mm;padding-bottom:2mm;border-bottom:1pt solid #333}
-.doc-brand-logo{height:68px;max-width:180px;display:flex;align-items:center;justify-content:flex-start;flex:none}
-.doc-brand-logo img{height:68px;width:auto;max-width:180px;object-fit:contain;object-position:left center;display:block}
+.doc-brand-logo{height:60px;max-width:170px;display:flex;align-items:center;justify-content:flex-start;flex:none}
+.doc-brand-logo img{height:60px;width:auto;max-width:170px;object-fit:contain;object-position:left center;display:block}
+.doc-brand-head.compact .doc-brand-logo{height:48px;max-width:140px}
+.doc-brand-head.compact .doc-brand-logo img{height:48px;max-width:140px}
 .doc-brand-text{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px}
-.doc-brand-school{font-size:14pt;font-weight:700;letter-spacing:.06em;color:#142d26;line-height:1.25;overflow-wrap:anywhere}
-.doc-brand-org{display:block;font-size:10.5pt;font-weight:600;color:#3c544b;margin:1px 0 0;letter-spacing:.04em;line-height:1.28}
-.doc-brand-title{font-size:15pt;font-weight:700;letter-spacing:.08em;color:#111;line-height:1.28;margin:2px 0 0;border:0;padding:0}
-.doc-brand-head.compact .doc-brand-school{font-size:12pt}
-.doc-brand-head.compact .doc-brand-title{font-size:14pt}
+.doc-brand-row1{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;line-height:1.25}
+.doc-brand-school{font-size:13.5pt;font-weight:700;letter-spacing:.05em;color:#142d26;line-height:1.25;overflow-wrap:anywhere}
+.doc-brand-org{display:inline;font-size:10pt;font-weight:600;color:#3c544b;margin:0;letter-spacing:.03em;line-height:1.25}
+.doc-brand-head.no-logo .doc-brand-row1{justify-content:center}
+.doc-brand-title{font-size:14.5pt;font-weight:700;letter-spacing:.07em;color:#111;line-height:1.26;margin:1px 0 0;border:0;padding:0}
+.doc-brand-head.compact .doc-brand-school{font-size:11.5pt}
+.doc-brand-head.compact .doc-brand-org{font-size:9.5pt}
+.doc-brand-head.compact .doc-brand-title{font-size:13pt}
 .doc-brand-sub{font-size:10pt;font-weight:600;color:#3c544b;line-height:1.25}
+.sum-sign-box{margin-top:8mm;padding-top:4mm;border-top:1px solid #cbd5d1;display:grid;grid-template-columns:30mm 1fr 1fr;gap:6mm;align-items:center;break-inside:avoid;page-break-inside:avoid}
+.sum-sign-stamp,.ye-stamp-circle{width:26mm;height:26mm;border:1px dashed #666;border-radius:50%;display:grid;place-items:center;text-align:center;color:#555;font-size:9pt;line-height:1.35;letter-spacing:.1em;margin:0 auto}
+.sum-sign-line{font-size:10pt;color:#222;line-height:2.1}
+.sum-sign-line .ul{display:inline-block;min-width:34mm;border-bottom:1px solid #333;vertical-align:bottom}
+.ye-docsign-wrap{display:flex;align-items:center;justify-content:space-between;gap:8mm;margin-top:6mm;break-inside:avoid;page-break-inside:avoid}
+.ye-docsign-wrap .ye-docsign{margin-top:0;flex:1}
+.imp-kpis.imp-kpis-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.imp-kpi.prot .n{color:#265c87}
+@media(max-width:600px){.imp-kpis.imp-kpis-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#toast.ok{border-left:4px solid #34d399}
+#toast.warn{border-left:4px solid #f59e0b}
+#toast.err{border-left:4px solid #f87171}
+#toast .toast-act{margin-left:10px;padding:3px 9px;border-radius:5px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+#toast .toast-act:hover{background:rgba(255,255,255,.26)}
 /* Task 2: Unassigned group alert banner & active filter chip */
 .unassigned-alert{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;border-radius:8px;background:#fff7e6;border:1px solid #f0c975;border-left:4px solid #d9822b;color:#6e4309;font-size:13.5px;line-height:1.45}
 .unassigned-alert.ok{background:#edf7f3;border-color:#b8dfd1;border-left-color:#146c5c;color:#114a3e}
@@ -1453,9 +1475,11 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
   #printRoot > .paper:last-child{break-after:auto;page-break-after:auto}
   #printRoot .doc-brand-head{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;align-items:center!important;gap:4mm!important;break-inside:avoid!important;break-after:avoid!important}
   #printRoot .doc-brand-head.no-logo{grid-template-columns:minmax(0,1fr)!important;text-align:center!important}
-  #printRoot .doc-brand-logo{height:18mm!important;max-width:48mm!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:none!important}
-  #printRoot .doc-brand-logo img{height:18mm!important;width:auto!important;max-width:48mm!important;object-fit:contain!important;object-position:left center!important;display:block!important}
+  #printRoot .doc-brand-logo{height:16mm!important;max-width:46mm!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;flex:none!important}
+  #printRoot .doc-brand-logo img{height:16mm!important;width:auto!important;max-width:46mm!important;object-fit:contain!important;object-position:left center!important;display:block!important}
+  #printRoot .doc-brand-head.compact .doc-brand-logo,#printRoot .doc-brand-head.compact .doc-brand-logo img{height:12.5mm!important;max-width:38mm!important}
   #printRoot .doc-brand-text{min-width:0!important;display:flex!important;flex-direction:column!important;justify-content:center!important}
+  #printRoot .sign-block,#printRoot .transfer-sig,#printRoot .ye-docsign,#printRoot .ye-docsign-wrap,#printRoot .sum-sign-box,#printRoot .iep-sign-block{break-inside:avoid!important;page-break-inside:avoid!important}
   #printRoot p{orphans:2;widows:2}#printRoot td,#printRoot th{line-height:1.45}
 }
 
@@ -1709,7 +1733,7 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 }
 @media print{
   @page keepActNotice{size:A4 portrait;margin:10mm 13mm}
-  #printRoot .act-notice-sheet.paper{page:keepActNotice;width:auto;height:275mm;max-height:275mm;min-height:0;padding:0;margin:0;box-shadow:none;overflow:hidden;break-inside:avoid;page-break-inside:avoid;page-break-after:always;break-after:page}
+  #printRoot .act-notice-sheet.paper{page:keepActNotice;width:auto;height:auto;max-height:none;min-height:0;padding:0;margin:0;box-shadow:none;overflow:visible;break-inside:avoid;page-break-inside:avoid;page-break-after:always;break-after:page}
   #printRoot .act-notice-sheet.paper:last-child{page-break-after:auto;break-after:auto}
   #printRoot .an-pg-slot{width:auto!important;height:auto!important;box-shadow:none;overflow:visible}
   #printRoot .an-pg-slot>.paper.act-notice-sheet{position:static!important;transform:none!important}
@@ -1951,7 +1975,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
     </div>
     <div class="gbody">
       <div class="tabs" id="gTabs"></div>
-      <label class="nostore"><input type="checkbox" id="gNoStore"><span>唔喺呢部電腦留底<em>　一次性工作階段，關閉分頁即失效</em></span></label>
+      <label class="nostore"><input type="checkbox" id="gNoStore"><span>不在此電腦留存紀錄<em>　一次性工作階段，關閉分頁即失效</em></span></label>
 
       <div class="note" id="gMsg"></div>
 
@@ -1990,7 +2014,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         <button class="btn block" type="submit">開啟並解鎖</button>
       </form>
     </div>
-    <div class="gfoot">示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.4 互動示範版 · 純虛構資料</span></div>
+    <div class="gfoot">示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.5 互動示範版 · 純虛構資料</span></div>
   </div>
 </section>
 
@@ -2245,6 +2269,10 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
             </div>
           </div>
         </div>
+        <div class="card" id="trashCard" style="display:none">
+          <div class="card-h"><h3>最近刪除（30 日內可復原）</h3><span class="hint">誤刪的學生可於此一鍵還原</span></div>
+          <div class="card-b" id="trashList"></div>
+        </div>
         <div class="card">
           <div class="card-h"><h3>交收記錄</h3><div class="grow"></div>
             <button class="btn sm ghost" id="btnAddHandover">＋ 記一筆</button></div>
@@ -2424,9 +2452,56 @@ window.__DEMO_SUBTLE__ = {
    ============================================================ */
 'use strict';
 const LS_KEY = 'keep.filecabinet.v1';
-const APP_VERSION = 'v2.4';
-const APP_BUILD = '2026-12-23';
+const APP_VERSION = 'v2.5';
+const APP_BUILD = '2026-12-26';
 const ITER = 250000;
+window.__keepErrLog = [];
+function __keepLogErr(kind, err) {
+  try {
+    const msg = String((err && (err.message || err.reason || err)) || kind).slice(0, 180);
+    window.__keepErrLog.unshift({ t: new Date().toISOString().slice(0, 19), kind, msg });
+    if (window.__keepErrLog.length > 20) window.__keepErrLog.length = 20;
+  } catch (e) {}
+}
+window.addEventListener('error', ev => {
+  __keepLogErr('error', ev && (ev.error || ev.message));
+  if (typeof toast === 'function' && ev && ev.message && !/ResizeObserver/i.test(ev.message)) {
+    toast('操作時發生預期外錯誤，建議重新整理或先匯出備份。', 5000, { type: 'err' });
+  }
+});
+window.addEventListener('unhandledrejection', ev => {
+  const r = ev && ev.reason;
+  if (r && (r.name === 'AbortError' || /cancelled/i.test(String(r.message || '')))) return;
+  __keepLogErr('rejection', r);
+  if (typeof toast === 'function') toast('系統處理時發生例外，請再試一次或先匯出備份。', 5000, { type: 'err' });
+});
+function decodeCsvBytes(buf) {
+  const bytes = new Uint8Array(buf);
+  if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+    return new TextDecoder('utf-8').decode(bytes.subarray(3));
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+    return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+    return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+  }
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch (e) {
+    try { return new TextDecoder('big5').decode(bytes); }
+    catch (e2) { return new TextDecoder('utf-8').decode(bytes); }
+  }
+}
+function csvCell(v) {
+  let s = String(v == null ? '' : v);
+  if (/^\s*[=+\-@\t\r]/.test(s) && !/^-?\d+(?:\.\d+)?$/.test(s.trim())) s = "'" + s;
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+function buildCsvText(headers, rows, trailingNl = true) {
+  const head = headers ? [headers.map(csvCell).join(',')] : [];
+  const body = (rows || []).map(r => r.map(csvCell).join(','));
+  return '\ufeff' + head.concat(body).join('\r\n') + (trailingNl ? '\r\n' : '');
+}
 const enc = new TextEncoder(), dec = new TextDecoder();
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -2496,10 +2571,12 @@ function printBrandHeaderHTML(docTitle, opts = {}) {
   const school = opts.school !== undefined ? opts.school : (st.school || (S.vault && S.vault.school) || '');
   const org = opts.org !== undefined ? opts.org : (st.org || '');
   const cls = 'doc-brand-head' + (logo ? '' : ' no-logo') + (opts.compact ? ' compact' : '');
+  const orgHtml = opts.rawOrg ? String(org || '') : esc(org || '');
+  const titleHtml = opts.rawTitle ? String(docTitle || '') : esc(docTitle || '');
   const line1 = school
-    ? `<div class="doc-brand-school">${esc(school)}</div>${org ? `<div class="doc-brand-org">${esc(org)}</div>` : ''}`
-    : (org ? `<div class="doc-brand-sub">${esc(org)}</div>` : '');
-  const line2 = `<div class="doc-brand-title">${esc(docTitle || '')}</div>`;
+    ? `<div class="doc-brand-row1"><span class="doc-brand-school">${esc(school)}</span>${org ? `<span class="doc-brand-org">· ${orgHtml}</span>` : ''}</div>`
+    : (org ? `<div class="doc-brand-row1"><span class="doc-brand-sub">${orgHtml}</span></div>` : '');
+  const line2 = `<div class="doc-brand-title">${titleHtml}</div>`;
   return `<div class="${cls}">${logo ? `<div class="doc-brand-logo"><img src="${esc(logo)}" alt="校徽"></div>` : ''}<div class="doc-brand-text">${line1}${line2}</div></div>`;
 }
 /* ---------- Task 2: Support items, EP/ST visit badges & universal callout helpers ---------- */
@@ -2571,9 +2648,10 @@ function studentHasAnySupport(s) {
 }
 function supportBadgeHTML(s) {
   const n = studentSupportItems(s).length;
-  return n > 0
-    ? `<span class="b ok" title="本學年已安排 ${n} 項支援／小組／個別訓練">${n} 支援項目</span>`
-    : '<span class="b zero-sup" title="本學年尚未安排支援小組或個別訓練">0 支援項目</span>';
+  if (n > 0) return `<span class="b ok" title="本學年已安排 ${n} 項支援／小組／個別訓練">${n} 支援項目</span>`;
+  const vs = studentVisitStats(s);
+  if (vs.ep.count > 0 || vs.st.count > 0) return '';
+  return '<span class="b zero-sup" title="本學年尚未安排支援小組、個別訓練或到校專業面見">0 支援項目</span>';
 }
 function specialistBadgesHTML(s) {
   const vs = studentVisitStats(s);
@@ -2593,22 +2671,26 @@ function stuCalloutBtn(id, innerHtml, clsExtra = '') {
 function unassignedGroupStudents() {
   return yearRows().filter(s => !studentHasAnySupport(s));
 }
-function unassignedBannerHTML() {
-  const yr = yearRows();
-  if (!yr.length) return '';
-  const n = unassignedGroupStudents().length;
-  if (n > 0) {
-    return `<div class="unassigned-alert" role="status" data-unassigned-count="${n}">
-      <div class="ua-txt">⚠️ <span>目前有 <b>${n}</b> 位學生尚未編配任何支援項目</span></div>
-      <button type="button" class="btn sm" data-act="filter-unassigned">檢視名單</button>
+function unassignedBannerHTML(listOverride, opts = {}) {
+  const pool = Array.isArray(listOverride) ? listOverride : yearRows();
+  if (!pool.length && !opts.activeFilter) return '';
+  const n = pool.filter(s => !studentHasAnySupport(s)).length;
+  if (opts.activeFilter) {
+    return `<div class="active-filter-bar" id="activeFilterBar" role="status" data-unassigned-count="${n}">
+      <span>正在篩選：未編配支援項目（共 <b>${n}</b> 人）</span>
+      <button type="button" class="btn sm ghost" data-act="clear-unassigned">清除篩選／顯示全部</button>
     </div>`;
   }
-  return `<div class="unassigned-alert ok" role="status" data-unassigned-count="0">
-    <div class="ua-txt">✓ <span>本學年全部 ${yr.length} 位學生已編配支援項目</span></div>
-  </div>`;
+  if (n > 0) {
+    return `<div class="unassigned-alert" role="status" data-unassigned-count="${n}">
+      <div class="ua-txt">⚠️ <span>${Array.isArray(listOverride) ? '目前範圍有' : '本學年尚有'} <b>${n}</b> 位學生未編配任何支援項目</span></div>
+      <button type="button" class="btn sm" data-act="filter-unassigned">一鍵篩選名單</button>
+    </div>`;
+  }
+  return '';
 }
-function applyUnassignedFilter() {
-  S.f = { cls: '', tier: '', edb: '', rep: '', nogrp: '1' };
+function applyUnassignedFilter(clsOpt = '') {
+  S.f = { cls: typeof clsOpt === 'string' ? clsOpt : '', tier: '', edb: '', rep: '', nogrp: '1' };
   S.q = '';
   const qEl = $('#qGlobal'); if (qEl) qEl.value = '';
   if (S.view !== 'students') go('students');
@@ -2618,8 +2700,11 @@ function applyUnassignedFilter() {
 function renderUnassignedBanner() {
   const slot = $('#unassignedSlot');
   if (!slot) return;
-  slot.innerHTML = unassignedBannerHTML();
-  slot.querySelector('[data-act="filter-unassigned"]')?.addEventListener('click', applyUnassignedFilter);
+  slot.innerHTML = unassignedBannerHTML(null, { activeFilter: S.view === 'students' && S.f.nogrp === '1' });
+  slot.querySelector('[data-act="filter-unassigned"]')?.addEventListener('click', () => applyUnassignedFilter(''));
+  slot.querySelector('[data-act="clear-unassigned"]')?.addEventListener('click', () => {
+    S.f.nogrp = ''; renderFilters(); renderStudents();
+  });
 }
 /* ---------- Task 4: Universal student search helper (中/英文名 / 班別 / 學號 / STRN) ---------- */
 function studentMatchesQuery(s, rawQ, extraText = '') {
@@ -2692,6 +2777,7 @@ function today() {
   return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 }
 const nowStr = () => { const d = new Date(); return today() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const nowIsoSec = () => { const d = new Date(); return nowStr() + ':' + String(d.getSeconds()).padStart(2, '0'); };
 
 /* ---------- 基本加密原語 ---------- */
 async function deriveKEK(pw, salt, iter) {
@@ -2817,9 +2903,28 @@ function edbBadge(s) {
   if (e.s === 'pending') return `<span class="b sus">待交／核實</span>`;
   return '';
 }
-function toast(msg, ms) {
-  const t = $('#toast'); t.textContent = msg; t.classList.add('on');
-  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms || 2800);
+function toast(msg, ms, opts) {
+  const t = $('#toast'); if (!t) return;
+  const o = (opts && typeof opts === 'object') ? opts : {};
+  t.classList.remove('ok', 'warn', 'err');
+  if (o.type && ['ok', 'warn', 'err'].includes(o.type)) t.classList.add(o.type);
+  t.setAttribute('aria-live', o.type === 'err' ? 'assertive' : 'polite');
+  if (o.actionLabel && typeof o.onAction === 'function') {
+    t.innerHTML = '';
+    const sp = document.createElement('span');
+    sp.textContent = String(msg == null ? '' : msg);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-act';
+    btn.textContent = o.actionLabel;
+    btn.onclick = () => { t.classList.remove('on'); clearTimeout(t._h); o.onAction(); };
+    t.append(sp, btn);
+  } else {
+    t.textContent = String(msg == null ? '' : msg);
+  }
+  t.classList.add('on');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('on'), ms || (o.actionLabel ? 8000 : 2800));
 }
 function setChip(state, text) {
   const c = $('#saveChip'); c.classList.remove('dirty', 'off');
@@ -2827,15 +2932,170 @@ function setChip(state, text) {
   $('#saveTxt').textContent = text;
 }
 
-/* ---------- 存取 ---------- */
+/* ---------- 存取（雙層離線儲存 IndexedDB + localStorage 兼容與多開保護） ---------- */
+const KEEP_TAB_ID = uid() + '-' + Math.random().toString(36).slice(2, 6);
+let _keepSaveQueue = Promise.resolve();
+let _keepQuotaWarned = false;
+let _keepBC = null;
+try {
+  if (typeof BroadcastChannel !== 'undefined') {
+    _keepBC = new BroadcastChannel('keep-local-sync');
+    _keepBC.onmessage = ev => {
+      const d = ev && ev.data;
+      if (!d || d.tabId === KEEP_TAB_ID || d.type !== 'vault-saved') return;
+      if ((window.LAN && LAN.active) || !S.me) return;
+      if (typeof toast === 'function') toast('偵測到同一瀏覽器的另一分頁已更新檔案櫃；請先匯出或重新載入，避免互相覆蓋。', 8000, { type: 'warn' });
+    };
+  }
+} catch (e) {}
+window.addEventListener('storage', ev => {
+  if (ev.key !== LS_KEY || !ev.newValue || (window.LAN && LAN.active) || !S.me) return;
+  if (typeof toast === 'function') toast('偵測到另一分頁修改了本機檔案櫃；請先匯出或重新整理以免互蓋。', 8000, { type: 'warn' });
+});
+const KeepLocalStore = {
+  dbName: 'keep_vault_db',
+  storeName: 'kv',
+  _dbP: null,
+  _open() {
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    if (this._dbP) return this._dbP;
+    this._dbP = new Promise(resolve => {
+      try {
+        const req = indexedDB.open(this.dbName, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(this.storeName)) db.createObjectStore(this.storeName);
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+        req.onblocked = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+    return this._dbP;
+  },
+  async getRaw() {
+    const db = await this._open();
+    if (!db) return null;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(this.storeName, 'readonly');
+        const rq = tx.objectStore(this.storeName).get(LS_KEY);
+        rq.onsuccess = () => resolve(typeof rq.result === 'string' ? rq.result : null);
+        rq.onerror = () => resolve(null);
+      } catch (e) { resolve(null); }
+    });
+  },
+  async setRaw(jsonStr) {
+    const db = await this._open();
+    if (!db) return false;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        tx.objectStore(this.storeName).put(jsonStr, LS_KEY);
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+        tx.onabort = () => resolve(false);
+      } catch (e) { resolve(false); }
+    });
+  },
+  async del() {
+    const db = await this._open();
+    if (!db) return;
+    return new Promise(resolve => {
+      try {
+        const tx = db.transaction(this.storeName, 'readwrite');
+        tx.objectStore(this.storeName).delete(LS_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch (e) { resolve(); }
+    });
+  },
+  async load() {
+    try {
+      const idbRaw = await this.getRaw();
+      if (idbRaw) {
+        const v = JSON.parse(idbRaw);
+        if (isKeepVaultObj(v)) return v;
+      }
+    } catch (e) {}
+    const lsV = loadFromLocal();
+    if (lsV) {
+      try { await this.setRaw(JSON.stringify(lsV)); } catch (e) {}
+      return lsV;
+    }
+    return null;
+  },
+  async save(vaultObj) {
+    const jsonStr = JSON.stringify(vaultObj);
+    let okIdb = false, okLs = false;
+    okIdb = await this.setRaw(jsonStr);
+    if (jsonStr.length < 2400000) {
+      try { localStorage.setItem(LS_KEY, jsonStr); okLs = true; } catch (e) { okLs = false; }
+    } else if (okIdb) {
+      try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    }
+    if (!okIdb && !okLs) {
+      try { localStorage.setItem(LS_KEY, jsonStr); okLs = true; } catch (e) { okLs = false; }
+    }
+    if (okIdb || okLs) {
+      _keepQuotaWarned = false;
+      try { if (_keepBC) _keepBC.postMessage({ type: 'vault-saved', tabId: KEEP_TAB_ID, updated: vaultObj.updated || '' }); } catch (e) {}
+      return { ok: true, idb: okIdb, ls: okLs, bytes: jsonStr.length };
+    }
+    return { ok: false, idb: false, ls: false, bytes: jsonStr.length };
+  }
+};
+function estimateVaultBytes() {
+  try { return S.vault ? new Blob([JSON.stringify(S.vault)]).size : 0; } catch (e) { return 0; }
+}
+function pruneTombstones(arr, maxDays = 180) {
+  if (!Array.isArray(arr) || !arr.length) return [];
+  const cut = new Date(Date.now() - maxDays * 86400000).toISOString().slice(0, 10);
+  return arr.filter(x => x && x.id && String(x.at || '').slice(0, 10) >= cut);
+}
+function pruneCompletedYeKeys() {
+  if (!S.data || !Array.isArray(S.data.students)) return 0;
+  let pruned = 0;
+  S.data.students.forEach(s => {
+    const ar = s && s.annualReview;
+    if (!ar || !Array.isArray(ar.tickets) || !Array.isArray(ar.responses) || !ar.responses.length) return;
+    const doneSet = new Set(ar.responses.map(r => r && r.ticket).filter(Boolean));
+    ar.tickets.forEach(t => {
+      if (!t || !doneSet.has(t.id)) return;
+      if (t.priv || t.pub) {
+        if (!t.ch) t.ch = t.priv ? 'el' : 'paper';
+        delete t.priv;
+        delete t.pub;
+        pruned++;
+      }
+    });
+  });
+  return pruned;
+}
+function showStorageFailAlert() {
+  if (_keepQuotaWarned || typeof openModal !== 'function') return;
+  _keepQuotaWarned = true;
+  openModal(`<h3 style="color:var(--rust)">本機自動儲存失敗</h3><div class="mb">
+    <div class="call warn"><b>瀏覽器未能寫入本機空間（可能已達容量上限或屬無痕模式）。</b><br>關閉或重新整理此分頁前，請務必立即匯出 <span class="mono">.kvault</span> 加密檔案櫃備份，以免今次修改遺失。</div>
+  </div><div class="mf"><button type="button" class="btn ghost" data-close>稍後處理</button><button type="button" class="btn" id="mOk">立即匯出 .kvault 備份</button></div>`, () => {
+    closeModal();
+    if (typeof exportVault === 'function') exportVault();
+  });
+}
 function sharedPayload() {
   const d = S.data;
-  return { settings: d.settings, groups: d.groups, audit: d.audit, handovers: d.handovers, handoverDel: d.handoverDel || [], exports: d.exports, cal: d.cal, visitDays: d.visitDays, visitBusy: d.visitBusy, phLib: d.phLib, phMeta: d.phMeta };
+  const sDel = pruneTombstones(d.studentDel, 180);
+  const gDel = pruneTombstones(d.groupDel, 180);
+  const trCut = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  const trash = Array.isArray(d.trash) ? d.trash.filter(x => x && x.id && String(x.deletedAt || '').slice(0, 10) >= trCut).slice(0, 50) : [];
+  d.studentDel = sDel; d.groupDel = gDel; d.trash = trash;
+  return { settings: d.settings, groups: d.groups, audit: d.audit, handovers: d.handovers, handoverDel: d.handoverDel || [], studentDel: sDel, groupDel: gDel, trash, exports: d.exports, cal: d.cal, visitDays: d.visitDays, visitBusy: d.visitBusy, phLib: d.phLib, phMeta: d.phMeta };
 }
-async function save({settingsOnly = false} = {}) {
+async function _doLocalSave({settingsOnly = false} = {}) {
   if (!S.vault || !S.data) return;
   S.vault.f = 'keep-vault';
   const st = S.data.students;
+  try { pruneCompletedYeKeys(); } catch (e) {}
   if (!settingsOnly) {
     st.forEach(r => { r.cat = codesText(r.codes) || r.cat || ''; });
     for (const bk of Object.keys(S.keys.cls)) {
@@ -2849,13 +3109,23 @@ async function save({settingsOnly = false} = {}) {
   if (S.me && S.data && document.getElementById('onbSlot')) renderOnboarding();
   S.autosave = true; S.dirty = true;
   if (!S.persist) { setChip('session', '未寫入此電腦'); return; }
-  try {
-    localStorage.setItem(LS_KEY, JSON.stringify(S.vault));
+  const res = await KeepLocalStore.save(S.vault);
+  if (res.ok) {
     setChip('dirty', '已儲存 · 待匯出');
-  } catch (e) { S.autosave = false; setChip('off', '未能自動儲存'); }
+  } else {
+    S.autosave = false;
+    setChip('off', '儲存空間不足 · 請即匯出');
+    showStorageFailAlert();
+  }
+}
+function save(opts = {}) {
+  const run = _keepSaveQueue.then(() => _doLocalSave(opts));
+  _keepSaveQueue = run.catch(() => {});
+  return run;
 }
 function purgeLocal() {
   try { localStorage.removeItem(LS_KEY); } catch (e) {}
+  try { KeepLocalStore.del(); } catch (e) {}
 }
 function applyStorePref() {
   const box = document.getElementById('gNoStore');
@@ -2880,7 +3150,7 @@ function audit(action, detail, settingsOnly = false) {
 }
 
 /* ---------- 帳戶 / 金鑰 ---------- */
-function emptyShared() { return { settings: { school: '', org: '學生支援組' }, groups: [], audit: [], handovers: [], handoverDel: [], exports: [] }; }
+function emptyShared() { return { settings: { school: '', org: '學生支援組' }, groups: [], audit: [], handovers: [], handoverDel: [], studentDel: [], groupDel: [], trash: [], exports: [] }; }
 async function newVault(school, u, name, pw) {
   const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
   const uRaw = genRaw(), mRaw = genRaw(), shRaw = genRaw();
@@ -3435,7 +3705,7 @@ function consentSheetHTML(cfg, data, sizes = {}) {
   return `<article class="p1-consent-sheet" lang="zh-Hant-HK">
     <div class="appendix">${esc(tpl.appendix)}</div>
     ${(S.data && S.data.settings && S.data.settings.logo)
-      ? printBrandHeaderHTML(titleHtml, { school: S.data.settings.school || (S.vault && S.vault.school) || '', org: subtitleHtml, logo: S.data.settings.logo, compact: true })
+      ? printBrandHeaderHTML(titleHtml, { school: S.data.settings.school || (S.vault && S.vault.school) || '', org: subtitleHtml, logo: S.data.settings.logo, compact: true, rawTitle: true, rawOrg: true })
       : `<header class="consent-title"><h2>${titleHtml}</h2><div>${subtitleHtml}</div></header>`}
     <p>${line(data.name)} 家長／監護人：</p>
     ${bodyParas.map(p => `<p class="letter">${tplRender(p, baseTplVars)}</p>`).join('\n    ')}
@@ -3702,7 +3972,7 @@ function renderSchoolProfile(){
   const wide = profileIsSchoolwide(), title = wide ? '全校概覽' : '班別概覽';
   $('#vTitle').textContent = title;
   $('#profileNavLabel').textContent = title;
-  $('#vSub').textContent = wide ? '學生人數、支援層級及類別分佈' : '只統計你有權查看嘅班別';
+  $('#vSub').textContent = wide ? '學生人數、支援層級及類別分佈' : '只統計你有權查閱的班別';
   const base = yearRows().filter(s=>!!S.keys?.cls?.[BK(s.year,s.cls)]);
   const mode = S.profileMode || 'all';
   const group = s => mode === 'grade' ? String(clsLevel(s.cls)) : (s.cls || '未分班');
@@ -3732,22 +4002,32 @@ function renderSchoolProfile(){
   const rows = [...cats].sort((a,b) => b[1].n-a[1].n || a[0].localeCompare(b[0]));
   const total = rows.reduce((a,[,x]) => a + x.n, 0);
   const years = [...new Set([S.year, S.liveYear, ...S.data.students.map(x=>x.year)].filter(Boolean))].sort().reverse();
-  const metric = (label,n) => `<div class="kpi"><div class="k">${label}</div><div class="v">${n}<small>人</small></div></div>`;
+  const metric = (label,n,jumpKey) => `<button type="button" class="kpi kpi-btn" data-prof-jump="${esc(jumpKey)}" title="點按跳轉至對應學生名冊"><div class="k">${label}</div><div class="v">${n}<small>人</small></div></button>`;
   const modes = [['all', wide?'按全校統計':'按可查看班別統計'],['grade','按年級統計'],['class','按班級統計']];
   host.innerHTML = `<div class="profile-modes" role="group" aria-label="統計方式">${modes.map(([k,text])=>`<button type="button" class="btn sm ghost" data-profile-mode="${k}" aria-pressed="${mode===k}">${text}</button>`).join('')}</div>
-    <div class="profile-tools"><span class="small muted">${wide ? '按所選學年統計檔案櫃內嘅在冊紀錄' : '僅顯示獲授權班別，唔代表全校'}</span><div class="row" style="flex-wrap:wrap;gap:10px"><label>學年 <select class="sel" id="profileYear">${years.map(y=>`<option value="${esc(y)}"${y===S.year?' selected':''}>${esc(y)}</option>`).join('')}</select></label>${mode==='all'?'':`<label>${mode==='grade'?'年級':'班級'} <select class="sel" id="profileGroup"${options.length?'':' disabled'}>${options.map(k=>`<option value="${esc(k)}"${k===scope?' selected':''}>${esc(groupLabel(k))}</option>`).join('')||'<option>未有紀錄</option>'}</select></label>`}</div></div>
-    <div class="profile-metrics">${metric('在冊學生',list.length)}${['1','2','3'].map(t=>metric('T'+t+' 支援',list.filter(s=>String(s.tier)===t).length)).join('')}${metric('未設層級',list.filter(s=>!['1','2','3'].includes(String(s.tier))).length)}</div>
+    <div class="profile-tools"><span class="small muted">${wide ? '按所選學年統計檔案櫃內的在冊紀錄' : '僅顯示獲授權班別，不代表全校'}</span><div class="row" style="flex-wrap:wrap;gap:10px"><label>學年 <select class="sel" id="profileYear">${years.map(y=>`<option value="${esc(y)}"${y===S.year?' selected':''}>${esc(y)}</option>`).join('')}</select></label>${mode==='all'?'':`<label>${mode==='grade'?'年級':'班級'} <select class="sel" id="profileGroup"${options.length?'':' disabled'}>${options.map(k=>`<option value="${esc(k)}"${k===scope?' selected':''}>${esc(groupLabel(k))}</option>`).join('')||'<option>未有紀錄</option>'}</select></label>`}</div></div>
+    <div class="profile-metrics">${metric('在冊學生',list.length,'all')}${['1','2','3'].map(t=>metric('T'+t+' 支援',list.filter(s=>String(s.tier)===t).length,'T'+t)).join('')}${metric('未設層級',list.filter(s=>!['1','2','3'].includes(String(s.tier))).length,'notier')}</div>
     <div class="card"><div class="card-h"><h2>特殊教育需要類別分佈</h2><span class="hint">${total} 人次</span></div><div class="card-b"><div class="tw"><table class="t"><thead><tr><th>類別</th><th>人次</th><th>佔類別總人次</th><th>已記程度／狀況</th></tr></thead><tbody>
     ${rows.map(([k,x])=>{const pct=100*x.n/total;const c=SEN_MAP[k];return `<tr><td><b>${esc(c?.zh || k)}</b>${c && c.code!=='OTHER'?` <span class="small muted">${esc(c.tag)}</span>`:''}</td><td>${x.n}</td><td>${pct.toFixed(1)}%<div class="profile-bar" aria-hidden="true"><i style="width:${pct}%"></i></div></td><td>${[...x.labels].map(([d,n])=>esc(d)+' '+n+' 人').join('、')||'—'}</td></tr>`;}).join('') || '<tr><td colspan="4">未有類別紀錄。</td></tr>'}</tbody></table></div>
-    <p class="profile-notes">同一學生有多個類別，會分別計入人次；未有類別紀錄：${missing} 人。百分比以類別總人次為分母，唔係全校學生比例。</p></div></div>
+    <p class="profile-notes">同一學生有多個類別，會分別計入人次；未有類別紀錄：${missing} 人。百分比以類別總人次為分母，並非全校學生比例。</p></div></div>
     <div class="card" style="margin-top:14px"><div class="card-h"><h2>班別及跟進</h2></div><div class="card-b"><div class="profile-class">${[...byCls].sort().map(([c,n])=>`<span class="b plain">${esc(c)} · ${n} 人</span>`).join('')||'未有紀錄'}</div>
     <p class="profile-notes">有至少一項懷疑類別：${list.filter(s=>senStatus(s.sen)==='懷疑'||[...Object.keys(s.sen||{}),...(s.codes||[])].some(k=>/^SUS_(ASD|ADHD|MI)$/.test(k))).length} 人　·　待交／待核實 EDB：${list.filter(s=>s.edb?.s==='pending').length} 人　·　留級：${list.filter(isRepeat).length} 人</p></div></div>`;
   const _uaProf = document.createElement('div');
-  _uaProf.innerHTML = unassignedBannerHTML();
+  _uaProf.innerHTML = unassignedBannerHTML(list);
   if (_uaProf.firstChild) {
     host.prepend(_uaProf.firstChild);
-    host.querySelector('[data-act="filter-unassigned"]')?.addEventListener('click', applyUnassignedFilter);
+    host.querySelector('[data-act="filter-unassigned"]')?.addEventListener('click', () => applyUnassignedFilter(mode === 'class' ? (scope || '') : ''));
   }
+  host.querySelectorAll('[data-prof-jump]').forEach(btn => btn.addEventListener('click', () => {
+    const jk = btn.dataset.profJump;
+    const clsVal = mode === 'class' ? (scope || '') : '';
+    S.q = ''; const qEl = $('#qGlobal'); if (qEl) qEl.value = '';
+    S.f = { cls: clsVal, tier: /^T[123]$/.test(jk) ? jk.slice(1) : '', edb: '', rep: '', nogrp: '' };
+    go('students');
+    renderFilters();
+    renderStudents();
+    if (jk === 'notier') toast('已切換至名冊，以下顯示所有層級學生（含未設層級）；可按層級欄位檢視。', 4000);
+  }));
   $('#profileYear').addEventListener('change', e=>{ S.year = e.target.value; renderAll(); $('#profileYear')?.focus(); });
   $('#profileGroup')?.addEventListener('change', e=>{ S.profileGroup=e.target.value; renderSchoolProfile(); $('#profileGroup')?.focus(); });
   host.querySelectorAll('[data-profile-mode]').forEach(b=>b.addEventListener('click',()=>{
@@ -3758,16 +4038,29 @@ function renderSchoolProfile(){
 function renderOnboarding() {
   const el = $('#onbSlot'); if (!el) return;
   if (S.me.role !== 'admin' && S.me.scope !== 'all') {
-    el.innerHTML = `<div class="call info" style="margin-bottom:16px">你只可查看 <b>${esc((S.me.scope || []).map(x => { const p = SPLIT_BK(x); return p[0] === S.liveYear ? p[1] : p[0] + ' ' + p[1]; }).join('、') || '（未指派班別）')}</b>。其他班別的內容以獨立金鑰加密，你的帳戶解不開。</div>`;
+    el.innerHTML = `<div class="call info" style="margin-bottom:16px">你只可查閱 <b>${esc((S.me.scope || []).map(x => { const p = SPLIT_BK(x); return p[0] === S.liveYear ? p[1] : p[0] + ' ' + p[1]; }).join('、') || '（未指派班別）')}</b>。其他班別的內容以獨立金鑰加密，你的帳戶無法解密。</div>`;
     return;
   }
   const rows = yearRows(), ex = (S.data.exports || []).length;
-  const items = [['建立檔案櫃', true], ['加入第一位學生', rows.length > 0], ['建立第一個小組', (S.data.groups || []).length > 0], ['完成第一次備份', ex > 0]];
+  const hasSchool = !!((S.data.settings && S.data.settings.school) || (S.vault && S.vault.school));
+  const items = [
+    ['校本設定與校徽', hasSchool, 'settings'],
+    ['匯入紀錄冊或新增學生', rows.length > 0, 'import'],
+    ['建立第一個支援小組', (S.data.groups || []).length > 0, 'groups'],
+    ['完成第一次加密備份', ex > 0, 'backup']
+  ];
   const left = items.filter(it => !it[1]).length;
   if (!left) { el.innerHTML = ''; return; }
   el.innerHTML = `<div class="onb"><h3>${esc(S.year)} · 開始使用，還差 ${left} 步</h3>
-    <p>完成這四步，工具就可以正式使用。每一步都可以隨時停下來。</p>
-    <div class="items">${items.map((it, k) => `<div class="it${it[1] ? ' done' : ''}"><span class="n">${it[1] ? '✓' : k + 1}</span><span>${it[0]}</span></div>`).join('')}</div></div>`;
+    <p>點按以下任一步驟即可直接前往設定，每一步均可隨時暫停。</p>
+    <div class="items">${items.map((it, k) => `<button type="button" class="it onb-btn${it[1] ? ' done' : ''}" data-onb-step="${it[2]}"><span class="n">${it[1] ? '✓' : k + 1}</span><span>${it[0]}</span></button>`).join('')}</div></div>`;
+  $$('[data-onb-step]', el).forEach(btn => btn.onclick = () => {
+    const act = btn.dataset.onbStep;
+    if (act === 'settings') { go('settings'); setTimeout(() => $('#setSchool')?.focus(), 80); }
+    else if (act === 'import') { if (canEdit('stu')) openSupportRegisterImportDialog(); else studentForm(null); }
+    else if (act === 'groups') go('groups');
+    else if (act === 'backup') { if (can('admin')) exportVault(); else go('settings'); }
+  });
 }
 function renderFilters() {
   const classes = Array.from(new Set(yearRows().map(x => x.cls).filter(Boolean))).sort();
@@ -3795,6 +4088,7 @@ function renderFilters() {
       </select>
       <div class="grow"></div>
       ${can('admin') ? '<button class="btn sm ghost" id="btnPromote">年度推進</button>' : ''}
+      ${yearRows().length > 0 && unassignedGroupStudents().length === 0 ? '<span class="b ok" style="font-size:11.5px;margin-right:4px">✓ 全員已編配</span>' : ''}
       <span class="small muted" id="filterCount"></span>
     </div>`;
   const ys = $('#yearSel');
@@ -3818,10 +4112,11 @@ function filtered() {
   });
 }
 function promoteHeuristic(cls) {
-  const m = /^(\d)([A-Z])$/.exec(String(cls || '').trim());
+  const raw = String(cls || '').trim();
+  const m = /^(P?)([1-6])(.+)$/i.exec(raw);
   if (!m) return '';
-  if (m[1] === '6') return '';
-  return (Number(m[1]) + 1) + m[2];
+  if (m[2] === '6') return '';
+  return (m[1] ? m[1].toUpperCase() : '') + (Number(m[2]) + 1) + m[3].trim().toUpperCase();
 }
 function promoteWizard() {
   if (!can('admin')) return;
@@ -3843,29 +4138,39 @@ function promoteWizard() {
   openModal(headHtml + `<div class="mb">
     <div class="call info">為每名學生建立 <b>${esc(to)}</b> 的記錄。新班別可自行修改；<b>留空＝不建立</b>（留班、畢業或離校可用此法略過）。<br>類別與狀況沿用，<b>程度與調適安排預設清空</b>，待新學年重新評估。</div>
     <div class="tw" style="max-height:44vh;overflow:auto"><table class="t"><thead><tr><th>學生</th><th>新班別</th><th>判定</th><th>類別</th></tr></thead><tbody>${list}</tbody></table></div>
-    <label class="cfgrow" style="margin-top:10px"><input type="checkbox" id="prCarryLevel"><span>沿用上年度「程度」（一般不建議）</span></label>
+    <label class="cfgrow" style="margin-top:10px"><input type="checkbox" id="prCarryTier" checked><span>沿用上年度「支援層級（T1/T2/T3）」（期初可再調整）</span></label>
+    <label class="cfgrow"><input type="checkbox" id="prCarryLevel"><span>沿用上年度「程度」（一般不建議）</span></label>
     <label class="cfgrow"><input type="checkbox" id="prCarryAdapt"><span>沿用上年度「調適安排」</span></label>
   </div>
   <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立 ${esc(to)} 記錄</button></div>`, async () => {
+    const carryT = $('#prCarryTier') ? $('#prCarryTier').checked : true;
     const carryL = $('#prCarryLevel').checked, carryA = $('#prCarryAdapt').checked;
     let n = 0, nRep = 0;
     for (const inp of $$('#mbox .prCls')) {
       if (inp.disabled) continue;
-      const cls = inp.value.trim(); if (!cls) continue;
+      const cls = inp.value.trim().toUpperCase(); if (!cls) continue;
       const src = S.data.students.find(x => x.sid === inp.dataset.sid && x.year === from); if (!src) continue;
       if (!S.vault.classes[BK(to, cls)]) await ensureClass(cls, to);
       const id = src.sid + '@' + to;
       if (S.data.students.some(x => x.id === id)) continue;
       const repFlag = clsLevel(cls) > 0 && clsLevel(cls) === clsLevel(src.cls);
       if (repFlag) nRep++;
-      S.data.students.push({
-        sid: src.sid, id, name: src.name, cls, no: '', year: to,
+      const clonedSen = src.sen ? JSON.parse(JSON.stringify(src.sen)) : {};
+      const clonedEdb = src.edb ? Object.assign({}, src.edb) : undefined;
+      const nextRec = {
+        sid: src.sid, id, name: src.name, ename: src.ename || src.en || '',
+        strn: src.strn || '', sex: src.sex || '', dob: src.dob || '',
+        cls, no: '', year: to,
         rep: repFlag, repYear: repFlag ? from : '',
-        codes: (src.codes || []).slice(), catNote: src.catNote || '', cat: src.cat || '',
+        sen: clonedSen, codes: (src.codes || []).slice(), catNote: src.catNote || '', cat: src.cat || '',
+        tier: carryT ? (src.tier || '') : '',
         level: carryL ? src.level : '', status: src.status || '',
         adapt: carryA ? carrySummaryAdapt(src.adapt) : {}, notes: '',
         updatedAt: nowStr(), updatedBy: S.me.u
-      });
+      };
+      if (typeof src.ncs === 'boolean') nextRec.ncs = src.ncs;
+      if (clonedEdb) nextRec.edb = clonedEdb;
+      S.data.students.push(nextRec);
       n++;
     }
     await save(); S.year = to; renderAll(); closeModal();
@@ -3879,21 +4184,17 @@ function renderStudents() {
   if (sl) sl.classList.toggle('on', S.mode === 'list');
   const list = filtered(), yr = yearRows();
   renderUnassignedBanner();
-  const activeBarHTML = S.f.nogrp === '1'
-    ? `<div class="active-filter-bar" id="activeFilterBar"><span>篩選中：未編配支援項目（共 ${list.length} 人）</span><button type="button" class="btn sm ghost" id="btnClearUnassignedF">清除篩選 / 顯示全部</button></div>`
-    : '';
-  const bindActiveClear = () => {
-    const cb = $('#btnClearUnassignedF');
-    if (cb) cb.addEventListener('click', () => { S.f.nogrp = ''; renderFilters(); renderStudents(); });
-  };
+  const activeBarHTML = '';
+  const bindActiveClear = () => {};
   $('#listCount').textContent = list.length === yr.length ? yr.length + ' 人' : list.length + ' / ' + yr.length + ' 人';
   const fc = $('#filterCount'); if (fc) fc.textContent = (yr.length && !list.length) ? '沒有符合的學生' : '';
   if (!yr.length) {
     box.innerHTML = `<div class="empty">
       <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7a2 2 0 012-2h4l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2z"/><path d="M12 11v5M9.5 13.5h5"/></svg></div>
       <h3>${esc(S.year)} 未有學生</h3>
-      <p>由「新增學生」逐名輸入，或一次過從試算表貼上。往年資料可填上該學年。</p>
-      ${can('editor') ? '<div class="row" style="justify-content:center"><button class="btn" id="btnAddFirst">＋ 新增學生</button><button class="btn ghost" id="btnCsvPaste">從試算表貼上</button></div>' : ''}</div>`;
+      <p>建議先匯入現有《支援紀錄冊.xlsx》（自動採「只新增、不覆蓋」預覽），亦可逐位新增學生。</p>
+      ${can('editor') ? '<div class="row" style="justify-content:center;gap:8px;flex-wrap:wrap"><button class="btn" id="btnEmptyImportRoster">📤 匯入《支援紀錄冊.xlsx》</button><button class="btn ghost" id="btnAddFirst">＋ 逐位新增學生</button><button class="btn sm ghost" id="btnCsvPaste">從試算表貼上</button></div>' : ''}</div>`;
+    const bi = $('#btnEmptyImportRoster'); if (bi) bi.addEventListener('click', openSupportRegisterImportDialog);
     const b = $('#btnCsvPaste'); if (b) b.addEventListener('click', csvPaste);
     const b2 = $('#btnAddFirst'); if (b2) b2.addEventListener('click', () => studentForm(null));
     return;
@@ -4151,15 +4452,101 @@ document.addEventListener('click', e => {
   if ($('#mbg')?.classList.contains('on')) closeModal();
   openDrawer(sid, { mode: S.view === 'students' ? 'float' : 'side' });
 });
+async function restoreDeletedStudent(trashId) {
+  if (!guardEditable('stu', '學生基本資料')) return;
+  const list = Array.isArray(S.data.trash) ? S.data.trash : [];
+  const idx = list.findIndex(x => x && x.id === trashId);
+  if (idx < 0) return toast('找不到該筆刪除紀錄，可能已過期或已被還原。');
+  const item = list[idx];
+  const stu = item.student;
+  if (!stu || !stu.id) return toast('該筆快照資料不完整，未能還原。');
+  const bk = BK(stu.year, stu.cls);
+  if (!S.vault.classes[bk] && S.me.role === 'admin') await ensureClass(stu.cls, stu.year);
+  if (!S.keys.cls[bk]) return toast('你沒有「' + stu.year + ' ' + stu.cls + '」班別金鑰，請聯絡管理員還原。');
+  if (!S.data.students.some(x => x.id === stu.id)) {
+    stu.updatedAt = nowIsoSec();
+    stu.updatedBy = S.me.name || S.me.u;
+    S.data.students.push(stu);
+  }
+  (item.groupIds || []).forEach(gid => {
+    const g = (S.data.groups || []).find(x => x.id === gid);
+    if (g) {
+      g.members = Array.isArray(g.members) ? g.members : [];
+      if (!g.members.includes(stu.id)) g.members.push(stu.id);
+      if (item.consents && item.consents[gid]) {
+        g.consent = g.consent || {};
+        g.consent[stu.id] = item.consents[gid];
+      }
+      g.updatedAt = nowStr();
+    }
+  });
+  S.data.trash.splice(idx, 1);
+  S.data.studentDel = (S.data.studentDel || []).filter(d => d && d.id !== stu.id);
+  await audit('還原刪除學生', stu.name + '（' + stu.cls + '）');
+  renderAll();
+  if (S.view === 'settings') renderTrashCard();
+  toast('已還原「' + stu.name + '」的檔案與小組連結。', 4000, { type: 'ok' });
+}
+function renderTrashCard() {
+  const card = $('#trashCard'), box = $('#trashList');
+  if (!card || !box || !S.data) return;
+  const list = (Array.isArray(S.data.trash) ? S.data.trash : []).filter(Boolean);
+  if (!list.length || !can('editor')) { card.style.display = 'none'; return; }
+  card.style.display = '';
+  const isAdm = can('admin');
+  box.innerHTML = `<div class="tw"><table class="t"><thead><tr>
+    <th style="width:130px">刪除時間</th><th style="width:80px">學年</th><th style="width:68px">班別</th><th>姓名</th><th style="width:110px">操作者</th><th style="width:150px">操作</th>
+  </tr></thead><tbody>${list.map(it => `<tr>
+    <td class="mono small">${esc(it.deletedAt || '')}</td>
+    <td class="mono small">${esc(it.year || '')}</td>
+    <td class="mono small">${esc(it.cls || '')}</td>
+    <td><b>${esc(it.name || '')}</b></td>
+    <td class="small muted">${esc(it.deletedBy || '')}</td>
+    <td><div class="row" style="gap:6px"><button type="button" class="btn sm ghost" data-tr-res="${esc(it.id)}">↩ 還原</button>${isAdm ? `<button type="button" class="btn sm danger-soft" data-tr-del="${esc(it.id)}">清除</button>` : ''}</div></td>
+  </tr>`).join('')}</tbody></table></div>`;
+  $$('[data-tr-res]', box).forEach(b => b.onclick = () => restoreDeletedStudent(b.dataset.trRes));
+  $$('[data-tr-del]', box).forEach(b => b.onclick = () => {
+    const id = b.dataset.trDel;
+    openModal('<h3>永久清除刪除紀錄？</h3><div class="mb"><p>清除後將無法再於系統內還原該名學生的快照。</p></div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn danger" id="mOk">永久清除</button></div>', async () => {
+      S.data.trash = (S.data.trash || []).filter(x => x && x.id !== id);
+      await audit('永久清除回收站紀錄', id, true);
+      renderTrashCard(); closeModal(); toast('已永久清除。');
+    });
+  });
+}
 function confirmDel(s) {
   if (!guardEditable('stu', '學生基本資料')) return;
   openModal(`<h3>刪除學生</h3><div class="mb">
-    <p>確定刪除 <b>${esc(s.name)}</b> 的檔案？此動作即時寫入檔案櫃，無法復原。</p>
-    <div class="call" style="margin-top:12px">若只是離校，建議保留記錄並在備註寫上離校日期，以配合資料保留期。</div></div>
-    <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn danger" id="mOk">確定刪除</button></div>`, () => {
+    <p>確定刪除 <b>${esc(s.name)}</b> 的檔案？</p>
+    <div class="call info" style="margin-top:12px">刪除後會暫存於「設定與備份 → 最近刪除」<b>30 日</b>內供一鍵復原。若學生只是離校，仍建議保留記錄並在備註寫上離校日期。</div></div>
+    <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn danger" id="mOk">確定刪除</button></div>`, async () => {
+    const ts = nowIsoSec();
+    const trId = uid();
+    const groupIds = [], consents = {};
+    S.data.groups.forEach(g => {
+      if ((g.members || []).includes(s.id)) {
+        groupIds.push(g.id);
+        g.members = (g.members || []).filter(m => m !== s.id);
+        g.updatedAt = ts;
+      }
+      if (g.consent && g.consent[s.id]) {
+        consents[g.id] = JSON.parse(JSON.stringify(g.consent[s.id]));
+        delete g.consent[s.id];
+      }
+    });
+    S.data.trash = Array.isArray(S.data.trash) ? S.data.trash : [];
+    S.data.trash.unshift({
+      id: trId, sid: s.sid, year: s.year, cls: s.cls, name: s.name,
+      student: JSON.parse(JSON.stringify(s)), groupIds, consents,
+      deletedAt: ts, deletedBy: S.me.name || S.me.u
+    });
+    if (S.data.trash.length > 50) S.data.trash.length = 50;
+    S.data.studentDel = Array.isArray(S.data.studentDel) ? S.data.studentDel : [];
+    S.data.studentDel.push({ id: s.id, at: ts });
     S.data.students = S.data.students.filter(x => x.id !== s.id);
-    S.data.groups.forEach(g => { g.members = (g.members || []).filter(m => m !== s.id); });
-    audit('刪除學生', s.name); save(); renderAll(); closeModal(); closeDrawer(); toast('已刪除。');
+    await audit('刪除學生', s.name);
+    renderAll(); closeModal(); closeDrawer();
+    toast('已移至回收站：' + s.name, 8000, { type: 'warn', actionLabel: '↩ 復原', onAction: () => restoreDeletedStudent(trId) });
   });
 }
 
@@ -4378,16 +4765,24 @@ function csvPaste() {
   openModal(`<h3>從試算表貼上</h3><div class="mb">
     <div class="f"><label>貼上 CSV（每行一名學生）</label>
       <textarea id="csvBox" rows="10" placeholder="姓名,班別,學號,類別代碼,程度,狀況,學年,層級,EDB,EDB年月,覆診
-陳大文,3B,12,ASD/SPLD,MOD/讀寫障礙,確診,2025/26,T2,done,2025-11,
-李小明,2A,05,SUS_ADHD,,懷疑,2026/27,T1,pending,2026-01,2026-05-12"></textarea>
-      <div class="hint">欄序：姓名、班別、學號、類別代碼（IDD／ASD／ADHD／MI／SPLD／PD／VI／HI／SLI／ALA_LIM／ALA_RISK／ALA_DD／SUS_ASD／SUS_ADHD／SUS_MI，多個用「/」）、程度（同序，可留空）、狀況、學年（留空＝${esc(S.year)}）、層級（1／2／3）、EDB（done／pending）、EDB年月、覆診日期。</div></div>
-    <div class="call info">只有前 6 欄是必須的。若貼往年資料，請填該學年，系統會另存為該年度的記錄。</div>
+陳大文,3B,12,ASD/SPLD,確診/讀寫障礙,確診,2025/26,T2,done,2025-11,
+李小明,2A,05,ADHD,懷疑,懷疑,2026/27,T1,pending,2026-01,2026-05-12"></textarea>
+      <div class="hint">欄序：姓名、班別、學號、類別代碼（IDD／ASD／ADHD／MI／SPLD／PD／VI／HI／SLI／ALA／OTHER，多個用「/」）、程度（同序，可留空）、狀況、學年（留空＝${esc(S.year)}）、層級（1／2／3 或 T1／T2／T3）、EDB（done／pending）、EDB年月、覆診日期。</div></div>
+    <div class="call info">如已有官方《支援紀錄冊.xlsx》，建議直接使用「匯入紀錄冊」以獲完整防覆蓋預覽。重複學生會自動略過。</div>
   </div>
   <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">匯入</button></div>`, async () => {
     const raw = ($('#csvBox').value || '').trim();
     if (!raw) return toast('沒有內容。');
-    const rows = raw.split(/\r?\n/).filter(l => l.trim());
-    const need = [...new Set(rows.map(l => { const c = l.split(','); return BK((c[6] || '').trim() || S.year, (c[1] || '').trim() || '未分班'); }))];
+    const parsed = parseCsvRows(raw).filter(r => {
+      const nm = String(r[1] || '').trim();
+      return nm && !/^(姓名|中文姓名|學生姓名)$/.test(nm);
+    });
+    if (!parsed.length) return toast('沒有可匯入的學生資料列。');
+    const need = [...new Set(parsed.map(c => {
+      const yr = validSchoolYear(String(c[7] || '').trim()) ? String(c[7]).trim() : S.year;
+      const cls = String(c[2] || '').trim().toUpperCase() || '未分班';
+      return BK(yr, cls);
+    }))];
     for (const bk of need) {
       const p = SPLIT_BK(bk);
       if (!S.vault.classes[bk]) {
@@ -4395,13 +4790,17 @@ function csvPaste() {
         await ensureClass(p[1], p[0]);
       }
     }
-    let n = 0;
-    rows.forEach(line => {
-      const c = line.split(',').map(x => x.trim());
-      if (!c[0] || c[0] === '姓名') return;
-      const yr = c[6] || S.year;
-      const codes = String(c[3] || '').toUpperCase().split(/[\/|;、]/).map(x => x.trim()).filter(k => SEN_MAP[k]);
-      const degs = String(c[4] || '').split(/[\/|;、]/).map(x => x.trim());
+    let n = 0, dup = 0;
+    parsed.forEach(c => {
+      const name = String(c[1] || '').trim();
+      const cls = String(c[2] || '').trim().toUpperCase() || '未分班';
+      const no = String(c[3] || '').trim();
+      const yr = validSchoolYear(String(c[7] || '').trim()) ? String(c[7]).trim() : S.year;
+      if (S.data.students.some(x => x.year === yr && String(x.cls || '').toUpperCase() === cls && String(x.name || '').trim() === name)) {
+        dup++; return;
+      }
+      const codes = String(c[4] || '').toUpperCase().split(/[\/|;、]/).map(x => x.trim()).filter(k => SEN_MAP[k]);
+      const degs = String(c[5] || '').split(/[\/|;、]/).map(x => x.trim());
       const sen = {};
       codes.forEach((k, i) => {
         const cfg = SEN_MAP[k];
@@ -4409,19 +4808,22 @@ function csvPaste() {
         const dv = degs[i] || '';
         sen[k] = cfg.side ? { L: dv, R: dv } : (cfg.deg.indexOf(dv) > -1 ? dv : '');
       });
-      const sid = uid();
+      const prev = S.data.students.find(x => x.year !== yr && String(x.name || '').trim() === name);
+      const sid = prev ? prev.sid : uid();
       S.data.students.push({
-        sid, id: sid + '@' + yr, name: c[0], cls: c[1] || '未分班', no: c[2] || '', year: yr,
-        sen, codes, tier: ['1', '2', '3'].indexOf(c[7]) > -1 ? c[7] : '',
-        edb: { s: ['done', 'pending'].indexOf(c[8]) > -1 ? c[8] : '', ym: c[9] || '' },
-        review: c[10] || '',
-        status: STATUS.indexOf(c[5]) > -1 ? c[5] : '確診',
+        sid, id: sid + '@' + yr, name, cls, no, year: yr,
+        sen, codes, tier: parseTierVal(c[8] || ''),
+        edb: { s: ['done', 'pending'].indexOf(c[9]) > -1 ? c[9] : '', ym: c[10] || '' },
+        review: c[11] || '',
+        status: STATUS.indexOf(c[6]) > -1 ? c[6] : '確診',
         cat: codes.map(k => SEN_LABEL[k]).join(' / '),
         adapt: {}, notes: '', updatedAt: nowStr(), updatedBy: S.me.u
       });
       n++;
     });
-    audit('批次匯入', n + ' 筆（含學年）'); await save(); renderAll(); closeModal(); toast('已匯入 ' + n + ' 筆記錄。');
+    if (n) await audit('批次匯入', n + ' 筆（略過重複 ' + dup + ' 筆）');
+    renderAll(); closeModal();
+    toast('已匯入 ' + n + ' 筆記錄' + (dup ? '（自動略過重複 ' + dup + ' 筆）' : '') + '。');
   });
 }
 
@@ -4739,24 +5141,6 @@ function actStats(g) {
 function actEnded(g){
   const ds = datesOf(g);
   return ds.length > 0 && ds[ds.length - 1] < today();
-}
-function actCardHTML(g){
-  const st = actStats(g), dept = kindOf(g) === 'dept', end = actEnded(g);
-  const ds = datesOf(g), last = ds.length ? ds[ds.length - 1] : '';
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
-  return `<button class="gcard act${end ? ' is-ended' : ''}" data-open="${g.id}">
-    <div class="hd"><div style="flex:1;min-width:0">
-      <h4>${esc(g.name)}</h4>
-      <div class="slot">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.venue ? ' · ' + esc(g.venue) : ''}</div>
-      <div class="meta">${esc(g.staff || '負責人未填')}${g.org ? ' · ' + esc(g.org) : ''}${end ? ' · 最後一節 ' + esc(last) : ''}</div>
-    </div><div class="rbadge">${end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
-      <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${g.tierS ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
-    <div class="astat"><span><b>${st.dates}</b> 節</span><span><b>${st.mem}</b> 人</span>
-      ${st.noatt ? '<span>不需點名</span>' : `<span>出席 <b>${st.rate === null ? '—' : st.rate + '%'}</b></span>`}
-      ${!st.noatt && st.abs ? `<span style="color:var(--rust)">缺席 <b>${st.abs}</b></span>` : ''}
-      ${!st.dates ? '<span style="color:var(--rust)">未排日期</span>' : ''}</div>
-    <div class="mem">${mem.length ? mem.map(m => esc(m.name)).join('、') : '<span class="muted">未加入學生</span>'}</div>
-  </button>`;
 }
 function actCardHTML(g, opt) {
   const st = actStats(g), dept = kindOf(g) === 'dept';
@@ -5152,9 +5536,9 @@ function renderCov(body) {
           .concat(SVC.map(x => cov[x[0]].n ? String(cov[x[0]].n) : (gaps.some(g => g.k === x[0]) ? '!' : '')))
           .concat([gaps.map(g => SVC_LABEL[g.k]).join(' / ')]);
       });
-      const csv = '\ufeff' + [head].concat(lines).map(r => r.map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',')).join('\r\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-      a.download = '支援涵蓋-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('已匯出。');
+      const csv = buildCsvText(head, lines, false);
+      triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), '支援涵蓋-' + today() + '.csv');
+      toast('已匯出。');
     }
   });
   const gapN = rows.filter(s => svcHints(s).filter(x => svcCoverage(s)[x.k].n === 0).length).length;
@@ -5229,9 +5613,10 @@ function deleteAct(g){
     const i = S.data.groups.findIndex(x => x.id === g.id);
     if (i < 0) return closeModal();
     S.data.groups.splice(i, 1);
-    audit('刪除活動', g.name + ' · ' + ds.length + ' 節 · 建立者 ' + (actOwner(g) || '—'));
+    S.data.groupDel = Array.isArray(S.data.groupDel) ? S.data.groupDel : [];
+    S.data.groupDel.push({ id: g.id, at: nowIsoSec() });
+    await audit('刪除活動', g.name + ' · ' + ds.length + ' 節 · 建立者 ' + (actOwner(g) || '—'));
     closeModal();
-    await save();
     renderGroups();
     toast('已刪除「' + g.name + '」。');
   });
@@ -5943,7 +6328,7 @@ function visitMeeting(v,id,openDayAfterSave=false){
     else if(!room) error='請填寫地點。';
     if(error){$('#meetMsg').classList.add('warn');$('#meetMsg').textContent=error;return;}
     const conflict=visitConflict(v,s,start,end,id);
-    const m={id:id||uid(), visit:v.id,start,end,room,teacher:$('#meetTeacher').value.trim(),handoff:$('#meetHandoff').value.trim(),lessonInfo:($('#meetTeacher').dataset.lessonInfo||'').trim()};
+    const m={id:id||uid(), visit:v.id,start,end,room,teacher:$('#meetTeacher').value.trim(),handoff:$('#meetHandoff').value.trim(),lessonInfo:($('#meetTeacher').dataset.lessonInfo||'').trim(),...(old?.m.tplId?{tplId:old.m.tplId}:{}),...(old?.m.prepNote?{prepNote:old.m.prepNote}:{})};
     s.visitMeetings=[...(s.visitMeetings||[]).filter(x=>x.id!==id),m];s.updatedAt=nowStr();
     S.data.visitBusy=[...(S.data.visitBusy||[]).filter(x=>x.id!==id),{id:m.id,date:v.date,key:v.type+'|'+v.name,start,end}];
     audit('儲存面見',v.date);await save();if(!S.me)return;closeModal();if(openDayAfterSave)goVisit(v.date,v.id);else renderGroups();
@@ -6319,9 +6704,9 @@ function renderSum() {
 }
 const SUM_DEF = { cat:1, status:1, notes:1, idx:1 };
 const SUM_FIELDS = [['cat','名冊特殊教育需要類別及代碼'],['status','名冊狀況'],['notes','名冊備註']];
-const SUM_PARENT_FIELDS = [['number','顯示學號'],['category','顯示特殊教育需要類別'],['tier','顯示支援層級']];
+const SUM_PARENT_FIELDS = [['number','顯示學號'],['category','顯示特殊教育需要類別'],['tier','顯示支援層級'],['stamp','底部加入實體校印及簽署欄（選填）']];
 const SUM_PARENT_SECTIONS = ['classroom','outside','homework','assessment','parents','remarks','highlights'];
-const SUM_PARENT_DEFAULT = {number:1, category:0, tier:0, ...Object.fromEntries(SUM_PARENT_SECTIONS.map(k=>[k,1]))};
+const SUM_PARENT_DEFAULT = {number:1, category:0, tier:0, stamp:0, ...Object.fromEntries(SUM_PARENT_SECTIONS.map(k=>[k,1]))};
 function sumCfg() {
   return {...SUM_DEF,...S.data?.settings?.sum};
 }
@@ -6342,7 +6727,9 @@ function renderSumCfg() {
     <p class="cfgfoot">姓名及班別固定顯示，方便辨識學生。學號可選。</p>
     ${checks(SUM_PARENT_FIELDS.slice(0,1),layout,'data-parent-layout')}
     <div class="cfgsub">家長版｜特殊教育需要及支援層級</div>
-    ${checks(SUM_PARENT_FIELDS.slice(1),layout,'data-parent-layout')}
+    ${checks(SUM_PARENT_FIELDS.slice(1,3),layout,'data-parent-layout')}
+    <div class="cfgsub">家長版｜實體印鑑與簽署（選填）</div>
+    ${checks(SUM_PARENT_FIELDS.slice(3),layout,'data-parent-layout')}
     <p class="cfgfoot">請按需要才勾選。只列出類別名稱，不包括程度或呈報狀況。</p>
     <div class="cfgsub">家長版｜支援範疇</div>
     ${checks(SUM_PARENT_SECTIONS.map((k,i)=>[k,SUM_TITLES[i]]),layout,'data-parent-layout')}
@@ -6366,6 +6753,11 @@ function paperHTML(s) {
     <h2 class="sum-chapter">學生資料</h2><div class="sum-student">${d.identity.map(lines).join('')}</div>
     ${d.profile.length ? `<div class="sum-meta">${d.profile.map(lines).join('')}</div>` : ''}${lines(d.period)}
     ${d.sections.filter(sec => sec.length).map((sec, n) => `<h2 class="sum-chapter">${esc(`（${SUM_NUM[n]}）${SUM_TITLES[d.sections.indexOf(sec)]}`)}</h2>${sec.map(block).join('')}`).join('')}
+    ${summaryLayout().stamp ? `<div class="sum-sign-box">
+      <div class="sum-sign-stamp">學校<br>印鑑</div>
+      <div class="sum-sign-line">校長／主任簽署：<span class="ul">&nbsp;</span><br>日　　期：<span class="ul">&nbsp;</span></div>
+      <div class="sum-sign-line">家長／監護人簽署：<span class="ul">&nbsp;</span><br>日　　期：<span class="ul">&nbsp;</span></div>
+    </div>` : ''}
     <div class="sum-foot">${esc(d.footer || '副本交予家長保留')}</div>
   </div>`;
 }
@@ -6622,14 +7014,15 @@ function scalePages() {
 window.addEventListener('resize', () => { if (S.view === 'summary') scalePages(); });
 function doPrint() {
   if (!canSee('sum')) return;
+  if (!guardVisible('exp', '匯出／列印')) return;
   const list = sumPicked();
   if (!list.length) return toast('請先產生摘要。');
   const pb = $('#pagesBox');
-  $('#printRoot').innerHTML = (pb && pb.dataset.edited === '1')
+  const html = (pb && pb.dataset.edited === '1')
     ? extractEditedPrintHTML(pb, '.paper')
     : (list.length > 1 ? coverHTML(list) : '') + list.map(paperHTML).join('');
-  setTimeout(() => { window.print(); setTimeout(() => { $('#printRoot').innerHTML = ''; }, 1000); }, 80);
-  audit('列印摘要', list.length + ' 名學生');
+  triggerSafePrint(html);
+  audit('列印摘要', list.length + ' 名學生', true);
 }
 async function doCopy() {
   const list = sumPicked();
@@ -6705,117 +7098,6 @@ function renderUsers() {
   }));
   try { renderStaff(); } catch (e) {}
 }
-function scopeModal(u) {
-  if (!can('admin')) return;
-  const rec = S.vault.users.find(x => x.u === u); if (!rec) return;
-  if (rec.role === 'admin') return toast('管理員固定可看全部班別。');
-  const cur = rec.scope === 'all' ? 'all' : (rec.scope || []);
-  const bks = Object.keys(S.vault.classes || {}).sort((a, b) => SPLIT_BK(b)[0].localeCompare(SPLIT_BK(a)[0]));
-  const byYear = {};
-  bks.forEach(bk => { const p = SPLIT_BK(bk); (byYear[p[0]] = byYear[p[0]] || []).push(bk); });
-  const groups = Object.keys(byYear).map(y => `<div class="scyear"><div class="small muted" style="margin:10px 0 4px">${esc(y)}${y === S.liveYear ? '（本年度）' : ''}</div>
-    <div class="sc-grid">${byYear[y].map(bk => {
-    const c = SPLIT_BK(bk)[1];
-    const n = S.data.students.filter(x => x.year === y && x.cls === c).length;
-    return `<label class="sc-it"><input type="checkbox" value="${esc(bk)}" ${Array.isArray(cur) && cur.indexOf(bk) > -1 ? 'checked' : ''}> <span>${esc(c)}</span><span class="small muted">${n} 人</span></label>`;
-  }).join('')}</div></div>`).join('');
-  openModal(`<h3>可查看班別 · ${esc(rec.name || rec.u)}</h3><div class="mb">
-    <label class="sc-all"><input type="radio" name="scm" value="__all" ${cur === 'all' ? 'checked' : ''}> 全部班別（包括日後新增的年度與班別）</label>
-    <div class="call info" style="margin-top:12px">金鑰按「<b>學年 + 班別</b>」分開：只給 2026/27 的 3B，不會順便看到 2025/26 的 3B——那是另一批學生。要查歷年記錄，需逐個年度勾選。</div>
-    ${groups || '<div class="small muted">尚未有班別。</div>'}
-  </div>
-  <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存</button></div>`, async () => {
-    const isAll = $('#mbox input[name=scm]:checked');
-    const picks = $$('#mbox .sc-it input:checked').map(x => x.value);
-    rec.scope = (isAll && isAll.value === '__all') ? 'all' : picks;
-    await applyScope(rec); audit('設定可查看班別', rec.u + ' → ' + scopeText(rec));
-    await save(); renderUsers(); closeModal(); toast('已套用。對方需重新登入。');
-  });
-}
-function userForm() {
-  if (!can('admin')) return;
-  const cls = allClasses();
-  openModal(`<h3>新增使用者</h3><div class="mb">
-    <div class="grid2">
-      <div class="f"><label>稱謂 *</label><input id="uName" maxlength="24" placeholder="例：李姑娘"></div>
-      <div class="f"><label>登入帳號 *</label><input id="uUser" maxlength="20" spellcheck="false" placeholder="ta01"></div>
-    </div>
-    <div class="f"><label>角色</label><select id="uRole">
-      <option value="editor">編輯 — 可改自己班別的學生、出摘要</option>
-      <option value="viewer">唯讀 — 只看及列印摘要</option>
-      <option value="admin">管理員 — 全部班別</option></select></div>
-    <div class="f" id="uActWrap" style="display:none"><label class="sc-it" style="cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" id="uActEdit"> <span style="white-space:normal;margin-left:0">可修改「活動時間表／課外活動」</span></label>
-      <p class="hint">「唯讀」一般只可檢視；主任按此開放課外活動編輯權。特殊教育需要統籌主任為「管理員」，全部可改，不受此限。</p></div>
-    <div class="f"><label>可查看班別</label>
-      <div class="sc-grid">${cls.length ? cls.map(c => `<label class="sc-it"><input type="checkbox" value="${esc(c)}"> <span>${esc(c)}</span></label>`).join('') : '<div class="small muted">尚未有班別（新增學生時會自動建立）。</div>'}</div>
-      <div class="hint">不勾選 = 只看得到小組與設定，看不到任何學生。</div></div>
-    <div class="grid2">
-      <div class="f"><label>初始密碼 *</label><input id="uPw" type="password" minlength="10"></div>
-      <div class="f"><label>再輸入</label><input id="uPw2" type="password" minlength="10"></div>
-    </div>
-    <div class="call info">把密碼當面告知，不要用電郵或即時通訊傳。</div>
-  </div>
-  <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立帳戶</button></div>`, async () => {
-    const name = ($('#uName').value || '').trim(), u = ($('#uUser').value || '').trim().toLowerCase();
-    const pw = $('#uPw').value, pw2 = $('#uPw2').value, role = $('#uRole').value;
-    const actEdit = role === 'viewer' && !!($('#uActEdit') && $('#uActEdit').checked);
-    const fromSel = $('#uFromStaff') ? $('#uFromStaff').value : '';
-    const sr = staffList().find(x => String(x.id) === String(fromSel))
-      || staffList().find(x => String(x.name || '').trim() === name) || null;
-    if (fromSel) { const ex = staffAccount(sr); if (ex) return toast('名單已標記此人「已有帳戶」（' + ex.u + '），毋須重複建立。如要第二個帳戶，請清空上方「從教職員名單選取」。'); }
-    if (!name) return toast('請填稱謂。');
-    if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return toast('帳號格式：3–20 字元英數。');
-    if (S.vault.users.some(x => x.u === u)) return toast('此帳號已存在。');
-    if (pw.length < 10) return toast('密碼最少 10 字元。');
-    if (pw !== pw2) return toast('兩次密碼不一致。');
-    try {
-      const picks = $$('#mbox .sc-it input:checked').map(x => x.value);
-      const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
-      const uRaw = genRaw();
-      const rec = { u, name, role, active: true, scope: role === 'admin' ? 'all' : picks, mustChange: true,
-        salt: b64(salt), it: ITER, uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), S.mRaw), uEsc: await aesEnc(imp(S.mRaw), uRaw),
-        shKey: await wrapTo(uRaw, S.keys.sharedRaw), cls: {}, created: nowStr(), lastLogin: '' };
-      if (actEdit) rec.perm = { act: 'edit' };
-      if (sr) rec.staffId = String(sr.id);
-      S.vault.users.push(rec);
-      await applyScope(rec);
-      audit('新增使用者', name + ' / ' + role + ' / ' + scopeText(rec));
-      await save(); renderUsers(); closeModal(); toast('已建立帳戶。');
-    } catch (e) { toast('建立失敗，請再試。'); }
-  });
-}
-function pwReset(u) {
-  if (!can('admin')) return;
-  const rec = S.vault.users.find(x => x.u === u); if (!rec) return;
-  const init = rec.needsSetup;
-  openModal(`<h3>${init ? '設定密碼' : '重設密碼'} · ${esc(u)}</h3><div class="mb">
-    <div class="f"><label>新密碼 *</label><input id="rPw" type="password" minlength="10"></div>
-    <div class="f"><label>再輸入</label><input id="rPw2" type="password" minlength="10"></div>
-    <div class="f"><label>可查看班別</label>
-      <div class="sc-grid">${allClasses().map(c => `<label class="sc-it"><input type="checkbox" value="${esc(c)}" ${(rec.scope === 'all' || (rec.scope || []).indexOf(c) > -1) ? 'checked' : ''}> <span>${esc(c)}</span></label>`).join('') || '<div class="small muted">尚未有班別。</div>'}</div></div>
-    ${init ? '<div class="call info">此帳戶由舊版本升級而來，需要你重新設定密碼才能使用。</div>' : '<div class="call">重設後，此帳戶手上的舊備份將無法再解開，需重新匯出。</div>'}
-  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${init ? '設定' : '重設'}</button></div>`, async () => {
-    const pw = $('#rPw').value, pw2 = $('#rPw2').value;
-    if (pw.length < 10) return toast('密碼最少 10 字元。');
-    if (pw !== pw2) return toast('兩次密碼不一致。');
-    try {
-      const uRaw = await getURaw(rec);
-      const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
-      rec.salt = b64(salt); rec.it = ITER;
-      rec.uKey = await aesEnc(kek, uRaw);
-      rec.mWrap = await aesEnc(imp(uRaw), S.mRaw);
-      rec.uEsc = await aesEnc(imp(S.mRaw), uRaw);
-      rec.shKey = await wrapTo(uRaw, S.keys.sharedRaw);
-      rec.cls = {}; rec.active = true; delete rec.needsSetup;
-      if (u !== (S.me && S.me.u)) rec.mustChange = true;
-      const picks = $$('#mbox .sc-it input:checked').map(x => x.value);
-      rec.scope = rec.role === 'admin' ? 'all' : picks;
-      await applyScope(rec);
-      audit(init ? '設定帳戶密碼' : '重設密碼', u + ' / ' + scopeText(rec));
-      await save(); renderUsers(); closeModal(); toast('已完成。');
-    } catch (e) { toast('失敗：' + e.message); }
-  });
-}
 $('#btnAddUser').addEventListener('click', userForm);
 
 /* ============================================================
@@ -6833,6 +7115,7 @@ function exportHealth() {
 function anchorForYear(y) { return validSchoolYear(y) && syOfDate(today()) !== y ? y.slice(0,4) + '-09-01' : today(); }
 function renderSettings() {
   renderSumCfg();
+  if (typeof renderTrashCard === 'function') renderTrashCard();
   if (!S.data || !$('#setSchool')) return;
   const st = S.data.settings;
   $('#setLiveYear').value = S.liveYear || acYear();
@@ -6867,7 +7150,8 @@ function renderSettings() {
     +'<p class="small"><b>加密</b> AES-256-GCM；金鑰由你的密碼經 PBKDF2 派生，只存在此機。</p>'
     +'<p class="small"><b>現行學年</b> '+esc(S.liveYear||'')+'　·　學生 '+stuN+' 名　·　教職員 '+stfN+' 位　·　帳戶 '+accN+' 個</p>'
     +'<p class="small"><b>本學年教師問卷</b> 已派 '+issN+' 份 · 已交 '+dnN+' 份 · 未交 '+(issN-dnN)+' 份</p>'
-    +'<p class="small"><b>班別金鑰</b> '+Object.keys((S.vault&&S.vault.classes)||{}).length+' 個（每學年、每班獨立）</p>';
+    +'<p class="small"><b>班別金鑰</b> '+Object.keys((S.vault&&S.vault.classes)||{}).length+' 個（每學年、每班獨立）</p>'
+    +'<p class="small"><b>檔案櫃大小</b> 約 '+(estimateVaultBytes()/1048576).toFixed(2)+' MB（已啟用 IndexedDB 大容量離線儲存）</p>';
   $('#lastExportTxt').textContent = (st.lastExport ? '上次匯出 ' + st.lastExport : '尚未匯出');
   $('#healthSlot').innerHTML = `<div class="health">
     <div class="ico ${h.level}">${h.level === 'ok'
@@ -6890,12 +7174,17 @@ $('#setLogo').addEventListener('change', async e => {
     const cv = document.createElement('canvas');
     cv.width = Math.max(1, Math.round(img.width * sc)); cv.height = Math.max(1, Math.round(img.height * sc));
     const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
-    S.data.settings.logo = cv.toDataURL('image/jpeg', 0.92);
-    await audit('更新校徽', cv.width + '×' + cv.height, true);
+    let outUrl = '';
+    if (f.type === 'image/png') {
+      const pngUrl = cv.toDataURL('image/png');
+      if (pngUrl.length <= 135000) outUrl = pngUrl;
+    }
+    S.data.settings.logo = outUrl || cv.toDataURL('image/jpeg', 0.92);
+    await audit('更新校徽', cv.width + '×' + cv.height + (outUrl ? ' (PNG)' : ' (JPEG)'), true);
     renderRailBrand();
     renderSettings();
     if (S.view === 'summary') { try { renderSum(); } catch (err) {} }
-    toast('校徽已更新，會印在家長版摘要的學校名稱旁。');
+    toast('校徽已更新，已套用至頁首及所有 A4 列印文件。', 3500, { type: 'ok' });
   } catch (err) { toast('未能讀取此圖檔；請改用 JPG 或 PNG。'); }
   finally { e.target.value = ''; }
 });
@@ -6954,18 +7243,18 @@ $('#btnSaveSettings').addEventListener('click', async e => {
 });
 async function exportVault() {
   if (!can('admin')) return;
-  await save();
+  const ts = nowStr();
+  S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
+  S.data.exports.push(ts);
+  S.data.settings.lastExport = ts;
+  await audit('匯出備份', S.data.exports.length + ' 次', true);
   S.vault.f = 'keep-vault';
   const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob); a.download = keepYearStart(S.liveYear || S.year) + '-ALL-KEEP.kvault';
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
-  S.data.exports.push(nowStr());
-  S.data.settings.lastExport = nowStr();
-  audit('匯出備份', (S.data.exports.length) + ' 次');
-  await save(); renderOnboarding(); renderSettings();
+  renderOnboarding(); renderSettings();
   toast('已匯出 KEEP 加密檔案櫃（.kvault），請妥善備份。');
 }
 async function exportStudentKvault(id) {
@@ -7027,6 +7316,8 @@ function rosterCsv() {
     ['學號', s => s.no],
     ['姓名', s => s.name],
     ['英文姓名', s => stuEname(s)],
+    ['學生編號 (STRN)', s => s.strn || ''],
+    ['性別', s => s.sex || ''],
     ['需要類別', s => senLines(s).join(' / ')],
     ['類別代碼', s => Object.keys(s.sen || {}).concat(s.codes || []).filter((v,i,a)=>a.indexOf(v)===i).join('/')],
     ['言語問題程度', s => s.sen?.SLI ? senDegText(SEN_MAP.SLI, s.sen.SLI) : ''],
@@ -7060,19 +7351,16 @@ function rosterCsv() {
   const want = cols.filter(x => (x[0] === '英文姓名' ? (S.data.students || []).some(v => stuEname(v))
     : x[0] === '狀況' ? !!c.status
     : x[0] === '備註' ? !!c.notes
-    : !['EDB 呈報', 'EDB 年月', '最後更新'].includes(x[0])));
+    : x[0] !== '最後更新'));
   const head = want.map(x => x[0]);
   const rows = yearRows().slice().sort(byClsName).map(s => want.map(x => clean(x[1](s))));
-  const q = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
-  const csv = '\ufeff' + [head].concat(rows).map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+  const csv = buildCsvText(head, rows, true);
   return { head, rows, csv };
 }
 function triggerCsvDownload() {
   if (!can('editor') || !canSee('exp')) return toast('沒有匯出名冊權限。');
   const { head, rows, csv } = rosterCsv();
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-  a.download = 'keep-roster-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'keep-roster-' + today() + '.csv');
   audit('匯出名冊 CSV', rows.length + ' 筆 · ' + head.length + ' 欄');
   toast('已匯出名冊 CSV：' + rows.length + ' 位學生 · ' + head.length + ' 欄。', 6000);
 }
@@ -7120,8 +7408,8 @@ $('#btnImportMerge').addEventListener('click', () => {
       });
       if (!seen) { toast(skipped ? `沒有可比對的內容：${skipped} 個班別的金鑰不在你的帳戶內。` : '檔案內沒有可合併的學生。', 6000); return; }
       if (!added && !updated) { toast('內容與現有檔案相同，沒有需要合併的變更。'); return; }
-      audit(v.kind === 'case' ? '合併個案 (.kvault)' : '合併檔案櫃', `新增 ${added}、更新 ${updated}`);
-      await save(); renderAll();
+      await audit(v.kind === 'case' ? '合併個案 (.kvault)' : '合併檔案櫃', `新增 ${added}、更新 ${updated}`);
+      renderAll();
       toast(`已合併：新增 ${added}、更新 ${updated}${skipped ? `，略過 ${skipped} 個無權限班別` : ''}。`, 6000);
     } catch (e) {
       toast('合併失敗：' + (e && e.message ? e.message : '檔案損壞或不屬於本程式。'), 7000);
@@ -7160,7 +7448,7 @@ $('#btnAddHandover').addEventListener('click', () => {
     const what = ($('#hoWhat').value || '').trim(); if (!what) return;
     S.data.handovers = S.data.handovers || [];
     S.data.handovers.unshift({ t: nowStr(), who: S.me.name || S.me.u, what });
-    audit('記錄交收', what); save(); renderHandover(); closeModal(); toast('已記錄。');
+    audit('記錄交收', what); renderHandover(); closeModal(); toast('已記錄。');
   });
 });
 
@@ -7180,10 +7468,8 @@ function renderAudit() {
 }
 $('#btnAuditCsv').addEventListener('click', () => {
   if (!can('admin')) return;
-  const csv = '\ufeff' + ['時間,帳戶,權限,動作,對象'].concat(S.data.audit.map(a =>
-    [a.t, a.u, a.r, a.a, a.d].map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(','))).join('\r\n');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-  a.download = 'access-log-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
+  const csv = buildCsvText(['時間','帳戶','權限','動作','對象'], S.data.audit.map(a => [a.t, a.u, a.r, a.a, a.d]), false);
+  triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'access-log-' + today() + '.csv');
   toast('已匯出存取記錄。');
 });
 
@@ -7296,12 +7582,32 @@ window.addEventListener('beforeunload', e => {
   }
 })();
 
+let __keepPrintCleanup = null;
+let __keepPrintTimer = null;
+function triggerSafePrint(innerHtml, afterFn) {
+  const pr = $('#printRoot'); if (!pr) return;
+  if (__keepPrintCleanup) { try { __keepPrintCleanup(); } catch (e) {} }
+  pr.innerHTML = innerHtml;
+  if (typeof afterFn === 'function') afterFn(pr);
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    clearTimeout(__keepPrintTimer);
+    window.removeEventListener('afterprint', cleanup);
+    __keepPrintCleanup = null;
+    pr.innerHTML = '';
+  };
+  __keepPrintCleanup = cleanup;
+  window.addEventListener('afterprint', cleanup, { once: true });
+  __keepPrintTimer = setTimeout(cleanup, 60000);
+  const goPrint = () => setTimeout(() => { try { window.print(); } catch (e) { cleanup(); } }, 80);
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(goPrint);
+  else goPrint();
+}
 function printDoc(inner, after) {
   if (!guardVisible('exp', '匯出／列印')) return;
-  const pr = $('#printRoot'); if (!pr) return;
-  pr.innerHTML = inner;
-  if (after) after(pr);
-  setTimeout(() => { try { window.print(); } catch (e) {} setTimeout(() => { pr.innerHTML = ''; }, 600); }, 120);
+  triggerSafePrint(inner, after);
 }
 
 
@@ -7645,13 +7951,12 @@ function renderP6() {
   $$('[data-p6-transfer]',wrap).forEach(b => b.addEventListener('click', () => p6TransferDialog('7', b.dataset.p6Transfer)));
   $$('[data-p6-test]',wrap).forEach(b => b.addEventListener('click', () => p6TransferDialog('7b', b.dataset.p6Test)));
   const cs = $('#p6Csv'); if (cs) cs.addEventListener('click', () => {
-    const csv = '\ufeff' + ['班別,姓名,派位中學,家長意願,簽回日期,SEMIS,交中學,交收日期'].concat(rows.map(s => {
+    const csv = buildCsvText(['班別','姓名','派位中學','家長意願','簽回日期','SEMIS','交中學','交收日期'], rows.map(s => {
       const d = p6d(s);
-      return [s.cls, s.name, d.school || '', d.intent === 'yes' ? '同意' : d.intent === 'no' ? '不同意' : '未收', d.cd || '', d.semis === 'done' ? '已輸入' : '', d.hd === 'done' ? '已交' : '', d.hdate || '']
-        .map(v => '"' + String(v || '').replace(/"/g, '""') + '"').join(',');
-    })).join('\r\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
-    a.download = '升中轉交-' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove(); toast('已匯出。');
+      return [s.cls, s.name, d.school || '', d.intent === 'yes' ? '同意' : d.intent === 'no' ? '不同意' : '未收', d.cd || '', d.semis === 'done' ? '已輸入' : '', d.hd === 'done' ? '已交' : '', d.hdate || ''];
+    }), false);
+    triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), '升中轉交-' + today() + '.csv');
+    toast('已匯出。');
   });
 }
 function p6Form(sid) {
@@ -8184,6 +8489,9 @@ function fitActNoticeSheets(root) {
       el.classList.add('an-tight');
       el.style.fontSize = '8pt';
       el.style.lineHeight = '1.24';
+      if (!isPrintRoot && el.scrollHeight > limit + 1 && !el.querySelector('.an-overflow-warn')) {
+        el.insertAdjacentHTML('afterbegin', '<div class="call warn doc-edit-bar an-overflow-warn" style="margin:0 0 2mm;padding:4px 8px;font-size:11px">⚠️ 內容略超出單頁 A4 範圍，建議精簡文字以免列印換頁（系統已取消截斷保護，不會裁掉回條）。</div>');
+      }
     }
   });
 }
@@ -8209,7 +8517,7 @@ function actNoticeSheetHTML(g, s, meta = {}) {
     ${v.remark ? `<tr><th>備註</th><td colspan="3">${esc(v.remark)}</td></tr>` : ''}
   </tbody></table>` : '';
   const headerHtml = logo
-    ? printBrandHeaderHTML(esc(tpl.headerSub || '家長通告'), { school: v.school, org: '', logo, compact: true })
+    ? printBrandHeaderHTML(tpl.headerSub || '家長通告', { school: v.school, org: '', logo, compact: true })
     : `<div style="text-align:center;margin-bottom:1.5mm"><div style="font-size:14.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div>${tpl.headerSub ? `<div style="font-size:10pt;color:#333;margin-top:0.5mm">${esc(tpl.headerSub)}</div>` : ''}</div>`;
   return `<article class="paper act-notice-sheet" lang="zh-Hant-HK">
     <div class="act-notice-body">
@@ -8340,8 +8648,7 @@ function exportActMailMergeXlsx(g, pickedIds, meta = {}) {
 function exportActMailMergeCsv(g, pickedIds, meta = {}) {
   const rows = buildActMailMergeRows(g, pickedIds, meta);
   if (!rows.length) return toast('請先勾選最少一位學生。');
-  const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-  const csv = '\ufeff' + [ACT_MERGE_HEADERS.map(q).join(',')].concat(rows.map(r => r.map(q).join(','))).join('\r\n');
+  const csv = buildCsvText(ACT_MERGE_HEADERS, rows, false);
   const safeName = String(g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
   const fn = `活動通告合併資料_${safeName}_${today()}.csv`;
   triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), fn);
@@ -8776,15 +9083,14 @@ function openActConsentModal(gid) {
   });
   $('#acExpCsv')?.addEventListener('click', () => {
     const allStus = mem.concat(cs.exDeclined.filter(x => x.stu).map(x => x.stu));
-    const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
     const hdr = ['通告編號', '活動名稱', '班別', '學號', '姓名', '家長意願', '回條日期', '渠道', '原因／備註', '名單狀態'];
     const lines = allStus.map(s => {
       const c = actConsentOf(g, s);
       const stTxt = c.st === 'agree' ? '同意' : c.st === 'disagree' ? '不同意' : '未交';
       const inMem = (g.members || []).includes(s.id) ? '名單內' : '已移出點名';
-      return [c.no || nm.noticeNo || '', g.name, s.cls || '', s.no || '', s.name, stTxt, c.date, actConsentChannelLabel(c.ch), c.note, inMem].map(q).join(',');
+      return [c.no || nm.noticeNo || '', g.name, s.cls || '', s.no || '', s.name, stTxt, c.date, actConsentChannelLabel(c.ch), c.note, inMem];
     });
-    const csv = '\ufeff' + [hdr.map(q).join(',')].concat(lines).join('\r\n');
+    const csv = buildCsvText(hdr, lines, false);
     const safeName = String(g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
     triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), `活動回條紀錄_${safeName}_${today()}.csv`);
     toast('已匯出回條紀錄 CSV。');
@@ -9385,15 +9691,12 @@ function staffImport(){
   render();
 }
 function staffCsvText(){
-  const rows=[['姓名','英文名','具體職銜','任教科目','班別','職位分類','任教班別及科目','班主任']].concat(
-    staffList().map(s=>[s.name,s.en,s.post,(s.subjects||[]).join('|'),(s.classes||[]).join('|'),staffKind(s),
-      staffTeachOf(s).map(t=>t.cls+':'+t.subs.join('|')+(t.mode==='group'?'（小組）':'')).join('|'),s.homeroom||'']));
-  return '\ufeff'+rows.map(r=>r.map(v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"').join(',')).join('\n');
+  const rows=staffList().map(s=>[s.name,s.en,s.post,(s.subjects||[]).join('|'),(s.classes||[]).join('|'),staffKind(s),
+    staffTeachOf(s).map(t=>t.cls+':'+t.subs.join('|')+(t.mode==='group'?'（小組）':'')).join('|'),s.homeroom||'']);
+  return buildCsvText(['姓名','英文名','具體職銜','任教科目','班別','職位分類','任教班別及科目','班主任'], rows, true);
 }
 function staffCsv(){
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([staffCsvText()],{type:'text/csv;charset=utf-8'}));
-  a.download='教職員名單_'+today()+'.csv'; a.click();
+  triggerBlobDownload(new Blob([staffCsvText()],{type:'text/csv;charset=utf-8'}), '教職員名單_'+today()+'.csv');
   audit('匯出教職員名單', staffList().length+' 人');
 }
 document.addEventListener('click', e=>{
@@ -10486,7 +10789,10 @@ async function yeResetResponse(s, ticketId){
   const hadResp = (d.responses || []).some(r => r.ticket === ticketId);
   if (!oldT && !hadResp) return false;
   const newId = ((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid());
-  const replacement = oldT ? { ...oldT, id: newId, issued: today(), chased: '' } : null;
+  let replacement = oldT ? { ...oldT, id: newId, issued: today(), chased: '' } : null;
+  if (replacement && (replacement.ch === 'el' || !replacement.ch) && !replacement.priv) {
+    try { const kp = await yeKeys(); replacement.pub = kp.pub; replacement.priv = kp.priv; replacement.ch = 'el'; } catch (e) {}
+  }
   const tickets = (d.tickets || []).filter(x => x.id !== ticketId);
   if (replacement) tickets.push(replacement);
   const delTickets = [...new Set([...(d.delTickets || []), ticketId])];
@@ -10901,7 +11207,11 @@ async function yeKeys(){
 }
 function yeRecordResponse(s,d,rec,ticket){
   const reopen=d.fields?.status==='已覆核'?{fields:{...d.fields,status:'草稿'}}:{};
-  return yeStore(s,{responses:[...(d.responses||[]),rec],...(ticket?{tickets:[...(d.tickets||[]),ticket]}:{}),...reopen},rec.source==='paper'?'登記年終檢討紙本回覆':'匯入年終檢討教師回覆');
+  const nextTickets=(ticket?[...(d.tickets||[]),ticket]:(d.tickets||[])).map(t=>{
+    if(t&&t.id===rec.ticket&&(t.priv||t.pub)){const copy={...t};if(!copy.ch)copy.ch=copy.priv?'el':'paper';delete copy.priv;delete copy.pub;return copy;}
+    return t;
+  });
+  return yeStore(s,{responses:[...(d.responses||[]),rec],tickets:nextTickets,...reopen},rec.source==='paper'?'登記年終檢討紙本回覆':'匯入年終檢討教師回覆');
 }
 function yeManual(s){
   if(!yeEdit(s))return;
@@ -11369,9 +11679,9 @@ function yeFillMine(s,t){
     }else if(yeEdit(s)){
       if(!yeRecordResponse(s,d,rec))return;
     }else{                                  // 老師模式：只可加入屬於自己的回覆，不能改其他欄位
-      s.annualReview={...d,responses:[...(d.responses||[]),rec],year:s.year};
-      audit('教師自行填寫觀察問卷',s.cls+' '+s.name+' · '+rec.subject);
-      await save();
+      const cleanedTk=(d.tickets||[]).map(t=>{if(t&&t.id===rec.ticket&&(t.priv||t.pub)){const c={...t};if(!c.ch)c.ch=c.priv?'el':'paper';delete c.priv;delete c.pub;return c;}return t;});
+      s.annualReview={...d,tickets:cleanedTk,responses:[...(d.responses||[]),rec],year:s.year};
+      await audit('教師自行填寫觀察問卷',s.cls+' '+s.name+' · '+rec.subject);
     }
     closeModal(); renderYearEnd(); try{ yeNavBadge(); }catch(e){}
     toast(window.LAN&&LAN.active?'已提交至校內共享檔案櫃，毋須另交檔案。':'已存入檔案櫃，毋須另交檔案。');
@@ -11605,7 +11915,7 @@ function yeReviewPaper(s){
     <h3>4. 家校合作</h3><p>家長參與活動：${YE_HOME.map((x,i)=>chk('home'+i)+' '+esc(x)).join('　')}</p><p>其他活動：${txt('homeOther')}</p>
     <p>家長對整體支援的評價：${YE_PARENT.map(x=>yeTick(r.parentRating===x)+' '+x).join('　')}</p><p>有否以家長意見書表達意見：${txt('parentReceived')}</p><p class="ye-answer">家長對下學年支援計劃的意見：${txt('parentNext')}</p>
     <h3>乙部：下學年的教育計劃</h3>${grid(['範疇','會','不會','原因'],YE_PLAN.map((x,i)=>[esc(x),yeTick(r['plan'+i]==='會'),yeTick(r['plan'+i]==='不會'),`<span class="ye-answer">${txt('why'+i)}</span>`]))}
-    <div class="ye-docsign">教師姓名：${txt('staff')}　職位：${txt('role')}　日期：${txt('signDate')}</div></div></article>`;
+    <div class="ye-docsign-wrap"><div class="ye-docsign">教師姓名：${txt('staff')}　職位：${txt('role')}　日期：${txt('signDate')}<br>校長／覆核人簽署：__________________　日期：____________</div><div class="ye-stamp-circle">學校<br>印鑑</div></div></div></article>`;
 }
 
 /* ============================================================
@@ -12725,18 +13035,18 @@ function buildSheet1TeachersExpanded(list, school, year) {
   const nTerms = examTermsCount();
   const cells = [], merges = [], cols = [];
   const put = (r, c, v, s = 6) => cells.push({ r, c, v, s });
-  const totalCols = 22 + (nTerms * 4) + 8; // Fixed: A..V (22) + exams (8 or 12) + LAMK (4) + tail (4)
+  const totalCols = 24 + (nTerms * 4) + 8; // Fixed: A..X (24) + exams (8 or 12) + LAMK (4) + tail (4)
   put(1, 1, `${school || 'KEEP 學校'}　${year || ''} 學年 SEN 學生支援紀錄總表（匯出日期：${today()}）`, 1);
   merges.push(`A1:${xlsxColName(totalCols)}1`);
 
   // Row 2 group headers
   const grpSpecs = [
-    [1, 9, '一、學生基本資料與 SEN 類別', 3],
-    [10, 13, '二、家長同意書及「小一及早識別」(EII)', 4],
-    [14, 17, '三、支援形式／實際服務項目名稱', 3],
-    [18, 22, '四、功課與測考調適', 4]
+    [1, 11, '一、學生基本資料與 SEN 類別', 3],
+    [12, 15, '二、家長同意書及「小一及早識別」(EII)', 4],
+    [16, 19, '三、支援形式／實際服務項目名稱', 3],
+    [20, 24, '四、功課與測考調適', 4]
   ];
-  let curCol = 23;
+  let curCol = 25;
   for (let i = 1; i <= nTerms; i++) {
     grpSpecs.push([curCol, curCol + 3, `五、校內考試成績（第 ${i} 次）`, 3]);
     curCol += 4;
@@ -12749,7 +13059,7 @@ function buildSheet1TeachersExpanded(list, school, year) {
   });
 
   const subHeads = [
-    '編號','班別','學號','學生姓名','特殊教育需要類別','SEN 備註欄','支援層次','言語問題（輕/中/嚴重）','言語障礙類別',
+    '編號','班別','學號','學生姓名','性別','學生編號 (STRN)','特殊教育需要類別','SEN 備註欄','支援層次','言語問題（輕/中/嚴重）','言語障礙類別',
     '家長同意書','學前報告／第一層支援','EII 結果','小一關注範疇',
     '(1) 學習技巧訓練','(2) 社交技巧訓練','(3) 校本支援服務','(4) 學科輔導',
     '功課調適','功課調適（默書）','功課／課堂調適備註','考試調適','考試調適備註'
@@ -12759,7 +13069,7 @@ function buildSheet1TeachersExpanded(list, school, year) {
   subHeads.push('非學業表現', '家校合作／家長教育及聯絡', '總結／跟進', '備註');
   subHeads.forEach((h, i) => put(3, i + 1, h, 5));
 
-  const widths = [11, 7, 7, 11, 22, 22, 9, 13, 15, 13, 20, 15, 16, 22, 22, 24, 20, 26, 20, 22, 26, 20];
+  const widths = [11, 7, 7, 11, 7, 15, 22, 22, 9, 13, 15, 13, 20, 15, 16, 22, 22, 24, 20, 26, 20, 22, 26, 20];
   for (let i = 1; i <= nTerms; i++) widths.push(7, 7, 7, 10);
   widths.push(14, 18, 12, 12, 22, 24, 13, 24);
   widths.forEach((w, i) => cols.push({ min: i + 1, max: i + 1, w }));
@@ -12796,7 +13106,7 @@ function buildSheet1TeachersExpanded(list, school, year) {
     const examRemark = [A.examOther, A.summary?.examText].filter(Boolean).join('；');
 
     const rowVals = [
-      [refOf(s), 7], [s.cls, 7], [s.no, 7], [s.name, 7], [senCats, 6], [details, 6], [s.tier || '', 7], [sliDeg, 7], [sliExtra, 6],
+      [refOf(s), 7], [s.cls, 7], [s.no, 7], [s.name, 7], [s.sex || '', 7], [s.strn || '', 7], [senCats, 6], [details, 6], [s.tier || '', 7], [sliDeg, 7], [sliExtra, 6],
       [consentTxt, 7], [preT1Txt, 6], [eiiTxt, 7], [p1FocusTxt, 6],
       [supp.study, 6], [supp.social, 6], [supp.schoolBased, 6], [supp.subjectHelp, 6],
       [hwSummary, 6], [dictSummary, 6], [hwRemark, 6], [examSummary, 6], [examRemark, 6]
@@ -13275,11 +13585,23 @@ function parseSupportRegisterGrid(grid, sheetName, defaultYear) {
       const nonAcademic = String(r[38] || '').trim();
       const needMark = String(r[39] || '').trim(), noneMark = String(r[40] || '').trim();
       const followStatus = needMark ? 'need' : noneMark ? 'none' : '';
+      const supportCols = [
+        [16, '學科輔導', 'group'], [17, '學習技巧訓練小組', 'group'], [18, '社交技巧訓練小組', 'group'],
+        [19, '言語治療', 'out'], [20, '心理輔導', 'out'], [21, '朋輩支援', 'group'], [22, '其他支援', 'group']
+      ];
+      const supportForms = [];
+      supportCols.forEach(([ci, label, dest]) => {
+        const val = String(r[ci] || '').trim();
+        if (!val || val === '-' || val === '—' || val === '無' || val === '否') return;
+        const isTick = /^[P✓✔√1Yy是]$/i.test(val);
+        supportForms.push({ label: isTick ? label : (label === '其他支援' ? val : `${label}（${val}）`), dest });
+      });
       const parentContact = String(r[41] || '').trim();
       records.push({
         rowNum, sheetName, year: defaultYear, name, cls: cls || '未分班', no: '', ename: '', strn: '',
         sex, codes, sen, tier, adapt: exList.length ? { exam: exList.join('；') } : {},
         exams, nonAcademic, followStatus, notes: '',
+        supportForms,
         parentContact
       });
     }
@@ -13301,7 +13623,7 @@ function parseSupportRegisterGrid(grid, sheetName, defaultYear) {
       else if (/STRN|學生編號|學生紀錄編號/i.test(h) && !found.strn) found.strn = c;
       else if (/^性別/.test(h) && !found.sex) found.sex = c;
       else if (/(類別代碼|SEN類別|特殊教育需要)/i.test(h) && !found.sen) found.sen = c;
-      else if (/(支援層級|^層級$)/.test(h) && !found.tier) found.tier = c;
+      else if (/(支援層[級次]|^層[級次]$)/.test(h) && !found.tier) found.tier = c;
       else if (/^學年/.test(h) && !found.year) found.year = c;
       else if (/課堂調適/.test(h) && !found.adaptClass) found.adaptClass = c;
       else if (/家課調適|功課調適/.test(h) && !found.adaptHw) found.adaptHw = c;
@@ -13371,7 +13693,7 @@ async function parseSupportRegisterFile(file) {
   const targetYear = S.year || S.liveYear;
   const fname = String(file.name || '');
   if (/\.csv$/i.test(fname)) {
-    const grid = parseCsvRows(await file.text());
+    const grid = parseCsvRows(decodeCsvBytes(await file.arrayBuffer()));
     const res = parseSupportRegisterGrid(grid, fname, targetYear);
     if (!res) throw new Error('未能辨識 CSV 欄位標題，請確認包含「姓名／中文姓名／學生姓名」欄。');
     return res;
@@ -13417,14 +13739,30 @@ async function parseSupportRegisterFile(file) {
   return parsed;
 }
 function planSupportRegisterImport(parsed) {
-  const toAdd = [], toMerge = [], errors = [...parsed.errors];
+  const toAdd = [], toMerge = [], protectedDiffs = [], errors = [...parsed.errors];
+  let unchangedCount = 0;
   const normNo = v => String(v || '').trim().replace(/^0+/, '');
+  const seenInFile = new Map();
+  const fieldLabels = { ename: '英文姓名', strn: 'STRN', sex: '性別', no: '學號', tier: '支援層級', nonAcademic: '非學業表現', followStatus: '跟進結論', notes: '備註' };
+  const valLabel = (k, v) => k === 'tier' ? (v ? 'T' + v : '') : k === 'followStatus' ? followStatusLabel(v) : String(v || '');
   for (const rec of parsed.records) {
     const bk = BK(rec.year, rec.cls);
     if (S.me.role !== 'admin' && !S.keys.cls[bk]) {
       errors.push({ rowNum: rec.rowNum, sheetName: rec.sheetName, reason: `沒有班別「${rec.year} ${rec.cls}」編輯權限`, preview: rec.name });
       continue;
     }
+    const fKeys = [
+      rec.strn ? ('S:' + rec.year + '|' + rec.strn.toUpperCase()) : '',
+      (rec.cls && normNo(rec.no)) ? ('C:' + rec.year + '|' + rec.cls.toUpperCase() + '|' + normNo(rec.no)) : '',
+      'N:' + rec.year + '|' + rec.cls.toUpperCase() + '|' + rec.name
+    ].filter(Boolean);
+    const dupRow = fKeys.map(k => seenInFile.get(k)).find(Boolean);
+    if (dupRow) {
+      errors.push({ rowNum: rec.rowNum, sheetName: rec.sheetName, reason: `檔案內重複列（與第 ${dupRow} 列重複）`, preview: `${rec.cls} ${rec.name}` });
+      continue;
+    }
+    fKeys.forEach(k => seenInFile.set(k, rec.rowNum));
+
     const yrPool = S.data.students.filter(s => s.year === rec.year);
     let existing = null;
     if (rec.strn) existing = yrPool.find(s => String(s.strn || '').trim().toUpperCase() === rec.strn.toUpperCase());
@@ -13435,12 +13773,29 @@ function planSupportRegisterImport(parsed) {
       existing = yrPool.find(s => String(s.name || '').trim() === rec.name && String(s.cls || '').toUpperCase() === rec.cls.toUpperCase());
     }
     if (!existing) {
-      toAdd.push(rec);
+      // Cross-year sid inheritance to keep longitudinal case history connected
+      const otherPool = S.data.students.filter(s => s.year !== rec.year);
+      let prior = null;
+      if (rec.strn) prior = otherPool.find(s => String(s.strn || '').trim().toUpperCase() === rec.strn.toUpperCase());
+      if (!prior) {
+        const nameMatches = otherPool.filter(s => String(s.name || '').trim() === rec.name);
+        const uniqSids = [...new Set(nameMatches.map(s => s.sid).filter(Boolean))];
+        if (uniqSids.length === 1) prior = nameMatches[0];
+      }
+      toAdd.push(prior && prior.sid ? Object.assign({}, rec, { existingSid: prior.sid }) : rec);
     } else {
       // Strictly APPEND / MERGE ONLY — never overwrite existing populated fields
       const fields = [];
       ['ename', 'strn', 'sex', 'no', 'tier', 'nonAcademic', 'followStatus', 'notes'].forEach(k => {
         if (rec[k] && !existing[k]) fields.push(k);
+        else if (rec[k] && existing[k] && String(rec[k]).trim() !== String(existing[k]).trim()) {
+          if (['tier', 'sex', 'strn', 'no', 'followStatus', 'nonAcademic'].includes(k)) {
+            protectedDiffs.push({
+              name: existing.name, cls: existing.cls, field: fieldLabels[k] || k,
+              cur: valLabel(k, existing[k]), incoming: valLabel(k, rec[k])
+            });
+          }
+        }
       });
       const newCodes = (rec.codes || []).filter(c => !(existing.codes || []).includes(c) && !(existing.sen && existing.sen[c] !== undefined));
       if (newCodes.length) fields.push('SEN+' + newCodes.join('/'));
@@ -13461,15 +13816,25 @@ function planSupportRegisterImport(parsed) {
         });
       });
       if (newScores.length) fields.push('scores+' + newScores.length);
+      if (Array.isArray(rec.supportForms) && rec.supportForms.length) {
+        const curSum = exAd.summary || {};
+        const existingLbls = new Set([
+          ...((curSum.groups || []).map(g => String(g && (g.name || g.kind) || '').trim())),
+          ...((curSum.out || []).map(o => String(o || '').trim()))
+        ].filter(Boolean));
+        const newSf = rec.supportForms.filter(sf => !existingLbls.has(sf.label));
+        if (newSf.length) fields.push('支援形式+' + newSf.length);
+      }
       if (rec.parentContact) {
         const txt = '支援紀錄冊家長聯絡：' + rec.parentContact;
         const dup = (existing.log || []).some(l => String(l.txt || '') === txt);
         if (!dup) fields.push('家長聯絡紀錄');
       }
       if (fields.length) toMerge.push({ rec, existing, fields });
+      else unchangedCount++;
     }
   }
-  return { format: parsed.format, sheetName: parsed.sheetName, toAdd, toMerge, errors };
+  return { format: parsed.format, sheetName: parsed.sheetName, toAdd, toMerge, protectedDiffs, unchangedCount, errors };
 }
 function openSupportRegisterImportDialog() {
   if (!can('editor') || !canEdit('stu')) return toast('沒有匯入學生紀錄冊權限。');
@@ -13483,21 +13848,27 @@ function openSupportRegisterImportDialog() {
       const parsed = await parseSupportRegisterFile(f);
       const plan = planSupportRegisterImport(parsed);
       const A = plan.toAdd.length, B = plan.toMerge.length, C = plan.errors.length;
-      const errHTML = C ? `<div class="imp-errs"><b>以下 ${C} 列格式異常或無法匹配（不會匯入）：</b><ul style="margin:4px 0 0;padding-left:18px">${
+      const diffs = plan.protectedDiffs || [], protN = plan.unchangedCount + B;
+      const errHTML = C ? `<div class="imp-errs"><b>以下 ${C} 列格式異常、重複或無權限（不會匯入）：</b><ul style="margin:4px 0 0;padding-left:18px">${
         plan.errors.slice(0, 30).map(e => `<li>第 ${e.rowNum} 列（${esc(e.sheetName)}）：${esc(e.reason)}${e.preview ? ' — ' + esc(e.preview) : ''}</li>`).join('')
       }${C > 30 ? `<li>… 另有 ${C - 30} 列</li>` : ''}</ul></div>` : '';
+      const diffHTML = diffs.length ? `<details style="margin:8px 0;background:#f8fafb;border:1px solid var(--line);border-radius:6px;padding:6px 10px"><summary style="cursor:pointer;font-size:12.5px;font-weight:600;color:#265c87">檢視 ${diffs.length} 項受保護差異（將保留系統現值、不覆蓋）</summary><div class="tw" style="max-height:140px;overflow:auto;margin-top:6px"><table class="t"><thead><tr><th>學生</th><th>欄位</th><th>系統現值（保留）</th><th>匯入檔值（略過）</th></tr></thead><tbody>${
+        diffs.slice(0, 40).map(d => `<tr><td>${esc(d.cls)} ${esc(d.name)}</td><td>${esc(d.field)}</td><td><b>${esc(d.cur)}</b></td><td class="muted">${esc(d.incoming)}</td></tr>`).join('')
+      }</tbody></table></div></details>` : '';
       const previewRows = [
-        ...plan.toAdd.slice(0, 8).map(r => `<tr><td><span class="b ok">新增</span></td><td>${esc(r.cls)}</td><td>${esc(r.name)}</td><td class="small">${esc(r.codes.join('/') || '—')} ${r.tier ? 'T' + r.tier : ''}</td></tr>`),
+        ...plan.toAdd.slice(0, 8).map(r => `<tr><td><span class="b ok">新增</span></td><td>${esc(r.cls)}</td><td>${esc(r.name)}</td><td class="small">${r.existingSid ? '承接歷年檔案 · ' : ''}${esc(r.codes.join('/') || '—')} ${r.tier ? 'T' + r.tier : ''}${(r.supportForms && r.supportForms.length) ? ' · 支援 ' + r.supportForms.length + ' 項' : ''}</td></tr>`),
         ...plan.toMerge.slice(0, 7).map(m => `<tr><td><span class="b plain">補充</span></td><td>${esc(m.existing.cls)}</td><td>${esc(m.existing.name)}</td><td class="small">只補：${esc(m.fields.join('、'))}</td></tr>`)
       ].join('');
       openModal(`<h3>匯入預覽 · ${esc(f.name)}</h3><div class="mb">
         <div class="call info" style="margin-bottom:8px">此功能僅供初次建檔及新學年批次匯入；日常支援紀錄更新請直接在 KEEP 內進行，以避免版本衝突。<b>目前採「只新增、不覆蓋」模式</b>，不會清空或覆蓋現有學生紀錄。</div>
         <div class="small muted">偵測格式：<b>${esc(plan.format)}</b>（工作表：${esc(plan.sheetName)}）</div>
-        <div class="imp-kpis">
-          <div class="imp-kpi add"><div class="n">${A}</div><div class="l">將新增的學生人數</div></div>
-          <div class="imp-kpi mrg"><div class="n">${B}</div><div class="l">將補充紀錄的現有學生</div></div>
-          <div class="imp-kpi err"><div class="n">${C}</div><div class="l">格式異常／無法匹配列數</div></div>
+        <div class="imp-kpis imp-kpis-4">
+          <div class="imp-kpi add"><div class="n">${A}</div><div class="l">將新增學生</div></div>
+          <div class="imp-kpi mrg"><div class="n">${B}</div><div class="l">將補充空白欄</div></div>
+          <div class="imp-kpi prot"><div class="n">${protN}</div><div class="l">受保護（${diffs.length} 差異）</div></div>
+          <div class="imp-kpi err"><div class="n">${C}</div><div class="l">異常／重複列</div></div>
         </div>
+        ${diffHTML}
         ${errHTML}
         ${previewRows ? `<div class="tw" style="max-height:220px;overflow:auto"><table class="t"><thead><tr><th style="width:62px">動作</th><th style="width:64px">班別</th><th style="width:90px">姓名</th><th>內容摘要</th></tr></thead><tbody>${previewRows}</tbody></table></div>` : '<div class="small muted">沒有需要新增或補充的學生資料。</div>'}
       </div><div class="mf"><button type="button" class="btn ghost" data-close>取消</button><button type="button" class="btn" id="mOk"${(A + B) === 0 ? ' disabled' : ''}>確認匯入</button></div>`, async () => {
@@ -13510,14 +13881,32 @@ function openSupportRegisterImportDialog() {
           }
         }
         let added = 0, merged = 0;
+        const applySupportForms = (adaptObj, sfList) => {
+          if (!Array.isArray(sfList) || !sfList.length) return adaptObj || {};
+          const a = adaptObj || {};
+          a.summary = a.summary || {};
+          a.summary.groups = Array.isArray(a.summary.groups) ? a.summary.groups : [];
+          a.summary.out = Array.isArray(a.summary.out) ? a.summary.out : [];
+          const seenLbl = new Set([
+            ...a.summary.groups.map(g => String(g && (g.name || g.kind) || '').trim()),
+            ...a.summary.out.map(o => String(o || '').trim())
+          ].filter(Boolean));
+          sfList.forEach(sf => {
+            if (!sf || !sf.label || seenLbl.has(sf.label)) return;
+            seenLbl.add(sf.label);
+            if (sf.dest === 'out') a.summary.out.push(sf.label);
+            else a.summary.groups.push({ name: sf.label, kind: sf.label, supportMode: 'group' });
+          });
+          return a;
+        };
         for (const r of plan.toAdd) {
-          const sid = uid();
+          const sid = r.existingSid || uid();
           S.data.students.push({
             sid, id: sid + '@' + r.year, year: r.year, cls: r.cls, no: r.no || '',
             name: r.name, ename: r.ename || '', strn: r.strn || '', sex: r.sex || '',
             sen: r.sen || {}, codes: r.codes || [], cat: codesText(r.codes || []),
             tier: r.tier || '', status: r.codes.length ? '確診' : '',
-            adapt: r.adapt || {}, exams: r.exams || {},
+            adapt: applySupportForms(r.adapt || {}, r.supportForms), exams: r.exams || {},
             nonAcademic: r.nonAcademic || '', followStatus: r.followStatus || '',
             notes: r.notes || '',
             log: r.parentContact ? [{ id: uid(), date: today(), type: '家長聯絡', txt: '支援紀錄冊家長聯絡：' + r.parentContact, next: '', due: '', status: 'open', by: S.me.name || S.me.u, own: '', at: nowStr() }] : [],
@@ -13544,6 +13933,9 @@ function openSupportRegisterImportDialog() {
             const addParts = rec.adapt.exam.split(/[；;\n]+/).map(x => x.trim()).filter(x => x && !cur.includes(x));
             if (addParts.length) existing.adapt.exam = cur ? (cur + '；' + addParts.join('；')) : addParts.join('；');
           }
+          if (Array.isArray(rec.supportForms) && rec.supportForms.length) {
+            existing.adapt = applySupportForms(existing.adapt, rec.supportForms);
+          }
           if (Object.keys(rec.exams || {}).length) {
             existing.exams = existing.exams || {};
             Object.keys(rec.exams).forEach(tk => {
@@ -13563,8 +13955,7 @@ function openSupportRegisterImportDialog() {
           existing.updatedAt = nowStr(); existing.updatedBy = S.me.name || S.me.u;
           merged++;
         }
-        audit('批次匯入支援紀錄冊', `${f.name} · 新增 ${added} 位 · 補充 ${merged} 位 · 略過異常 ${C} 列`);
-        await save();
+        await audit('批次匯入支援紀錄冊', `${f.name} · 新增 ${added} 位 · 補充 ${merged} 位 · 略過異常 ${C} 列`);
         renderAll();
         closeModal();
         toast(`匯入完成：新增 ${added} 位、補充現有學生 ${merged} 位${C ? '（略過 ' + C + ' 列異常）' : ''}。`, 7000);
@@ -13884,9 +14275,7 @@ function renderDocTplEditableLetter(key, draftValues, opts = {}) {
         <tr><th>負責人員</th><td colspan="3">${esc(v.staff)}${v.org ? `（${esc(v.org)}）` : ''}</td></tr>
         ${v.remark ? `<tr><th>備註</th><td colspan="3">${esc(v.remark)}</td></tr>` : ''}
       </tbody></table>` : '';
-      const headerHtml = logo
-        ? `<div class="doc-brand-head compact"><div class="doc-brand-logo"><img src="${esc(logo)}" alt="校徽"></div><div class="doc-brand-text"><div class="doc-brand-school">${esc(v.school)}</div><div class="doc-brand-title">${ez('headerSub', { placeholder: '表頭副標題（可留空）' })}</div></div></div>`
-        : `<div style="text-align:center;margin-bottom:1.5mm"><div style="font-size:14.5pt;font-weight:700;letter-spacing:.06em">${esc(v.school || '本校')}</div><div style="font-size:10pt;color:#333;margin-top:0.5mm">${ez('headerSub', { placeholder: '表頭副標題（留空則不印）' })}</div></div>`;
+      const headerHtml = printBrandHeaderHTML(ez('headerSub', { placeholder: '表頭副標題（可留空）' }), { school: v.school || '本校', org: '', logo, compact: true, rawTitle: true });
       const html = `<article class="paper act-notice-sheet" lang="zh-Hant-HK">
         <div class="act-notice-body">
           ${headerHtml}
@@ -15956,6 +16345,8 @@ function batRecordOf(s, cfg) {
     sencoCourse: BAT_SENCO_LABEL[raw.sencoCourse] ? raw.sencoCourse : 'none',
     sencoYear: String(raw.sencoYear || ''),
     sencoNote: String(raw.sencoNote || ''),
+    tcsRef: String(raw.tcsRef || ''),
+    certCheckedAt: String(raw.certCheckedAt || ''),
     note: String(raw.note || ''),
     updatedAt: String(raw.updatedAt || '')
   };
@@ -16095,7 +16486,7 @@ function renderBat() {
         return `<span class="bat-tcat${n < min ? ' gap' : ''}" title="建議覆蓋至少 ${min} 位編制內教師">${esc(cat)}：${n}/${min}</span>`;
       }).join('')}</div>` : ''}
       <div class="row" style="margin-top:auto;padding-top:4px;justify-content:space-between;align-items:center">
-        <span class="hint" style="margin:0">${esc(c.k === 'b' && d.targetPct === 80 ? c.hint : c.hint)}</span>
+        <span class="hint" style="margin:0">${esc(c.k === 'b' ? ('本校目標 ' + d.targetPct + '%') : c.hint)}</span>
         <button type="button" class="btn sm ghost" data-bat-qf="${quickF}" style="padding:2px 8px;font-size:12px">${quickLbl}</button>
       </div>
     </article>`;
@@ -16139,7 +16530,8 @@ function renderBat() {
       </div>
       <div id="batTableSlot"></div>
     </section>
-    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限管理員查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>`;
+    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限管理員查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>
+    <p class="small muted" style="margin:6px 0 0">培訓報名參考：<a href="https://tcs.edb.gov.hk" target="_blank" rel="noopener noreferrer" style="color:var(--pine);font-weight:600">教育局培訓行事曆系統（TCS · tcs.edb.gov.hk）</a>（僅供有網絡時手動查閱；KEEP 100% 離線不自動連線）。</p>`;
 
   const renderRows = () => {
     const slot = $('#batTableSlot'); if (!slot) return;
@@ -16252,6 +16644,10 @@ function batDetailModal(s) {
       </div>
       <div class="f" style="margin:0"><label for="bdSencoN">SENCO 備註（選填）</label><input id="bdSencoN" maxlength="120" placeholder="例：上任首兩學年內完成" value="${esc(r.sencoNote)}"></div>
     </div>
+    <div class="grid2" style="margin-top:10px">
+      <div class="f" style="margin-bottom:0"><label for="bdTcsRef">TCS 課程編號（選填）</label><input id="bdTcsRef" maxlength="60" placeholder="例：EI0020260001" value="${esc(r.tcsRef)}"></div>
+      <div class="f" style="margin-bottom:0"><label for="bdCertAt">資歷核實日期（選填）</label><input id="bdCertAt" type="date" value="${esc(r.certCheckedAt)}"></div>
+    </div>
     <div class="f" style="margin-top:10px"><label for="bdNote">其他備註</label><textarea id="bdNote" rows="2" maxlength="300">${esc(r.note)}</textarea></div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存紀錄</button></div>`, async () => {
     if (!can('admin')) return;
@@ -16263,6 +16659,7 @@ function batDetailModal(s) {
       t: $('#bd_t').value, tYear: $('#bd_ty').value.trim(), tNote: $('#bd_tn').value.trim(),
       tCats: $$('.bd-tcat:checked', $('#mbox')).map(x => x.value),
       sencoCourse: $('#bdSenco').value, sencoYear: $('#bdSencoY').value.trim(), sencoNote: $('#bdSencoN').value.trim(),
+      tcsRef: $('#bdTcsRef').value.trim(), certCheckedAt: $('#bdCertAt').value.trim(),
       note: $('#bdNote').value.trim()
     });
     await audit('更新 BAT 詳細紀錄', s.name, true);
@@ -16347,7 +16744,7 @@ function openBatImportDialog() {
     const f = inp.files && inp.files[0]; if (!f) return;
     try {
       let rows = [];
-      if (/\.csv$/i.test(f.name)) rows = parseCsvRows(await f.text());
+      if (/\.csv$/i.test(f.name)) rows = parseCsvRows(decodeCsvBytes(await f.arrayBuffer()));
       else {
         const zmap = await xlsxZipRead(await f.arrayBuffer());
         const ssBytes = zmap.get('xl/sharedStrings.xml');
@@ -16374,45 +16771,60 @@ function openBatImportDialog() {
       const cNote = findC(/備註|note/i);
 
       const st = staffList();
-      const matched = [], newOnes = [], bad = [];
+      const matched = [], newOnes = [], bad = [], seenNames = new Set();
       for (let i = 1; i < clean.length; i++) {
         const r = clean[i], nm = String(r[cName] || '').trim();
         if (!nm) { bad.push(`第 ${r.__rn || (i + 1)} 列：缺少姓名`); continue; }
-        const tRaw = cTcat ? String(r[cTcat] || '') : '';
-        const tCats = BAT_T_CATS.filter(cat => tRaw.includes(cat.slice(0, 2)));
+        if (seenNames.has(nm)) { bad.push(`第 ${r.__rn || (i + 1)} 列：姓名重複（${nm}）`); continue; }
+        seenNames.add(nm);
+        const rawCell = col => col ? String(r[col] || '').trim() : '';
+        const tRaw = rawCell(cTcat);
+        const tCats = tRaw ? BAT_T_CATS.filter(cat => tRaw.includes(cat.slice(0, 2))) : undefined;
         const rec = {
           name: nm,
-          post: cPost ? String(r[cPost] || '').trim() : '',
-          inBase: cBase ? !/^(否|n|no|0|編制外|合約)/i.test(String(r[cBase] || '').trim()) : undefined,
-          b: cB ? parseBatStatusToken(r[cB]) : undefined,
-          bYear: cBy ? String(r[cBy] || '').trim() : undefined,
-          a: cA ? parseBatStatusToken(r[cA]) : undefined,
-          aYear: cAy ? String(r[cAy] || '').trim() : undefined,
-          t: cT ? parseBatStatusToken(r[cT]) : undefined,
-          tYear: cTy ? String(r[cTy] || '').trim() : undefined,
-          tCats: cTcat ? tCats : undefined,
-          sencoCourse: cSenco ? parseBatSencoToken(r[cSenco]) : undefined,
-          note: cNote ? String(r[cNote] || '').trim() : undefined
+          post: rawCell(cPost),
+          inBase: (cBase && rawCell(cBase) !== '') ? !/^(否|n|no|0|編制外|合約)/i.test(rawCell(cBase)) : undefined,
+          b: (cB && rawCell(cB) !== '') ? parseBatStatusToken(rawCell(cB)) : undefined,
+          bYear: (cBy && rawCell(cBy) !== '') ? rawCell(cBy) : undefined,
+          a: (cA && rawCell(cA) !== '') ? parseBatStatusToken(rawCell(cA)) : undefined,
+          aYear: (cAy && rawCell(cAy) !== '') ? rawCell(cAy) : undefined,
+          t: (cT && rawCell(cT) !== '') ? parseBatStatusToken(rawCell(cT)) : undefined,
+          tYear: (cTy && rawCell(cTy) !== '') ? rawCell(cTy) : undefined,
+          tCats: (cTcat && tCats && tCats.length) ? tCats : undefined,
+          sencoCourse: (cSenco && rawCell(cSenco) !== '') ? parseBatSencoToken(rawCell(cSenco)) : undefined,
+          note: (cNote && rawCell(cNote) !== '') ? rawCell(cNote) : undefined
         };
         const hit = st.find(x => String(x.name || '').trim() === nm);
         if (hit) matched.push({ staff: hit, rec }); else newOnes.push(rec);
       }
       openModal(`<h3>預覽匯入全校 BAT 紀錄 · ${esc(f.name)}</h3><div class="mb">
+        <div class="call info" style="margin-bottom:8px">預設採<b>「只補充空白、不覆蓋既有進修狀態」</b>保護機制；空白儲存格絕不會清空現有紀錄。</div>
         <div class="imp-kpis">
           <div class="imp-kpi add"><div class="n">${matched.length}</div><div class="l">配對現有教職員</div></div>
           <div class="imp-kpi mrg"><div class="n">${newOnes.length}</div><div class="l">未在名單（可同步新增）</div></div>
-          <div class="imp-kpi err"><div class="n">${bad.length}</div><div class="l">略過異常列</div></div>
+          <div class="imp-kpi err"><div class="n">${bad.length}</div><div class="l">略過異常／重複列</div></div>
         </div>
         ${bad.length ? `<div class="imp-errs">${bad.slice(0, 10).map(esc).join('<br>')}</div>` : ''}
-        ${newOnes.length ? `<label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="biAddNew" checked><span>同步將 ${newOnes.length} 位新教職員加入「教職員名單」</span></label>` : ''}
+        ${matched.length ? `<label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="biOverwrite"><span>允許以匯入檔覆蓋既有非空進修狀態（一般不建議）</span></label>` : ''}
+        ${newOnes.length ? `<label class="cfgrow" style="margin-top:6px"><input type="checkbox" id="biAddNew" checked><span>同步將 ${newOnes.length} 位新教職員加入「教職員名單」</span></label>` : ''}
       </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${matched.length || newOnes.length ? '' : ' disabled'}>確認匯入</button></div>`, async () => {
         if (!can('admin')) return;
+        const allowOverwrite = !!$('#biOverwrite')?.checked;
         const applyPatch = (sObj, rec) => {
+          const cur = batRecordOf(sObj);
           const patch = {};
-          ['inBase', 'b', 'bYear', 'a', 'aYear', 't', 'tYear', 'tCats', 'sencoCourse', 'note'].forEach(k => {
-            if (rec[k] !== undefined) patch[k] = rec[k];
+          if (rec.inBase !== undefined && (allowOverwrite || !cur.updatedAt)) patch.inBase = rec.inBase;
+          ['b', 'a', 't'].forEach(k => {
+            if (rec[k] !== undefined && (allowOverwrite || cur[k] === 'none' || rec[k] !== 'none')) {
+              if (allowOverwrite || cur[k] === 'none') patch[k] = rec[k];
+            }
           });
-          batSetRecord(sObj, patch);
+          if (rec.sencoCourse !== undefined && (allowOverwrite || cur.sencoCourse === 'none')) patch.sencoCourse = rec.sencoCourse;
+          ['bYear', 'aYear', 'tYear', 'note'].forEach(k => {
+            if (rec[k] !== undefined && (allowOverwrite || !cur[k])) patch[k] = rec[k];
+          });
+          if (rec.tCats !== undefined && (allowOverwrite || !cur.tCats.length)) patch.tCats = rec.tCats;
+          if (Object.keys(patch).length) batSetRecord(sObj, patch);
         };
         matched.forEach(m => applyPatch(m.staff, m.rec));
         let added = 0;
@@ -16466,14 +16878,14 @@ function exportBatXlsx() {
   });
   const s1 = { name: '全校BAT達標統計', tabSelected: true, freezeRow: 4, cols: s1Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 0 ? 22 : 14 })), merges: ['A1:L1', 'A2:L2', 'A9:D9'], rowHeights: { 1: 30, 4: 26 }, cells: s1Cells };
 
-  const s2Hdr = ['姓名', '英文名', '職位', '狀態', '計入編制基數', '基礎課程 (B)', 'B年份', 'B備註', '高級課程 (A)', 'A年份', 'A備註', '專題課程 (T)', 'T範疇', 'T年份', 'T備註', 'SENCO課程', 'SENCO年份', '其他備註'];
+  const s2Hdr = ['姓名', '英文名', '職位', '狀態', '計入編制基數', '基礎課程 (B)', 'B年份', 'B備註', '高級課程 (A)', 'A年份', 'A備註', '專題課程 (T)', 'T範疇', 'T年份', 'T備註', 'SENCO課程', 'SENCO年份', 'TCS課程編號', '核實日期', '其他備註'];
   const s2Cells = s2Hdr.map((h, i) => ({ r: 1, c: i + 1, v: h, s: 3 }));
   stats.entries.forEach(({ s, r }, idx) => {
     const rn = idx + 2;
     const vals = [s.name || '', s.en || '', s.post || staffKind(s), r.active ? '現職' : '已離職', r.inBase ? '是' : '否',
       BAT_STATE_LABEL[r.b], r.bYear, r.bNote, BAT_STATE_LABEL[r.a], r.aYear, r.aNote,
       BAT_STATE_LABEL[r.t], r.tCats.join('、'), r.tYear, r.tNote,
-      BAT_SENCO_LABEL[r.sencoCourse], r.sencoYear, r.note];
+      BAT_SENCO_LABEL[r.sencoCourse], r.sencoYear, r.tcsRef, r.certCheckedAt, r.note];
     vals.forEach((v, ci) => s2Cells.push({ r: rn, c: ci + 1, v, s: 7 }));
   });
   const s2 = { name: '教職員BAT明細表', freezeRow: 1, cols: s2Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 12 || i === 17 ? 24 : 15 })), merges: [], rowHeights: { 1: 26 }, cells: s2Cells };
@@ -17341,13 +17753,8 @@ function printIepForStudent(id, v2Override, customInnerHtml) {
   if (!guardVisible('exp', '匯出／列印')) return;
   const s0 = S.data.students.find(x => x.id === id); if (!s0) return;
   const inner = customInnerHtml || buildIepDocumentHTML(s0, v2Override);
-  const pr = $('#printRoot'); if (!pr) return;
-  pr.innerHTML = '<div class="iep-doc-print">' + inner + '</div>';
+  triggerSafePrint('<div class="iep-doc-print">' + inner + '</div>');
   audit('列印 IEP', s0.name, true);
-  setTimeout(() => {
-    try { window.print(); } catch (e) {}
-    setTimeout(() => { pr.innerHTML = ''; }, 900);
-  }, 100);
 }
 
 async function copyIepPreviewHtml(el) {
@@ -17553,7 +17960,11 @@ function closeIepStudio(force) {
   const ov = $('#iepStudioOverlay');
   if (!ov || !ov.classList.contains('on')) return;
   if (!force && IEP_ST.dirty && !IEP_ST.readOnly) {
-    if (!confirm('IEP 尚有未儲存的修改，確定要離開並放棄修改嗎？')) return;
+    openModal('<h3>放棄未儲存的 IEP 修改？</h3><div class="mb"><p>IEP 尚有未儲存的變更，確定要離開並放棄今次修改嗎？</p></div><div class="mf"><button type="button" class="btn ghost" data-close>繼續編輯</button><button type="button" class="btn danger" id="mOk">放棄並離開</button></div>', () => {
+      closeModal();
+      closeIepStudio(true);
+    });
+    return;
   }
   closeIepSmartModal();
   ov.classList.remove('on');
@@ -18621,14 +19032,26 @@ function mergeAnnualReview(a, b) {
   return out;
 }
 
-function mergeStudents(remoteList, localList) {
+function mergeStudents(remoteList, localList, studentDelOpt) {
+  const delMap = new Map();
+  (studentDelOpt || (S.data && S.data.studentDel) || []).forEach(d => {
+    if (!d || !d.id) return;
+    const prev = delMap.get(d.id) || '';
+    if (String(d.at || '') >= prev) delMap.set(d.id, String(d.at || ''));
+  });
+  const isTombstoned = x => {
+    const dt = delMap.get(x.id);
+    return !!(dt && dt > String(x.updatedAt || ''));
+  };
   const map = new Map();
   (remoteList || []).forEach(x => {
     const id = x.id || ((x.sid || uid()) + '@' + (x.year || ''));
-    map.set(id, Object.assign({}, x, { id }));
+    const rec = Object.assign({}, x, { id });
+    if (!isTombstoned(rec)) map.set(id, rec);
   });
   (localList || []).forEach(x => {
     const id = x.id || ((x.sid || uid()) + '@' + (x.year || ''));
+    if (isTombstoned({ id, updatedAt: x.updatedAt })) return;
     const rem = map.get(id);
     if (!rem) { map.set(id, Object.assign({}, x, { id })); return; }
     const locNewer = String(x.updatedAt || '') >= String(rem.updatedAt || '');
@@ -18745,6 +19168,17 @@ function mergeShared(remoteS, localS) {
   const winTt = (ttA && ttB) ? (String(ttB.updatedAt || '') >= String(ttA.updatedAt || '') ? ttB : ttA) : (ttB || ttA || null);
   if (winTt && (!ttResetMax || String(winTt.updatedAt || '') > ttResetMax)) out.settings.timetable = winTt;
   else delete out.settings.timetable;
+  // Preserve & merge Phase 2 optional interviewTemplates by id + updatedAt
+  const itA = a.settings?.interviewTemplates, itB = b.settings?.interviewTemplates;
+  if (Array.isArray(itA) || Array.isArray(itB)) {
+    const itMap = new Map();
+    [...(itA || []), ...(itB || [])].forEach(it => {
+      if (!it || !it.id) return;
+      const prev = itMap.get(it.id);
+      if (!prev || String(it.updatedAt || '') >= String(prev.updatedAt || '')) itMap.set(it.id, it);
+    });
+    out.settings.interviewTemplates = [...itMap.values()];
+  }
   // Merge BAT training config & per-staff records by updatedAt
   const batA = a.settings?.bat, batB = b.settings?.bat;
   if (batA || batB) {
@@ -18785,7 +19219,27 @@ function mergeShared(remoteS, localS) {
       gMap.set(g.id, pick);
     }
   });
-  out.groups = [...gMap.values()];
+  const gDelMap = new Map();
+  [...(a.groupDel || []), ...(b.groupDel || [])].forEach(d => {
+    if (!d || !d.id) return;
+    const prev = gDelMap.get(d.id) || '';
+    if (String(d.at || '') >= prev) gDelMap.set(d.id, String(d.at || ''));
+  });
+  out.groupDel = pruneTombstones([...gDelMap.entries()].map(([id, at]) => ({ id, at })), 180);
+  const sDelMap = new Map();
+  [...(a.studentDel || []), ...(b.studentDel || [])].forEach(d => {
+    if (!d || !d.id) return;
+    const prev = sDelMap.get(d.id) || '';
+    if (String(d.at || '') >= prev) sDelMap.set(d.id, String(d.at || ''));
+  });
+  out.studentDel = pruneTombstones([...sDelMap.entries()].map(([id, at]) => ({ id, at })), 180);
+  const trMap = new Map();
+  [...(b.trash || []), ...(a.trash || [])].forEach(t => { if (t && t.id && !trMap.has(t.id)) trMap.set(t.id, t); });
+  out.trash = [...trMap.values()].sort((x, y) => String(y.deletedAt || '').localeCompare(String(x.deletedAt || ''))).slice(0, 50);
+  out.groups = [...gMap.values()].filter(g => {
+    const dt = gDelMap.get(g.id);
+    return !(dt && dt > String(g.updatedAt || ''));
+  });
   const auMap = new Map();
   const addAu = item => {
     if (!item) return;
@@ -19255,7 +19709,7 @@ const LAN = window.LAN = {
             let remShared = emptyShared();
             try { remShared = await decJ(S.keys.shared, res.data.current.data); } catch (e) {}
             const merged = mergeShared(remShared, payload);
-            ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
+            ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
               if (merged[k] !== undefined) S.data[k] = merged[k];
             });
             encSh = await encJ(S.keys.shared, sharedPayload());
@@ -19271,7 +19725,7 @@ const LAN = window.LAN = {
         }
 
         // 3. Per-class changes (only for modules that mutate full student records)
-        const canWriteClassBlob = can('admin') || canEdit('stu') || canEdit('sup') || canEdit('p1') || canEdit('p6') || canEdit('sum') || canEdit('visit');
+        const canWriteClassBlob = can('admin') || canEdit('stu') || canEdit('sup') || canEdit('p1') || canEdit('p6') || canEdit('sum') || canEdit('visit') || canEdit('lamk');
         if (!settingsOnly && canWriteClassBlob) {
           const st = S.data.students;
           st.forEach(r => { r.cat = codesText(r.codes) || r.cat || ''; });
@@ -19445,7 +19899,7 @@ const LAN = window.LAN = {
             try {
               const remShared = await decJ(S.keys.shared, sRes.data.data);
               const merged = mergeShared(remShared, sharedPayload());
-              ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
+              ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
                 if (merged[k] !== undefined) S.data[k] = merged[k];
               });
               this.revs.shared = sRes.data.rev || poll.sharedRev;
@@ -19621,6 +20075,11 @@ const LAN = window.LAN = {
   async exportVault() {
     if (!can('admin')) return;
     await this.syncNow({ silent: true });
+    const ts = nowStr();
+    S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
+    S.data.exports.push(ts);
+    S.data.settings.lastExport = ts;
+    try { pruneCompletedYeKeys(); } catch (e) {}
     S.vault.f = 'keep-vault';
     for (const bk of Object.keys(S.keys.cls)) {
       const p = SPLIT_BK(bk);
@@ -19628,16 +20087,13 @@ const LAN = window.LAN = {
       S.vault.classes[bk] = await encJ(S.keys.cls[bk].key, list);
     }
     S.vault.shared = await encJ(S.keys.shared, sharedPayload());
-    S.vault.updated = nowStr();
+    S.vault.updated = ts;
     const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = keepYearStart(S.liveYear || S.year) + '-ALL-KEEP.kvault';
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
-    S.data.exports.push(nowStr());
-    S.data.settings.lastExport = nowStr();
-    this.audit('匯出備份', (S.data.exports.length) + ' 次');
+    this.audit('匯出備份', S.data.exports.length + ' 次', true);
     renderOnboarding(); renderSettings();
     toast('已匯出完整 KEEP 加密檔案櫃（.kvault，已合併所有老師最新更新）。');
   }
@@ -19710,7 +20166,7 @@ renderGate = function() {
       nostore.parentNode.insertBefore(ban, nostore.nextSibling);
     }
   }
-  if (gfoot) gfoot.innerHTML = '示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.4 互動示範版 · 純虛構資料</span>';
+  if (gfoot) gfoot.innerHTML = '示範模式：為方便免安裝一鍵切換角色，此示範頁以瀏覽器記憶體模擬加密流程，資料只存在記憶體、關閉分頁即清（非真實加密）；正式下載版方使用原生 WebCrypto AES-256-GCM＋PBKDF2 真加密。<br><span class="build">KEEP v2.5 互動示範版 · 純虛構資料</span>';
   if (S.vault) {
     $('#gTabs').innerHTML = '<button data-t="login" class="on">登入</button>';
     $('#gTitle').textContent = (S.vault.school ? S.vault.school + ' · ' : '') + 'KEEP';
@@ -19794,7 +20250,7 @@ if (syncBtn) syncBtn.addEventListener('click', () => LAN.syncNow({ silent: false
 window.__keepBoot = async function() {
   const ok = await LAN.boot();
   if (!ok) {
-    S.vault = loadFromLocal();
+    S.vault = await KeepLocalStore.load();
     renderGate();
   }
 };
@@ -20521,6 +20977,37 @@ async function demoSwitchRole(u, opts = {}) {
 }
 
 async function demoApplyJump(target) {
+  if (target === 'tourImport') {
+    go('students');
+    setTimeout(() => {
+      const btn = document.getElementById('btnStuImportRoster');
+      if (btn) btn.focus();
+      toast('第 ① 步：按「匯入紀錄冊」可體驗 Excel 非覆蓋預覽、同檔去重與差異對照。', 5200);
+    }, 80);
+    return;
+  }
+  if (target === 'tourUnassigned') {
+    if (typeof applyUnassignedFilter === 'function') applyUnassignedFilter('');
+    else go('students');
+    toast('第 ② 步：已一鍵篩選「未編配支援項目」學生（單一狀態列，不佔空間）。', 4500);
+    return;
+  }
+  if (target === 'tourSync') {
+    go('follow');
+    toast('第 ③ 步：可於右上切換「雙機同步」，體驗 iPad 與手機零覆蓋即時協作。', 4800);
+    return;
+  }
+  if (target === 'tourPrint') {
+    go('summary');
+    toast('第 ④ 步：支援摘要及各類 A4 同意書均鎖定雙行校徽比例與實體校印位。', 4800);
+    return;
+  }
+  if (target === 'tourBat') {
+    if (!can('admin')) await demoSwitchRole('senco', { view: 'bat', silent: true });
+    else go('bat');
+    toast('第 ⑤ 步：全校 BAT 培訓達標追蹤（附 TCS 靜態參考及非覆蓋匯入）。', 4800);
+    return;
+  }
   if (!target || target === 'students') { go('students'); return; }
   if (target === 'users' && !can('admin')) {
     await demoSwitchRole('senco', { view: 'users', silent: true });
@@ -20776,6 +21263,14 @@ function mountDemoChrome() {
     </div>
     <select class="dsel" id="demoQuickJump" aria-label="快速跳轉示範功能">
       <option value="">快速跳轉示範…</option>
+      <optgroup label="🎤 81 校分享會 5 步演示">
+        <option value="tourImport">① 匯入《支援紀錄冊》防覆蓋預覽</option>
+        <option value="tourUnassigned">② 一鍵鎖定未編配學生</option>
+        <option value="tourSync">③ 雙機即時點名與跟進同步</option>
+        <option value="tourPrint">④ 校徽 A4 支援摘要與列印</option>
+        <option value="tourBat">⑤ 全校教師 BAT 培訓達標</option>
+      </optgroup>
+      <optgroup label="功能跳轉">
       <option value="students">📋 學生檔案（6 名）</option>
       <option value="todayAtt">✅ 今日觸控點名</option>
       <option value="visits">👩‍⚕️ 專家到校面見日程</option>
@@ -20787,6 +21282,7 @@ function mountDemoChrome() {
       <option value="summary">📄 支援摘要與列印</option>
       <option value="users">🔐 使用者與權限</option>
       <option value="bat">🎓 教師培訓 (BAT)</option>
+      </optgroup>
     </select>
     <div class="dgrow"></div>
     <button type="button" class="dbtn" id="demoResetBtn" title="還原初始示範資料">↺ 重設</button>
@@ -20862,6 +21358,10 @@ function mountDemoChrome() {
   document.getElementById('demoQuickJump').onchange = async e => {
     const target = e.target.value; e.target.value = '';
     if (!target) return;
+    if (target === 'tourSync' && currentDeviceMode !== 'dual') {
+      const dualBtn = bar.querySelector('[data-dev="dual"]');
+      if (dualBtn) { dualBtn.click(); return; }
+    }
     if (currentDeviceMode === 'desktop') {
       await demoApplyJump(target);
     } else if (currentDeviceMode === 'dual') {
