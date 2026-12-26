@@ -258,6 +258,9 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
   border:1px solid;white-space:nowrap;font-weight:500}
 .b.sen{background:var(--rust-l);border-color:#ecd2cc;color:#8f2f24}
 .b.sus{background:var(--amber-l);border-color:#e8dcba;color:var(--amber)}
+.b.warn{background:#fef5dd;border-color:#e7c262;color:#7c4a03;font-weight:700}
+.b.act-cancel{background:#fdecea;border-color:#e2a29d;color:#8a221d;font-weight:700}
+.b.act-draft{background:#edf4fa;border-color:#bfd6ea;color:#214e75;font-weight:700}
 .b.eval{background:#f1f3f1;border-color:var(--line);color:var(--ink-2)}
 .b.ok{background:var(--pine-l);border-color:#cbe0d3;color:var(--pine-d)}
 .b.plain{background:#f4f6f3;border-color:var(--line);color:var(--ink-2)}
@@ -916,6 +919,12 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .gcat-h h3{margin:0;font-size:var(--fs-2);color:var(--pine-d);letter-spacing:.02em}
 .btn.danger:disabled,.btn.danger:disabled:hover{opacity:.42;background:var(--rust);border-color:var(--rust);color:#fff;cursor:not-allowed;box-shadow:none}
 .gcard.act.archived{cursor:default}
+.gcard.act.is-stopped{background:#faf8f7;border-style:dashed;border-color:#d8c4c1;box-shadow:none}
+.gcard.act.is-cancelled h4{text-decoration:line-through;color:#8a4942}
+.gcard.act.is-deferred{background:#fdfaf2;border-color:#e5d2a4}
+.gcard.act.is-draft{background:#f7fafd;border-style:dashed;border-color:#bfd6ea}
+.gcard.act .act-st-reason{font-size:12px;color:#7c4a03;background:#fef8e7;border:1px solid #f0dca4;border-radius:6px;padding:4px 8px;margin-top:6px;line-height:1.4}
+.gcard.act.is-cancelled .act-st-reason{color:#8a221d;background:#fdf0ee;border-color:#ecc8c4}
 .gcard.act .copyrow{display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
 .gcard.act .copyrow .btn{font-size:var(--fs-1);padding:3px 10px}
 .b.arch{background:#eef1ee;border-color:#d5dbd6;color:#4c5a53;font-weight:600}
@@ -1886,6 +1895,20 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #lsgPrintOverlay .lsg-po-bar{background:#122b26;color:#fff;padding:10px 14px;border-radius:10px 10px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 #lsgPrintOverlay .lsg-po-bar h3{font-size:14.5px;margin:0;color:#fff;flex:1;min-width:160px}
 #lsgPrintOverlay iframe{flex:1;width:100%;border:0;background:#fff;border-radius:0 0 10px 10px;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+#v-lsg .lsg-pill.draft{background:#edf4fa;color:#214e75;border:1px solid #bfd6ea}
+#v-lsg .lsg-pill.cancel{background:#fdecea;color:#8a221d;border:1px solid #e7b5b1}
+#v-lsg .lsg-pill.defer{background:#fef5dd;color:#7c4a03;border:1px solid #e7c262}
+#v-lsg .lsg-pill.muted{background:#eef2f3;color:#4e615b;border:1px solid #c3cfd2}
+#v-lsg .lsg-link-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px dashed #b9c8c3;background:#f7faf9;color:#4e615b;transition:.12s}
+#v-lsg .lsg-link-pill:hover{border-color:var(--pine);color:var(--pine-d);background:#edf7f3}
+#v-lsg .lsg-link-pill.is-missing{border-color:#e2a29d;background:#fdecea;color:#8a221d}
+#v-lsg tr.lsg-row-stopped{background:#faf9f8;color:#5e6966}
+#v-lsg tr.lsg-row-stopped b.lsg-act-ttl{text-decoration:line-through;color:#6c5a57}
+#v-lsg .lsg-strike{text-decoration:line-through;color:#7d8b87;font-size:11.5px;display:block}
+#v-lsg .lsg-release-banner{background:#fef7e3;border:1.5px solid #e8c468;color:#6e4204;border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:13px;line-height:1.5}
+#v-lsg .lsg-workload-list li.is-stopped{background:#f8f6f5;border-style:dashed;color:#66706d}
+#v-lsg .lsg-workload-list li.is-stopped .ttl-name{text-decoration:line-through}
+#lsg-activity-section .lsg-zero-hint{margin:6px 0 10px;padding:10px 12px;border-radius:8px;border:1px solid #e7c262;background:#fef7e3;color:#6e4204;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 </style>
 <style id="keepDemoCss">
 html.demo-embed #demoStudioBar,
@@ -2552,9 +2575,9 @@ window.__DEMO_SUBTLE__ = {
      K_cls     每個班別一把，只包在「有權看該班」的使用者 U 之下
    ============================================================ */
 'use strict';
-const ENABLE_LSG_MODULE = true; // Feature Flag：設為 false 可完全隱藏及停用 LSG 財政預算與報告模組
 const LS_KEY = 'keep.filecabinet.v1';
 const APP_VERSION = 'v2.5';
+const ENABLE_LSG_MODULE = true; // Feature Flag：設為 false 可完全隱藏及停用 LSG 財政預算與報告模組
 const APP_BUILD = '2026-12-26';
 const ITER = 250000;
 window.__keepErrLog = [];
@@ -2925,7 +2948,31 @@ const S = {
 };
 const can = lvl => !!S.me && (ROLE_RANK[S.me.role] || 0) >= ROLE_RANK[lvl];
 const myClasses = () => Object.keys(S.keys.cls).sort();
-const groupsOf = id => S.data.groups.filter(g => (g.members || []).indexOf(id) > -1);
+const ACT_STATUS_LIST = [
+  ['confirmed', '已落實／進行中'],
+  ['draft_budget', '預算規劃中（待補詳情）'],
+  ['cancelled', '取消（未能成功舉辦）'],
+  ['deferred', '延至下學年／指定學年']
+];
+const ACT_STATUS_SET = new Set(ACT_STATUS_LIST.map(x => x[0]));
+const actStatusOf = g => (g && ACT_STATUS_SET.has(g.status)) ? g.status : 'confirmed';
+const actIsActive = g => actStatusOf(g) === 'confirmed';
+const actIsStopped = g => { const s = actStatusOf(g); return s === 'cancelled' || s === 'deferred'; };
+const actIsDraft = g => actStatusOf(g) === 'draft_budget';
+function actStatusText(g) {
+  const st = actStatusOf(g);
+  if (st === 'draft_budget') return '預算規劃中';
+  if (st === 'cancelled') return '已取消';
+  if (st === 'deferred') return g && g.deferredToYear ? `延至 ${g.deferredToYear} 學年` : '已延期';
+  return '已落實';
+}
+function actStatusBadgeHTML(g) {
+  const st = actStatusOf(g);
+  if (st === 'confirmed') return '';
+  const cls = st === 'cancelled' ? 'act-cancel' : st === 'deferred' ? 'warn' : 'act-draft';
+  return `<span class="b ${cls}">${esc(actStatusText(g))}</span>`;
+}
+const groupsOf = id => S.data.groups.filter(g => actIsActive(g) && (g.members || []).indexOf(id) > -1);
 const levelLabel = l => (LEVELS.find(x => x[0] === String(l)) || ['', '—'])[1];
 const dayFull = d => DAY_FULL[+d - 1] || '—';
 const timeMin = t => { if (!t) return -1; const p = String(t).split(':'); return (+p[0]) * 60 + (+(p[1] || 0)); };
@@ -3721,7 +3768,7 @@ function renderAll() {
   renderP6(); renderFollow();
   try{ yeNavBadge(); yeNotifyMine(); }catch(e){}
   $('#ctStudents').textContent = yearRows().length;
-  $('#ctGroups').textContent = yearGroups().length;
+  $('#ctGroups').textContent = yearGroups().filter(actIsActive).length;
   const ci = $('#ctIep'); if (ci) ci.textContent = yearRows().filter(s => s.tier === '3').length;
   const cp = $('#ctP1'); if (cp) cp.textContent = p1Rows().length;
   const c6 = $('#ctP6'); if (c6) c6.textContent = p6Rows().length;
@@ -5013,7 +5060,7 @@ const SVC_HINT = {
 function svcCoverage(s0) {
   const map = {};
   SVC.forEach(x => { map[x[0]] = { n: 0, names: [], tv: new Set() }; });
-  yearGroups().forEach(g => {
+  yearGroups().filter(actIsActive).forEach(g => {
     if ((g.members || []).indexOf(s0.id) < 0) return;
     const k = svcOf(g), e = map[k]; if (!e) return;
     e.n += datesOf(g).length; e.names.push(g.name);
@@ -5039,16 +5086,17 @@ function datesOf(g) {
 }
 function genDatesSkip(g) { return genDates(g).filter(d => !isOff(d)); }
 function actsOn(d) {
-  return yearGroups().filter(g => datesOf(g).indexOf(d) > -1).sort((a, b) => timeMin(a.start) - timeMin(b.start));
+  return yearGroups().filter(g => actIsActive(g) && datesOf(g).indexOf(d) > -1).sort((a, b) => timeMin(a.start) - timeMin(b.start));
 }
 function clashes() {
   const out = [];
-  S.data.groups.forEach(g => datesOf(g).forEach(d => {
+  const liveGroups = S.data.groups.filter(actIsActive);
+  liveGroups.forEach(g => datesOf(g).forEach(d => {
     const c = calOf(d);
     if (c && (c.t === 'hol' || c.t === 'exam')) out.push({ k: 'cal', d, g, c });
   }));
   const byDate = {};
-  S.data.groups.forEach(g => datesOf(g).forEach(d => { (byDate[d] = byDate[d] || []).push(g); }));
+  liveGroups.forEach(g => datesOf(g).forEach(d => { (byDate[d] = byDate[d] || []).push(g); }));
   const seen = new Set();
   Object.keys(byDate).forEach(d => {
     const L = byDate[d];
@@ -5128,7 +5176,7 @@ function renderGroups() {
      <div class="seg" id="gvSeg">${tabs.map(t => `<button data-gv="${t[0]}" class="${m === t[0] ? 'on' : ''}">${t[1]}</button>`).join('')}</div>
      ${m==='stu' ? '' : `<div id="gvNav" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"></div>`}
      <div class="grow"></div>
-     <span class="small muted" style="white-space:nowrap">${yearGroups().filter(g => kindOf(g) === 'sen').length} 支援組 · ${yearGroups().filter(g => kindOf(g) === 'dept').length} 科組</span>
+     <span class="small muted" style="white-space:nowrap">${(() => { const yg = yearGroups(), act = yg.filter(actIsActive), dr = yg.filter(actIsDraft).length, sp = yg.filter(actIsStopped).length; return `${act.filter(g => kindOf(g) === 'sen').length} 支援組 · ${act.filter(g => kindOf(g) === 'dept').length} 科組${dr ? ` · ${dr} 規劃中` : ''}${sp ? ` · ${sp} 取消/延期` : ''}`; })()}</span>
      <button class="btn sm ghost" id="gvCal">校曆</button>
      ${can('editor') ? '<button class="btn sm" id="gvAdd">＋ 新增活動</button>' : ''}
      `}
@@ -5173,7 +5221,7 @@ function renderMonth(body) {
   gvNav(mvBtn + `<b style="font-family:var(--mono);font-size:var(--fs-2);min-width:96px;text-align:center">${y} 年 ${mo} 月</b><button class="btn sm ghost" id="gvNext">›</button><button class="btn sm ghost" id="gvToday">今天</button>`,
     { gvPrev: () => { S.gv.anchor = isoAdd(ym + '-01', -1); renderGroups(); }, gvNext: () => { const nm = mo === 12 ? (y + 1) + '-01-01' : y + '-' + String(mo + 1).padStart(2, '0') + '-01'; S.gv.anchor = nm; renderGroups(); }, gvToday: () => { S.gv.anchor = today(); renderGroups(); } });
   const cells = monthCells(y, mo);
-  const und = yearGroups().filter(g => !datesOf(g).length);
+  const und = yearGroups().filter(g => actIsActive(g) && !datesOf(g).length);
   let h = und.length ? `<div class="call" style="margin-bottom:12px">有 ${und.length} 個活動未設定日期（${und.map(g => esc(g.name)).join('、')}），只會在「週」檢視以固定星期顯示。請編輯該活動並按「按星期自動排期」。</div>` : '';
   h += '<div class="card"><div class="card-b" style="padding:0"><div class="cal">';
   ['一', '二', '三', '四', '五', '六', '日'].forEach(d => { h += `<div class="dow">${d}</div>`; });
@@ -5220,7 +5268,7 @@ function renderWeek(body) {
   days.forEach(d => {
     const col = $('.col[data-day="' + d + '"]', body);
     const items = actsOn(d).slice();
-    yearGroups().forEach(g => { if (!datesOf(g).length && String(g.day) === String(isoDow(d)) && !items.some(x => x.id === g.id)) items.push(Object.assign({}, g, { _undated: true })); });
+    yearGroups().forEach(g => { if (!actIsActive(g)) return; if (!datesOf(g).length && String(g.day) === String(isoDow(d)) && !items.some(x => x.id === g.id)) items.push(Object.assign({}, g, { _undated: true })); });
     laneLayout(items);
     items.forEach(g => {
       const s = timeMin(g.start), e = timeMin(g.end);
@@ -5252,26 +5300,32 @@ function actEnded(g){
 }
 function actCardHTML(g, opt) {
   const st = actStats(g), dept = kindOf(g) === 'dept';
-  const arch = !!(opt && opt.arch), end = !arch && actEnded(g);
+  const aSt = actStatusOf(g), stopped = actIsStopped(g), draft = actIsDraft(g);
+  const arch = !!(opt && opt.arch), end = !arch && !stopped && !draft && actEnded(g);
   const ds = datesOf(g), last = ds.length ? ds[ds.length - 1] : '';
   const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
+  const statusChip = actStatusBadgeHTML(g);
+  const reasonLine = (stopped && g.statusReason) ? `<div class="act-st-reason">原因：${esc(g.statusReason)}</div>` : '';
   const inner = `<div class="hd"><div style="flex:1;min-width:0">
       <h4>${esc(g.name)}</h4>
       <div class="slot">${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.venue ? ' · ' + esc(g.venue) : ''}</div>
       <div class="meta">${esc(g.staff || '負責人未填')}${g.org ? ' · ' + esc(g.org) : ''}${last ? ' · 最後一節 ' + esc(last) : ''}</div>
-    </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
+    </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : ''}${statusChip}${!arch && !stopped && !draft && end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
       <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${g.tierS ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
+    ${reasonLine}
     <div class="astat"><span><b>${st.dates}</b> 節</span><span><b>${st.mem}</b> 人</span>
       ${st.noatt ? '<span>不需點名</span>' : `<span>出席 <b>${st.rate === null ? '—' : st.rate + '%'}</b></span>`}
       ${!st.noatt && st.abs ? `<span style="color:var(--rust)">缺席 <b>${st.abs}</b></span>` : ''}
       ${(() => { const cs = actConsentSummary(g); if (!cs.tracked) return ''; return `<span>回條 <b>${cs.agree}/${cs.total}</b> 同意</span>` + (cs.disagree ? `<span style="color:var(--rust)">不同意 <b>${cs.disagree}</b></span>` : ''); })()}
-      ${!st.dates ? '<span style="color:var(--rust)">未排日期</span>' : ''}</div>
+      ${!st.dates && !stopped ? (draft ? '<span class="muted">待排日期</span>' : '<span style="color:var(--rust)">未排日期</span>') : ''}</div>
     <div class="mem">${mem.length ? mem.map(m => esc(m.name)).join('、') : '<span class="muted">未加入學生</span>'}</div>`;
-  if (!arch && !end) return `<button class="gcard act" data-open="${g.id}">${inner}</button>`;
+  if (!arch && !end && !stopped) return `<button class="gcard act${draft ? ' is-draft' : ''}" data-open="${g.id}">${inner}</button>`;
   const lbl = '複製活動…';
-  return `<div class="gcard act${arch ? ' archived' : ''} is-ended" data-open="${g.id}">${inner}
+  const cls = 'gcard act' + (arch ? ' archived' : '') + (end ? ' is-ended' : '') + (stopped ? ` is-ended is-stopped is-${aSt}` : '');
+  const foot = arch ? '封存 · 只可查看' : stopped ? `${esc(actStatusText(g))} · 可重開或複製` : '已完結 · 可重辦';
+  return `<div class="${cls}" data-open="${g.id}">${inner}
     <div class="copyrow"><button type="button" class="btn sm ghost" data-open-detail="${esc(g.id)}">詳情</button>${canCopyAct(g) ? `<button class="btn sm ghost" data-copy="${esc(g.id)}">${lbl}</button>` : ''}
-    <span class="small muted" style="align-self:center">${arch ? '封存 · 只可查看' : '已完結 · 可重辦'}</span></div></div>`;
+    <span class="small muted" style="align-self:center">${foot}</span></div></div>`;
 }
 function renderActCards(body) {
   if (pmod('act') === 'none') return;
@@ -5287,13 +5341,20 @@ function renderActCards(body) {
   const src = S.data.groups.filter(g => actYear(g) === sel);
   const others = S.data.groups.filter(g => actYear(g) !== S.year).length;
   const hideEnded = !!(S.gv.hideEnded) && !arch;
-  const endedN = src.filter(actEnded).length;
-  const show = hideEnded ? src.filter(g => !actEnded(g)) : src;
+  const hideStopped = !!(S.gv.hideStopped) && !arch;
+  const endedN = src.filter(g => !actIsStopped(g) && !actIsDraft(g) && actEnded(g)).length;
+  const stoppedN = src.filter(actIsStopped).length;
+  const show = src.filter(g => {
+    if (hideStopped && actIsStopped(g)) return false;
+    if (hideEnded && !actIsStopped(g) && !actIsDraft(g) && actEnded(g)) return false;
+    return true;
+  });
   const bucket = new Map();
   show.forEach(g => { const k = svcOf(g); if (!bucket.has(k)) bucket.set(k, []); bucket.get(k).push(g); });
   const keys = SVC.map(x => x[0]).filter(k => bucket.has(k));
   const tab = (S.gv.svcTab && bucket.has(S.gv.svcTab)) ? S.gv.svcTab : 'all';
-  const ord = (a, b) => ((arch ? 0 : actEnded(a) - actEnded(b))) || (a.name || '').localeCompare(b.name || '', 'zh-HK');
+  const statusRank = g => { const s = actStatusOf(g); if (s === 'confirmed') return actEnded(g) ? 2 : 0; if (s === 'draft_budget') return 1; if (s === 'deferred') return 3; return 4; };
+  const ord = (a, b) => (arch ? 0 : (statusRank(a) - statusRank(b))) || (a.name || '').localeCompare(b.name || '', 'zh-HK');
   const blocks = (tab === 'all' ? keys : [tab]).map(k => `<div class="gcat">
       <div class="gcat-h"><span class="vnum">${k}</span><h3>${esc(SVC_LABEL[k])}</h3><span class="small muted">${bucket.get(k).length} 項</span></div>
       <div class="gcards">${bucket.get(k).slice().sort(ord).map(g => actCardHTML(g, { arch })).join('')}</div></div>`).join('');
@@ -5310,7 +5371,7 @@ function renderActCards(body) {
       }).join('')}</div>
       ${otherYears.length ? `<label class="small muted" style="display:inline-flex;gap:5px;align-items:center">其他學年
         <select class="sel" id="acYearMore" style="max-width:132px"><option value="">—</option>${otherYears.map(y => `<option value="${esc(y)}"${y === sel ? ' selected' : ''}>${esc(y)}（${S.data.groups.filter(g => actYear(g) === y).length}）</option>`).join('')}</select></label>` : ''}
-      ${arch ? '' : `<label class="svcend"><input type="checkbox" id="acHide"${hideEnded ? ' checked' : ''}> 隱藏已完結${endedN ? `（${endedN}）` : ''}</label>`}</div>
+      ${arch ? '' : `<label class="svcend"><input type="checkbox" id="acHide"${hideEnded ? ' checked' : ''}> 隱藏已完結${endedN ? `（${endedN}）` : ''}</label>${stoppedN ? `<label class="svcend"><input type="checkbox" id="acHideStopped"${hideStopped ? ' checked' : ''}> 隱藏取消／延期（${stoppedN}）</label>` : ''}`}</div>
       ${arch ? `<div class="call info" style="margin-bottom:12px">已封存的往年活動不會被刪除，可查看、列印及<b>複製到 ${esc(S.year)}</b>；為保歷史紀錄，不能修改或補記出席。</div>`
         : (others ? `<div class="call info" style="margin-bottom:12px">另有 <b>${others}</b> 個往年活動已封存。選上方學年可查看，並將重覆的活動複製到本年。</div>` : '')}
       ${keys.length > 1 ? `<div class="svctabs"><button data-svctab="all" class="${tab === 'all' ? 'on' : ''}">全部<b>${show.length}</b></button>${keys.map(k => `<button data-svctab="${k}" class="${tab === k ? 'on' : ''}">${esc(SVC_SHORT[k])}<b>${bucket.get(k).length}</b></button>`).join('')}</div>` : ''}
@@ -5326,6 +5387,7 @@ function renderActCards(body) {
   $$('[data-copy]', card).forEach(b => b.addEventListener('click', e => { e.stopPropagation(); copyAct(S.data.groups.find(g => g.id === b.dataset.copy)); }));
   $$('[data-svctab]', card).forEach(b => b.addEventListener('click', () => { S.gv.svcTab = b.dataset.svctab; renderGroups(); }));
   const hd = $('#acHide'); if (hd) hd.addEventListener('change', () => { S.gv.hideEnded = hd.checked; renderGroups(); });
+  const hs = $('#acHideStopped'); if (hs) hs.addEventListener('change', () => { S.gv.hideStopped = hs.checked; renderGroups(); });
   $$('[data-acyear]', card).forEach(b => b.addEventListener('click', () => { S.gv.actYear = b.dataset.acyear; S.gv.actYearFor = S.year; S.gv.svcTab = 'all'; renderGroups(); }));
   const more = $('#acYearMore'); if (more) more.addEventListener('change', () => { if (!more.value) return; S.gv.actYear = more.value; S.gv.actYearFor = S.year; S.gv.svcTab = 'all'; renderGroups(); });
   const a = $('#acAdd'); if (a) a.addEventListener('click', () => groupForm(null));
@@ -5333,7 +5395,7 @@ function renderActCards(body) {
 function all2hint() {
   return S.data.groups.filter(g => actYear(g) === S.year).length + ' 項 · 按服務類別分組；灰底虛線＝已完結';
 }
-function canCopyAct(g){ return !!g && canEdit('act') && actEnded(g); }
+function canCopyAct(g){ return !!g && canEdit('act') && (actEnded(g) || actIsStopped(g)); }
 function copyAct(g) {
   if (!canCopyAct(g)) return;
   const live = S.liveYear || S.year, next = nextYear(live), last = datesOf(g).at(-1);
@@ -5360,12 +5422,12 @@ function copyAct(g) {
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立副本</button></div>`, async () => {
     const tgt = $('#cpYear').value, sdate = $('#cpS').value, edate = $('#cpE').value, day = $('#cpD').value;
     if (!canCopyAct(g) || !yearWritable(tgt) || !targets.some(([y])=>y===tgt)) return;
-    if (!sdate || !edate || edate < sdate || sdate<=last || syOfDate(sdate)!==tgt || syOfDate(edate)!==tgt) return toast('請填寫目標學年內、原活動最後一節之後的日期範圍。');
+    if (!sdate || !edate || edate < sdate || (last && sdate<=last) || syOfDate(sdate)!==tgt || syOfDate(edate)!==tgt) return toast('請填寫目標學年內、原活動最後一節之後的日期範圍。');
     const dates = genDates({ sdate, edate, day }, 367).filter(d=>!isOff(d));
     if (!dates.length) return toast('此範圍沒有可用節次，請調整日期或星期。');
     const mem = $('#cpMem').checked ? [...new Set(match(tgt).filter(Boolean).map(s=>s.id))] : [];
     const obj = {
-      id: uid(), year: tgt, name: g.name, staff: g.staff || '', org: g.org || '', svc: svcOf(g),
+      id: uid(), year: tgt, name: g.name, status: 'confirmed', staff: g.staff || '', org: g.org || '', svc: svcOf(g),
       tierS: g.tierS || '', noatt: g.noatt === true, tag: g.tag || '', kind: kindOf(g),
       day, start: g.start, end: g.end, venue: g.venue || '', sessions: String(dates.length),
       sdate, edate, dates, att: {}, members: mem, by: S.me.u, updatedAt: nowStr(), updatedBy: S.me.u
@@ -5380,7 +5442,7 @@ function copyAct(g) {
   const preview = () => {
     const y=$('#cpYear').value, yr=+y.slice(0,4), rows=match(y), hits=rows.filter(Boolean);
     $('#cpMem').checked=false; $('#cpMem').disabled=!hits.length;
-    $('#cpS').min=$('#cpE').min=[`${yr}-09-01`,isoAdd(last,1)].sort().at(-1);
+    $('#cpS').min=$('#cpE').min=last?[`${yr}-09-01`,isoAdd(last,1)].sort().at(-1):`${yr}-09-01`;
     $('#cpS').max=$('#cpE').max=`${yr+1}-08-31`;
     $('#cpS').value=$('#cpE').value='';
     $('#cpPreview').innerHTML=`已配對 ${hits.length} 人 · 待加入 ${rows.length-hits.length} 人（未有目標學年紀錄或不可查看）。${hits.length?'<ul>'+hits.map(s=>`<li>${esc(s.name)} · ${esc(s.cls)} · 學號 ${esc(s.no || '未填')}</li>`).join('')+'</ul>':''}`;
@@ -5503,7 +5565,7 @@ function renderStu(body) {
       return;
     }
     const evs = [];
-    yearGroups().forEach(g => {
+    yearGroups().filter(actIsActive).forEach(g => {
       if ((g.members || []).indexOf(s.id) < 0) return;
       datesOf(g).forEach(d => evs.push({ d, g }));
     });
@@ -5546,7 +5608,7 @@ function renderStu(body) {
           <td class="small" style="text-align:center">${av ? ATT_CH[av] : '<span class="muted">—</span>'}</td>
           <td>${can('editor') ? `<button class="btn sm ghost" data-gview="${e.g.id}">詳情</button>` : ''}</td></tr>`; }).join('')}
         </tbody></table></div>` : '<div class="empty"><h3>這名學生未有活動</h3><p>把他加入支援組小組，或把科組補課／課後班加入系統，就會在這裏顯示。</p></div>'}</div></div>`;
-    const undS = yearGroups().filter(g => !datesOf(g).length && (g.members || []).indexOf(s.id) > -1);
+    const undS = yearGroups().filter(g => actIsActive(g) && !datesOf(g).length && (g.members || []).indexOf(s.id) > -1);
     if (undS.length) h += `<div class="call info" style="margin-top:12px">另有 ${undS.length} 個活動（${undS.map(g => esc(g.name)).join('、')}）未設定日期，暫未能列出節次。</div>`;
     det.innerHTML = h;
     $$('[data-gview]', det).forEach(b => b.addEventListener('click', () => actPanel(S.data.groups.find(g => g.id === b.dataset.gview))));
@@ -5609,7 +5671,7 @@ function renderStu(body) {
 function printStuYear(id) {
   const s = S.data.students.find(x => x.id === id); if (!s) return;
   const evs = [];
-  yearGroups().forEach(g => { if ((g.members || []).indexOf(s.id) < 0) return; datesOf(g).forEach(d => evs.push({ d, g })); });
+  yearGroups().filter(actIsActive).forEach(g => { if ((g.members || []).indexOf(s.id) < 0) return; datesOf(g).forEach(d => evs.push({ d, g })); });
   evs.sort((a, b) => a.d.localeCompare(b.d) || timeMin(a.g.start) - timeMin(b.g.start));
   const sch = (S.data.settings.school || '');
   printDoc(`<div style="font-family:var(--sans);color:#111;font-size:10pt">
@@ -5653,8 +5715,8 @@ function renderCov(body) {
   let h = `<div class="kpis">
     <div class="kpi a"><div class="k">本年度學生</div><div class="v">${rows.length}<small>人</small></div></div>
     <div class="kpi ${gapN ? 'd' : 'b'}"><div class="k">有支援缺口</div><div class="v">${gapN}<small>人</small></div></div>
-    <div class="kpi c"><div class="k">活動總數</div><div class="v">${yearGroups().length}<small>項</small></div></div>
-    <div class="kpi e"><div class="k">未分類活動</div><div class="v">${yearGroups().filter(g => !g.svc).length}<small>項</small></div></div></div>`;
+    <div class="kpi c"><div class="k">活動總數</div><div class="v">${yearGroups().filter(actIsActive).length}<small>項</small></div></div>
+    <div class="kpi e"><div class="k">未分類活動</div><div class="v">${yearGroups().filter(g => actIsActive(g) && !g.svc).length}<small>項</small></div></div></div>`;
   h += `<div class="card"><div class="card-h"><h2>支援涵蓋統計</h2><span class="hint">格內數字＝節數；「!」＝按 SEN 類別建議但未安排</span></div>
     <div class="card-b">${rows.length ? `<div class="tw"><table class="t covtable"><thead><tr>
       <th style="width:70px">班別</th><th style="width:84px">姓名</th><th style="width:120px">SEN 類別</th>
@@ -5790,8 +5852,9 @@ function actPanel(g) {
   const exDeclinedHtml = cs.exDeclined.length
     ? `<div class="act-consent-audit"><b>已移出點名名單，但保留「家長不同意」紀錄（${cs.exDeclined.length} 人）</b>：${cs.exDeclined.map(x => `<div style="margin-top:3px">• <b>${esc(x.stu ? x.stu.cls + ' ' + x.stu.name : x.sid)}</b>${x.c.no ? `（通告 ${esc(x.c.no)}）` : ''}${x.c.date ? ` · ${esc(x.c.date)}` : ''}${x.c.ch ? ` · ${esc(actConsentChannelLabel(x.c.ch))}` : ''}${x.c.note ? `　原因：${esc(x.c.note)}` : ''}</div>`).join('')}</div>`
     : '';
-  openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span></h3>
+  openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>${actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</h3>
   <div class="mb">
+    ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') return ''; const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
     <dl class="kv" style="margin-bottom:14px">
       <dt>時段</dt><dd>${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}${g.venue ? '　·　' + esc(g.venue) : ''}</dd>
       <dt>負責人</dt><dd>${esc(g.staff || '—')}${g.org ? ' · ' + esc(g.org) : ''}</dd>
@@ -6348,13 +6411,14 @@ function slotsOverlap(start,end,a,b){
   return s>=0&&x>=0&&s<e&&x<y&&s<y&&x<e;
 }
 function activityHitsVisit(g){
+  if(!actIsActive(g))return false;
   const days=new Set(datesOf(g)), members=new Set(g.members||[]);
   if(!days.size||!members.size)return false;
   const visitIds=new Set(visits().filter(v=>days.has(v.date)).map(v=>v.id));
   return S.data.students.some(s=>members.has(s.id)&&S.keys.cls[BK(s.year,s.cls)]&&(s.visitMeetings||[]).some(m=>visitIds.has(m.visit)&&slotsOverlap(g.start,g.end,m.start,m.end)));
 }
 function matchingVisitActivities(v,s,start,end){
-  return S.data.groups.filter(g=>(g.members||[]).includes(s.id)&&datesOf(g).includes(v.date)&&slotsOverlap(start,end,g.start,g.end));
+  return S.data.groups.filter(g=>actIsActive(g)&&(g.members||[]).includes(s.id)&&datesOf(g).includes(v.date)&&slotsOverlap(start,end,g.start,g.end));
 }
 function visitConflictRows({year,group,date}={}){
   if(!S.data||!canSee('act')||!canSee('visit')||!canSee('stu'))return [];
@@ -6365,7 +6429,7 @@ function visitConflictRows({year,group,date}={}){
     if(!S.keys.cls[BK(s.year,s.cls)]||(group&&!(group.members||[]).includes(s.id)))continue;
     for(const m of s.visitMeetings||[]){
       const v=byId.get(m.visit); if(!v||s.year!==syOfDate(v.date))continue;
-      const acts=(group?[group]:S.data.groups).filter(g=>(g.members||[]).includes(s.id)&&datesOf(g).includes(v.date)&&slotsOverlap(m.start,m.end,g.start,g.end));
+      const acts=(group?[group]:S.data.groups).filter(g=>actIsActive(g)&&(g.members||[]).includes(s.id)&&datesOf(g).includes(v.date)&&slotsOverlap(m.start,m.end,g.start,g.end));
       const busy=!group&&(S.data.visitBusy||[]).some(b=>b.id!==m.id&&b.date===v.date&&b.key===v.type+'|'+v.name&&slotsOverlap(m.start,m.end,b.start,b.end));
       const peers=group?[]:(s.visitMeetings||[]).filter(k=>k.id!==m.id&&byId.get(k.visit)?.date===v.date&&slotsOverlap(m.start,m.end,k.start,k.end));
       if(acts.length||busy||peers.length)out.push({v,s,m,acts,busy,peers,byId});
@@ -6599,6 +6663,11 @@ function groupForm(rec, preset) {
       <div class="f"><label>標籤（選填）</label><input id="gTag" maxlength="12" value="${esc(g.tag || '')}" placeholder="例：英文補底、數學拔尖"></div>
     </div>
     <div class="f"><label>活動名稱 *</label><input id="gName" maxlength="40" value="${esc(g.name)}" placeholder="例：讀寫策略小組 A／六年級英文補課"></div>
+    <div class="grid2" style="margin-bottom:4px">
+      <div class="f"><label for="gStatus">活動狀態</label><select id="gStatus">${ACT_STATUS_LIST.map(([v, l]) => `<option value="${v}"${actStatusOf(g) === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>
+      <div class="f" id="gDeferredYearWrap"${actStatusOf(g) === 'deferred' ? '' : ' hidden'}><label for="gDeferredYear">延至學年 *</label><input id="gDeferredYear" maxlength="12" value="${esc(g.deferredToYear || '')}" placeholder="例：2027/28"></div>
+    </div>
+    <div class="f" id="gStatusReasonWrap"${actIsStopped(g) ? '' : ' hidden'}><label for="gStatusReason">原因（請註明）*</label><input id="gStatusReason" maxlength="180" value="${esc(g.statusReason || '')}" placeholder="例：報名人數不足／外購導師檔期未能配合，順延至下學年"></div>
     <div class="grid2">
       <div class="f"><label for="gStaffPick">從教職員名單加入負責人</label><select id="gStaffPick">${staffSelectOptions()}</select><label for="gStaff">負責人（可直接修改或手動輸入，多人以「、」分隔）</label><input id="gStaff" maxlength="240" value="${esc(g.staff)}"></div>
       <div class="f"><label>機構（外購服務時填）</label><input id="gOrg" maxlength="30" value="${esc(g.org)}"></div>
@@ -6643,12 +6712,19 @@ function groupForm(rec, preset) {
     if (rec && !canEditAct(rec)) return toast(actLockNote(rec));
     const name = ($('#gName').value || '').trim();
     if (!name) return toast('請填活動名稱。');
+    const status = ($('#gStatus')?.value && ACT_STATUS_SET.has($('#gStatus').value)) ? $('#gStatus').value : 'confirmed';
+    const deferredToYear = status === 'deferred' ? ($('#gDeferredYear')?.value || '').trim() : '';
+    const statusReason = (status === 'cancelled' || status === 'deferred') ? ($('#gStatusReason')?.value || '').trim() : '';
+    if (status === 'deferred' && !deferredToYear) return toast('請填寫延至學年（例如 2027/28）。');
+    if ((status === 'cancelled' || status === 'deferred') && !statusReason) return toast('請註明取消或延期原因。');
     if (timeMin($('#gEnd').value) <= timeMin($('#gStart').value)) return toast('結束時間要遲過開始時間。');
     let dates = parseDates($('#gDates').value);
     const sdate = $('#gSdate').value, edate = $('#gEdate').value;
     if (!dates.length && sdate && edate) dates = genDatesSkip({ sdate, edate, day: $('#gDay').value });
     const obj = {
-      id: g.id || uid(), year: (dates.length ? syOfDate(dates[dates.length - 1]) : (g.year || S.year)), name, staff: $('#gStaff').value.trim(), org: $('#gOrg').value.trim(),
+      id: g.id || uid(), year: (g.year && (status === 'cancelled' || status === 'deferred')) ? g.year : (dates.length ? syOfDate(dates[dates.length - 1]) : (g.year || S.year)),
+      status, deferredToYear, statusReason,
+      name, staff: $('#gStaff').value.trim(), org: $('#gOrg').value.trim(),
       svc: (($('#gSvc .kpick.on') || {}).dataset || {}).s || '9',
       tierS: (($('#gTv .kpick.on') || {}).dataset || {}).t || '',
       noatt: $('#gNoAtt').checked,
@@ -6663,7 +6739,7 @@ function groupForm(rec, preset) {
     const hasConflict=activityHitsVisit(obj);
     if (rec) { Object.assign(rec, obj); audit('修改活動', name); }
     else { S.data.groups.push(obj); audit('新增活動', name); }
-    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) window.KEEP_LSG.saveActivityFormSection(obj.id);
+    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) window.KEEP_LSG.saveActivityFormSection(obj.id, obj);
     save(); closeModal(); renderGroups(); renderAll();
     toast('已儲存' + (dates.length ? '（' + dates.length + ' 節）' : '') + '。' + (hasConflict?' 有組員時段重疊，請留意。':''));
   });
@@ -6755,6 +6831,18 @@ function groupForm(rec, preset) {
   });
   ['#gSdate', '#gEdate', '#gDay'].forEach(sel => { const el = $(sel); if (el) el.addEventListener('change', () => setTimeout(yrWarn, 0)); });
   yrWarn();
+  const _syncStatusUI = () => {
+    const st = $('#gStatus')?.value || 'confirmed';
+    const defWrap = $('#gDeferredYearWrap'), rsnWrap = $('#gStatusReasonWrap'), defInp = $('#gDeferredYear');
+    if (defWrap) defWrap.hidden = st !== 'deferred';
+    if (rsnWrap) rsnWrap.hidden = (st !== 'cancelled' && st !== 'deferred');
+    if (st === 'deferred' && defInp && !defInp.value.trim()) defInp.value = nextYear(g.year || S.year) || '';
+    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG && typeof window.KEEP_LSG.onActivityFormStatusChange === 'function') {
+      window.KEEP_LSG.onActivityFormStatusChange(st);
+    }
+  };
+  $('#gStatus')?.addEventListener('change', _syncStatusUI);
+  _syncStatusUI();
   if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && window.KEEP_LSG) window.KEEP_LSG.bindActivityFormSection(g);
 }
 
@@ -19119,6 +19207,52 @@ const LSG_FTE_STEPS = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5];
 
 const LSG_DISCLAIMER = '本報表只供校內支援規劃與參考，正式結餘及核數結果以學校經審核周年帳目為準。';
 const LSG_STAFF_TIP = '勾選人員僅作工作量與職責統計，不會重複計算其薪酬及強積金開支';
+const LSG_ACT_STATUSES = ['draft_budget', 'confirmed', 'cancelled', 'deferred'];
+const LSG_ACT_STATUS_LABELS = {
+  draft_budget: '預算規劃中（待補詳情）',
+  confirmed: '已落實／進行中',
+  cancelled: '取消（未能成功舉辦）',
+  deferred: '延至指定學年'
+};
+
+function getSchoolStaffList() {
+  if (typeof staffList === 'function') return staffList();
+  return (typeof S !== 'undefined' && S && S.vault && Array.isArray(S.vault.staff)) ? S.vault.staff : [];
+}
+
+function resolveLinkedSchoolStaff(linkedStaffId) {
+  const id = linkedStaffId ? String(linkedStaffId).trim() : '';
+  if (!id) return { state: 'unlinked', staff: null, acct: null };
+  const rec = getSchoolStaffList().find(r => r && String(r.id) === id) || null;
+  if (!rec) return { state: 'missing', staff: null, acct: null };
+  const acct = (typeof staffAccount === 'function') ? staffAccount(rec) : null;
+  return { state: 'linked', staff: rec, acct };
+}
+
+function getLinkStatusInfo(link, group) {
+  const rawG = group && LSG_ACT_STATUSES.includes(group.status) ? group.status : '';
+  const rawL = link && LSG_ACT_STATUSES.includes(link.status) ? link.status : '';
+  const status = rawG || rawL || 'confirmed';
+  const deferredToYear = String((group && group.deferredToYear != null ? group.deferredToYear : '') || (link && link.deferredToYear) || '').trim();
+  const statusReason = String((group && group.statusReason != null ? group.statusReason : '') || (link && link.statusReason) || '').trim();
+  const isStopped = status === 'cancelled' || status === 'deferred';
+  const isDraft = status === 'draft_budget';
+  const isActive = status === 'confirmed';
+  let badgeText = '已落實';
+  let badgeCls = 'ok';
+  let reportLabel = '';
+  if (status === 'draft_budget') {
+    badgeText = '規劃中'; badgeCls = 'draft'; reportLabel = '預算規劃中（待補詳情）';
+  } else if (status === 'cancelled') {
+    badgeText = '已取消'; badgeCls = 'cancel'; reportLabel = '已取消';
+  } else if (status === 'deferred') {
+    badgeText = deferredToYear ? `延至 ${deferredToYear} 學年` : '已延期';
+    badgeCls = 'defer';
+    reportLabel = badgeText;
+  }
+  const reportNote = isStopped && statusReason ? `${reportLabel}｜原因：${statusReason}` : reportLabel;
+  return { status, deferredToYear, statusReason, isStopped, isDraft, isActive, badgeText, badgeCls, reportLabel, reportNote };
+}
 
 const lsgUi = {
   tab: 'dashboard',
@@ -19221,7 +19355,8 @@ function normalizeData(raw) {
     salary: Math.max(0, lsgNum(x.salary)),
     mpf: Math.max(0, lsgNum(x.mpf)),
     servicePurpose: String(x.servicePurpose || ''),
-    notes: String(x.notes || '')
+    notes: String(x.notes || ''),
+    linkedStaffId: (x.linkedStaffId && String(x.linkedStaffId).trim()) ? String(x.linkedStaffId).trim() : null
   })) : [];
 
   const activityLinks = Array.isArray(src.activityLinks) ? src.activityLinks.filter(x => x && typeof x === 'object' && x.activityId).map(x => {
@@ -19241,7 +19376,10 @@ function normalizeData(raw) {
       evaluation: String(x.evaluation || ''),
       estimatedCost: Math.max(0, lsgNum(x.estimatedCost)),
       actualCost: Math.max(0, lsgNum(x.actualCost)),
-      staffIds: Array.isArray(x.staffIds) ? [...new Set(x.staffIds.map(String).filter(Boolean))] : []
+      staffIds: Array.isArray(x.staffIds) ? [...new Set(x.staffIds.map(String).filter(Boolean))] : [],
+      status: LSG_ACT_STATUSES.includes(x.status) ? x.status : 'confirmed',
+      deferredToYear: String(x.deferredToYear || '').trim(),
+      statusReason: String(x.statusReason || '').trim()
     };
   }) : [];
 
@@ -19331,7 +19469,7 @@ function getActiveLinks(data) {
   const orphans = [];
   (data.activityLinks || []).forEach(link => {
     const g = groupMap.get(String(link.activityId));
-    if (g) active.push({ link, group: g, metrics: calcLinkMetrics(link) });
+    if (g) active.push({ link, group: g, metrics: calcLinkMetrics(link), st: getLinkStatusInfo(link, g) });
     else orphans.push(link);
   });
   return { active, orphans };
@@ -19382,13 +19520,26 @@ function computeSummary(data) {
   const bLinks = active.filter(x => x.link.sectionType === 'B_outsourced');
   const cLinks = active.filter(x => x.link.sectionType === 'C_schoolBased');
 
-  const bEst = lsgRound2(bLinks.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0));
-  const bAct = lsgRound2(bLinks.reduce((s, x) => s + lsgNum(x.link.actualCost), 0));
-  const bHours = lsgRound2(bLinks.reduce((s, x) => s + x.metrics.totalHours, 0));
+  const stoppedLinks = active.filter(x => x.st.isStopped);
+  const draftLinks = active.filter(x => x.st.isDraft);
 
-  const cEst = lsgRound2(cLinks.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0));
+  const bOrigEst = lsgRound2(bLinks.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0));
+  const bEst = lsgRound2(bLinks.reduce((s, x) => s + (x.st.isStopped ? lsgNum(x.link.actualCost) : lsgNum(x.link.estimatedCost)), 0));
+  const bAct = lsgRound2(bLinks.reduce((s, x) => s + lsgNum(x.link.actualCost), 0));
+  const bHours = lsgRound2(bLinks.reduce((s, x) => s + (x.st.isStopped ? 0 : x.metrics.totalHours), 0));
+  const bActiveCount = bLinks.filter(x => !x.st.isStopped).length;
+  const bReleased = lsgRound2(bLinks.filter(x => x.st.isStopped).reduce((s, x) => s + Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)), 0));
+
+  const cOrigEst = lsgRound2(cLinks.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0));
+  const cEst = lsgRound2(cLinks.reduce((s, x) => s + (x.st.isStopped ? lsgNum(x.link.actualCost) : lsgNum(x.link.estimatedCost)), 0));
   const cAct = lsgRound2(cLinks.reduce((s, x) => s + lsgNum(x.link.actualCost), 0));
-  const cHours = lsgRound2(cLinks.reduce((s, x) => s + x.metrics.totalHours, 0));
+  const cHours = lsgRound2(cLinks.reduce((s, x) => s + (x.st.isStopped ? 0 : x.metrics.totalHours), 0));
+  const cActiveCount = cLinks.filter(x => !x.st.isStopped).length;
+  const cReleased = lsgRound2(cLinks.filter(x => x.st.isStopped).reduce((s, x) => s + Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)), 0));
+
+  const releasedBudget = lsgRound2(bReleased + cReleased);
+  const stoppedOrigEst = lsgRound2(stoppedLinks.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0));
+  const stoppedForfeited = lsgRound2(stoppedLinks.reduce((s, x) => s + lsgNum(x.link.actualCost), 0));
 
   const dEst = lsgRound2(data.resources.reduce((s, x) => s + lsgNum(x.estimatedCost), 0));
   const dAct = lsgRound2(data.resources.reduce((s, x) => s + lsgNum(x.actualCost), 0));
@@ -19413,9 +19564,10 @@ function computeSummary(data) {
     teacherSalary, teacherMpf, teacherTotal, teacherFte,
     taSalary, taMpf, taTotal, taFte,
     staffTotal,
-    active, orphans, bLinks, cLinks,
-    bEst, bAct, bHours,
-    cEst, cAct, cHours,
+    active, orphans, bLinks, cLinks, stoppedLinks, draftLinks,
+    bOrigEst, bEst, bAct, bHours, bActiveCount, bReleased,
+    cOrigEst, cEst, cAct, cHours, cActiveCount, cReleased,
+    releasedBudget, stoppedOrigEst, stoppedForfeited,
     dEst, dAct,
     oEst, oAct,
     budgetExpTotal, budgetSurplus, budgetPct, budgetStatus: surplusStatus(budgetPct),
@@ -19464,18 +19616,25 @@ function computeStaffWorkload(data) {
         targetHeadcount: x.link.targetHeadcount,
         presentCount: att.presentCount,
         recordedCount: att.recordedCount,
-        rate: att.rate
+        rate: att.rate,
+        st: x.st
       };
     });
-    const totalSessions = lsgRound2(items.reduce((s, it) => s + lsgNum(it.sessions), 0));
-    const totalHours = lsgRound2(items.reduce((s, it) => s + lsgNum(it.totalHours), 0));
-    const totalStudents = items.reduce((s, it) => s + Math.max(it.memCount, 0), 0);
-    const totalPresent = items.reduce((s, it) => s + it.presentCount, 0);
-    const totalRecorded = items.reduce((s, it) => s + it.recordedCount, 0);
+    const effItems = items.filter(it => !it.st.isStopped);
+    const stoppedCount = items.filter(it => it.st.isStopped).length;
+    const draftCount = items.filter(it => it.st.isDraft).length;
+    const totalSessions = lsgRound2(effItems.reduce((s, it) => s + lsgNum(it.sessions), 0));
+    const totalHours = lsgRound2(effItems.reduce((s, it) => s + lsgNum(it.totalHours), 0));
+    const totalStudents = effItems.reduce((s, it) => s + Math.max(it.memCount, 0), 0);
+    const totalPresent = effItems.reduce((s, it) => s + it.presentCount, 0);
+    const totalRecorded = effItems.reduce((s, it) => s + it.recordedCount, 0);
     return {
       staff: st,
+      linkInfo: resolveLinkedSchoolStaff(st.linkedStaffId),
       items,
-      activityCount: items.length,
+      activityCount: effItems.length,
+      stoppedCount,
+      draftCount,
       totalSessions,
       totalHours,
       totalStudents,
@@ -19487,12 +19646,14 @@ function computeStaffWorkload(data) {
 
 function formatDutyListText(wl, settings) {
   const st = wl.staff;
+  const lk = wl.linkInfo || resolveLinkedSchoolStaff(st.linkedStaffId);
+  const lkNote = lk.state === 'linked' ? (lk.staff.name !== st.name ? `［已連結全校名單：${lk.staff.name}］` : '') : lk.state === 'missing' ? '［全校名單連結已失效］' : '［尚未連結全校名單／待聘］';
   const lines = [
     `【LSG 人手職責清單 (Duty List)】`,
     `學校：${settings.schoolName || '—'}　學年：${settings.academicYear || '—'}`,
-    `人員：${st.name || '未填姓名'}（${st.category} · ${st.fte} FTE）`,
+    `人員：${st.name || '未填姓名'}（${st.category} · ${st.fte} FTE）${lkNote}`,
     st.servicePurpose ? `服務目的：${st.servicePurpose}` : '',
-    `統計：參與 ${wl.activityCount} 項活動｜總場數 ${wl.totalSessions} 節｜總時數 ${lsgFmtHours(wl.totalHours)} 小時｜報讀人次 ${wl.totalStudents} 人次｜實到出席 ${wl.totalPresent}${wl.totalRecorded ? '/' + wl.totalRecorded : ''} 人次`,
+    `有效統計：參與 ${wl.activityCount} 項活動｜總場數 ${wl.totalSessions} 節｜總時數 ${lsgFmtHours(wl.totalHours)} 小時｜報讀人次 ${wl.totalStudents} 人次｜實到出席 ${wl.totalPresent}${wl.totalRecorded ? '/' + wl.totalRecorded : ''} 人次${wl.stoppedCount ? `（另列 ${wl.stoppedCount} 項取消／延期，不計入有效總時數）` : ''}`,
     '----------------------------------------'
   ].filter(Boolean);
   if (!wl.items.length) {
@@ -19500,8 +19661,14 @@ function formatDutyListText(wl, settings) {
   } else {
     wl.items.forEach((it, idx) => {
       const sec = it.sectionType === 'B_outsourced' ? 'B.外購' : 'C.校內';
-      const attTxt = it.recordedCount ? `出席 ${it.presentCount}/${it.recordedCount}（${it.rate}%）` : '暫無點名紀錄';
-      lines.push(`${idx + 1}. [${sec}] ${it.name}${it.itemName ? '（' + it.itemName + '）' : ''} — ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時｜組員 ${it.memCount} 人｜${attTxt}`);
+      const stInfo = it.st || { isStopped: false, isDraft: false, reportNote: '' };
+      if (stInfo.isStopped) {
+        lines.push(`${idx + 1}. [${sec}][${stInfo.reportNote}] ${it.name}${it.itemName ? '（' + it.itemName + '）' : ''} — 原定 ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時（不計入有效總時數）`);
+      } else {
+        const drTag = stInfo.isDraft ? '[預算規劃中] ' : '';
+        const attTxt = it.recordedCount ? `出席 ${it.presentCount}/${it.recordedCount}（${it.rate}%）` : '暫無點名紀錄';
+        lines.push(`${idx + 1}. [${sec}] ${drTag}${it.name}${it.itemName ? '（' + it.itemName + '）' : ''} — ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時｜組員 ${it.memCount} 人｜${attTxt}`);
+      }
     });
   }
   lines.push('註：' + LSG_STAFF_TIP);
@@ -19590,7 +19757,7 @@ function renderActivityFormSection(g) {
   const metrics = calcLinkMetrics(link);
   const staffHtml = data.staff.length
     ? `<div class="lsg-chk-grid">${data.staff.map(st =>
-        `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="staffIds" value="${lsgEsc(st.id)}"${link.staffIds.includes(st.id) ? ' checked' : ''}><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE)</small></span></label>`
+        (() => { const lk = resolveLinkedSchoolStaff(st.linkedStaffId); const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘'; return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="staffIds" value="${lsgEsc(st.id)}"${link.staffIds.includes(st.id) ? ' checked' : ''}><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE${lkTag})</small></span></label>`; })()
       ).join('')}</div>`
     : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先於「LSG 財政預算與報告 → 人手清單」新增人員（例如 TA Yat）。</div>';
 
@@ -19626,9 +19793,10 @@ function renderActivityFormSection(g) {
         <span>平均每小時費用（實際）：<b id="lsgAvgAct">${metrics.avgHourlyAct === null ? '—' : lsgMoney(metrics.avgHourlyAct, { dec: true })}</b></span>
       </div>
       <div class="grid2">
-        <div class="f"><label for="lsgEstCost">預計金額 (HK$)</label><input id="lsgEstCost" type="number" min="0" step="0.01" value="${lsgEsc(link.estimatedCost)}"></div>
+        <div class="f"><label for="lsgEstCost">預計金額 (HK$) <span class="small muted">（取消／延期仍保留作對照）</span></label><input id="lsgEstCost" type="number" min="0" step="0.01" value="${lsgEsc(link.estimatedCost)}"></div>
         <div class="f"><label for="lsgActCost">實際金額 (HK$)</label><input id="lsgActCost" type="number" min="0" step="0.01" value="${lsgEsc(link.actualCost)}"></div>
       </div>
+      <div id="lsgZeroCostHint" class="lsg-zero-hint" hidden></div>
       <div class="f">
         <label>協助人員（可多選）</label>
         ${staffHtml}
@@ -19711,16 +19879,47 @@ function bindActivityFormSection(g) {
     });
   }
 
+  const refreshZeroHint = (overrideStatus) => {
+    const hint = document.getElementById('lsgZeroCostHint');
+    if (!hint) return;
+    const st = overrideStatus || document.getElementById('gStatus')?.value || (g && g.status) || 'confirmed';
+    const isStopped = st === 'cancelled' || st === 'deferred';
+    const actEl = document.getElementById('lsgActCost');
+    const actVal = lsgNum(actEl?.value);
+    const estVal = lsgNum(document.getElementById('lsgEstCost')?.value);
+    if (!isStopped || !(chk && chk.checked)) {
+      hint.hidden = true;
+      hint.innerHTML = '';
+      return;
+    }
+    hint.hidden = false;
+    if (actVal > 0) {
+      hint.innerHTML = `<span>⚠️ 活動已設為「<b>${st === 'cancelled' ? '取消' : '延期'}</b>」，原定預計金額 <b>${lsgMoney(estVal)}</b> 會保留作對照；目前實際金額為 <b>${lsgMoney(actVal)}</b>，是否歸零？（如有已付訂金／不可退回費用可保留或改填）</span><button type="button" class="btn sm" id="lsgBtnZeroAct">一鍵將實際金額歸零 ($0)</button>`;
+      document.getElementById('lsgBtnZeroAct')?.addEventListener('click', () => {
+        if (actEl) { actEl.value = '0'; updateCalc(); refreshZeroHint(st); lsgToast('已將實際金額歸零，釋放預算將反映於餘款預警儀表板。'); }
+      });
+    } else {
+      hint.innerHTML = `<span>ℹ️ 活動已設為「<b>${st === 'cancelled' ? '取消' : '延期'}</b>」，原定預計金額 <b>${lsgMoney(estVal)}</b> 會保留作對照，目前實際金額為 <b>$0</b>（如有已付訂金／不可退回費用，可手動填入上方實際金額欄）。</span>`;
+    }
+  };
+  lsgUi._refreshZeroHint = refreshZeroHint;
+
   sec.querySelectorAll('input[name="lsgSecType"]').forEach(r => r.addEventListener('change', updateSecType));
   ['lsgSessions', 'lsgHoursPer', 'lsgEstCost', 'lsgActCost'].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener('input', updateCalc);
+    if (el) el.addEventListener('input', () => { updateCalc(); refreshZeroHint(); });
   });
+  if (chk) chk.addEventListener('change', () => refreshZeroHint());
   updateSecType();
   updateCalc();
+  refreshZeroHint();
 }
 
-function saveActivityFormSection(activityId) {
+function onActivityFormStatusChange(st) {
+  if (typeof lsgUi._refreshZeroHint === 'function') lsgUi._refreshZeroHint(st);
+}
+
+function saveActivityFormSection(activityId, groupObj) {
   if (!isEnabled() || !activityId) return;
   const chk = document.getElementById('lsgActEnable');
   if (!chk) return;
@@ -19748,7 +19947,10 @@ function saveActivityFormSection(activityId) {
     evaluation: document.getElementById('lsgEvaluation')?.value || '',
     estimatedCost: Math.max(0, lsgNum(document.getElementById('lsgEstCost')?.value)),
     actualCost: Math.max(0, lsgNum(document.getElementById('lsgActCost')?.value)),
-    staffIds
+    staffIds,
+    status: (groupObj && LSG_ACT_STATUSES.includes(groupObj.status)) ? groupObj.status : (LSG_ACT_STATUSES.includes(document.getElementById('gStatus')?.value) ? document.getElementById('gStatus').value : 'confirmed'),
+    deferredToYear: String((groupObj && groupObj.deferredToYear != null ? groupObj.deferredToYear : document.getElementById('gDeferredYear')?.value) || '').trim(),
+    statusReason: String((groupObj && groupObj.statusReason != null ? groupObj.statusReason : document.getElementById('gStatusReason')?.value) || '').trim()
   };
   const data = loadData();
   const idx = data.activityLinks.findIndex(x => String(x.activityId) === String(activityId));
@@ -19848,9 +20050,9 @@ function buildBudgetPlanReportHtml(data) {
   const rowsHtml = [
     ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（${sum.teacherFte} FTE），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
     ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（${sum.taFte} FTE），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
-    ['3. 外購專業服務', sum.bEst, `共 ${sum.bLinks.length} 項外購服務（B 項預計金額合計，共 ${lsgFmtHours(sum.bHours)} 小時）`],
+    ['3. 外購專業服務', sum.bEst, `有效 ${sum.bActiveCount} 項（共 ${lsgFmtHours(sum.bHours)} 小時）${sum.bReleased > 0 ? `；取消／延期已釋放 ${lsgMoney(sum.bReleased)}` : ''}`],
     ['4. 購置學習資源', sum.dEst, `共 ${data.resources.length} 項資源採購（D 項預計金額合計）`],
-    ['5. 活動/培訓/家校合作', sum.cEst, `共 ${sum.cLinks.length} 項校內活動/小組（C 項預計金額合計，共 ${lsgFmtHours(sum.cHours)} 小時）`]
+    ['5. 活動/培訓/家校合作', sum.cEst, `有效 ${sum.cActiveCount} 項（共 ${lsgFmtHours(sum.cHours)} 小時）${sum.cReleased > 0 ? `；取消／延期已釋放 ${lsgMoney(sum.cReleased)}` : ''}`]
   ];
 
   const metaHtml = `<h1>學習支援津貼（LSG）財政預算（Budget Plan）</h1>
@@ -19884,28 +20086,42 @@ function buildBudgetPlanReportHtml(data) {
         <td>${lsgEsc(x.name || '—')}</td><td>${lsgEsc(x.category)}</td><td class="ctr">${x.fte} FTE</td>
         <td class="ctr">全年</td><td>${lsgEsc(x.servicePurpose || x.notes || '—')}</td><td class="num">${lsgMoney(x.salary + x.mpf, { dec: true })}</td>
       </tr>`).join('')}
-      ${sum.bLinks.map(x => `<tr>
+      ${sum.bLinks.map(x => {
+        const stopped = x.st.isStopped;
+        const badge = x.st.isActive ? '' : `<div><span class="badge ${stopped ? (x.st.status === 'cancelled' ? 'is-danger' : 'is-warn') : 'is-muted'}">${lsgEsc(x.st.reportLabel)}</span>${x.st.statusReason ? `<div style="font-size:7.4pt;color:#666">原因：${lsgEsc(x.st.statusReason)}</div>` : ''}</div>`;
+        const costCell = stopped
+          ? `<span style="text-decoration:line-through;color:#888;font-size:7.6pt;display:block">${lsgMoney(x.link.estimatedCost, { dec: true })}</span><b>${lsgMoney(x.link.actualCost, { dec: true })}</b>`
+          : lsgMoney(x.link.estimatedCost, { dec: true });
+        return `<tr${stopped ? ' style="background:#fafafa;color:#666"' : ''}>
         <td class="ctr">3. 外購服務 (B)</td>
-        <td>${lsgEsc(x.group.name)}<div style="color:#555;font-size:8pt">${lsgEsc(x.link.itemName)}</div></td>
+        <td>${lsgEsc(x.group.name)}<div style="color:#555;font-size:8pt">${lsgEsc(x.link.itemName)}</div>${badge}</td>
         <td>${lsgEsc(x.link.supportCategory || '—')}</td>
         <td>${lsgEsc(x.link.vendorName || '—')}</td>
-        <td class="ctr">${lsgFmtHours(x.metrics.totalHours)} 小時<br>${x.link.targetHeadcount || (x.group.members || []).length} 人</td>
+        <td class="ctr">${stopped ? `<span style="color:#888">原 ${lsgFmtHours(x.metrics.totalHours)} 小時<br>不計入</span>` : `${lsgFmtHours(x.metrics.totalHours)} 小時<br>${x.link.targetHeadcount || (x.group.members || []).length} 人`}</td>
         <td>${lsgEsc(x.link.indicator || '—')}${x.link.staffIds.length ? '<div style="color:#555;font-size:7.8pt">協助：' + lsgEsc(x.link.staffIds.map(id => staffMap.get(id) || '').filter(Boolean).join('、')) + '</div>' : ''}</td>
-        <td class="num">${lsgMoney(x.link.estimatedCost, { dec: true })}</td>
-      </tr>`).join('')}
+        <td class="num">${costCell}</td>
+      </tr>`;
+      }).join('')}
       ${data.resources.map(r => `<tr>
         <td class="ctr">4. 學習資源 (D)</td><td>${lsgEsc(r.itemName)}</td><td>購置學習資源</td>
         <td class="ctr">不適用</td><td class="ctr">—</td><td>${lsgEsc(r.indicator || r.servicePurpose || '—')}</td>
         <td class="num">${lsgMoney(r.estimatedCost, { dec: true })}</td>
       </tr>`).join('')}
-      ${sum.cLinks.map(x => `<tr>
+      ${sum.cLinks.map(x => {
+        const stopped = x.st.isStopped;
+        const badge = x.st.isActive ? '' : `<div><span class="badge ${stopped ? (x.st.status === 'cancelled' ? 'is-danger' : 'is-warn') : 'is-muted'}">${lsgEsc(x.st.reportLabel)}</span>${x.st.statusReason ? `<div style="font-size:7.4pt;color:#666">原因：${lsgEsc(x.st.statusReason)}</div>` : ''}</div>`;
+        const costCell = stopped
+          ? `<span style="text-decoration:line-through;color:#888;font-size:7.6pt;display:block">${lsgMoney(x.link.estimatedCost, { dec: true })}</span><b>${lsgMoney(x.link.actualCost, { dec: true })}</b>`
+          : lsgMoney(x.link.estimatedCost, { dec: true });
+        return `<tr${stopped ? ' style="background:#fafafa;color:#666"' : ''}>
         <td class="ctr">5. 校內活動 (C)</td>
-        <td>${lsgEsc(x.group.name)}<div style="color:#555;font-size:8pt">${lsgEsc(x.link.itemName)}</div></td>
+        <td>${lsgEsc(x.group.name)}<div style="color:#555;font-size:8pt">${lsgEsc(x.link.itemName)}</div>${badge}</td>
         <td>${lsgEsc(x.link.supportCategory || '—')}</td><td class="ctr">不適用</td>
-        <td class="ctr">${lsgFmtHours(x.metrics.totalHours)} 小時<br>${x.link.targetHeadcount || (x.group.members || []).length} 人</td>
+        <td class="ctr">${stopped ? `<span style="color:#888">原 ${lsgFmtHours(x.metrics.totalHours)} 小時<br>不計入</span>` : `${lsgFmtHours(x.metrics.totalHours)} 小時<br>${x.link.targetHeadcount || (x.group.members || []).length} 人`}</td>
         <td>${lsgEsc(x.link.indicator || '—')}</td>
-        <td class="num">${lsgMoney(x.link.estimatedCost, { dec: true })}</td>
-      </tr>`).join('')}
+        <td class="num">${costCell}</td>
+      </tr>`;
+      }).join('')}
       ${(!data.staff.length && !sum.bLinks.length && !sum.cLinks.length && !data.resources.length) ? '<tr><td colspan="7" class="empty-row">暫未有預算明細項目</td></tr>' : ''}
     </tbody>
   </table>
@@ -19925,8 +20141,8 @@ function buildFinancialReportHtml(data) {
   const rowsHtml = [
     ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（${sum.teacherFte} FTE），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
     ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（${sum.taFte} FTE），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
-    ['3. 外購專業服務', sum.bAct, `共 ${sum.bLinks.length} 項外購服務（詳見附表 B，總時數 ${lsgFmtHours(sum.bHours)} 小時）`],
-    ['4. 非外購服務支出（校內活動/培訓/家校合作）', sum.cAct, `共 ${sum.cLinks.length} 項校內活動/小組（詳見附表 C，總時數 ${lsgFmtHours(sum.cHours)} 小時）`],
+    ['3. 外購專業服務', sum.bAct, `有效 ${sum.bActiveCount} 項（總時數 ${lsgFmtHours(sum.bHours)} 小時）${sum.bLinks.length > sum.bActiveCount ? `，另列 ${sum.bLinks.length - sum.bActiveCount} 項取消／延期` : ''}，詳見附表 B`],
+    ['4. 非外購服務支出（校內活動/培訓/家校合作）', sum.cAct, `有效 ${sum.cActiveCount} 項（總時數 ${lsgFmtHours(sum.cHours)} 小時）${sum.cLinks.length > sum.cActiveCount ? `，另列 ${sum.cLinks.length - sum.cActiveCount} 項取消／延期` : ''}，詳見附表 C`],
     ['5. 購置學習資源', sum.dAct, `共 ${data.resources.length} 項學習資源採購（詳見附表 D）`],
     ['6. 其他', sum.oAct, `共 ${data.others.length} 項其他支出`]
   ];
@@ -19950,7 +20166,8 @@ function buildFinancialReportHtml(data) {
     </tbody>
   </table>`;
 
-  const tableA = `<h2>附表 A. 聘請人員資料</h2>
+  const draftWarnHtml = sum.draftLinks.length ? `<div style="margin:8px 0 10px;padding:7px 10px;background:#fef5dd;border:1px solid #e7c262;border-radius:4px;font-size:8.6pt;color:#7c4a03"><b>備註：</b>尚有 <b>${sum.draftLinks.length}</b> 項活動處於「預算規劃中（待補詳情）」，核數歸檔前請確認其狀態為已落實、取消或延期。</div>` : '';
+  const tableA = draftWarnHtml + `<h2>附表 A. 聘請人員資料</h2>
   <table>
     <thead><tr>
       <th style="width:16%">姓名</th><th style="width:15%">類別</th><th style="width:7%">FTE</th>
@@ -19959,7 +20176,7 @@ function buildFinancialReportHtml(data) {
     </tr></thead>
     <tbody>
       ${data.staff.length ? data.staff.map(x => `<tr>
-        <td><b>${lsgEsc(x.name)}</b></td><td class="ctr">${lsgEsc(x.category)}</td><td class="ctr">${x.fte}</td>
+        <td><b>${lsgEsc(x.name)}</b>${(() => { const lk = resolveLinkedSchoolStaff(x.linkedStaffId); return lk.state === 'unlinked' ? '<div style="font-size:7.4pt;color:#7c4a03">（待聘／未連結名單）</div>' : (lk.state === 'linked' && lk.staff.name !== x.name ? `<div style="font-size:7.4pt;color:#555">名單：${lsgEsc(lk.staff.name)}</div>` : ''); })()}</td><td class="ctr">${lsgEsc(x.category)}</td><td class="ctr">${x.fte}</td>
         <td class="num">${lsgMoney(x.salary, { dec: true })}</td><td class="num">${lsgMoney(x.mpf, { dec: true })}</td>
         <td class="num"><b>${lsgMoney(x.salary + x.mpf, { dec: true })}</b></td>
         <td>${lsgEsc(x.servicePurpose || '—')}</td><td>${lsgEsc(x.notes || '—')}</td>
@@ -19980,19 +20197,21 @@ function buildFinancialReportHtml(data) {
       ${sum.bLinks.length ? sum.bLinks.map(x => {
         const helpers = x.link.staffIds.map(id => staffMap.get(id) || '').filter(Boolean).join('、') || '—';
         const hc = x.link.targetHeadcount || (x.group.members || []).length;
-        return `<tr>
-          <td><b>${lsgEsc(x.group.name)}</b><div style="font-size:7.6pt;color:#555">${lsgEsc(x.link.itemName)}</div></td>
+        const stopped = x.st.isStopped;
+        const stTag = x.st.isActive ? '' : `<div style="margin-top:2px"><span class="badge ${stopped ? (x.st.status === 'cancelled' ? 'is-danger' : 'is-warn') : 'is-muted'}">${lsgEsc(x.st.reportLabel)}</span>${x.st.statusReason ? `<div style="font-size:7.2pt;color:#666">原因：${lsgEsc(x.st.statusReason)}</div>` : ''}</div>`;
+        return `<tr${stopped ? ' style="background:#fafafa;color:#666"' : ''}>
+          <td><b${x.st.status === 'cancelled' ? ' style="text-decoration:line-through"' : ''}>${lsgEsc(x.group.name)}</b><div style="font-size:7.6pt;color:#555">${lsgEsc(x.link.itemName)}</div>${stTag}</td>
           <td>${lsgEsc(x.link.supportCategory || '—')}</td>
           <td>${lsgEsc(x.link.vendorName || '—')}</td>
           <td class="ctr">${x.link.sessions}</td><td class="ctr">${x.link.hoursPerSession}</td>
-          <td class="ctr"><b>${lsgFmtHours(x.metrics.totalHours)}</b></td>
-          <td class="num">${x.metrics.avgHourlyAct === null ? '—' : lsgMoney(x.metrics.avgHourlyAct, { dec: true })}</td>
+          <td class="ctr">${stopped ? `<span style="color:#888">${lsgFmtHours(x.metrics.totalHours)}<br><small>不計入</small></span>` : `<b>${lsgFmtHours(x.metrics.totalHours)}</b>`}</td>
+          <td class="num">${stopped ? '—' : (x.metrics.avgHourlyAct === null ? '—' : lsgMoney(x.metrics.avgHourlyAct, { dec: true }))}</td>
           <td>${lsgEsc(x.link.targetSenCategories.join('、') || '—')}<div style="font-size:7.6pt;color:#555">（${hc} 人）</div></td>
           <td>${lsgEsc(helpers)}</td><td>${lsgEsc(x.link.indicator || '—')}</td>
           <td>${lsgEsc(x.link.evaluation || '—')}</td>
-          <td class="num"><b>${lsgMoney(x.link.actualCost, { dec: true })}</b></td>
+          <td class="num">${stopped ? `<span style="text-decoration:line-through;color:#888;font-size:7.4pt;display:block">原 ${lsgMoney(x.link.estimatedCost)}</span>` : ''}<b>${lsgMoney(x.link.actualCost, { dec: true })}</b></td>
         </tr>`;
-      }).join('') + `<tr class="total-row"><td colspan="5">合計（${sum.bLinks.length} 項）</td><td class="ctr">${lsgFmtHours(sum.bHours)}</td><td class="num">${sum.bHours > 0 ? lsgMoney(sum.bAct / sum.bHours, { dec: true }) : '—'}</td><td colspan="4"></td><td class="num">${lsgMoney(sum.bAct, { dec: true })}</td></tr>`
+      }).join('') + `<tr class="total-row"><td colspan="5">合計（有效 ${sum.bActiveCount} 項${sum.bLinks.length > sum.bActiveCount ? `，另列 ${sum.bLinks.length - sum.bActiveCount} 項取消／延期` : ''}）</td><td class="ctr">${lsgFmtHours(sum.bHours)}</td><td class="num">${sum.bHours > 0 ? lsgMoney(sum.bLinks.filter(x => !x.st.isStopped).reduce((s, x) => s + lsgNum(x.link.actualCost), 0) / sum.bHours, { dec: true }) : '—'}</td><td colspan="4"></td><td class="num">${lsgMoney(sum.bAct, { dec: true })}</td></tr>`
       : '<tr><td colspan="12" class="empty-row">暫無外購服務紀錄</td></tr>'}
     </tbody>
   </table>`;
@@ -20009,17 +20228,19 @@ function buildFinancialReportHtml(data) {
       ${sum.cLinks.length ? sum.cLinks.map(x => {
         const helpers = x.link.staffIds.map(id => staffMap.get(id) || '').filter(Boolean).join('、') || '—';
         const hc = x.link.targetHeadcount || (x.group.members || []).length;
-        return `<tr>
-          <td><b>${lsgEsc(x.group.name)}</b><div style="font-size:7.6pt;color:#555">${lsgEsc(x.link.itemName)}</div></td>
+        const stopped = x.st.isStopped;
+        const stTag = x.st.isActive ? '' : `<div style="margin-top:2px"><span class="badge ${stopped ? (x.st.status === 'cancelled' ? 'is-danger' : 'is-warn') : 'is-muted'}">${lsgEsc(x.st.reportLabel)}</span>${x.st.statusReason ? `<div style="font-size:7.2pt;color:#666">原因：${lsgEsc(x.st.statusReason)}</div>` : ''}</div>`;
+        return `<tr${stopped ? ' style="background:#fafafa;color:#666"' : ''}>
+          <td><b${x.st.status === 'cancelled' ? ' style="text-decoration:line-through"' : ''}>${lsgEsc(x.group.name)}</b><div style="font-size:7.6pt;color:#555">${lsgEsc(x.link.itemName)}</div>${stTag}</td>
           <td>${lsgEsc(x.link.supportCategory || '—')}</td>
           <td class="ctr">不適用</td>
-          <td class="ctr">${x.link.sessions} 節<br>${lsgFmtHours(x.metrics.totalHours)} 小時</td>
+          <td class="ctr">${stopped ? `<span style="color:#888">原 ${x.link.sessions} 節 / ${lsgFmtHours(x.metrics.totalHours)} 小時<br><small>不計入</small></span>` : `${x.link.sessions} 節<br>${lsgFmtHours(x.metrics.totalHours)} 小時`}</td>
           <td>${lsgEsc(x.link.targetSenCategories.join('、') || '—')}<div style="font-size:7.6pt;color:#555">（${hc} 人）</div></td>
           <td>${lsgEsc(helpers)}</td><td>${lsgEsc(x.link.indicator || '—')}</td>
           <td>${lsgEsc(x.link.evaluation || '—')}</td>
-          <td class="num"><b>${lsgMoney(x.link.actualCost, { dec: true })}</b></td>
+          <td class="num">${stopped ? `<span style="text-decoration:line-through;color:#888;font-size:7.4pt;display:block">原 ${lsgMoney(x.link.estimatedCost)}</span>` : ''}<b>${lsgMoney(x.link.actualCost, { dec: true })}</b></td>
         </tr>`;
-      }).join('') + `<tr class="total-row"><td colspan="3">合計（${sum.cLinks.length} 項）</td><td class="ctr">${lsgFmtHours(sum.cHours)} 小時</td><td colspan="4"></td><td class="num">${lsgMoney(sum.cAct, { dec: true })}</td></tr>`
+      }).join('') + `<tr class="total-row"><td colspan="3">合計（有效 ${sum.cActiveCount} 項${sum.cLinks.length > sum.cActiveCount ? `，另列 ${sum.cLinks.length - sum.cActiveCount} 項取消／延期` : ''}）</td><td class="ctr">${lsgFmtHours(sum.cHours)} 小時</td><td colspan="4"></td><td class="num">${lsgMoney(sum.cAct, { dec: true })}</td></tr>`
       : '<tr><td colspan="9" class="empty-row">暫無校內共融活動/小組紀錄</td></tr>'}
     </tbody>
   </table>`;
@@ -20141,10 +20362,44 @@ function generateFinancialReport() {
    ============================================================ */
 function openStaffModal(existing) {
   const isEdit = !!existing;
-  const st = existing || { id: '', name: '', category: LSG_STAFF_CATEGORIES[2], fte: 1, salary: 0, mpf: 0, servicePurpose: '', notes: '' };
+  const st = existing || { id: '', name: '', category: LSG_STAFF_CATEGORIES[2], fte: 1, salary: 0, mpf: 0, servicePurpose: '', notes: '', linkedStaffId: null };
+  const allData = loadData();
+  const schoolStaff = getSchoolStaffList();
+  const linkedOtherMap = new Map();
+  allData.staff.forEach(x => {
+    if (x.id !== st.id && x.linkedStaffId) linkedOtherMap.set(String(x.linkedStaffId), x.name || x.id);
+  });
+  const curLk = resolveLinkedSchoolStaff(st.linkedStaffId);
+  const buildStaffOpts = () => {
+    const out = [`<option value=""${!st.linkedStaffId ? ' selected' : ''}>尚未連結（空缺／待聘）</option>`];
+    if (curLk.state === 'missing') {
+      out.push(`<option value="${lsgEsc(st.linkedStaffId)}" selected>⚠️ 原連結職員已不在全校名單（可保留或重新配對）</option>`);
+    }
+    const kinds = (typeof STAFF_KINDS !== 'undefined' && Array.isArray(STAFF_KINDS)) ? STAFF_KINDS : null;
+    const fmtOpt = r => {
+      const acct = (typeof staffAccount === 'function') ? staffAccount(r) : null;
+      const other = linkedOtherMap.get(String(r.id));
+      const sel = st.linkedStaffId && String(st.linkedStaffId) === String(r.id) ? ' selected' : '';
+      return `<option value="${lsgEsc(r.id)}"${sel}>${lsgEsc(r.name + (r.post ? ' · ' + r.post : ''))}${acct ? '（已有帳戶）' : ''}${other ? '〔已連結：' + lsgEsc(other) + '〕' : ''}</option>`;
+    };
+    if (kinds && typeof staffKind === 'function') {
+      kinds.forEach(k => {
+        const people = schoolStaff.filter(r => r && staffKind(r) === k);
+        if (people.length) out.push(`<optgroup label="${lsgEsc(k)}">${people.map(fmtOpt).join('')}</optgroup>`);
+      });
+    } else {
+      schoolStaff.forEach(r => { if (r) out.push(fmtOpt(r)); });
+    }
+    return out.join('');
+  };
   openModal(`<h3>${isEdit ? '編輯' : '新增'} LSG 聘請人員</h3><div class="mb">
+    <div class="f">
+      <label for="lsgStLinked">連結全校職員名單（選填 · 唯讀單向關聯）</label>
+      <select id="lsgStLinked">${buildStaffOpts()}</select>
+      <div id="lsgStLinkHint" class="small" style="margin-top:6px"></div>
+    </div>
     <div class="grid2">
-      <div class="f"><label for="lsgStName">姓名／代號 *</label><input id="lsgStName" maxlength="40" value="${lsgEsc(st.name)}" placeholder="例：TA Yat / 合約教師 林老師"></div>
+      <div class="f"><label for="lsgStName">姓名／代號 *</label><input id="lsgStName" maxlength="40" value="${lsgEsc(st.name)}" placeholder="例：新聘 TA A / 合約教師 林老師"></div>
       <div class="f"><label for="lsgStCat">人員類別 *</label><select id="lsgStCat">${selectOptions(LSG_STAFF_CATEGORIES, st.category)}</select></div>
     </div>
     <div class="grid3">
@@ -20155,10 +20410,12 @@ function openStaffModal(existing) {
     <div class="call info" style="margin:0 0 12px" id="lsgStTotalPrev">薪酬＋強積金合計：<b>${lsgMoney(lsgNum(st.salary) + lsgNum(st.mpf), { dec: true })}</b></div>
     <div class="f"><label for="lsgStPurpose">服務目的／主要職責</label><input id="lsgStPurpose" maxlength="160" value="${lsgEsc(st.servicePurpose)}" placeholder="例：支援抽離訓練小組及課堂個別調適"></div>
     <div class="f"><label for="lsgStNotes">備註（選填）</label><textarea id="lsgStNotes" rows="2" maxlength="300">${lsgEsc(st.notes)}</textarea></div>
+    <div class="hint" style="margin-top:6px">安全隔離：LSG 薪金、強積金及 FTE 只存於本機 LSG 模組，絕不會寫入全校教職員名單或登入帳戶；日後重新匯入 Staff List 亦不會清除或覆蓋本頁紀錄。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${isEdit ? '儲存變更' : '新增人員'}</button></div>`, () => {
     const name = (document.getElementById('lsgStName')?.value || '').trim();
     if (!name) return lsgToast('請輸入姓名／代號。');
     const data = loadData();
+    const rawLinked = (document.getElementById('lsgStLinked')?.value || '').trim();
     const rec = {
       id: st.id || lsgId('lsg-staff'),
       name,
@@ -20167,7 +20424,8 @@ function openStaffModal(existing) {
       salary: Math.max(0, lsgNum(document.getElementById('lsgStSal')?.value)),
       mpf: Math.max(0, lsgNum(document.getElementById('lsgStMpf')?.value)),
       servicePurpose: (document.getElementById('lsgStPurpose')?.value || '').trim(),
-      notes: (document.getElementById('lsgStNotes')?.value || '').trim()
+      notes: (document.getElementById('lsgStNotes')?.value || '').trim(),
+      linkedStaffId: rawLinked ? rawLinked : null
     };
     if (isEdit) {
       const i = data.staff.findIndex(x => x.id === st.id);
@@ -20186,8 +20444,130 @@ function openStaffModal(existing) {
     const el = document.getElementById('lsgStTotalPrev');
     if (el) el.innerHTML = `薪酬＋強積金合計：<b>${lsgMoney(s + m, { dec: true })}</b>`;
   };
+  const updLinkHint = () => {
+    const sel = document.getElementById('lsgStLinked');
+    const hint = document.getElementById('lsgStLinkHint');
+    const nameEl = document.getElementById('lsgStName');
+    if (!sel || !hint) return;
+    const val = sel.value.trim();
+    if (!val) {
+      hint.innerHTML = '<span class="muted">⏳ 留位模式：可先規劃預算與工作量，待日後匯入全校 Staff List 或入職後隨時補選連結。</span>';
+      return;
+    }
+    const lk = resolveLinkedSchoolStaff(val);
+    if (lk.state === 'missing') {
+      hint.innerHTML = '<span style="color:#8a221d">⚠️ 原先連結的全校職員紀錄已不存在（可能已被移除）；LSG 薪金與工作量不受影響，你可改選其他職員或切回「尚未連結」。</span>';
+      return;
+    }
+    const r = lk.staff;
+    if (nameEl && !nameEl.value.trim()) nameEl.value = r.name;
+    const other = linkedOtherMap.get(String(r.id));
+    const applyBtn = (nameEl && nameEl.value.trim() && nameEl.value.trim() !== r.name)
+      ? ` <button type="button" class="btn sm ghost" id="lsgStApplyName" style="margin-left:6px;padding:2px 8px;height:auto">套用姓名「${lsgEsc(r.name)}」</button>`
+      : '';
+    const acctTxt = lk.acct ? `<span class="lsg-pill ok">已有 KEEP 帳戶：${lsgEsc(lk.acct.u)}</span>` : '<span class="lsg-pill muted">尚未建立 KEEP 帳戶</span>';
+    const dupTxt = other ? `<div style="margin-top:4px;color:#7c4a03">⚠️ 提醒：此職員已連結另一筆 LSG 紀錄「<b>${lsgEsc(other)}</b>」；如屬同人轉約或分拆 FTE（如 0.5＋0.5）可繼續儲存。</div>` : '';
+    hint.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span>🔗 已配對：<b>${lsgEsc(r.name)}</b></span>${acctTxt}${applyBtn}</div>${dupTxt}`;
+    document.getElementById('lsgStApplyName')?.addEventListener('click', () => {
+      if (nameEl) nameEl.value = r.name;
+      updLinkHint();
+    });
+  };
   document.getElementById('lsgStSal')?.addEventListener('input', updPrev);
   document.getElementById('lsgStMpf')?.addEventListener('input', updPrev);
+  document.getElementById('lsgStLinked')?.addEventListener('change', updLinkHint);
+  document.getElementById('lsgStName')?.addEventListener('input', updLinkHint);
+  updLinkHint();
+}
+
+function openLsgActivityStatusModal(gid) {
+  const g = getGroupById(gid);
+  const data = loadData();
+  const link = data.activityLinks.find(x => String(x.activityId) === String(gid));
+  if (!g || !link) return lsgToast('找不到對應活動或 LSG 關聯紀錄。');
+  const info = getLinkStatusInfo(link, g);
+  const hasAct = lsgNum(link.actualCost) > 0;
+  openModal(`<h3>更改活動狀態 · ${lsgEsc(g.name)}</h3><div class="mb">
+    <div class="grid2">
+      <div class="f"><label for="lsgMsStatus">活動狀態 *</label>
+        <select id="lsgMsStatus">${LSG_ACT_STATUSES.map(v => `<option value="${v}"${info.status === v ? ' selected' : ''}>${lsgEsc(LSG_ACT_STATUS_LABELS[v])}</option>`).join('')}</select>
+      </div>
+      <div class="f" id="lsgMsDefWrap"${info.status === 'deferred' ? '' : ' hidden'}><label for="lsgMsDefYear">延至學年 *</label>
+        <input id="lsgMsDefYear" maxlength="12" value="${lsgEsc(info.deferredToYear)}" placeholder="例：2027/28">
+      </div>
+    </div>
+    <div class="f" id="lsgMsRsnWrap"${info.isStopped ? '' : ' hidden'}><label for="lsgMsReason">原因（請註明）*</label>
+      <input id="lsgMsReason" maxlength="180" value="${lsgEsc(info.statusReason)}" placeholder="例：報名人數不足／外購導師檔期未能配合">
+    </div>
+    <div id="lsgMsFinBox" class="call warn" style="margin-top:8px"${info.isStopped ? '' : ' hidden'}>
+      <div><b>財政結算與預算釋放</b></div>
+      <div class="small" style="margin:4px 0 8px">原定預計金額（<b>保留作對照</b>）：<b>${lsgMoney(link.estimatedCost, { dec: true })}</b></div>
+      ${hasAct ? `
+        <label style="display:flex;gap:7px;align-items:center;margin-bottom:6px;cursor:pointer"><input type="radio" name="lsgMsZeroMode" value="zero" checked style="width:auto"><span>將實際金額歸零（<b>$0</b>）— 釋放全部 ${lsgMoney(link.estimatedCost)} 預算</span></label>
+        <label style="display:flex;gap:7px;align-items:center;margin-bottom:6px;cursor:pointer"><input type="radio" name="lsgMsZeroMode" value="keep" style="width:auto"><span>保留或改填已付訂金／不可退回費用 (HK$)</span></label>
+      ` : '<div class="small" style="margin-bottom:6px">目前實際金額為 $0；如有已付訂金／不可退回費用，可於下方手動填入：</div>'}
+      <div class="f" style="margin:0"><label for="lsgMsActCost">實際金額／已付訂金 (HK$)</label><input id="lsgMsActCost" type="number" min="0" step="0.01" value="${hasAct ? '0' : lsgEsc(link.actualCost)}"${hasAct ? ' disabled' : ''}></div>
+    </div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">更新狀態</button></div>`, async () => {
+    const st = document.getElementById('lsgMsStatus')?.value || 'confirmed';
+    const defYr = st === 'deferred' ? (document.getElementById('lsgMsDefYear')?.value || '').trim() : '';
+    const rsn = (st === 'cancelled' || st === 'deferred') ? (document.getElementById('lsgMsReason')?.value || '').trim() : '';
+    if (st === 'deferred' && !defYr) return lsgToast('請填寫延至學年（例如 2027/28）。');
+    if ((st === 'cancelled' || st === 'deferred') && !rsn) return lsgToast('請註明取消或延期原因。');
+
+    const d2 = loadData();
+    const lk2 = d2.activityLinks.find(x => String(x.activityId) === String(gid));
+    if (!lk2) return closeModal();
+    lk2.status = st;
+    lk2.deferredToYear = defYr;
+    lk2.statusReason = rsn;
+    if (st === 'cancelled' || st === 'deferred') {
+      const zeroMode = document.querySelector('input[name="lsgMsZeroMode"]:checked')?.value;
+      if (zeroMode === 'zero') lk2.actualCost = 0;
+      else lk2.actualCost = Math.max(0, lsgNum(document.getElementById('lsgMsActCost')?.value));
+    }
+    saveData(d2);
+
+    g.status = st;
+    if (st === 'deferred') g.deferredToYear = defYr; else delete g.deferredToYear;
+    if (st === 'cancelled' || st === 'deferred') g.statusReason = rsn; else delete g.statusReason;
+    if (typeof nowStr === 'function') g.updatedAt = nowStr();
+    if (typeof S !== 'undefined' && S.me) g.updatedBy = S.me.u;
+    if (typeof audit === 'function') audit('更改活動狀態', `${g.name} → ${LSG_ACT_STATUS_LABELS[st]}${defYr ? ' (' + defYr + ')' : ''}`);
+    if (typeof save === 'function') await save();
+
+    closeModal();
+    renderLsg();
+    if (typeof renderGroups === 'function') renderGroups();
+    if (typeof document !== 'undefined') {
+      const ct = document.getElementById('ctGroups');
+      if (ct && typeof yearGroups === 'function' && typeof actIsActive === 'function') ct.textContent = yearGroups().filter(actIsActive).length;
+    }
+    const released = (st === 'cancelled' || st === 'deferred') ? Math.max(0, lsgNum(lk2.estimatedCost) - lsgNum(lk2.actualCost)) : 0;
+    lsgToast(`已更新狀態為「${getLinkStatusInfo(lk2, g).badgeText}」${released > 0 ? `，釋放預算 ${lsgMoney(released)}` : ''}。`);
+  });
+
+  const syncMs = () => {
+    const st = document.getElementById('lsgMsStatus')?.value || 'confirmed';
+    const isSp = st === 'cancelled' || st === 'deferred';
+    const dw = document.getElementById('lsgMsDefWrap');
+    const rw = document.getElementById('lsgMsRsnWrap');
+    const fb = document.getElementById('lsgMsFinBox');
+    const di = document.getElementById('lsgMsDefYear');
+    if (dw) dw.hidden = st !== 'deferred';
+    if (rw) rw.hidden = !isSp;
+    if (fb) fb.hidden = !isSp;
+    if (st === 'deferred' && di && !di.value.trim() && typeof nextYear === 'function') {
+      di.value = nextYear(g.year || (typeof S !== 'undefined' && S.year) || '') || '';
+    }
+  };
+  document.getElementById('lsgMsStatus')?.addEventListener('change', syncMs);
+  document.querySelectorAll('input[name="lsgMsZeroMode"]').forEach(r => r.addEventListener('change', () => {
+    const inp = document.getElementById('lsgMsActCost');
+    if (!inp) return;
+    if (r.checked && r.value === 'zero') { inp.value = '0'; inp.disabled = true; }
+    else if (r.checked) { inp.value = String(link.actualCost); inp.disabled = false; inp.focus(); }
+  }));
 }
 
 function openResourceModal(existing) {
@@ -20289,6 +20669,10 @@ function renderAlertAndKpisHtml(sum, mode) {
     </div>
     <div class="lsg-gauge-legend"><span>0%</span><span>綠色 &lt;25% · 黃色 25%–30% · 紅色 &gt;30%</span><span>40%+</span></div>
   </div>
+  ${sum.stoppedLinks.length ? `<div class="lsg-release-banner">
+    <b>💡 預算釋放與重新調配提示：</b>目前有 <b>${sum.stoppedLinks.length}</b> 項活動已取消／延期（原定預算 ${lsgMoney(sum.stoppedOrigEst)}${sum.stoppedForfeited > 0 ? `，已付不可退費用 ${lsgMoney(sum.stoppedForfeited)}` : ''}），共釋放預算 <b>${lsgMoney(sum.releasedBudget)}</b>。${isBudget ? '上方「預計總支出」及「預計剩餘金額」已自動反映此釋放額，請及早重新調配資源，避免學年結餘超過 30% 上限。' : '切換至「預計開支（預算）」可檢視修訂後餘款；如實際金額尚餘未退回數額，請於「活動關聯 B / C → 改狀態」確認歸零或保留訂金。'}
+  </div>` : ''}
+  ${!isBudget && sum.draftLinks.length ? `<div class="call info" style="margin:0 0 14px">尚有 <b>${sum.draftLinks.length}</b> 項「預算規劃中（待補詳情）」活動未確認為已落實、取消或延期。</div>` : ''}
   <div class="lsg-kpis">
     <div class="lsg-kpi"><div class="k">總收入 (d) = a+b+c</div><div class="v">${lsgMoney(sum.d)}</div><div class="s">承上 ${lsgMoney(sum.a)} · b ${lsgMoney(sum.b)} · c ${lsgMoney(sum.c)}</div></div>
     <div class="lsg-kpi is-exp"><div class="k">${isBudget ? '預計總支出 (e)' : '實際總支出 (e)'}</div><div class="v">${lsgMoney(totalExp)}</div><div class="s">${isBudget ? '項目 1–5 預計金額' : '項目 1–6 實際金額'}</div></div>
@@ -20342,8 +20726,8 @@ function renderDashboardTab(data, sum) {
         <tbody>
           <tr><td><b>1. 增聘教師</b></td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td>${sum.teacherStaff.length} 人 · ${sum.teacherFte} FTE（薪金 ${lsgMoney(sum.teacherSalary)} + MPF ${lsgMoney(sum.teacherMpf)}）</td></tr>
           <tr><td><b>2. 增聘教學助理</b></td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td>${sum.taStaff.length} 人 · ${sum.taFte} FTE（薪金 ${lsgMoney(sum.taSalary)} + MPF ${lsgMoney(sum.taMpf)}）</td></tr>
-          <tr><td><b>3. 外購專業服務 (B)</b></td><td class="lsg-num">${lsgMoney(sum.bEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.bAct, { dec: true })}</td><td>${sum.bLinks.length} 項 · 總時數 ${lsgFmtHours(sum.bHours)} 小時</td></tr>
-          <tr><td><b>4. 校內活動/培訓/家校合作 (C)</b> <span class="small muted">（預算列第 5 項；報告列第 4 項）</span></td><td class="lsg-num">${lsgMoney(sum.cEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.cAct, { dec: true })}</td><td>${sum.cLinks.length} 項 · 總時數 ${lsgFmtHours(sum.cHours)} 小時</td></tr>
+          <tr><td><b>3. 外購專業服務 (B)</b></td><td class="lsg-num">${lsgMoney(sum.bEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.bAct, { dec: true })}</td><td>有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)} 小時${sum.bReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.bReleased)}</b>` : ''}</td></tr>
+          <tr><td><b>4. 校內活動/培訓/家校合作 (C)</b> <span class="small muted">（預算列第 5 項；報告列第 4 項）</span></td><td class="lsg-num">${lsgMoney(sum.cEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.cAct, { dec: true })}</td><td>有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)} 小時${sum.cReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.cReleased)}</b>` : ''}</td></tr>
           <tr><td><b>5. 購置學習資源 (D)</b> <span class="small muted">（預算列第 4 項；報告列第 5 項）</span></td><td class="lsg-num">${lsgMoney(sum.dEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.dAct, { dec: true })}</td><td>${data.resources.length} 項採購紀錄</td></tr>
           <tr><td><b>6. 其他</b> <span class="small muted">（僅於學年財政報告計算）</span></td><td class="lsg-num muted">不列入預算</td><td class="lsg-num">${lsgMoney(sum.oAct, { dec: true })}</td><td>${data.others.length} 項其他支出</td></tr>
         </tbody>
@@ -20367,18 +20751,26 @@ function renderStaffTab(data, sum) {
       </div>
       <div class="card-b">
         ${data.staff.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
-          <thead><tr><th>姓名／代號</th><th>類別</th><th class="lsg-num">FTE</th><th class="lsg-num">全年薪金</th><th class="lsg-num">強積金</th><th class="lsg-num">總數</th><th>服務目的／備註</th><th style="width:120px">操作</th></tr></thead>
-          <tbody>${data.staff.map(st => `<tr>
-            <td><b>${lsgEsc(st.name)}</b></td><td>${lsgEsc(st.category)}</td><td class="lsg-num">${st.fte}</td>
+          <thead><tr><th>姓名／代號</th><th>全校名單連結</th><th>類別</th><th class="lsg-num">FTE</th><th class="lsg-num">全年薪金</th><th class="lsg-num">強積金</th><th class="lsg-num">總數</th><th>服務目的／備註</th><th style="width:120px">操作</th></tr></thead>
+          <tbody>${data.staff.map(st => {
+            const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
+            const lkCell = lk.state === 'linked'
+              ? `<span class="lsg-pill ok">🔗 ${lsgEsc(lk.staff.name)}</span><div class="small muted" style="margin-top:2px">${lk.acct ? '已有帳戶 (' + lsgEsc(lk.acct.u) + ')' : '未開帳戶'}</div>`
+              : lk.state === 'missing'
+                ? `<button type="button" class="lsg-link-pill is-missing" data-lsg-edit-staff="${lsgEsc(st.id)}" title="點擊重新配對">⚠️ 連結已失效</button>`
+                : `<button type="button" class="lsg-link-pill" data-lsg-edit-staff="${lsgEsc(st.id)}" title="點擊補選全校職員名單">⏳ 尚未連結（待聘）</button>`;
+            return `<tr>
+            <td><b>${lsgEsc(st.name)}</b></td><td>${lkCell}</td><td>${lsgEsc(st.category)}</td><td class="lsg-num">${st.fte}</td>
             <td class="lsg-num">${lsgMoney(st.salary, { dec: true })}</td><td class="lsg-num">${lsgMoney(st.mpf, { dec: true })}</td>
-            <td class="lsg-num"><b>${lsgMoney(st.salary + st.mpf, { dec: true })}</b></td>
+            <td class="num lsg-num"><b>${lsgMoney(st.salary + st.mpf, { dec: true })}</b></td>
             <td>${lsgEsc(st.servicePurpose || '—')}${st.notes ? `<div class="small muted">${lsgEsc(st.notes)}</div>` : ''}</td>
             <td style="white-space:nowrap">
               <button type="button" class="btn sm ghost" data-lsg-edit-staff="${lsgEsc(st.id)}">編輯</button>
               <button type="button" class="btn sm ghost danger" data-lsg-del-staff="${lsgEsc(st.id)}">刪除</button>
             </td>
-          </tr>`).join('')}</tbody>
-          <tfoot><tr><td colspan="2">合計（${data.staff.length} 人）</td><td class="lsg-num">${lsgRound2(sum.teacherFte + sum.taFte)}</td><td class="lsg-num">${lsgMoney(sum.teacherSalary + sum.taSalary, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherMpf + sum.taMpf, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.staffTotal, { dec: true })}</td><td colspan="2"></td></tr></tfoot>
+          </tr>`;
+          }).join('')}</tbody>
+          <tfoot><tr><td colspan="3">合計（${data.staff.length} 人）</td><td class="lsg-num">${lsgRound2(sum.teacherFte + sum.taFte)}</td><td class="lsg-num">${lsgMoney(sum.teacherSalary + sum.taSalary, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherMpf + sum.taMpf, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.staffTotal, { dec: true })}</td><td colspan="2"></td></tr></tfoot>
         </table></div>` : '<div class="lsg-empty">暫未有聘請人員。按右上角「＋ 新增人員」建立合約教師或教學助理（例如 TA Yat）。</div>'}
       </div>
     </div>
@@ -20393,21 +20785,28 @@ function renderStaffTab(data, sum) {
         <div class="lsg-tip" style="margin-top:0;margin-bottom:12px">＊${lsgEsc(LSG_STAFF_TIP)}</div>
         ${workloads.length ? `<div class="lsg-workload-grid">${workloads.map(wl => `<article class="lsg-workload-card">
           <div class="lsg-workload-hd">
-            <div><h4>${lsgEsc(wl.staff.name)}</h4><div class="small muted">${lsgEsc(wl.staff.category)} · ${wl.staff.fte} FTE</div></div>
+            <div><h4>${lsgEsc(wl.staff.name)}${(() => { const lk = wl.linkInfo || resolveLinkedSchoolStaff(wl.staff.linkedStaffId); return lk.state === 'unlinked' ? ' <span class="lsg-pill muted">待聘</span>' : (lk.state === 'linked' && lk.staff.name !== wl.staff.name ? ` <small class="muted">→ ${lsgEsc(lk.staff.name)}</small>` : ''); })()}</h4><div class="small muted">${lsgEsc(wl.staff.category)} · ${wl.staff.fte} FTE</div></div>
             <button type="button" class="btn sm ghost" data-lsg-copy-duty="${lsgEsc(wl.staff.id)}">📋 複製 Duty List</button>
           </div>
           <div class="lsg-workload-stats">
-            <span>活動 <b>${wl.activityCount}</b> 項</span>
+            <span>有效活動 <b>${wl.activityCount}</b> 項</span>
             <span>總場數 <b>${wl.totalSessions}</b> 節</span>
             <span>總時數 <b>${lsgFmtHours(wl.totalHours)}</b> 小時</span>
             <span>組員 <b>${wl.totalStudents}</b> 人次</span>
             <span>實到 <b>${wl.totalPresent}</b>${wl.totalRecorded ? '/' + wl.totalRecorded : ''} 人次</span>
+            ${wl.stoppedCount ? `<span class="lsg-pill warn" style="font-size:11px">另列 ${wl.stoppedCount} 項取消／延期（不計時數）</span>` : ''}
           </div>
           <ul class="lsg-workload-list">
-            ${wl.items.length ? wl.items.map(it => `<li>
-              <div class="ttl"><span class="lsg-pill ${it.sectionType === 'B_outsourced' ? 'b' : 'c'}">${it.sectionType === 'B_outsourced' ? 'B 外購' : 'C 校內'}</span><span>${lsgEsc(it.name)}</span></div>
-              <div class="meta">${lsgEsc(it.itemName || '—')} · ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時 · 組員 ${it.memCount} 人 · ${it.recordedCount ? `出席 ${it.presentCount}/${it.recordedCount}（${it.rate}%）` : '暫無點名紀錄'}</div>
-            </li>`).join('') : '<li class="muted" style="text-align:center">暫未獲指派協助任何已關聯 LSG 的活動</li>'}
+            ${wl.items.length ? wl.items.map(it => {
+              const stInfo = it.st || { isStopped: false, isDraft: false, isActive: true, badgeText: '', badgeCls: 'ok', statusReason: '' };
+              const stPill = stInfo.isActive ? '' : `<span class="lsg-pill ${stInfo.badgeCls}">${lsgEsc(stInfo.badgeText)}</span>`;
+              return `<li${stInfo.isStopped ? ' class="is-stopped"' : ''}>
+              <div class="ttl"><span class="lsg-pill ${it.sectionType === 'B_outsourced' ? 'b' : 'c'}">${it.sectionType === 'B_outsourced' ? 'B 外購' : 'C 校內'}</span>${stPill}<span class="ttl-name">${lsgEsc(it.name)}</span></div>
+              ${stInfo.isStopped
+                ? `<div class="meta">${lsgEsc(it.itemName || '—')} · 原定 ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時（<b>不計入有效總時數</b>）${stInfo.statusReason ? `<br>原因：${lsgEsc(stInfo.statusReason)}` : ''}</div>`
+                : `<div class="meta">${lsgEsc(it.itemName || '—')} · ${it.sessions} 節 / ${lsgFmtHours(it.totalHours)} 小時 · 組員 ${it.memCount} 人 · ${it.recordedCount ? `出席 ${it.presentCount}/${it.recordedCount}（${it.rate}%）` : '暫無點名紀錄'}</div>`}
+            </li>`;
+            }).join('') : '<li class="muted" style="text-align:center">暫未獲指派協助任何已關聯 LSG 的活動</li>'}
           </ul>
         </article>`).join('')}</div>` : '<div class="lsg-empty">新增人員並於活動表單底部勾選「協助人員」後，系統會自動計算工作量。</div>'}
       </div>
@@ -20435,31 +20834,35 @@ function renderActivitiesTab(data, sum) {
       </div>
       <div class="card-b">
         ${rows.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
-          <thead><tr><th>分類</th><th>KEEP 活動 / 項目</th><th>支援類別</th><th>外購機構</th><th class="lsg-num">總時數</th><th class="lsg-num">每小時均價(實際)</th><th>協助人員</th><th class="lsg-num">預計金額</th><th class="lsg-num">實際金額</th><th style="width:140px">操作</th></tr></thead>
+          <thead><tr><th>分類</th><th>狀態</th><th>KEEP 活動 / 項目</th><th>支援類別</th><th>外購機構</th><th class="lsg-num">總時數</th><th class="lsg-num">每小時均價(實際)</th><th>協助人員</th><th class="lsg-num">預計金額</th><th class="lsg-num">實際金額</th><th style="width:190px">操作</th></tr></thead>
           <tbody>${rows.map(x => {
             const isB = x.link.sectionType === 'B_outsourced';
+            const stopped = x.st.isStopped;
             const helpers = x.link.staffIds.map(id => staffMap.get(id) || '').filter(Boolean).join('、') || '—';
-            return `<tr>
+            const released = stopped ? Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)) : 0;
+            return `<tr${stopped ? ' class="lsg-row-stopped"' : ''}>
               <td><span class="lsg-pill ${isB ? 'b' : 'c'}">${isB ? 'B. 外購' : 'C. 校內'}</span></td>
-              <td><b>${lsgEsc(x.group.name)}</b><div class="small muted">${lsgEsc(x.link.itemName)} · ${x.link.sessions} 節 × ${x.link.hoursPerSession}h</div></td>
+              <td><span class="lsg-pill ${x.st.badgeCls}">${lsgEsc(x.st.badgeText)}</span>${stopped && x.st.statusReason ? `<div class="small muted" style="margin-top:3px;max-width:160px">${lsgEsc(x.st.statusReason)}</div>` : ''}</td>
+              <td><b class="lsg-act-ttl">${lsgEsc(x.group.name)}</b><div class="small muted">${lsgEsc(x.link.itemName)} · ${x.link.sessions} 節 × ${x.link.hoursPerSession}h</div></td>
               <td class="small">${lsgEsc(x.link.supportCategory || '—')}</td>
               <td class="small">${isB ? lsgEsc(x.link.vendorName || '—') : '<span class="muted">不適用</span>'}</td>
-              <td class="lsg-num">${lsgFmtHours(x.metrics.totalHours)} h</td>
-              <td class="lsg-num">${x.metrics.avgHourlyAct === null ? '—' : lsgMoney(x.metrics.avgHourlyAct, { dec: true })}</td>
+              <td class="lsg-num">${stopped ? `<span class="lsg-strike">${lsgFmtHours(x.metrics.totalHours)} h</span><span class="small muted">不計入</span>` : `${lsgFmtHours(x.metrics.totalHours)} h`}</td>
+              <td class="lsg-num">${stopped ? '—' : (x.metrics.avgHourlyAct === null ? '—' : lsgMoney(x.metrics.avgHourlyAct, { dec: true }))}</td>
               <td class="small">${lsgEsc(helpers)}</td>
-              <td class="lsg-num">${lsgMoney(x.link.estimatedCost, { dec: true })}</td>
+              <td class="lsg-num">${stopped ? `<span class="lsg-strike" title="原定預計金額（保留作對照）">${lsgMoney(x.link.estimatedCost, { dec: true })}</span><span class="small" style="color:#7c4a03">${released > 0 ? '釋放 ' + lsgMoney(released) : '無釋放'}</span>` : lsgMoney(x.link.estimatedCost, { dec: true })}</td>
               <td class="lsg-num"><b>${lsgMoney(x.link.actualCost, { dec: true })}</b></td>
               <td style="white-space:nowrap">
+                <button type="button" class="btn sm ghost" data-lsg-status-act="${lsgEsc(x.group.id)}">改狀態</button>
                 <button type="button" class="btn sm ghost" data-lsg-open-act="${lsgEsc(x.group.id)}">編輯</button>
-                <button type="button" class="btn sm ghost danger" data-lsg-unlink-act="${lsgEsc(x.group.id)}">解除關聯</button>
+                <button type="button" class="btn sm ghost danger" data-lsg-unlink-act="${lsgEsc(x.group.id)}">解除</button>
               </td>
             </tr>`;
           }).join('')}</tbody>
           <tfoot><tr>
-            <td colspan="4">目前篩選合計（${rows.length} 項）</td>
-            <td class="lsg-num">${lsgFmtHours(rows.reduce((s, x) => s + x.metrics.totalHours, 0))} h</td>
+            <td colspan="5">目前篩選合計（有效 ${rows.filter(x => !x.st.isStopped).length} 項${rows.some(x => x.st.isStopped) ? `，另列 ${rows.filter(x => x.st.isStopped).length} 項取消／延期` : ''}）</td>
+            <td class="lsg-num">${lsgFmtHours(rows.reduce((s, x) => s + (x.st.isStopped ? 0 : x.metrics.totalHours), 0))} h</td>
             <td></td><td></td>
-            <td class="lsg-num">${lsgMoney(rows.reduce((s, x) => s + lsgNum(x.link.estimatedCost), 0), { dec: true })}</td>
+            <td class="lsg-num">${lsgMoney(rows.reduce((s, x) => s + (x.st.isStopped ? lsgNum(x.link.actualCost) : lsgNum(x.link.estimatedCost)), 0), { dec: true })}</td>
             <td class="lsg-num">${lsgMoney(rows.reduce((s, x) => s + lsgNum(x.link.actualCost), 0), { dec: true })}</td>
             <td></td>
           </tr></tfoot>
@@ -20472,7 +20875,7 @@ function renderActivitiesTab(data, sum) {
         ${unlinked.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
           <thead><tr><th>活動名稱</th><th>學年</th><th>負責人／機構</th><th class="lsg-num">人數</th><th style="width:140px">操作</th></tr></thead>
           <tbody>${unlinked.map(g => `<tr>
-            <td><b>${lsgEsc(g.name)}</b></td><td>${lsgEsc(g.year || '—')}</td>
+            <td><b>${lsgEsc(g.name)}</b>${typeof actStatusBadgeHTML === 'function' && actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</td><td>${lsgEsc(g.year || '—')}</td>
             <td>${lsgEsc(g.staff || '—')}${g.org ? ' · ' + lsgEsc(g.org) : ''}</td>
             <td class="lsg-num">${(g.members || []).length}</td>
             <td><button type="button" class="btn sm ghost" data-lsg-open-act="${lsgEsc(g.id)}" data-lsg-scroll="1">＋ 關聯至 LSG</button></td>
@@ -20694,6 +21097,7 @@ function bindLsgEvents(wrap) {
     lsgUi.actFilter = btn.dataset.lsgAf;
     renderLsg();
   });
+  wrap.querySelectorAll('[data-lsg-status-act]').forEach(btn => btn.onclick = () => openLsgActivityStatusModal(btn.dataset.lsgStatusAct));
   wrap.querySelectorAll('[data-lsg-open-act]').forEach(btn => btn.onclick = () => {
     const g = getGroupById(btn.dataset.lsgOpenAct);
     if (!g || typeof groupForm !== 'function') return lsgToast('找不到對應活動。');
@@ -20773,10 +21177,17 @@ window.KEEP_LSG = {
   computeSummary,
   computeStaffWorkload,
   surplusStatus,
+  ACT_STATUSES: LSG_ACT_STATUSES,
+  ACT_STATUS_LABELS: LSG_ACT_STATUS_LABELS,
+  getLinkStatusInfo,
+  getSchoolStaffList,
+  resolveLinkedSchoolStaff,
+  openLsgActivityStatusModal,
   getActivityLink,
   removeActivityLink,
   renderActivityFormSection,
   bindActivityFormSection,
+  onActivityFormStatusChange,
   saveActivityFormSection,
   buildBudgetPlanReportHtml,
   buildFinancialReportHtml,
@@ -22420,6 +22831,26 @@ const DemoServer = {
           ['stu-3b-02@' + yr]: { st: 'disagree', date: tPrev1, ch: 'eclass', no: '2627-S02', at: Date.now() - 86400000, by: 'senco' }
         },
         by: 'senco', updatedAt: nowStr(), updatedBy: 'senco'
+      },
+      {
+        id: 'grp-demo-3', year: yr, name: '專注力桌遊訓練小組（下學期）', status: 'draft_budget',
+        staff: '張支援', org: '香城社區支援中心',
+        svc: '3', tierS: '2', noatt: false, kind: 'sen', tag: '預算規劃',
+        day: dowToday, start: '14:15', end: '15:15', venue: '待定',
+        sessions: '', sdate: '', edate: '', dates: [],
+        members: [], att: {},
+        by: 'senco', updatedAt: nowStr(), updatedBy: 'senco'
+      },
+      {
+        id: 'grp-demo-4', year: yr, name: '感統歷奇日營', status: 'deferred',
+        deferredToYear: (typeof nextYear === 'function' ? nextYear(yr) : '2027/28'),
+        statusReason: '原定外購機構導師檔期未能配合，順延至下學年開辦',
+        staff: '陳主任、何助教', org: '香城歷奇教育中心',
+        svc: '9', tierS: '2', noatt: false, kind: 'sen', tag: '共融營',
+        day: dowToday, start: '09:00', end: '15:30', venue: '校外營地',
+        sessions: '1', sdate: t0, edate: t0, dates: [t0],
+        members: ['stu-1a-01@' + yr, 'stu-3b-01@' + yr], att: {},
+        by: 'senco', updatedAt: nowStr(), updatedBy: 'senco'
       }
     ];
 
@@ -22822,6 +23253,19 @@ async function demoSwitchRole(u, opts = {}) {
 }
 
 async function demoApplyJump(target) {
+  if (target === 'lsg') {
+    if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) {
+      toast('LSG 模組目前已透過 ENABLE_LSG_MODULE 關閉。');
+      return;
+    }
+    if (!can('admin')) {
+      await demoSwitchRole('senco', { view: 'lsg', silent: true });
+      toast('已自動切換為「陳主任（管理員）」檢視 LSG 財政預算與報告。');
+    } else {
+      go('lsg');
+    }
+    return;
+  }
   if (target === 'tourImport') {
     go('students');
     setTimeout(() => {
@@ -22862,19 +23306,6 @@ async function demoApplyJump(target) {
   if (target === 'bat' && !can('admin')) {
     await demoSwitchRole('senco', { view: 'bat', silent: true });
     toast('已自動切換為「陳主任（管理員）」檢視教師培訓 (BAT)。');
-    return;
-  }
-  if (target === 'lsg') {
-    if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) {
-      toast('LSG 模組目前已透過 ENABLE_LSG_MODULE 關閉。');
-      return;
-    }
-    if (!can('admin')) {
-      await demoSwitchRole('senco', { view: 'lsg', silent: true });
-      toast('已自動切換為「陳主任（管理員）」檢視 LSG 財政預算與報告。');
-    } else {
-      go('lsg');
-    }
     return;
   }
   if (target === 'visits' && !canEdit('visit') && !canSee('visit')) {
@@ -23330,8 +23761,20 @@ function seedDemoLsgData(force) {
   if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) return;
   try {
     const key = 'keep_lsg_module_data';
-    if (!force && localStorage.getItem(key)) return;
+    const verKey = 'keep_lsg_demo_ver';
+    const existingRaw = localStorage.getItem(key);
+    const curVer = localStorage.getItem(verKey);
+    if (!force && existingRaw) {
+      if (curVer === '2') return;
+      // Upgrade only untouched v1 demo payload automatically
+      try {
+        const parsed = JSON.parse(existingRaw);
+        const isV1Demo = parsed && Array.isArray(parsed.staff) && parsed.staff.some(x => x && x.id === 'lsg-staff-ta-yat') && !parsed.staff.some(x => x && x.id === 'lsg-staff-ta-vacant');
+        if (!isV1Demo) { localStorage.setItem(verKey, '2'); return; }
+      } catch (e) { return; }
+    }
     const yr = (typeof S !== 'undefined' && S && (S.year || S.liveYear)) || syOfDate(safeToday());
+    const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
     const sample = {
       settings: {
         schoolName: '香城小學',
@@ -23353,17 +23796,30 @@ function seedDemoLsgData(force) {
           salary: 320000,
           mpf: 16000,
           servicePurpose: '負責校內抽離讀寫訓練及支援協調（純虛構示範）',
-          notes: '示範資料'
+          notes: '示範資料（已單向連結全校 Staff List）',
+          linkedStaffId: 'st-lin'
         },
         {
           id: 'lsg-staff-ta-yat',
-          name: 'TA Yat',
+          name: 'TA 何助教',
           category: '教學助理(全職)',
           fte: 1,
           salary: 180000,
           mpf: 9000,
           servicePurpose: '協助社交及讀寫小組推行與課堂跟進（純虛構示範）',
-          notes: '示範資料'
+          notes: '示範資料（已單向連結全校 Staff List）',
+          linkedStaffId: 'st-ta'
+        },
+        {
+          id: 'lsg-staff-ta-vacant',
+          name: '新聘 TA A（待聘）',
+          category: '教學助理(兼職)',
+          fte: 0.5,
+          salary: 96000,
+          mpf: 4800,
+          servicePurpose: '預留協助下學期專注力訓練小組（示範「先留位、後配對」）',
+          notes: '4/5 月預算規劃留位，入職後可補選連結全校名單',
+          linkedStaffId: null
         }
       ],
       activityLinks: [
@@ -23382,7 +23838,10 @@ function seedDemoLsgData(force) {
           evaluation: '外購服務質素良好，學生能力得以提升',
           estimatedCost: 45000,
           actualCost: 42000,
-          staffIds: ['lsg-staff-ta-yat']
+          staffIds: ['lsg-staff-ta-yat'],
+          status: 'confirmed',
+          deferredToYear: '',
+          statusReason: ''
         },
         {
           activityId: 'grp-demo-2',
@@ -23399,7 +23858,50 @@ function seedDemoLsgData(force) {
           evaluation: '訓練導師表現專業，能引導學生投入參與，學生進步明顯',
           estimatedCost: 12000,
           actualCost: 10500,
-          staffIds: ['lsg-staff-lin', 'lsg-staff-ta-yat']
+          staffIds: ['lsg-staff-lin', 'lsg-staff-ta-yat'],
+          status: 'confirmed',
+          deferredToYear: '',
+          statusReason: ''
+        },
+        {
+          activityId: 'grp-demo-3',
+          sectionType: 'B_outsourced',
+          itemName: '專注力訓練小組',
+          supportCategory: '3. 專注力訓練',
+          servicePurpose: '預算規劃中，待下學期確認導師及學生名單',
+          vendorName: '香城社區支援中心',
+          sessions: 8,
+          hoursPerSession: 1,
+          targetSenCategories: ['注意力不足/過度活躍症學生'],
+          targetHeadcount: 6,
+          indicator: '教師問卷',
+          evaluation: '',
+          estimatedCost: 28000,
+          actualCost: 0,
+          staffIds: ['lsg-staff-ta-vacant'],
+          status: 'draft_budget',
+          deferredToYear: '',
+          statusReason: ''
+        },
+        {
+          activityId: 'grp-demo-4',
+          sectionType: 'B_outsourced',
+          itemName: '共融生活營',
+          supportCategory: '8. 其他（例如︰外購融合教育活動/未能分類）',
+          servicePurpose: '透過歷奇體驗提升學生抗逆與團隊合作能力',
+          vendorName: '香城歷奇教育中心',
+          sessions: 1,
+          hoursPerSession: 6,
+          targetSenCategories: ['全校有特殊教育需要學生'],
+          targetHeadcount: 12,
+          indicator: '參加者意見',
+          evaluation: '',
+          estimatedCost: 36000,
+          actualCost: 3000,
+          staffIds: ['lsg-staff-ta-yat'],
+          status: 'deferred',
+          deferredToYear: nxtYr,
+          statusReason: '原定外購機構導師檔期未能配合，順延至下學年開辦（保留不可退回營地訂金 $3,000）'
         }
       ],
       resources: [
@@ -23424,6 +23926,7 @@ function seedDemoLsgData(force) {
       ]
     };
     localStorage.setItem(key, JSON.stringify(sample));
+    localStorage.setItem(verKey, '2');
   } catch (e) {}
 }
 
