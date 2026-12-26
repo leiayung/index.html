@@ -1832,7 +1832,24 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 .lsg-tick span{position:absolute;top:17px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--ink-2)}
 .lsg-gauge-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:16px}
 
-#v-lsg .lsg-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:16px}
+#v-lsg .lsg-stack-wrap{margin:10px 0 4px;position:relative;padding-top:26px;padding-bottom:6px}
+#v-lsg .lsg-stack-track{display:flex;height:22px;width:100%;border-radius:999px;background:#e6eeeb;border:1px solid rgba(20,34,31,.14);overflow:hidden;position:relative}
+#v-lsg .lsg-seg-actual{height:100%;background:linear-gradient(90deg,#0f5c4e,#146c5c);transition:width .25s ease;flex:none}
+#v-lsg .lsg-seg-committed{height:100%;background:repeating-linear-gradient(-45deg,#5eb39f,#5eb39f 6px,#9fd7c9 6px,#9fd7c9 12px);transition:width .25s ease;flex:none}
+#v-lsg .lsg-min-line{position:absolute;top:19px;bottom:0;border-left:2px dashed #b8322c;pointer-events:none;z-index:3}
+#v-lsg .lsg-min-line span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;white-space:nowrap;color:#8a221d;background:#fff;border:1px solid #e2a29d;border-radius:999px;padding:1px 7px;line-height:1.35;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+#v-lsg .lsg-min-line.align-right span{left:auto;right:0;transform:none}
+#v-lsg .lsg-min-line.align-left span{left:0;transform:none}
+#v-lsg .lsg-stack-legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12px;color:var(--ink-2);margin-top:8px}
+#v-lsg .lsg-lg-item{display:inline-flex;align-items:center;gap:6px}
+#v-lsg .lsg-lg-sw{display:inline-block;width:14px;height:10px;border-radius:3px;border:1px solid rgba(20,34,31,.15)}
+#v-lsg .lsg-lg-sw.actual{background:#146c5c}
+#v-lsg .lsg-lg-sw.committed{background:repeating-linear-gradient(-45deg,#5eb39f,#5eb39f 3px,#9fd7c9 3px,#9fd7c9 6px)}
+#v-lsg .lsg-lg-sw.remain{background:#e6eeeb}
+#v-lsg .lsg-export-note{display:inline-flex;align-items:center;font-size:11.5px;color:var(--ink-3);background:#f3f7f6;border:1px solid var(--line-2);border-radius:6px;padding:3px 8px}
+#v-lsg .lsg-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:1024px){#v-lsg .lsg-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#v-lsg .lsg-kpis{grid-template-columns:1fr}}
 #v-lsg .lsg-kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 15px;box-shadow:var(--sh);position:relative;overflow:hidden}
 #v-lsg .lsg-kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--pine)}
 #v-lsg .lsg-kpi.is-exp::after{background:var(--blue)}
@@ -2348,6 +2365,55 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
               </ol>
               <div class="call info" style="margin-top:10px">教師問卷：每位老師的每份問卷各有獨立金鑰，金鑰只存在檔案櫃內。未匯出備份而換機或重裝，該批回覆便無法匯入。</div>
               <div class="call" style="margin-top:10px">匯出檔以你的密碼加密。若全部使用者同時忘記密碼，資料無法復原。</div>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="policyCfgCard" style="margin-top:16px">
+          <div class="card-h">
+            <h3>政策門檻與提示設定</h3>
+            <span class="hint">設定後即時套用至儀表板、預警燈號與報表，並隨檔案櫃加密保存</span>
+          </div>
+          <div class="card-b">
+            <div class="call info" style="margin:0 0 14px">預設數值僅供參考，如教育局最新通告有更新，學校可隨時於此自行調整並即時套用。</div>
+            <div id="policyLsgGroup" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px dashed var(--line)">
+              <h4 style="margin:0 0 8px;font-size:14px;color:var(--pine-d)">LSG 財政運用與盈餘提示門檻</h4>
+              <div class="grid2">
+                <div class="f" style="margin-bottom:6px">
+                  <label for="setLsgSurplusCap">LSG 盈餘留存上限（%）— 紅線警示</label>
+                  <input id="setLsgSurplusCap" type="number" min="1" max="100" step="1" value="30">
+                  <p class="hint" id="setLsgMinUtilHint" style="margin-top:4px">最低運用線：<b>70%</b>（進度條垂直虛線位置 = 100% − 盈餘上限）</p>
+                </div>
+                <div class="f" style="margin-bottom:6px">
+                  <label for="setLsgWarnPct">LSG 提早預警門檻（%）— 黃燈緩衝提示</label>
+                  <input id="setLsgWarnPct" type="number" min="0" max="100" step="1" value="25">
+                  <p class="hint" style="margin-top:4px">未動用餘額高於此值但未超上限時顯示黃色提醒（必須 ≤ 盈餘上限）。</p>
+                </div>
+              </div>
+            </div>
+            <div id="policyBatGroup">
+              <h4 style="margin:0 0 8px;font-size:14px;color:var(--pine-d)">教師培訓（BAT）達標門檻設定</h4>
+              <div class="grid3">
+                <div class="p1blk" style="margin:0">
+                  <h4 style="margin:0 0 8px;font-size:13px">基礎課程（Basic · B）</h4>
+                  <div class="f" style="margin-bottom:8px"><label for="setBatTargetB">達標百分比（%）</label><input id="setBatTargetB" type="number" min="0" max="100" step="1" value="80"></div>
+                  <div class="f" style="margin:0"><label for="setBatHoursB">目標時數（小時）</label><input id="setBatHoursB" type="number" min="0" max="500" step="1" value="30"></div>
+                </div>
+                <div class="p1blk" style="margin:0">
+                  <h4 style="margin:0 0 8px;font-size:13px">高級課程（Advanced · A）</h4>
+                  <div class="f" style="margin-bottom:8px"><label for="setBatTargetA">達標百分比（%）</label><input id="setBatTargetA" type="number" min="0" max="100" step="1" value="20"></div>
+                  <div class="f" style="margin:0"><label for="setBatHoursA">目標時數（小時）</label><input id="setBatHoursA" type="number" min="0" max="500" step="1" value="72"></div>
+                </div>
+                <div class="p1blk" style="margin:0">
+                  <h4 style="margin:0 0 8px;font-size:13px">專題課程（Thematic · T）</h4>
+                  <div class="f" style="margin-bottom:8px"><label for="setBatTargetT">達標百分比（%）</label><input id="setBatTargetT" type="number" min="0" max="100" step="1" value="25"></div>
+                  <div class="f" style="margin:0"><label for="setBatHoursT">目標時數（小時／科）</label><input id="setBatHoursT" type="number" min="0" max="500" step="1" value="60"></div>
+                </div>
+              </div>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center">
+              <button class="btn" type="button" id="btnSavePolicyThresholds">套用並儲存門檻設定</button>
+              <button class="btn sm ghost" type="button" id="btnResetPolicyThresholds">還原系統預設</button>
+              <span class="hint" id="policyUpdatedHint"></span>
             </div>
           </div>
         </div>
@@ -2942,6 +3008,7 @@ const S = {
   uRaw: null, mRaw: null, kek: null,
   keys: { shared: null, sharedRaw: null, cls: {} },   // cls: {cls:{key,raw}}
   view: 'students', dirty: false, autosave: true,
+  lsgData: null, lsgDirty: false,
   q: '', f: { cls: '', tier: '', edb: '', rep: '', nogrp: '' },
   mode: 'grid', selected: null, lockT: null, lastUser: '',
   sum: { scope: 'one', pick: '', year: null, pages: [] }
@@ -3232,6 +3299,82 @@ function showStorageFailAlert() {
     if (typeof exportVault === 'function') exportVault();
   });
 }
+const DEFAULT_POLICY_THRESHOLDS = Object.freeze({
+  lsgSurplusCapPct: 30,
+  lsgWarnPct: 25,
+  batTargets: { b: 80, a: 20, t: 25 },
+  batHours: { b: 30, a: 72, t: 60 }
+});
+function _clampNum(v, lo, hi, fallback) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(lo, Math.min(hi, n));
+}
+function getPolicyThresholds() {
+  const st = (S.data && S.data.settings) || {};
+  const bat = (st.bat && typeof st.bat === 'object') ? st.bat : {};
+  const bt = (bat.targets && typeof bat.targets === 'object') ? bat.targets : {};
+  const bh = (bat.hours && typeof bat.hours === 'object') ? bat.hours : {};
+  const lsgSurplusCapPct = Math.round(_clampNum(st.lsgSurplusCapPct, 1, 100, DEFAULT_POLICY_THRESHOLDS.lsgSurplusCapPct) * 10) / 10;
+  const lsgWarnPct = Math.round(_clampNum(st.lsgWarnPct, 0, lsgSurplusCapPct, Math.min(DEFAULT_POLICY_THRESHOLDS.lsgWarnPct, lsgSurplusCapPct)) * 10) / 10;
+  return {
+    lsgSurplusCapPct,
+    lsgWarnPct,
+    batTargets: {
+      b: _clampNum(bt.b, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.b),
+      a: _clampNum(bt.a, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.a),
+      t: _clampNum(bt.t, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.t)
+    },
+    batHours: {
+      b: _clampNum(bh.b, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.b),
+      a: _clampNum(bh.a, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.a),
+      t: _clampNum(bh.t, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.t)
+    }
+  };
+}
+async function hydrateLsgFromVault() {
+  if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) {
+    S.lsgData = null;
+    S.lsgDirty = false;
+    return;
+  }
+  const raw = S.vault && S.vault.lsgData;
+  if (!raw || typeof raw !== 'object') {
+    S.lsgData = null;
+    S.lsgDirty = false;
+    return;
+  }
+  let parsed = null;
+  let needsEncrypt = false;
+  if (raw.iv && raw.ct && S.keys && S.keys.shared) {
+    try { parsed = await decJ(S.keys.shared, raw); } catch (e) { parsed = null; }
+  } else if (raw.settings || raw.staff || raw.activityLinks || raw.resources || raw.others) {
+    parsed = raw;
+    needsEncrypt = true;
+  }
+  if (parsed && typeof parsed === 'object') {
+    S.lsgData = (window.KEEP_LSG && typeof window.KEEP_LSG.normalizeData === 'function')
+      ? window.KEEP_LSG.normalizeData(parsed)
+      : parsed;
+    S.lsgDirty = needsEncrypt;
+  } else {
+    S.lsgData = null;
+    S.lsgDirty = false;
+  }
+}
+async function syncLsgToVault(force = false) {
+  if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) {
+    return false;
+  }
+  if (!S.vault || !S.keys || !S.keys.shared || !S.lsgData) return false;
+  if (!force && !S.lsgDirty && S.vault.lsgData) return false;
+  const plain = (window.KEEP_LSG && typeof window.KEEP_LSG.normalizeData === 'function')
+    ? window.KEEP_LSG.normalizeData(S.lsgData)
+    : S.lsgData;
+  S.lsgData = plain;
+  S.vault.lsgData = await encJ(S.keys.shared, plain);
+  return true;
+}
 function sharedPayload() {
   const d = S.data;
   const sDel = pruneTombstones(d.studentDel, 180);
@@ -3254,13 +3397,15 @@ async function _doLocalSave({settingsOnly = false} = {}) {
       S.vault.classes[bk] = await encJ(S.keys.cls[bk].key, list);
     }
   }
+  const lsgSynced = await syncLsgToVault();
   S.vault.shared = await encJ(S.keys.shared, sharedPayload());
   S.vault.updated = nowStr();
   if (S.me && S.data && document.getElementById('onbSlot')) renderOnboarding();
   S.autosave = true; S.dirty = true;
-  if (!S.persist) { setChip('session', '未寫入此電腦'); return; }
+  if (!S.persist) { if (lsgSynced) S.lsgDirty = false; setChip('session', '未寫入此電腦'); return; }
   const res = await KeepLocalStore.save(S.vault);
   if (res.ok) {
+    if (lsgSynced) S.lsgDirty = false;
     setChip('dirty', '已儲存 · 待匯出');
   } else {
     S.autosave = false;
@@ -3408,6 +3553,7 @@ $('#fSetup').addEventListener('submit', async e => {
     S.kek = r.kek; S.uRaw = r.uRaw; S.mRaw = new Uint8Array(await aesDec(r.uRaw, rec.mWrap));
     S.keys.shared = imp(r.shRaw); S.keys.sharedRaw = r.shRaw; S.keys.cls = r.cls;
     S.data = Object.assign({ students: [] }, r.shared);
+    S.lsgData = null; S.lsgDirty = false;
     S.data.settings.school = school; S.data.settings.liveYear = acYear(); S.liveYear = S.data.settings.liveYear; S.year = S.liveYear;
     await save(); audit('建立檔案櫃', '首位管理員 ' + u);
     enterApp(); toast('檔案櫃已建立。記得做第一份備份。');
@@ -3441,6 +3587,7 @@ async function enterFromUnlock(rec, r) {
   S.liveYear = [S.data.settings?.liveYear, S.vault.settings?.liveYear].find(validSchoolYear) || acYear();
   S.year = S.liveYear;
   S.sum = { scope: 'all', year: S.year, pick: '', override: '' };
+  await hydrateLsgFromVault();
   rec.lastLogin = nowStr(); S.lastUser = rec.u;
 }
 /* --- v1 → v2 遷移：改用按班別加密 --- */
@@ -3454,6 +3601,7 @@ async function migrateV1(v1payload) {
   S.mRaw = mRaw; S.keys.shared = imp(shRaw); S.keys.sharedRaw = shRaw; S.keys.cls = {};
   const live = acYear();
   const vault = { f: 'keep-vault', v: 4, school: S.vault.school, created: S.vault.created, updated: nowStr(), classes: {}, shared: null, users: S.vault.users };
+  if (S.vault && S.vault.lsgData !== undefined) vault.lsgData = S.vault.lsgData;
   S.vault = vault; S.liveYear = live;
   const students = v1payload.students || [];
   for (const cls of Array.from(new Set(students.map(x => x.cls || '未分班')))) {
@@ -3616,6 +3764,7 @@ function applyRole() {
   } catch (e) {}
   const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
   show('#navUsers', admin); show('#navBat', admin); show('#navLsg', _lsgOn && admin); show('#navAudit', admin); show('#navVaultLbl', admin || canSee('cfg'));
+  show('#policyLsgGroup', _lsgOn);
   if (S.view === 'lsg' && (!_lsgOn || !admin)) go('students');
   show('#btnAddStudent', editor && canEdit('stu')); show('#btnAddGroup', editor && canEdit('act'));
   show('#btnAddUser', admin); show('#btnExportVault', admin);
@@ -3623,7 +3772,7 @@ function applyRole() {
   show('#btnExportXlsx', editor && canSee('exp')); show('#btnExportLamkXlsx', editor && canSee('exp'));
   show('#btnStuExportXlsx', editor && canSee('exp')); show('#btnStuExportCsv', editor && canSee('exp'));
   show('#btnAddHandover', editor); show('#btnAuditCsv', admin);
-  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
+  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff', 'setLsgSurplusCap', 'setLsgWarnPct', 'setBatTargetB', 'setBatTargetA', 'setBatTargetT', 'setBatHoursB', 'setBatHoursA', 'setBatHoursT', 'btnSavePolicyThresholds', 'btnResetPolicyThresholds'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
   show('#btnSaveSettings', admin);
   show('#btnUploadLamkXlsx', admin); show('#btnResetLamkTable', admin);
   try { renderMobBar(); } catch (e) {}
@@ -3632,6 +3781,8 @@ function lock(reason) {
   clearInterval(S.lockT);
   if (!S.persist) purgeLocal();
   S.vk = null; S.vkRaw = null; S.data = null; S.me = null; S.selected = null; S.sumId = null;
+  if (window.KEEP_LSG && typeof window.KEEP_LSG.flushPendingSave === 'function') window.KEEP_LSG.flushPendingSave(true);
+  S.lsgData = null; S.lsgDirty = false;
   $('#app').classList.remove('on'); $('#gate').style.display = 'grid';
   closeDrawer(true); closeModal();
   if (typeof closeDocTemplateEditor === 'function') closeDocTemplateEditor();
@@ -7338,6 +7489,7 @@ function renderSettings() {
   }
   ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !can('admin'); });
   if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !can('admin'); }
+  if (typeof renderPolicySettings === 'function') renderPolicySettings();
   if (typeof renderLamkSettings === 'function') renderLamkSettings();
   if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
   if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
@@ -7412,6 +7564,116 @@ $('#btnSyncSchoolStaff')?.addEventListener('click', () => {
   if (sRec && sRec.name && $('#setSenco')) { $('#setSenco').value = sRec.name.trim(); hit.push('SENCO：' + sRec.name.trim()); }
   toast(hit.length ? '已帶入 ' + hit.join('、') + '，請按「儲存設定」保存。' : '教職員名單未見職位為「校長」或「SENCO」的紀錄。');
 });
+function syncPolicyMinUtilHint(capVal) {
+  const hint = $('#setLsgMinUtilHint');
+  if (!hint) return;
+  const cap = Math.round(_clampNum(capVal, 1, 100, DEFAULT_POLICY_THRESHOLDS.lsgSurplusCapPct) * 10) / 10;
+  const minUtil = Math.round((100 - cap) * 10) / 10;
+  hint.innerHTML = `最低運用線：<b>${minUtil}%</b>（進度條垂直虛線位置 = 100% − 盈餘上限）`;
+}
+function renderPolicySettings() {
+  if (!S.data) return;
+  const p = getPolicyThresholds();
+  const isAdm = can('admin');
+  const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
+  const grp = $('#policyLsgGroup');
+  if (grp) grp.style.display = _lsgOn ? '' : 'none';
+  const setVal = (id, v) => { const el = $('#' + id); if (el) { el.value = String(v); el.disabled = !isAdm; } };
+  setVal('setLsgSurplusCap', p.lsgSurplusCapPct);
+  setVal('setLsgWarnPct', p.lsgWarnPct);
+  setVal('setBatTargetB', p.batTargets.b);
+  setVal('setBatTargetA', p.batTargets.a);
+  setVal('setBatTargetT', p.batTargets.t);
+  setVal('setBatHoursB', p.batHours.b);
+  setVal('setBatHoursA', p.batHours.a);
+  setVal('setBatHoursT', p.batHours.t);
+  ['btnSavePolicyThresholds', 'btnResetPolicyThresholds'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !isAdm; });
+  syncPolicyMinUtilHint(p.lsgSurplusCapPct);
+  const uh = $('#policyUpdatedHint');
+  if (uh) uh.textContent = (S.data.settings && S.data.settings.policyUpdatedAt) ? ('上次更新：' + S.data.settings.policyUpdatedAt) : '';
+}
+function applyPolicyInputsToState(persistWarnClamp = false) {
+  if (!S.data) return null;
+  S.data.settings = S.data.settings || {};
+  const st = S.data.settings;
+  const cur = getPolicyThresholds();
+  const capEl = $('#setLsgSurplusCap'), warnEl = $('#setLsgWarnPct');
+  const cap = capEl ? Math.round(_clampNum(capEl.value, 1, 100, cur.lsgSurplusCapPct) * 10) / 10 : cur.lsgSurplusCapPct;
+  let warn = warnEl ? Math.round(_clampNum(warnEl.value, 0, 100, cur.lsgWarnPct) * 10) / 10 : cur.lsgWarnPct;
+  let clamped = false;
+  if (warn > cap) { warn = cap; clamped = true; if (warnEl) warnEl.value = String(warn); }
+  st.lsgSurplusCapPct = cap;
+  st.lsgWarnPct = warn;
+  if (typeof batEnsureConfig === 'function') {
+    const bc = batEnsureConfig();
+    bc.targets = {
+      b: $('#setBatTargetB') ? _clampNum($('#setBatTargetB').value, 0, 100, cur.batTargets.b) : cur.batTargets.b,
+      a: $('#setBatTargetA') ? _clampNum($('#setBatTargetA').value, 0, 100, cur.batTargets.a) : cur.batTargets.a,
+      t: $('#setBatTargetT') ? _clampNum($('#setBatTargetT').value, 0, 100, cur.batTargets.t) : cur.batTargets.t
+    };
+    bc.hours = {
+      b: $('#setBatHoursB') ? _clampNum($('#setBatHoursB').value, 0, 500, cur.batHours.b) : cur.batHours.b,
+      a: $('#setBatHoursA') ? _clampNum($('#setBatHoursA').value, 0, 500, cur.batHours.a) : cur.batHours.a,
+      t: $('#setBatHoursT') ? _clampNum($('#setBatHoursT').value, 0, 500, cur.batHours.t) : cur.batHours.t
+    };
+    bc.updatedAt = nowStr();
+  }
+  syncPolicyMinUtilHint(cap);
+  if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && typeof renderLsg === 'function' && $('#lsgWrap') && $('#lsgWrap').innerHTML) {
+    try { renderLsg(); } catch (e) {}
+  }
+  if (typeof renderBat === 'function' && $('#batWrap') && $('#batWrap').innerHTML) {
+    try { renderBat(); } catch (e) {}
+  }
+  return { cap, warn, clamped };
+}
+['setLsgSurplusCap', 'setLsgWarnPct', 'setBatTargetB', 'setBatTargetA', 'setBatTargetT', 'setBatHoursB', 'setBatHoursA', 'setBatHoursT'].forEach(id => {
+  const el = $('#' + id);
+  if (!el) return;
+  el.addEventListener('input', () => {
+    if (!can('admin') || !S.data) return;
+    applyPolicyInputsToState(false);
+  });
+  el.addEventListener('change', async () => {
+    if (!can('admin') || !S.data) return;
+    const res = applyPolicyInputsToState(true);
+    S.data.settings.policyUpdatedAt = nowStr();
+    const p = getPolicyThresholds();
+    await audit('更新政策門檻設定', `LSG上限:${p.lsgSurplusCapPct}% 預警:${p.lsgWarnPct}% BAT:${p.batTargets.b}/${p.batTargets.a}/${p.batTargets.t}% 時數:${p.batHours.b}/${p.batHours.a}/${p.batHours.t}h`, true);
+    const uh = $('#policyUpdatedHint'); if (uh) uh.textContent = '上次更新：' + S.data.settings.policyUpdatedAt;
+    if (res && res.clamped) toast(`提早預警門檻已自動調整為 ${p.lsgWarnPct}%（不可高於盈餘上限 ${p.lsgSurplusCapPct}%）。`);
+  });
+});
+$('#btnSavePolicyThresholds')?.addEventListener('click', async () => {
+  if (!can('admin') || !S.data) return;
+  const res = applyPolicyInputsToState(true);
+  S.data.settings.policyUpdatedAt = nowStr();
+  const p = getPolicyThresholds();
+  renderPolicySettings();
+  await audit('更新政策門檻設定', `LSG上限:${p.lsgSurplusCapPct}% 預警:${p.lsgWarnPct}% BAT:${p.batTargets.b}/${p.batTargets.a}/${p.batTargets.t}% 時數:${p.batHours.b}/${p.batHours.a}/${p.batHours.t}h`, true);
+  toast(res && res.clamped ? `已儲存門檻設定（預警門檻已自動對齊上限 ${p.lsgWarnPct}%）。` : '已儲存並即時套用政策門檻設定。');
+});
+$('#btnResetPolicyThresholds')?.addEventListener('click', async () => {
+  if (!can('admin') || !S.data) return;
+  S.data.settings.lsgSurplusCapPct = DEFAULT_POLICY_THRESHOLDS.lsgSurplusCapPct;
+  S.data.settings.lsgWarnPct = DEFAULT_POLICY_THRESHOLDS.lsgWarnPct;
+  S.data.settings.policyUpdatedAt = nowStr();
+  if (typeof batEnsureConfig === 'function') {
+    const bc = batEnsureConfig();
+    bc.targets = Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batTargets);
+    bc.hours = Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batHours);
+    bc.updatedAt = nowStr();
+  }
+  renderPolicySettings();
+  if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && typeof renderLsg === 'function' && $('#lsgWrap') && $('#lsgWrap').innerHTML) {
+    try { renderLsg(); } catch (e) {}
+  }
+  if (typeof renderBat === 'function' && $('#batWrap') && $('#batWrap').innerHTML) {
+    try { renderBat(); } catch (e) {}
+  }
+  await audit('還原政策門檻預設', 'LSG 30%/25% · BAT 80/20/25% (30/72/60h)', true);
+  toast('已還原系統預設門檻並即時套用。');
+});
 $('#btnSaveSettings').addEventListener('click', async e => {
   if (!can('admin')) return;
   const btn = e.currentTarget, field = $('#setLiveYear');
@@ -7426,6 +7688,7 @@ $('#btnSaveSettings').addEventListener('click', async e => {
   if ($('#setSenco')) st.senco = $('#setSenco').value.trim();
   if ($('#setContact')) st.contact = $('#setContact').value.trim();
   if ($('#setExamTerms')) st.examTerms = Number($('#setExamTerms').value) === 2 ? 2 : 3;
+  if ($('#policyCfgCard')) { applyPolicyInputsToState(true); st.policyUpdatedAt = nowStr(); }
   st.liveYear = year;
   S.vault.school = st.school; renderRailBrand();
   if (changed) {
@@ -7448,10 +7711,12 @@ $('#btnSaveSettings').addEventListener('click', async e => {
 });
 async function exportVault() {
   if (!can('admin')) return;
+  if (window.KEEP_LSG && typeof window.KEEP_LSG.flushPendingSave === 'function') window.KEEP_LSG.flushPendingSave(true);
   const ts = nowStr();
   S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
   S.data.exports.push(ts);
   S.data.settings.lastExport = ts;
+  await syncLsgToVault();
   await audit('匯出備份', S.data.exports.length + ' 次', true);
   S.vault.f = 'keep-vault';
   const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
@@ -7611,6 +7876,53 @@ $('#btnImportMerge').addEventListener('click', () => {
         if (!mine) { S.data.groups.push(g); added++; }
         else if ((g.updatedAt || '') > (mine.updatedAt || '')) { Object.assign(mine, g); updated++; }
       });
+      if (v.kind !== 'case' && shared && shared.settings) {
+        const incSt = shared.settings;
+        const curSt = S.data.settings = S.data.settings || {};
+        const hasPolicy = incSt.lsgSurplusCapPct !== undefined || incSt.lsgWarnPct !== undefined || incSt.bat !== undefined;
+        if (hasPolicy) {
+          seen++;
+          let polChanged = false;
+          if (!curSt.policyUpdatedAt || String(incSt.policyUpdatedAt || '') > String(curSt.policyUpdatedAt || '')) {
+            if (incSt.lsgSurplusCapPct !== undefined) { curSt.lsgSurplusCapPct = incSt.lsgSurplusCapPct; polChanged = true; }
+            if (incSt.lsgWarnPct !== undefined) { curSt.lsgWarnPct = incSt.lsgWarnPct; polChanged = true; }
+            if (incSt.policyUpdatedAt) curSt.policyUpdatedAt = incSt.policyUpdatedAt;
+          }
+          if (incSt.bat && typeof incSt.bat === 'object') {
+            const cb = curSt.bat || { targets: { b: 80, a: 20, t: 25 }, hours: { b: 30, a: 72, t: 60 }, baseOverride: 0, records: {}, updatedAt: '' };
+            const pick = (!cb.updatedAt || String(incSt.bat.updatedAt || '') >= String(cb.updatedAt || '')) ? incSt.bat : cb;
+            const mergedRecs = Object.assign({}, cb.records || {});
+            Object.keys(incSt.bat.records || {}).forEach(k => {
+              const ra = mergedRecs[k], rb = incSt.bat.records[k];
+              if (!ra || String(rb.updatedAt || '') >= String(ra.updatedAt || '')) mergedRecs[k] = rb;
+            });
+            curSt.bat = {
+              targets: Object.assign({ b: 80, a: 20, t: 25 }, pick.targets || {}),
+              hours: Object.assign({ b: 30, a: 72, t: 60 }, pick.hours || {}),
+              baseOverride: Number(pick.baseOverride || 0) || 0,
+              records: mergedRecs,
+              updatedAt: String(pick.updatedAt || '')
+            };
+            polChanged = true;
+          }
+          if (polChanged) updated++;
+        }
+      }
+      if (v.kind !== 'case' && typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && v.lsgData && window.KEEP_LSG) {
+        let incLsg = null;
+        if (v.lsgData.iv && v.lsgData.ct && S.keys.shared) {
+          try { incLsg = await decJ(S.keys.shared, v.lsgData); } catch (e) { incLsg = null; }
+        } else if (typeof v.lsgData === 'object') {
+          incLsg = v.lsgData;
+        }
+        if (incLsg && typeof incLsg === 'object') {
+          seen++;
+          const mergedLsg = window.KEEP_LSG.mergeLsgData(S.lsgData, incLsg);
+          S.lsgData = mergedLsg;
+          S.lsgDirty = true;
+          updated++;
+        }
+      }
       if (!seen) { toast(skipped ? `沒有可比對的內容：${skipped} 個班別的金鑰不在你的帳戶內。` : '檔案內沒有可合併的學生。', 6000); return; }
       if (!added && !updated) { toast('內容與現有檔案相同，沒有需要合併的變更。'); return; }
       await audit(v.kind === 'case' ? '合併個案 (.kvault)' : '合併檔案櫃', `新增 ${added}、更新 ${updated}`);
@@ -16495,9 +16807,9 @@ const BAT_STATES = [
 const BAT_SHORT = { none: '未修讀', studying: '修讀中', applying: '認證中', done: '已修畢', equiv: '同等認證' };
 const BAT_STATE_LABEL = Object.fromEntries(BAT_STATES);
 const BAT_COURSES = [
-  { k: 'b', code: 'B', name: '基礎課程 (B)', hrs: '30 小時', defTarget: 80, hint: '本校目標 80–100%' },
-  { k: 'a', code: 'A', name: '高級課程 (A)', hrs: '72 小時', defTarget: 20, hint: '需先完成基礎課程（含 12 小時實習）' },
-  { k: 't', code: 'T', name: '專題課程 (T)', hrs: '每科 60–72 小時', defTarget: 25, hint: '三大範疇建議覆蓋 ≥2 / ≥2 / ≥1 人' }
+  { k: 'b', code: 'B', name: '基礎課程 (B)', hint: '可於設定頁自訂目標 % 與時數' },
+  { k: 'a', code: 'A', name: '高級課程 (A)', hint: '需先完成基礎課程（可於設定頁調整門檻）' },
+  { k: 't', code: 'T', name: '專題課程 (T)', hint: '三大範疇建議覆蓋 ≥2 / ≥2 / ≥1 人' }
 ];
 const BAT_T_CATS = ['認知及學習', '行為、情緒及社群', '感官、溝通及肢體'];
 const BAT_T_MIN = { '認知及學習': 2, '行為、情緒及社群': 2, '感官、溝通及肢體': 1 };
@@ -16510,18 +16822,30 @@ const batKeyOf = s => String((s && s.id) || (s && s.name) || '').trim();
 const batFmtPct = v => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, '')) + '%';
 
 function defaultBatConfig() {
-  return { targets: { b: 80, a: 20, t: 25 }, baseOverride: 0, records: {}, updatedAt: '' };
+  return {
+    targets: Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batTargets),
+    hours: Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batHours),
+    baseOverride: 0,
+    records: {},
+    updatedAt: ''
+  };
 }
 function getBatConfig() {
   const raw = S.data && S.data.settings && S.data.settings.bat;
   const def = defaultBatConfig();
   if (!raw || typeof raw !== 'object') return def;
   const tg = raw.targets || {};
+  const hr = raw.hours || {};
   return {
     targets: {
-      b: Math.max(0, Math.min(100, Number(tg.b ?? 80) || 0)),
-      a: Math.max(0, Math.min(100, Number(tg.a ?? 20) || 0)),
-      t: Math.max(0, Math.min(100, Number(tg.t ?? 25) || 0))
+      b: _clampNum(tg.b, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.b),
+      a: _clampNum(tg.a, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.a),
+      t: _clampNum(tg.t, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.t)
+    },
+    hours: {
+      b: _clampNum(hr.b, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.b),
+      a: _clampNum(hr.a, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.a),
+      t: _clampNum(hr.t, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.t)
     },
     baseOverride: Math.max(0, Math.floor(Number(raw.baseOverride) || 0)),
     records: (raw.records && typeof raw.records === 'object') ? Object.assign({}, raw.records) : {},
@@ -16531,9 +16855,15 @@ function getBatConfig() {
 function batEnsureConfig() {
   S.data.settings = S.data.settings || {};
   if (!S.data.settings.bat || typeof S.data.settings.bat !== 'object') S.data.settings.bat = defaultBatConfig();
-  if (!S.data.settings.bat.targets) S.data.settings.bat.targets = { b: 80, a: 20, t: 25 };
+  if (!S.data.settings.bat.targets) S.data.settings.bat.targets = Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batTargets);
+  if (!S.data.settings.bat.hours) S.data.settings.bat.hours = Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batHours);
   if (!S.data.settings.bat.records) S.data.settings.bat.records = {};
   return S.data.settings.bat;
+}
+function batCourseHoursLabel(k, cfg) {
+  const hrs = (cfg || getBatConfig()).hours;
+  const val = Number(hrs && hrs[k] != null ? hrs[k] : DEFAULT_POLICY_THRESHOLDS.batHours[k]);
+  return k === 't' ? `每科 ${val} 小時` : `${val} 小時`;
 }
 function batRecordOf(s, cfg) {
   cfg = cfg || getBatConfig();
@@ -16670,7 +17000,7 @@ function renderBat() {
     const quickF = c.k === 'b' ? 'needB' : c.k === 'a' ? 'canA' : 'needT';
     const quickLbl = c.k === 'b' ? '篩選未讀 B' : c.k === 'a' ? '篩選合資格報 A' : '篩選未讀 T';
     return `<article class="bat-card ${cls}" data-bat-card="${c.k}">
-      <div class="bat-hd"><h3>${esc(c.name)}</h3><span class="hrs">${esc(c.hrs)}</span></div>
+      <div class="bat-hd"><h3>${esc(c.name)}</h3><span class="hrs">${esc(batCourseHoursLabel(c.k, cfg))}</span></div>
       <div class="bat-pct-row">
         <span class="bat-pct">${batFmtPct(d.pct)}</span>
         <span class="small ${d.met ? 'ok' : ''}" style="font-weight:700;color:${d.met ? '#0e5246' : '#9a5b08'}">
@@ -16838,9 +17168,9 @@ function batDetailModal(s) {
       <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdActive"${r.active ? ' checked' : ''}><span>現職（取消勾選＝已離職，不計入分母但保留歷史）</span></label>
       <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdInBase"${r.inBase ? ' checked' : ''}><span>計入 BAT 編制內基數（分母）</span></label>
     </div>
-    ${cBlock('b', '基礎課程 (B · 30 小時)')}
-    ${cBlock('a', '高級課程 (A · 72 小時)')}
-    ${cBlock('t', '專題課程 (T · 每科 60–72 小時)')}
+    ${(() => { const _bc = getBatConfig(); return `${cBlock('b', '基礎課程 (B · ' + batCourseHoursLabel('b', _bc) + ')')}
+    ${cBlock('a', '高級課程 (A · ' + batCourseHoursLabel('a', _bc) + ')')}
+    ${cBlock('t', '專題課程 (T · ' + batCourseHoursLabel('t', _bc) + ')')}`; })()}
     <div class="p1blk" style="margin-top:8px;border-color:#d4c2fb;background:#faf7ff">
       <h4 style="margin:0 0 6px;color:#5b21b6">🎓 SENCO 專業培訓課程備忘</h4>
       <div class="grid2">
@@ -16880,33 +17210,51 @@ function openBatSettingsModal() {
   if (!can('admin')) return;
   const cfg = getBatConfig();
   const autoBase = computeBatStats(cfg).activeBase.length;
-  openModal(`<h3>⚙️ BAT 目標百分比與編制基數設定</h3><div class="mb">
-    <p class="hint" style="margin:0 0 10px">預設為 2026/27 本校參考目標（B：80%／A：20%／T：25%），可按校本需要或日後政策微調。</p>
+  openModal(`<h3>⚙️ BAT 目標百分比、時數與編制基數設定</h3><div class="mb">
+    <p class="hint" style="margin:0 0 10px">預設數值僅供參考，如教育局最新通告有更新，學校可隨時於此或「設定與備份 → 政策門檻與提示設定」自行調整並即時套用。</p>
     <div class="grid3">
       <div class="f"><label for="bsB">基礎課程 B 目標 (%)</label><input id="bsB" type="number" min="0" max="100" value="${cfg.targets.b}"></div>
       <div class="f"><label for="bsA">高級課程 A 目標 (%)</label><input id="bsA" type="number" min="0" max="100" value="${cfg.targets.a}"></div>
       <div class="f"><label for="bsT">專題課程 T 目標 (%)</label><input id="bsT" type="number" min="0" max="100" value="${cfg.targets.t}"></div>
+    </div>
+    <div class="grid3" style="margin-top:4px">
+      <div class="f"><label for="bsHB">基礎課程 B 目標時數</label><input id="bsHB" type="number" min="0" max="500" value="${cfg.hours.b}"></div>
+      <div class="f"><label for="bsHA">高級課程 A 目標時數</label><input id="bsHA" type="number" min="0" max="500" value="${cfg.hours.a}"></div>
+      <div class="f"><label for="bsHT">專題課程 T 時數（每科）</label><input id="bsHT" type="number" min="0" max="500" value="${cfg.hours.t}"></div>
     </div>
     <div class="f" style="margin-top:8px">
       <label for="bsBase">核准編制總人數覆寫（選填，留 0 ＝自動按名單計算）</label>
       <input id="bsBase" type="number" min="0" max="300" value="${cfg.baseOverride}">
       <div class="hint">目前名單內標記「編制內且現職」共 <b>${autoBase}</b> 人。如開學初有教席空缺（例如核准 52 席、實有 50 人），可填 52 令百分比分母與核准編制對齊。</div>
     </div>
-  </div><div class="mf"><button type="button" class="btn ghost" id="bsReset" style="margin-right:auto">還原預設 (80/20/25)</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存設定</button></div>`, async () => {
+  </div><div class="mf"><button type="button" class="btn ghost" id="bsReset" style="margin-right:auto">還原系統預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存設定</button></div>`, async () => {
     if (!can('admin')) return;
     const c = batEnsureConfig();
     c.targets = {
-      b: Math.max(0, Math.min(100, Number($('#bsB').value) || 0)),
-      a: Math.max(0, Math.min(100, Number($('#bsA').value) || 0)),
-      t: Math.max(0, Math.min(100, Number($('#bsT').value) || 0))
+      b: _clampNum($('#bsB').value, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.b),
+      a: _clampNum($('#bsA').value, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.a),
+      t: _clampNum($('#bsT').value, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.t)
+    };
+    c.hours = {
+      b: _clampNum($('#bsHB').value, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.b),
+      a: _clampNum($('#bsHA').value, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.a),
+      t: _clampNum($('#bsHT').value, 0, 500, DEFAULT_POLICY_THRESHOLDS.batHours.t)
     };
     c.baseOverride = Math.max(0, Math.floor(Number($('#bsBase').value) || 0));
     c.updatedAt = nowStr();
-    await audit('更新 BAT 目標設定', `B:${c.targets.b}% A:${c.targets.a}% T:${c.targets.t}% 基數:${c.baseOverride || '自動'}`, true);
-    closeModal(); renderBat(); toast('已儲存 BAT 目標與編制設定。');
+    if (S.data && S.data.settings) S.data.settings.policyUpdatedAt = nowStr();
+    await audit('更新 BAT 目標設定', `B:${c.targets.b}%(${c.hours.b}h) A:${c.targets.a}%(${c.hours.a}h) T:${c.targets.t}%(${c.hours.t}h) 基數:${c.baseOverride || '自動'}`, true);
+    if (typeof renderPolicySettings === 'function') renderPolicySettings();
+    closeModal(); renderBat(); toast('已儲存 BAT 目標、時數與編制設定。');
   });
   $('#bsReset')?.addEventListener('click', () => {
-    $('#bsB').value = 80; $('#bsA').value = 20; $('#bsT').value = 25; $('#bsBase').value = 0;
+    $('#bsB').value = DEFAULT_POLICY_THRESHOLDS.batTargets.b;
+    $('#bsA').value = DEFAULT_POLICY_THRESHOLDS.batTargets.a;
+    $('#bsT').value = DEFAULT_POLICY_THRESHOLDS.batTargets.t;
+    $('#bsHB').value = DEFAULT_POLICY_THRESHOLDS.batHours.b;
+    $('#bsHA').value = DEFAULT_POLICY_THRESHOLDS.batHours.a;
+    $('#bsHT').value = DEFAULT_POLICY_THRESHOLDS.batHours.t;
+    $('#bsBase').value = 0;
   });
 }
 
@@ -19153,10 +19501,17 @@ window.__demoIep = { normalizeIepV2, syncIepToStudent, makeDraftItem: iepMakeDra
 'use strict';
 
 /* ============================================================
-   KEEP · LSG 財政預算與報告模組（獨立儲存區 keep_lsg_module_data）
+   KEEP · LSG 財政預算與報告模組（加密檔案櫃頂層欄位 vault.lsgData · 示範版純記憶體）
    Feature Flag：ENABLE_LSG_MODULE
    ============================================================ */
-const LSG_STORAGE_KEY = 'keep_lsg_module_data';
+const LSG_EXPORT_PREFIX = 'keep_lsg_module_data';
+const LSG_LEGACY_KEYS = ['keep_lsg_module_data', 'keep_lsg_demo_ver'];
+(function purgeLegacyLsgStorage() {
+  try {
+    if (typeof localStorage !== 'undefined') LSG_LEGACY_KEYS.forEach(k => localStorage.removeItem(k));
+    if (typeof sessionStorage !== 'undefined') LSG_LEGACY_KEYS.forEach(k => sessionStorage.removeItem(k));
+  } catch (e) {}
+})();
 
 const LSG_ITEM_NAMES = [
   '言語治療', '言語訓練小組', '職業治療', '社交訓練小組', '專注力訓練小組',
@@ -19256,9 +19611,8 @@ function getLinkStatusInfo(link, group) {
 
 const lsgUi = {
   tab: 'dashboard',
-  dashMode: 'actual',
   actFilter: 'all',
-  memFallback: null
+  saveTimer: null
 };
 
 function isEnabled() {
@@ -19342,22 +19696,29 @@ function normalizeData(raw) {
     baseGrantOverride: rs.baseGrantOverride === '' || rs.baseGrantOverride == null ? '' : String(rs.baseGrantOverride).trim()
   };
 
-  const staff = Array.isArray(src.staff) ? src.staff.filter(x => x && typeof x === 'object').map(x => ({
-    id: String(x.id || lsgId('lsg-staff')),
-    name: String(x.name || '').trim(),
-    category: LSG_STAFF_CATEGORIES.includes(x.category) ? x.category : LSG_STAFF_CATEGORIES[2],
-    fte: (() => {
-      const f = lsgNum(x.fte);
-      if (f < 0.5) return 0.5;
-      if (f > 5) return 5;
-      return Math.round(f * 2) / 2;
-    })(),
-    salary: Math.max(0, lsgNum(x.salary)),
-    mpf: Math.max(0, lsgNum(x.mpf)),
-    servicePurpose: String(x.servicePurpose || ''),
-    notes: String(x.notes || ''),
-    linkedStaffId: (x.linkedStaffId && String(x.linkedStaffId).trim()) ? String(x.linkedStaffId).trim() : null
-  })) : [];
+  const staff = Array.isArray(src.staff) ? src.staff.filter(x => x && typeof x === 'object').map(x => {
+    const linkedId = (x.linkedStaffId && String(x.linkedStaffId).trim()) ? String(x.linkedStaffId).trim() : null;
+    const costStage = (x.costStage === 'actual' || x.costStage === 'committed')
+      ? x.costStage
+      : (linkedId ? 'actual' : 'committed');
+    return {
+      id: String(x.id || lsgId('lsg-staff')),
+      name: String(x.name || '').trim(),
+      category: LSG_STAFF_CATEGORIES.includes(x.category) ? x.category : LSG_STAFF_CATEGORIES[2],
+      fte: (() => {
+        const f = lsgNum(x.fte);
+        if (f < 0.5) return 0.5;
+        if (f > 5) return 5;
+        return Math.round(f * 2) / 2;
+      })(),
+      salary: Math.max(0, lsgNum(x.salary)),
+      mpf: Math.max(0, lsgNum(x.mpf)),
+      costStage,
+      servicePurpose: String(x.servicePurpose || ''),
+      notes: String(x.notes || ''),
+      linkedStaffId: linkedId
+    };
+  }) : [];
 
   const activityLinks = Array.isArray(src.activityLinks) ? src.activityLinks.filter(x => x && typeof x === 'object' && x.activityId).map(x => {
     const sec = x.sectionType === 'C_schoolBased' ? 'C_schoolBased' : 'B_outsourced';
@@ -19401,30 +19762,75 @@ function normalizeData(raw) {
     actualCost: Math.max(0, lsgNum(x.actualCost))
   })) : [];
 
-  return { settings, staff, activityLinks, resources, others };
+  return { settings, staff, activityLinks, resources, others, updatedAt: String(src.updatedAt || '') };
+}
+
+function lsgThresholds() {
+  if (typeof getPolicyThresholds === 'function') {
+    const p = getPolicyThresholds();
+    return { capPct: p.lsgSurplusCapPct, warnPct: p.lsgWarnPct };
+  }
+  return { capPct: 30, warnPct: 25 };
 }
 
 function loadData() {
-  try {
-    const raw = localStorage.getItem(LSG_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      return normalizeData(parsed);
-    }
-  } catch (e) {}
-  if (lsgUi.memFallback) return normalizeData(lsgUi.memFallback);
-  return normalizeData(null);
+  if (!isEnabled()) return normalizeData(null);
+  const raw = (typeof S !== 'undefined' && S && S.lsgData) ? S.lsgData : null;
+  return normalizeData(raw);
 }
 
-function saveData(data) {
+function flushPendingSave(skipSaveCall) {
+  if (lsgUi.saveTimer) {
+    clearTimeout(lsgUi.saveTimer);
+    lsgUi.saveTimer = null;
+  }
+  if (!skipSaveCall && isEnabled() && typeof S !== 'undefined' && S && S.lsgDirty && S.vault && S.keys && S.keys.shared && typeof save === 'function') {
+    save({ settingsOnly: true });
+  }
+}
+
+function saveData(data, opts) {
+  if (!isEnabled()) return normalizeData(null);
   const norm = normalizeData(data);
-  lsgUi.memFallback = norm;
-  try {
-    localStorage.setItem(LSG_STORAGE_KEY, JSON.stringify(norm));
-  } catch (e) {
-    lsgToast('警告：瀏覽器未能寫入 localStorage，LSG 資料暫存於記憶體。', 4500, { type: 'err' });
+  norm.updatedAt = (typeof nowStr === 'function') ? nowStr() : new Date().toISOString();
+  if (typeof S !== 'undefined' && S) {
+    S.lsgData = norm;
+    S.lsgDirty = true;
+    const canPersist = !!(S.vault && S.keys && S.keys.shared && typeof save === 'function');
+    if (canPersist) {
+      if (lsgUi.saveTimer) { clearTimeout(lsgUi.saveTimer); lsgUi.saveTimer = null; }
+      if (opts && opts.debounce) {
+        lsgUi.saveTimer = setTimeout(() => {
+          lsgUi.saveTimer = null;
+          if (typeof save === 'function') save({ settingsOnly: true });
+        }, 250);
+      } else {
+        save({ settingsOnly: true });
+      }
+    }
   }
   return norm;
+}
+
+function mergeLsgData(baseRaw, incomingRaw) {
+  const base = normalizeData(baseRaw);
+  const inc = normalizeData(incomingRaw);
+  const pickNewer = String(inc.updatedAt || '') >= String(base.updatedAt || '');
+  const settings = pickNewer ? Object.assign({}, base.settings, inc.settings) : Object.assign({}, inc.settings, base.settings);
+  const byKey = (arrA, arrB, keyFn) => {
+    const map = new Map();
+    (arrA || []).forEach(x => { const k = keyFn(x); if (k) map.set(k, x); });
+    (arrB || []).forEach(x => { const k = keyFn(x); if (k) map.set(k, x); });
+    return [...map.values()];
+  };
+  return normalizeData({
+    settings,
+    staff: pickNewer ? byKey(base.staff, inc.staff, x => x.id) : byKey(inc.staff, base.staff, x => x.id),
+    activityLinks: pickNewer ? byKey(base.activityLinks, inc.activityLinks, x => x.activityId) : byKey(inc.activityLinks, base.activityLinks, x => x.activityId),
+    resources: pickNewer ? byKey(base.resources, inc.resources, x => x.id) : byKey(inc.resources, base.resources, x => x.id),
+    others: pickNewer ? byKey(base.others, inc.others, x => x.id) : byKey(inc.others, base.others, x => x.id),
+    updatedAt: pickNewer ? (inc.updatedAt || base.updatedAt) : (base.updatedAt || inc.updatedAt)
+  });
 }
 
 function getKeepGroups() {
@@ -19476,19 +19882,37 @@ function getActiveLinks(data) {
 }
 
 function surplusStatus(pct) {
+  const { capPct, warnPct } = lsgThresholds();
   if (pct === null || !Number.isFinite(pct)) {
     return { cls: 'is-muted', pill: 'warn', label: '未設定撥款基數（請填寫 b/c 或覆寫基數）' };
   }
   if (pct < 0) {
     return { cls: 'is-danger', pill: 'danger', label: '超支警告（累積餘款為負數）' };
   }
-  if (pct < 25) {
-    return { cls: 'is-ok', pill: 'ok', label: '正常水平（餘款 < 25%）' };
+  if (pct <= warnPct) {
+    return { cls: 'is-ok', pill: 'ok', label: `正常水平（餘款 ≤ ${warnPct}%）` };
   }
-  if (pct <= 30) {
-    return { cls: 'is-warn', pill: 'warn', label: '留意（餘款介乎 25%–30%）' };
+  if (pct <= capPct) {
+    return { cls: 'is-warn', pill: 'warn', label: `留意（餘款介乎 ${warnPct}%–${capPct}%）` };
   }
-  return { cls: 'is-danger', pill: 'danger', label: '紅色警告（餘款超過 30% 上限）' };
+  return { cls: 'is-danger', pill: 'danger', label: `紅色警告（餘款超過 ${capPct}% 上限）` };
+}
+
+function utilizationStatus(sum) {
+  const { capPct, warnPct } = lsgThresholds();
+  if (!(sum.totalAvailable > 0)) {
+    return { cls: 'is-muted', pill: 'warn', label: '未設定本年度總可用額度（請填寫承前盈餘或撥款金額）' };
+  }
+  if (sum.remainingUnallocated < 0) {
+    return { cls: 'is-danger', pill: 'danger', label: `超額警示：已編配金額超出可用額度約 ${lsgMoney(Math.abs(sum.remainingUnallocated))}，請檢視開支預算` };
+  }
+  if (sum.remainingRatePct <= warnPct) {
+    return { cls: 'is-ok', pill: 'ok', label: `運用進度理想，尚餘 ${lsgMoney(sum.remainingUnallocated)}（${sum.remainingRatePct.toFixed(1)}%）可進一步安排支援` };
+  }
+  if (sum.remainingRatePct <= capPct) {
+    return { cls: 'is-warn', pill: 'warn', label: `接近盈餘留存上限，尚餘 ${lsgMoney(sum.remainingUnallocated)}（${sum.remainingRatePct.toFixed(1)}%），建議檢視下學期支援計劃` };
+  }
+  return { cls: 'is-danger', pill: 'danger', label: `警示：預計餘額超出 ${capPct}% 上限（約 ${lsgMoney(sum.remainingUnallocated)}，佔 ${sum.remainingRatePct.toFixed(1)}%），建議加快運用撥款以支援學生` };
 }
 
 function computeSummary(data) {
@@ -19557,7 +19981,36 @@ function computeSummary(data) {
   const actualSurplus = lsgRound2(d - actualExpTotal);
   const actualPct = baseGrant > 0 ? lsgRound2(actualSurplus / baseGrant * 100) : null;
 
-  return {
+  // Utilization view (denominator = totalAvailable = d = a + b + c)
+  const { capPct, warnPct } = lsgThresholds();
+  const totalAvailable = d;
+  const staffActual = lsgRound2(data.staff.filter(x => x.costStage !== 'committed').reduce((s, x) => s + lsgNum(x.salary) + lsgNum(x.mpf), 0));
+  const staffCommitted = lsgRound2(data.staff.filter(x => x.costStage === 'committed').reduce((s, x) => s + lsgNum(x.salary) + lsgNum(x.mpf), 0));
+  const bCommitted = lsgRound2(bLinks.filter(x => !x.st.isStopped).reduce((s, x) => s + Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)), 0));
+  const cCommitted = lsgRound2(cLinks.filter(x => !x.st.isStopped).reduce((s, x) => s + Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)), 0));
+  const dCommitted = lsgRound2(data.resources.reduce((s, x) => s + Math.max(0, lsgNum(x.estimatedCost) - lsgNum(x.actualCost)), 0));
+
+  const actualSpent = lsgRound2(staffActual + bAct + cAct + dAct + oAct);
+  const committedPlanned = lsgRound2(staffCommitted + bCommitted + cCommitted + dCommitted);
+  const totalUtilized = lsgRound2(actualSpent + committedPlanned);
+  const remainingUnallocated = lsgRound2(totalAvailable - totalUtilized);
+
+  const actualRatePct = totalAvailable > 0 ? lsgRound2(actualSpent / totalAvailable * 100) : 0;
+  const committedRatePct = totalAvailable > 0 ? lsgRound2(committedPlanned / totalAvailable * 100) : 0;
+  const utilizedRatePct = totalAvailable > 0 ? lsgRound2(totalUtilized / totalAvailable * 100) : 0;
+  const remainingRatePct = totalAvailable > 0 ? lsgRound2(remainingUnallocated / totalAvailable * 100) : 0;
+  const minUtilPct = Math.max(0, Math.min(100, lsgRound2(100 - capPct)));
+
+  const utilObj = {
+    capPct, warnPct, minUtilPct,
+    totalAvailable, staffActual, staffCommitted,
+    bCommitted, cCommitted, dCommitted,
+    actualSpent, committedPlanned, totalUtilized, remainingUnallocated,
+    actualRatePct, committedRatePct, utilizedRatePct, remainingRatePct
+  };
+  utilObj.utilStatus = utilizationStatus(utilObj);
+
+  return Object.assign({
     a, b, c, d,
     baseGrant, isOverride,
     teacherStaff, taStaff,
@@ -19572,7 +20025,7 @@ function computeSummary(data) {
     oEst, oAct,
     budgetExpTotal, budgetSurplus, budgetPct, budgetStatus: surplusStatus(budgetPct),
     actualExpTotal, actualSurplus, actualPct, actualStatus: surplusStatus(actualPct)
-  };
+  }, utilObj);
 }
 
 function getGroupAttSummary(group) {
@@ -19764,7 +20217,7 @@ function renderActivityFormSection(g) {
   return `<div id="lsg-activity-section" class="lsg-section" data-lsg-bound="${on ? '1' : '0'}">
     <div class="lsg-sec-head">
       <label class="lsg-sec-toggle"><input type="checkbox" id="lsgActEnable"${on ? ' checked' : ''}><span>納入 LSG 財政預算與報告關聯</span></label>
-      <span class="small muted">獨立儲存於本機 keep_lsg_module_data · 不改動原有活動欄位</span>
+      <span class="small muted">隨加密檔案櫃 (vault.lsgData) 儲存 · 不改動原有活動欄位</span>
     </div>
     <div id="lsgActBody" class="lsg-sec-body"${on ? '' : ' hidden'}>
       <div class="f">
@@ -20362,7 +20815,7 @@ function generateFinancialReport() {
    ============================================================ */
 function openStaffModal(existing) {
   const isEdit = !!existing;
-  const st = existing || { id: '', name: '', category: LSG_STAFF_CATEGORIES[2], fte: 1, salary: 0, mpf: 0, servicePurpose: '', notes: '', linkedStaffId: null };
+  const st = existing || { id: '', name: '', category: LSG_STAFF_CATEGORIES[2], fte: 1, salary: 0, mpf: 0, costStage: 'committed', servicePurpose: '', notes: '', linkedStaffId: null };
   const allData = loadData();
   const schoolStaff = getSchoolStaffList();
   const linkedOtherMap = new Map();
@@ -20407,10 +20860,17 @@ function openStaffModal(existing) {
       <div class="f"><label for="lsgStSal">全年薪金 (HK$)</label><input id="lsgStSal" type="number" min="0" step="0.01" value="${lsgEsc(st.salary)}"></div>
       <div class="f"><label for="lsgStMpf">強積金供款 (HK$)</label><input id="lsgStMpf" type="number" min="0" step="0.01" value="${lsgEsc(st.mpf)}"></div>
     </div>
+    <div class="f">
+      <label for="lsgStStage">開支入帳階段（用於堆疊式運用率進度條）</label>
+      <select id="lsgStStage">
+        <option value="actual"${st.costStage !== 'committed' ? ' selected' : ''}>實際已支出（已入職／執行中）</option>
+        <option value="committed"${st.costStage === 'committed' ? ' selected' : ''}>已承諾／預留（已簽約薪金／待聘留位）</option>
+      </select>
+    </div>
     <div class="call info" style="margin:0 0 12px" id="lsgStTotalPrev">薪酬＋強積金合計：<b>${lsgMoney(lsgNum(st.salary) + lsgNum(st.mpf), { dec: true })}</b></div>
     <div class="f"><label for="lsgStPurpose">服務目的／主要職責</label><input id="lsgStPurpose" maxlength="160" value="${lsgEsc(st.servicePurpose)}" placeholder="例：支援抽離訓練小組及課堂個別調適"></div>
     <div class="f"><label for="lsgStNotes">備註（選填）</label><textarea id="lsgStNotes" rows="2" maxlength="300">${lsgEsc(st.notes)}</textarea></div>
-    <div class="hint" style="margin-top:6px">安全隔離：LSG 薪金、強積金及 FTE 只存於本機 LSG 模組，絕不會寫入全校教職員名單或登入帳戶；日後重新匯入 Staff List 亦不會清除或覆蓋本頁紀錄。</div>
+    <div class="hint" style="margin-top:6px">安全隔離：LSG 薪金、強積金及 FTE 加密存放於檔案櫃獨立欄位 <span class="mono">vault.lsgData</span>，絕不會寫入全校教職員名單或登入帳戶；日後重新匯入 Staff List 亦不會清除或覆蓋本頁紀錄。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${isEdit ? '儲存變更' : '新增人員'}</button></div>`, () => {
     const name = (document.getElementById('lsgStName')?.value || '').trim();
     if (!name) return lsgToast('請輸入姓名／代號。');
@@ -20423,6 +20883,7 @@ function openStaffModal(existing) {
       fte: lsgNum(document.getElementById('lsgStFte')?.value) || 1,
       salary: Math.max(0, lsgNum(document.getElementById('lsgStSal')?.value)),
       mpf: Math.max(0, lsgNum(document.getElementById('lsgStMpf')?.value)),
+      costStage: document.getElementById('lsgStStage')?.value === 'committed' ? 'committed' : 'actual',
       servicePurpose: (document.getElementById('lsgStPurpose')?.value || '').trim(),
       notes: (document.getElementById('lsgStNotes')?.value || '').trim(),
       linkedStaffId: rawLinked ? rawLinked : null
@@ -20648,51 +21109,60 @@ function openOtherModal(existing) {
 /* ============================================================
    MAIN VIEW RENDERER (#v-lsg)
    ============================================================ */
-function renderAlertAndKpisHtml(sum, mode) {
-  const isBudget = mode === 'budget';
-  const totalExp = isBudget ? sum.budgetExpTotal : sum.actualExpTotal;
-  const surplus = isBudget ? sum.budgetSurplus : sum.actualSurplus;
-  const pct = isBudget ? sum.budgetPct : sum.actualPct;
-  const status = isBudget ? sum.budgetStatus : sum.actualStatus;
-  const barPct = (pct === null || !Number.isFinite(pct)) ? 0 : Math.max(0, Math.min(100, pct / 40 * 100));
-  const t25 = (25 / 40) * 100;
-  const t30 = (30 / 40) * 100;
-  return `<div class="lsg-alert ${status.cls}">
+function renderAlertAndKpisHtml(sum) {
+  const status = sum.utilStatus || utilizationStatus(sum);
+  const capPct = sum.capPct;
+  const warnPct = sum.warnPct;
+  const minUtilPct = sum.minUtilPct;
+  const barActualW = sum.totalAvailable > 0 ? Math.max(0, Math.min(100, sum.actualRatePct)) : 0;
+  const barCommittedW = sum.totalAvailable > 0 ? Math.max(0, Math.min(100 - barActualW, sum.committedRatePct)) : 0;
+  const alignCls = minUtilPct >= 82 ? ' align-right' : (minUtilPct <= 18 ? ' align-left' : '');
+  const capTxt = Number.isInteger(capPct) ? String(capPct) : capPct.toFixed(1);
+  const warnTxt = Number.isInteger(warnPct) ? String(warnPct) : warnPct.toFixed(1);
+  const minUtilTxt = Number.isInteger(minUtilPct) ? String(minUtilPct) : minUtilPct.toFixed(1);
+  return `<div class="lsg-alert ${status.cls}" id="lsgUtilCard">
     <div class="lsg-alert-top">
-      <div class="lsg-alert-title">${lsgEsc(status.label)}</div>
-      <div class="lsg-alert-pct">${pct === null ? '—' : pct.toFixed(2) + '%'}</div>
+      <div class="lsg-alert-title" id="lsgUtilMsg">${lsgEsc(status.label)}</div>
+      <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+        <span class="small" style="font-weight:700;font-variant-numeric:tabular-nums">已運用 ${sum.totalAvailable > 0 ? sum.utilizedRatePct.toFixed(1) + '%' : '—'}</span>
+        <button type="button" class="btn sm ghost" id="lsgBtnGotoPolicy" style="padding:3px 9px;font-size:12px">⚙️ 調整門檻</button>
+      </div>
     </div>
-    <div class="lsg-gauge">
-      <div class="lsg-gauge-fill" style="width:${barPct.toFixed(1)}%"></div>
-      <div class="lsg-tick" style="left:${t25.toFixed(2)}%"><span>25%</span></div>
-      <div class="lsg-tick" style="left:${t30.toFixed(2)}%"><span>30% 上限</span></div>
+    <div class="lsg-stack-wrap" role="img" aria-label="LSG 撥款運用率堆疊進度條">
+      <div class="lsg-stack-track">
+        <div class="lsg-seg-actual" id="lsgSegActual" style="width:${barActualW.toFixed(2)}%" title="實際已支出：${lsgMoney(sum.actualSpent)}（${sum.actualRatePct.toFixed(1)}%）"></div>
+        <div class="lsg-seg-committed" id="lsgSegCommitted" style="width:${barCommittedW.toFixed(2)}%" title="已承諾／預留：${lsgMoney(sum.committedPlanned)}（${sum.committedRatePct.toFixed(1)}%）"></div>
+      </div>
+      <div class="lsg-min-line${alignCls}" id="lsgMinUtilLine" data-lsg-min-util="${minUtilPct}" style="left:${minUtilPct}%">
+        <span id="lsgMinUtilLabel">最低運用線（${capTxt}% 盈餘上限）</span>
+      </div>
     </div>
-    <div class="lsg-gauge-legend"><span>0%</span><span>綠色 &lt;25% · 黃色 25%–30% · 紅色 &gt;30%</span><span>40%+</span></div>
+    <div class="lsg-stack-legend">
+      <span class="lsg-lg-item"><span class="lsg-lg-sw actual"></span>實際已支出：<b>${sum.totalAvailable > 0 ? sum.actualRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.actualSpent)}）</span>
+      <span class="lsg-lg-item"><span class="lsg-lg-sw committed"></span>已承諾／預留：<b>${sum.totalAvailable > 0 ? sum.committedRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.committedPlanned)}）</span>
+      <span class="lsg-lg-item"><span class="lsg-lg-sw remain"></span>未動用餘額：<b>${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.remainingUnallocated)}）</span>
+      <span class="grow"></span>
+      <span class="small muted">目標盡用近 100% · 預警門檻 ${warnTxt}% · 最低運用線 ${minUtilTxt}%</span>
+    </div>
+    <div class="small muted" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(20,34,31,.14)">
+      EDB 報表口徑餘款率（累積餘款 ÷ 撥款基數 ${lsgMoney(sum.baseGrant)}）：預算 <b>${sum.budgetPct === null ? '—' : sum.budgetPct.toFixed(1) + '%'}</b> ｜ 實際報告 <b>${sum.actualPct === null ? '—' : sum.actualPct.toFixed(1) + '%'}</b>
+    </div>
   </div>
   ${sum.stoppedLinks.length ? `<div class="lsg-release-banner">
-    <b>💡 預算釋放與重新調配提示：</b>目前有 <b>${sum.stoppedLinks.length}</b> 項活動已取消／延期（原定預算 ${lsgMoney(sum.stoppedOrigEst)}${sum.stoppedForfeited > 0 ? `，已付不可退費用 ${lsgMoney(sum.stoppedForfeited)}` : ''}），共釋放預算 <b>${lsgMoney(sum.releasedBudget)}</b>。${isBudget ? '上方「預計總支出」及「預計剩餘金額」已自動反映此釋放額，請及早重新調配資源，避免學年結餘超過 30% 上限。' : '切換至「預計開支（預算）」可檢視修訂後餘款；如實際金額尚餘未退回數額，請於「活動關聯 B / C → 改狀態」確認歸零或保留訂金。'}
+    <b>💡 預算釋放與重新調配提示：</b>目前有 <b>${sum.stoppedLinks.length}</b> 項活動已取消／延期（原定預算 ${lsgMoney(sum.stoppedOrigEst)}${sum.stoppedForfeited > 0 ? `，已付不可退費用 ${lsgMoney(sum.stoppedForfeited)}` : ''}），共釋放預算 <b>${lsgMoney(sum.releasedBudget)}</b>。上方「尚餘未編配」與運用率進度條已自動反映此釋放額，請及早重新調配資源，避免學年結餘超過 ${capTxt}% 上限。
   </div>` : ''}
-  ${!isBudget && sum.draftLinks.length ? `<div class="call info" style="margin:0 0 14px">尚有 <b>${sum.draftLinks.length}</b> 項「預算規劃中（待補詳情）」活動未確認為已落實、取消或延期。</div>` : ''}
-  <div class="lsg-kpis">
-    <div class="lsg-kpi"><div class="k">總收入 (d) = a+b+c</div><div class="v">${lsgMoney(sum.d)}</div><div class="s">承上 ${lsgMoney(sum.a)} · b ${lsgMoney(sum.b)} · c ${lsgMoney(sum.c)}</div></div>
-    <div class="lsg-kpi is-exp"><div class="k">${isBudget ? '預計總支出 (e)' : '實際總支出 (e)'}</div><div class="v">${lsgMoney(totalExp)}</div><div class="s">${isBudget ? '項目 1–5 預計金額' : '項目 1–6 實際金額'}</div></div>
-    <div class="lsg-kpi ${status.cls}"><div class="k">累積津貼餘款 (f) = d−e</div><div class="v">${lsgMoney(surplus)}</div><div class="s">${surplus < 0 ? '已超出總收入' : '尚餘可用津貼額'}</div></div>
-    <div class="lsg-kpi ${status.cls}"><div class="k">餘款百分比 (g)</div><div class="v">${pct === null ? '—' : pct.toFixed(2) + '%'}</div><div class="s">(f) ÷ 分母 × 100%</div></div>
-    <div class="lsg-kpi is-muted"><div class="k">計算分母（撥款基數）</div><div class="v">${lsgMoney(sum.baseGrant)}</div><div class="s">${sum.isOverride ? '使用手動覆寫基數' : '自動使用 b + c'}</div></div>
+  ${sum.draftLinks.length ? `<div class="call info" style="margin:0 0 14px">尚有 <b>${sum.draftLinks.length}</b> 項「預算規劃中（待補詳情）」活動，未核銷部分已計入「已承諾／預留」。</div>` : ''}
+  <div class="lsg-kpis" id="lsgKpiGrid">
+    <div class="lsg-kpi" data-lsg-kpi="total"><div class="k">本年度總可用額度</div><div class="v">${lsgMoney(sum.totalAvailable)}</div><div class="s">本年度撥款 ${lsgMoney(sum.b + sum.c)} ＋ 承前盈餘 ${lsgMoney(sum.a)}</div></div>
+    <div class="lsg-kpi is-ok" data-lsg-kpi="actual"><div class="k">實際已支出</div><div class="v">${lsgMoney(sum.actualSpent)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.actualRatePct.toFixed(1) + '%' : '—'} · 已核銷開支</div></div>
+    <div class="lsg-kpi is-exp" data-lsg-kpi="committed"><div class="k">已承諾／預留</div><div class="v">${lsgMoney(sum.committedPlanned)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.committedRatePct.toFixed(1) + '%' : '—'} · 預留人手及已批預算</div></div>
+    <div class="lsg-kpi ${status.cls}" data-lsg-kpi="remaining"><div class="k">尚餘未編配（可再動用）</div><div class="v">${lsgMoney(sum.remainingUnallocated)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'} · 盈餘上限 ${capTxt}%</div></div>
   </div>`;
 }
 
 function renderDashboardTab(data, sum) {
   const st = data.settings;
-  const mode = lsgUi.dashMode === 'budget' ? 'budget' : 'actual';
-  return `<div class="lsg-mode-bar">
-      <div class="small muted">檢視基準：<b>${mode === 'budget' ? '預計開支（財政預算 1–5）' : '實際開支（學年財政報告 1–6）'}</b></div>
-      <div class="lsg-mode-seg" role="group" aria-label="儀表板計算基準">
-        <button type="button" data-lsg-mode="actual" class="${mode === 'actual' ? 'on' : ''}">實際開支（報告）</button>
-        <button type="button" data-lsg-mode="budget" class="${mode === 'budget' ? 'on' : ''}">預計開支（預算）</button>
-      </div>
-    </div>
-    <div id="lsgDashLive">${renderAlertAndKpisHtml(sum, mode)}</div>
+  return `<div id="lsgDashLive">${renderAlertAndKpisHtml(sum)}</div>
     <div class="card">
       <div class="card-h">
         <h3>撥款及基本資料設定</h3>
@@ -20760,7 +21230,7 @@ function renderStaffTab(data, sum) {
                 ? `<button type="button" class="lsg-link-pill is-missing" data-lsg-edit-staff="${lsgEsc(st.id)}" title="點擊重新配對">⚠️ 連結已失效</button>`
                 : `<button type="button" class="lsg-link-pill" data-lsg-edit-staff="${lsgEsc(st.id)}" title="點擊補選全校職員名單">⏳ 尚未連結（待聘）</button>`;
             return `<tr>
-            <td><b>${lsgEsc(st.name)}</b></td><td>${lkCell}</td><td>${lsgEsc(st.category)}</td><td class="lsg-num">${st.fte}</td>
+            <td><b>${lsgEsc(st.name)}</b><div style="margin-top:2px"><span class="lsg-pill ${st.costStage === 'committed' ? 'draft' : 'ok'}" style="font-size:10.5px">${st.costStage === 'committed' ? '已承諾／預留' : '實際已支出'}</span></div></td><td>${lkCell}</td><td>${lsgEsc(st.category)}</td><td class="lsg-num">${st.fte}</td>
             <td class="lsg-num">${lsgMoney(st.salary, { dec: true })}</td><td class="lsg-num">${lsgMoney(st.mpf, { dec: true })}</td>
             <td class="num lsg-num"><b>${lsgMoney(st.salary + st.mpf, { dec: true })}</b></td>
             <td>${lsgEsc(st.servicePurpose || '—')}${st.notes ? `<div class="small muted">${lsgEsc(st.notes)}</div>` : ''}</td>
@@ -20954,17 +21424,24 @@ function renderLsg() {
     <button type="button" role="tab" class="lsg-tab${tab === 'resources' ? ' on' : ''}" data-lsg-tab="resources">📦 資源 D 與其他 6 (${data.resources.length + data.others.length})</button>
   </div>`;
 
+  const isDemo = !!(typeof window !== 'undefined' && window.KEEP_DEMO);
+  const storeHint = isDemo
+    ? '示範模式僅存於瀏覽器記憶體，關閉分頁即清（零 localStorage 殘留）· 正式版加密併入 <span class="mono">.kvault</span>'
+    : '已統一納入加密檔案櫃 <span class="mono">vault.lsgData</span>（AES-256-GCM 加密，隨 <span class="mono">.kvault</span> 備份及還原）';
   const headHtml = `<div class="lsg-head">
     <div>
       <h2 style="font-size:18px;margin:0">LSG 財政預算與報告模組</h2>
-      <div class="hint" style="margin-top:3px">數據獨立儲存於本機 <span class="mono">keep_lsg_module_data</span> · 零污染原有 KEEP 學生與活動資料</div>
+      <div class="hint" style="margin-top:3px">${storeHint}</div>
     </div>
-    <div class="lsg-head-acts">
-      <button type="button" class="btn sm ghost" id="lsgBtnExportJson">⬇️ 匯出 LSG JSON</button>
-      <button type="button" class="btn sm ghost" id="lsgBtnImportJson">⬆️ 匯入 LSG JSON</button>
-      <input type="file" id="lsgImpFile" accept="application/json,.json" hidden>
-      <button type="button" class="btn sm" id="lsgBtnBudgetRpt">📄 生成財政預算</button>
-      <button type="button" class="btn sm" id="lsgBtnFinanceRpt">📊 生成學年財政報告</button>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
+      <div class="lsg-head-acts">
+        <button type="button" class="btn sm ghost" id="lsgBtnExportJson" title="僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案">⬇️ 匯出 LSG JSON</button>
+        <button type="button" class="btn sm ghost" id="lsgBtnImportJson" title="匯入獨立 LSG JSON 財政資料">⬆️ 匯入 LSG JSON</button>
+        <input type="file" id="lsgImpFile" accept="application/json,.json" hidden>
+        <button type="button" class="btn sm" id="lsgBtnBudgetRpt">📄 生成財政預算</button>
+        <button type="button" class="btn sm" id="lsgBtnFinanceRpt">📊 生成學年財政報告</button>
+      </div>
+      <span class="lsg-export-note">匯出 JSON 說明：僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案。</span>
     </div>
   </div>`;
 
@@ -20991,7 +21468,7 @@ function bindLsgEvents(wrap) {
     const data = loadData();
     const yr = (data.settings.academicYear || 'year').replace(/[^\w\-]/g, '_');
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
-    const fn = `keep_lsg_module_data_${yr}.json`;
+    const fn = `${LSG_EXPORT_PREFIX}_${yr}.json`;
     if (typeof triggerBlobDownload === 'function') triggerBlobDownload(blob, fn);
     else {
       const a = document.createElement('a');
@@ -21019,23 +21496,33 @@ function bindLsgEvents(wrap) {
     }
   });
 
-  // Dashboard mode toggle
-  wrap.querySelectorAll('[data-lsg-mode]').forEach(btn => btn.onclick = () => {
-    lsgUi.dashMode = btn.dataset.lsgMode;
-    renderLsg();
-  });
+  // Jump to policy threshold settings
+  const bindGotoPolicy = () => {
+    wrap.querySelector('#lsgBtnGotoPolicy')?.addEventListener('click', () => {
+      if (typeof go === 'function') go('settings');
+      setTimeout(() => {
+        const card = document.getElementById('policyCfgCard');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    });
+  };
+  bindGotoPolicy();
 
-  // Dashboard settings live update
+  // Dashboard settings live update (debounced persistence into vault.lsgData)
   const bindSetting = (id, key, isNum) => {
     const el = wrap.querySelector('#' + id);
     if (!el) return;
-    el.addEventListener(el.tagName === 'SELECT' || el.type === 'date' ? 'change' : 'input', () => {
+    const isInstant = el.tagName === 'SELECT' || el.type === 'date';
+    el.addEventListener(isInstant ? 'change' : 'input', () => {
       const d = loadData();
       d.settings[key] = isNum ? lsgNum(el.value) : el.value;
-      saveData(d);
+      saveData(d, { debounce: !isInstant });
       const s2 = computeSummary(d);
       const live = wrap.querySelector('#lsgDashLive');
-      if (live) live.innerHTML = renderAlertAndKpisHtml(s2, lsgUi.dashMode);
+      if (live) {
+        live.innerHTML = renderAlertAndKpisHtml(s2);
+        bindGotoPolicy();
+      }
     });
   };
   bindSetting('lsgSetSchool', 'schoolName', false);
@@ -21161,7 +21648,7 @@ function bindLsgEvents(wrap) {
 }
 
 window.KEEP_LSG = {
-  STORAGE_KEY: LSG_STORAGE_KEY,
+  EXPORT_PREFIX: LSG_EXPORT_PREFIX,
   ITEM_NAMES: LSG_ITEM_NAMES,
   SUPPORT_CATEGORIES: LSG_SUPPORT_CATEGORIES,
   SEN_TARGETS: LSG_SEN_TARGETS,
@@ -21173,10 +21660,13 @@ window.KEEP_LSG = {
   isEnabled,
   loadData,
   saveData,
+  flushPendingSave,
+  mergeLsgData,
   normalizeData,
   computeSummary,
   computeStaffWorkload,
   surplusStatus,
+  utilizationStatus,
   ACT_STATUSES: LSG_ACT_STATUSES,
   ACT_STATUS_LABELS: LSG_ACT_STATUS_LABELS,
   getLinkStatusInfo,
@@ -21435,6 +21925,17 @@ function mergeShared(remoteS, localS) {
     });
     out.settings.interviewTemplates = [...itMap.values()];
   }
+  // Merge policy thresholds by policyUpdatedAt
+  const pTimeA = String(a.settings?.policyUpdatedAt || ''), pTimeB = String(b.settings?.policyUpdatedAt || '');
+  if (pTimeA || pTimeB || a.settings?.lsgSurplusCapPct !== undefined || b.settings?.lsgSurplusCapPct !== undefined) {
+    const pWin = pTimeB >= pTimeA ? (b.settings || {}) : (a.settings || {});
+    const pAlt = pTimeB >= pTimeA ? (a.settings || {}) : (b.settings || {});
+    if (pWin.lsgSurplusCapPct !== undefined) out.settings.lsgSurplusCapPct = pWin.lsgSurplusCapPct;
+    else if (pAlt.lsgSurplusCapPct !== undefined) out.settings.lsgSurplusCapPct = pAlt.lsgSurplusCapPct;
+    if (pWin.lsgWarnPct !== undefined) out.settings.lsgWarnPct = pWin.lsgWarnPct;
+    else if (pAlt.lsgWarnPct !== undefined) out.settings.lsgWarnPct = pAlt.lsgWarnPct;
+    if (pTimeA || pTimeB) out.settings.policyUpdatedAt = pTimeB >= pTimeA ? pTimeB : pTimeA;
+  }
   // Merge BAT training config & per-staff records by updatedAt
   const batA = a.settings?.bat, batB = b.settings?.bat;
   if (batA || batB) {
@@ -21447,7 +21948,8 @@ function mergeShared(remoteS, localS) {
       else mergedRecs[k] = rb || ra;
     });
     out.settings.bat = {
-      targets: Object.assign({ b: 80, a: 20, t: 25 }, pickMeta.targets || {}),
+      targets: Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batTargets, pickMeta.targets || {}),
+      hours: Object.assign({}, DEFAULT_POLICY_THRESHOLDS.batHours, pickMeta.hours || {}),
       baseOverride: Number(pickMeta.baseOverride || 0) || 0,
       records: mergedRecs,
       updatedAt: String(pickMeta.updatedAt || '')
@@ -21722,6 +22224,7 @@ const LAN = window.LAN = {
       S.kek = r.kek; S.uRaw = r.uRaw; S.mRaw = new Uint8Array(await aesDec(r.uRaw, rec.mWrap));
       S.keys.shared = imp(r.shRaw); S.keys.sharedRaw = r.shRaw; S.keys.cls = r.cls;
       S.data = Object.assign({ students: [] }, r.shared);
+      S.lsgData = null; S.lsgDirty = false;
       S.data.settings.school = school; S.data.settings.liveYear = acYear(); S.liveYear = S.data.settings.liveYear; S.year = S.liveYear;
 
       const mPut = await this.api('PUT', '/api/meta', { baseRev: '', vaultMeta: metaPayloadObj() });
@@ -21781,6 +22284,7 @@ const LAN = window.LAN = {
         const list = S.data.students.filter(s => (s.year || '') === p[0] && (s.cls || '') === p[1]);
         S.vault.classes[bk] = await encJ(S.keys.cls[bk].key, list);
       }
+      await syncLsgToVault();
       S.vault.shared = await encJ(S.keys.shared, sharedPayload());
       S.vault.updated = nowStr();
 
@@ -21911,6 +22415,7 @@ const LAN = window.LAN = {
     S.liveYear = [S.data.settings?.liveYear, S.vault.settings?.liveYear].find(validSchoolYear) || acYear();
     S.year = S.liveYear;
     S.sum = { scope: 'all', year: S.year, pick: '', override: '' };
+    await hydrateLsgFromVault();
     rec.lastLogin = nowStr(); S.lastUser = rec.u;
 
     this.hashes.meta = this.metaHash();
@@ -21927,7 +22432,11 @@ const LAN = window.LAN = {
     return this.enqueue(async () => {
       this.saving = true;
       this.setSyncChip('dirty', '正在同步…');
+      const hadLsgDirty = !!S.lsgDirty;
+      let lsgSynced = false;
       try {
+        // 0. Sync encrypted LSG payload into S.vault.lsgData before hashing meta (preserves untouched when flag off)
+        lsgSynced = await syncLsgToVault();
         // 1. Meta changes (admin only)
         const curMetaHash = this.metaHash();
         if (curMetaHash !== this.hashes.meta && can('admin')) {
@@ -21944,14 +22453,18 @@ const LAN = window.LAN = {
             localVM.staff = [...stMap.values()];
             S.vault.users = localVM.users;
             S.vault.staff = localVM.staff;
+            if (S.vault.lsgData === undefined && curVM.lsgData !== undefined) S.vault.lsgData = curVM.lsgData;
             res = await this.api('PUT', '/api/meta', { baseRev: res.data.current.rev || '', vaultMeta: metaPayloadObj() });
           }
           if (!res.ok) throw new Error((res.data && res.data.error) || 'meta sync failed');
           this.revs.meta = res.data.rev;
           this.hashes.meta = this.metaHash();
+          if (lsgSynced) S.lsgDirty = false;
         } else if (curMetaHash !== this.hashes.meta && !can('admin')) {
           // Non-admin must not overwrite meta.json
           this.hashes.meta = curMetaHash;
+        } else if (lsgSynced) {
+          S.lsgDirty = false;
         }
 
         // 2. Shared changes (excluding pure audit additions)
@@ -22030,6 +22543,7 @@ const LAN = window.LAN = {
         this.lastSync = hhmmss();
         this.setSyncChip('', '已同步 · ' + this.lastSync.slice(0, 5));
       } catch (err) {
+        if (hadLsgDirty) S.lsgDirty = true;
         S.autosave = false;
         this.dirty = true;
         this.setSyncChip('off', '同步失敗');
@@ -22128,6 +22642,9 @@ const LAN = window.LAN = {
             Object.keys(vm).forEach(k => { if (k !== 'classes' && k !== 'shared') S.vault[k] = vm[k]; });
             this.revs.meta = mRes.data.rev || poll.metaRev;
             this.hashes.meta = this.metaHash();
+            if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && !S.lsgDirty) {
+              await hydrateLsgFromVault();
+            }
             const meNow = meRec();
             if (!meNow || meNow.active === false) {
               lock('你的帳戶已被停用或移除。');
@@ -22330,6 +22847,7 @@ const LAN = window.LAN = {
 
   async exportVault() {
     if (!can('admin')) return;
+    if (window.KEEP_LSG && typeof window.KEEP_LSG.flushPendingSave === 'function') window.KEEP_LSG.flushPendingSave(true);
     await this.syncNow({ silent: true });
     const ts = nowStr();
     S.data.exports = Array.isArray(S.data.exports) ? S.data.exports : [];
@@ -22342,6 +22860,7 @@ const LAN = window.LAN = {
       const list = S.data.students.filter(s => (s.year || '') === p[0] && (s.cls || '') === p[1]);
       S.vault.classes[bk] = await encJ(S.keys.cls[bk].key, list);
     }
+    await syncLsgToVault();
     S.vault.shared = await encJ(S.keys.shared, sharedPayload());
     S.vault.updated = ts;
     const blob = new Blob([JSON.stringify(S.vault)], { type: 'application/json' });
@@ -22516,6 +23035,15 @@ window.__keepBoot = async function() {
 <script id="keepDemoRuntime">
 (function(){
 'use strict';
+function purgeLegacyDemoLsgStorage() {
+  try {
+    ['keep_lsg_module_data', 'keep_lsg_demo_ver'].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+      try { sessionStorage.removeItem(k); } catch (e) {}
+    });
+  } catch (e) {}
+}
+purgeLegacyDemoLsgStorage();
 const DEMO_PW = 'DemoPass1234!';
 const DEMO_ROLES = [
   { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 管理員', sub: '管理員 · 全校＋1A 班主任' },
@@ -22937,6 +23465,7 @@ const DemoServer = {
 
     const demoBat = {
       targets: { b: 80, a: 20, t: 25 },
+      hours: { b: 30, a: 72, t: 60 },
       baseOverride: 0,
       updatedAt: nowStr(),
       records: {
@@ -23013,7 +23542,7 @@ const DemoServer = {
       }
     };
 
-    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, examTerms: 3, timetable: demoTimetable, bat: demoBat } };
+    S.data = { students, groups, settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, examTerms: 3, lsgSurplusCapPct: 30, lsgWarnPct: 25, timetable: demoTimetable, bat: demoBat } };
 
     // Hydrate rich v2 IEPs for both T3 students using actual IEP Studio normalization & sync
     if (window.__demoIep && window.__demoIep.normalizeIepV2) {
@@ -23052,7 +23581,7 @@ const DemoServer = {
     }
 
     const sharedObj = {
-      settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, lastExport: tPrev3, examTerms: 3, timetable: demoTimetable, bat: demoBat },
+      settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, lastExport: tPrev3, examTerms: 3, lsgSurplusCapPct: 30, lsgWarnPct: 25, timetable: demoTimetable, bat: demoBat },
       groups,
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（6 名學生 · 4 位教職員帳戶）' },
@@ -23088,12 +23617,171 @@ const DemoServer = {
     const vmSet = _clone(sharedObj.settings);
     delete vmSet.bat;
     vm.settings = vmSet;
+    if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true) {
+      const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
+      const demoLsgData = {
+        settings: {
+          schoolName: '香城小學',
+          academicYear: yr,
+          fillDate: t0,
+          prevYearSurplus: 120000,
+          tranche1Amount: 420000,
+          tranche2Mode: 'estimated',
+          tranche2Estimated: 420000,
+          tranche2Actual: 420000,
+          baseGrantOverride: ''
+        },
+        staff: [
+          {
+            id: 'lsg-staff-lin',
+            name: '合約教師 林老師',
+            category: '合約教師(全職)',
+            fte: 1,
+            salary: 320000,
+            mpf: 16000,
+            costStage: 'actual',
+            servicePurpose: '負責校內抽離讀寫訓練及支援協調（純虛構示範）',
+            notes: '示範資料（已單向連結全校 Staff List）',
+            linkedStaffId: 'st-lin'
+          },
+          {
+            id: 'lsg-staff-ta-yat',
+            name: 'TA 何助教',
+            category: '教學助理(全職)',
+            fte: 1,
+            salary: 180000,
+            mpf: 9000,
+            costStage: 'actual',
+            servicePurpose: '協助社交及讀寫小組推行與課堂跟進（純虛構示範）',
+            notes: '示範資料（已單向連結全校 Staff List）',
+            linkedStaffId: 'st-ta'
+          },
+          {
+            id: 'lsg-staff-ta-vacant',
+            name: '新聘 TA A（待聘）',
+            category: '教學助理(兼職)',
+            fte: 0.5,
+            salary: 96000,
+            mpf: 4800,
+            costStage: 'committed',
+            servicePurpose: '預留協助下學期專注力訓練小組（示範「先留位、後配對」）',
+            notes: '4/5 月預算規劃留位，入職後可補選連結全校名單',
+            linkedStaffId: null
+          }
+        ],
+        activityLinks: [
+          {
+            activityId: 'grp-demo-1',
+            sectionType: 'B_outsourced',
+            itemName: '社交訓練小組',
+            supportCategory: '2. 社交訓練',
+            servicePurpose: '提升學生輪候、表達與朋輩互動技巧',
+            vendorName: '香城社區支援中心',
+            sessions: 10,
+            hoursPerSession: 1.5,
+            targetSenCategories: ['自閉症學生', '注意力不足/過度活躍症學生'],
+            targetHeadcount: 4,
+            indicator: '教師、學生問卷',
+            evaluation: '外購服務質素良好，學生能力得以提升',
+            estimatedCost: 45000,
+            actualCost: 42000,
+            staffIds: ['lsg-staff-ta-yat'],
+            status: 'confirmed',
+            deferredToYear: '',
+            statusReason: ''
+          },
+          {
+            activityId: 'grp-demo-2',
+            sectionType: 'C_schoolBased',
+            itemName: '讀寫訓練小組',
+            supportCategory: '4. 讀寫訓練/學習支援',
+            servicePurpose: '鞏固讀寫策略與閱讀理解信心',
+            vendorName: '',
+            sessions: 12,
+            hoursPerSession: 1,
+            targetSenCategories: ['特殊學習困難學生'],
+            targetHeadcount: 3,
+            indicator: '學生進度評估',
+            evaluation: '訓練導師表現專業，能引導學生投入參與，學生進步明顯',
+            estimatedCost: 12000,
+            actualCost: 10500,
+            staffIds: ['lsg-staff-lin', 'lsg-staff-ta-yat'],
+            status: 'confirmed',
+            deferredToYear: '',
+            statusReason: ''
+          },
+          {
+            activityId: 'grp-demo-3',
+            sectionType: 'B_outsourced',
+            itemName: '專注力訓練小組',
+            supportCategory: '3. 專注力訓練',
+            servicePurpose: '預算規劃中，待下學期確認導師及學生名單',
+            vendorName: '香城社區支援中心',
+            sessions: 8,
+            hoursPerSession: 1,
+            targetSenCategories: ['注意力不足/過度活躍症學生'],
+            targetHeadcount: 6,
+            indicator: '教師問卷',
+            evaluation: '',
+            estimatedCost: 28000,
+            actualCost: 0,
+            staffIds: ['lsg-staff-ta-vacant'],
+            status: 'draft_budget',
+            deferredToYear: '',
+            statusReason: ''
+          },
+          {
+            activityId: 'grp-demo-4',
+            sectionType: 'B_outsourced',
+            itemName: '共融生活營',
+            supportCategory: '8. 其他（例如︰外購融合教育活動/未能分類）',
+            servicePurpose: '透過歷奇體驗提升學生抗逆與團隊合作能力',
+            vendorName: '香城歷奇教育中心',
+            sessions: 1,
+            hoursPerSession: 6,
+            targetSenCategories: ['全校有特殊教育需要學生'],
+            targetHeadcount: 12,
+            indicator: '參加者意見',
+            evaluation: '',
+            estimatedCost: 36000,
+            actualCost: 3000,
+            staffIds: ['lsg-staff-ta-yat'],
+            status: 'deferred',
+            deferredToYear: nxtYr,
+            statusReason: '原定外購機構導師檔期未能配合，順延至下學年開辦（保留不可退回營地訂金 $3,000）'
+          }
+        ],
+        resources: [
+          {
+            id: 'lsg-res-demo-1',
+            itemName: '購置學習資源',
+            servicePurpose: '多感官讀寫卡及情緒專注力桌面教具套裝（純虛構示範）',
+            targetSenCategories: ['全校有特殊教育需要學生'],
+            indicator: '校內教職員評核',
+            evaluation: '導師表現專業，耐心引起學生學習動機',
+            estimatedCost: 32000,
+            actualCost: 29400
+          }
+        ],
+        others: [
+          {
+            id: 'lsg-oth-demo-1',
+            description: '跨專業支援會議及家長講座印刷／茶點雜項',
+            estimatedCost: 5000,
+            actualCost: 4600
+          }
+        ],
+        updatedAt: nowStr()
+      };
+      vm.lsgData = await encJ(S.keys.shared, demoLsgData);
+    }
     this.db.vaultMeta = vm;
     this.db.metaRev = this.nextRev();
 
     // Clear global state so boot + LAN.unlock loads clean from DemoServer
     S.vault = null; S.me = null; S.data = null; S.keys = { shared: null, sharedRaw: null, cls: {} };
     S.uRaw = null; S.mRaw = null; S.kek = null;
+    S.lsgData = null; S.lsgDirty = false;
   },
 
   async handleApi(method, path, body) {
@@ -23661,8 +24349,8 @@ function mountDemoChrome() {
   };
 
   const resetAllDemo = async () => {
+    purgeLegacyDemoLsgStorage();
     await DemoServer.seed();
-    seedDemoLsgData(true);
     await demoSwitchRole(currentDemoRole, { view: 'students', silent: true });
     if (currentDeviceMode === 'dual') {
       sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: 'senco', view: 'students' });
@@ -23751,187 +24439,15 @@ window.KEEP_DEMO_CTRL = {
   switchRole: demoSwitchRole,
   jump: demoApplyJump,
   reset: async () => {
+    purgeLegacyDemoLsgStorage();
     await DemoServer.seed();
-    seedDemoLsgData(true);
     await demoSwitchRole('senco', { view: 'students', silent: true });
   }
 };
 
-function seedDemoLsgData(force) {
-  if (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true)) return;
-  try {
-    const key = 'keep_lsg_module_data';
-    const verKey = 'keep_lsg_demo_ver';
-    const existingRaw = localStorage.getItem(key);
-    const curVer = localStorage.getItem(verKey);
-    if (!force && existingRaw) {
-      if (curVer === '2') return;
-      // Upgrade only untouched v1 demo payload automatically
-      try {
-        const parsed = JSON.parse(existingRaw);
-        const isV1Demo = parsed && Array.isArray(parsed.staff) && parsed.staff.some(x => x && x.id === 'lsg-staff-ta-yat') && !parsed.staff.some(x => x && x.id === 'lsg-staff-ta-vacant');
-        if (!isV1Demo) { localStorage.setItem(verKey, '2'); return; }
-      } catch (e) { return; }
-    }
-    const yr = (typeof S !== 'undefined' && S && (S.year || S.liveYear)) || syOfDate(safeToday());
-    const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
-    const sample = {
-      settings: {
-        schoolName: '香城小學',
-        academicYear: yr,
-        fillDate: safeToday(),
-        prevYearSurplus: 120000,
-        tranche1Amount: 350000,
-        tranche2Mode: 'estimated',
-        tranche2Estimated: 350000,
-        tranche2Actual: 350000,
-        baseGrantOverride: ''
-      },
-      staff: [
-        {
-          id: 'lsg-staff-lin',
-          name: '合約教師 林老師',
-          category: '合約教師(全職)',
-          fte: 1,
-          salary: 320000,
-          mpf: 16000,
-          servicePurpose: '負責校內抽離讀寫訓練及支援協調（純虛構示範）',
-          notes: '示範資料（已單向連結全校 Staff List）',
-          linkedStaffId: 'st-lin'
-        },
-        {
-          id: 'lsg-staff-ta-yat',
-          name: 'TA 何助教',
-          category: '教學助理(全職)',
-          fte: 1,
-          salary: 180000,
-          mpf: 9000,
-          servicePurpose: '協助社交及讀寫小組推行與課堂跟進（純虛構示範）',
-          notes: '示範資料（已單向連結全校 Staff List）',
-          linkedStaffId: 'st-ta'
-        },
-        {
-          id: 'lsg-staff-ta-vacant',
-          name: '新聘 TA A（待聘）',
-          category: '教學助理(兼職)',
-          fte: 0.5,
-          salary: 96000,
-          mpf: 4800,
-          servicePurpose: '預留協助下學期專注力訓練小組（示範「先留位、後配對」）',
-          notes: '4/5 月預算規劃留位，入職後可補選連結全校名單',
-          linkedStaffId: null
-        }
-      ],
-      activityLinks: [
-        {
-          activityId: 'grp-demo-1',
-          sectionType: 'B_outsourced',
-          itemName: '社交訓練小組',
-          supportCategory: '2. 社交訓練',
-          servicePurpose: '提升學生輪候、表達與朋輩互動技巧',
-          vendorName: '香城社區支援中心',
-          sessions: 10,
-          hoursPerSession: 1.5,
-          targetSenCategories: ['自閉症學生', '注意力不足/過度活躍症學生'],
-          targetHeadcount: 4,
-          indicator: '教師、學生問卷',
-          evaluation: '外購服務質素良好，學生能力得以提升',
-          estimatedCost: 45000,
-          actualCost: 42000,
-          staffIds: ['lsg-staff-ta-yat'],
-          status: 'confirmed',
-          deferredToYear: '',
-          statusReason: ''
-        },
-        {
-          activityId: 'grp-demo-2',
-          sectionType: 'C_schoolBased',
-          itemName: '讀寫訓練小組',
-          supportCategory: '4. 讀寫訓練/學習支援',
-          servicePurpose: '鞏固讀寫策略與閱讀理解信心',
-          vendorName: '',
-          sessions: 12,
-          hoursPerSession: 1,
-          targetSenCategories: ['特殊學習困難學生'],
-          targetHeadcount: 3,
-          indicator: '學生進度評估',
-          evaluation: '訓練導師表現專業，能引導學生投入參與，學生進步明顯',
-          estimatedCost: 12000,
-          actualCost: 10500,
-          staffIds: ['lsg-staff-lin', 'lsg-staff-ta-yat'],
-          status: 'confirmed',
-          deferredToYear: '',
-          statusReason: ''
-        },
-        {
-          activityId: 'grp-demo-3',
-          sectionType: 'B_outsourced',
-          itemName: '專注力訓練小組',
-          supportCategory: '3. 專注力訓練',
-          servicePurpose: '預算規劃中，待下學期確認導師及學生名單',
-          vendorName: '香城社區支援中心',
-          sessions: 8,
-          hoursPerSession: 1,
-          targetSenCategories: ['注意力不足/過度活躍症學生'],
-          targetHeadcount: 6,
-          indicator: '教師問卷',
-          evaluation: '',
-          estimatedCost: 28000,
-          actualCost: 0,
-          staffIds: ['lsg-staff-ta-vacant'],
-          status: 'draft_budget',
-          deferredToYear: '',
-          statusReason: ''
-        },
-        {
-          activityId: 'grp-demo-4',
-          sectionType: 'B_outsourced',
-          itemName: '共融生活營',
-          supportCategory: '8. 其他（例如︰外購融合教育活動/未能分類）',
-          servicePurpose: '透過歷奇體驗提升學生抗逆與團隊合作能力',
-          vendorName: '香城歷奇教育中心',
-          sessions: 1,
-          hoursPerSession: 6,
-          targetSenCategories: ['全校有特殊教育需要學生'],
-          targetHeadcount: 12,
-          indicator: '參加者意見',
-          evaluation: '',
-          estimatedCost: 36000,
-          actualCost: 3000,
-          staffIds: ['lsg-staff-ta-yat'],
-          status: 'deferred',
-          deferredToYear: nxtYr,
-          statusReason: '原定外購機構導師檔期未能配合，順延至下學年開辦（保留不可退回營地訂金 $3,000）'
-        }
-      ],
-      resources: [
-        {
-          id: 'lsg-res-demo-1',
-          itemName: '購置學習資源',
-          servicePurpose: '多感官讀寫卡及情緒專注力桌面教具套裝（純虛構示範）',
-          targetSenCategories: ['全校有特殊教育需要學生'],
-          indicator: '校內教職員評核',
-          evaluation: '導師表現專業，耐心引起學生學習動機',
-          estimatedCost: 32000,
-          actualCost: 29400
-        }
-      ],
-      others: [
-        {
-          id: 'lsg-oth-demo-1',
-          description: '跨專業支援會議及家長講座印刷／茶點雜項',
-          estimatedCost: 5000,
-          actualCost: 4600
-        }
-      ]
-    };
-    localStorage.setItem(key, JSON.stringify(sample));
-    localStorage.setItem(verKey, '2');
-  } catch (e) {}
-}
-
 async function startDemo() {
   try {
+    purgeLegacyDemoLsgStorage();
     LAN.startPing = () => {};
     if (IS_EMBED) {
       LAN.api = (m, p, b) => demoRpcApi(m, p, b);
@@ -23944,7 +24460,6 @@ async function startDemo() {
         PRISTINE_DOC = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
       }
       await DemoServer.seed();
-      seedDemoLsgData(false);
       LAN.api = (m, p, b) => DemoServer.handleApi(m, p, b);
       await LAN.boot();
       await demoSwitchRole('senco', { view: 'students', silent: true });
