@@ -530,13 +530,65 @@ button.kpi.kpi-btn:hover{border-color:var(--pine);transform:translateY(-1px);box
 @media print{
   @page{size:A4;margin:14mm 16mm}
   body{background:#fff}
-  #gate,.rail,.top,.content,#drawer,#scrim,#mbg,#toast,#tplStudioOverlay{display:none!important}
+  #gate,.rail,.top,.content,#drawer,#scrim,#mbg,#toast,#tplStudioOverlay,#pwcOv{display:none!important}
   #app{display:none!important}
   #printRoot{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #printRoot .paper{box-shadow:none;width:auto;max-width:100%;min-height:0;padding:0;margin:0;page-break-after:always;break-after:page}
   #printRoot .paper:last-child{page-break-after:auto;break-after:auto}
 }
 #printRoot{display:none}
+#pwSlipPrintArea{display:none}
+
+/* initial password issuance & A4 slip print (isolated) */
+.pw-gen-row{display:flex;gap:8px;align-items:center}
+.pw-gen-input{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700;font-size:15px;letter-spacing:.12em}
+.pw-notice-box{border:1px solid #cbdbd1;background:#f7fbf8;border-radius:10px;padding:14px 16px;margin:10px 0}
+.pw-notice-grid{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px}
+.pw-notice-grid .lbl{color:var(--ink-3);font-weight:600}
+.pw-notice-pass{display:inline-block;padding:6px 12px;border-radius:7px;background:#fff;border:1.5px solid var(--pine);color:var(--pine-d);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:19px;font-weight:700;letter-spacing:.14em;user-select:all}
+.pw-batch-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.pw-batch-tbl td,.pw-batch-tbl th{padding:7px 9px;vertical-align:middle}
+.pw-batch-tbl tr.is-picked{background:#f3f9f6}
+.pw-batch-tbl tr.is-self{opacity:.68}
+.pw-batch-warn{margin-top:12px;padding:12px 14px;border:1.5px solid #d97706;background:#fffbeb;color:#78350f;border-radius:8px;font-size:13.5px;line-height:1.6}
+.pw-batch-warn b{color:#92400e}
+
+@media print{
+  @page keepPwSlips{size:A4 portrait;margin:10mm}
+  body.print-pw-slips{background:#fff!important}
+  body.print-pw-slips #gate,
+  body.print-pw-slips #app,
+  body.print-pw-slips .rail,
+  body.print-pw-slips .top,
+  body.print-pw-slips .content,
+  body.print-pw-slips #drawer,
+  body.print-pw-slips #scrim,
+  body.print-pw-slips #mbg,
+  body.print-pw-slips #toast,
+  body.print-pw-slips #tplStudioOverlay,
+  body.print-pw-slips #iepStudioOverlay,
+  body.print-pw-slips #iepSmartModal,
+  body.print-pw-slips #mobBar,
+  body.print-pw-slips #pwcOv,
+  body.print-pw-slips #printRoot{display:none!important}
+  body.print-pw-slips #pwSlipPrintArea{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;padding:0;background:#fff}
+  body.print-pw-slips .pw-slip-page{page:keepPwSlips;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:4.5mm;width:100%;height:272mm;box-sizing:border-box;break-after:page;page-break-after:always}
+  body.print-pw-slips .pw-slip-page:last-child{break-after:auto;page-break-after:auto}
+  body.print-pw-slips .pw-slip-card{border:1px dashed #999;border-radius:2.5mm;padding:4mm 4.8mm;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;break-inside:avoid;page-break-inside:avoid;background:#fff;color:#16231f;overflow:hidden;font-family:var(--sans)}
+  body.print-pw-slips .pw-slip-head{border-bottom:1px solid #d5e0da;padding-bottom:1.8mm;margin-bottom:1.8mm}
+  body.print-pw-slips .pw-slip-school{font-size:9.5pt;font-weight:600;color:#17594a;line-height:1.25;margin-bottom:.6mm}
+  body.print-pw-slips .pw-slip-title{font-size:11.5pt;font-weight:700;color:#16231f;line-height:1.25}
+  body.print-pw-slips .pw-slip-meta{display:flex;flex-wrap:wrap;gap:1mm 4mm;font-size:9.5pt;line-height:1.35;color:#22312c;margin-bottom:1.8mm}
+  body.print-pw-slips .pw-slip-meta b{color:#16231f}
+  body.print-pw-slips .pw-slip-cred{border:1px solid #b8cbc1;background:#f4f8f6;border-radius:1.8mm;padding:2.6mm 3.4mm;margin:1mm 0}
+  body.print-pw-slips .pw-slip-cred-row{display:flex;align-items:baseline;justify-content:space-between;gap:3mm;line-height:1.45}
+  body.print-pw-slips .pw-slip-cred-row+.pw-slip-cred-row{margin-top:1.4mm;padding-top:1.4mm;border-top:1px dotted #c6d4cd}
+  body.print-pw-slips .pw-slip-cred-lbl{font-size:9pt;color:#41564f;flex:none}
+  body.print-pw-slips .pw-slip-user{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:10.5pt;font-weight:700;color:#16231f;word-break:break-all;text-align:right}
+  body.print-pw-slips .pw-slip-pass{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:13.5pt;font-weight:700;letter-spacing:.08em;color:#0e3d32;text-align:right}
+  body.print-pw-slips .pw-slip-foot{border-top:1px solid #e2e8e4;padding-top:1.5mm;margin-top:1.5mm;font-size:7.6pt;line-height:1.38;color:#4b5e57}
+  body.print-pw-slips .pw-slip-foot .pw-slip-warn{display:block;font-style:italic;color:#1f332c;margin-top:.6mm}
+}
 
 /* v3 additions */
 .seg.big button{padding:7px 14px;font-size:var(--fs-2);font-weight:600}
@@ -2428,7 +2480,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         </div>
         <div class="card">
           <div class="card-h"><h2>系統登入帳戶</h2><div class="grow"></div>
-            <button class="btn sm" id="btnAddUser">＋ 新增使用者</button></div>
+            <button class="btn sm ghost" id="btnBatchPwIssue" type="button">批量派發初始密碼及列印便條</button>
+            <button class="btn sm" id="btnAddUser" type="button">＋ 新增使用者</button></div>
           <div class="card-b" id="userList"></div>
         </div>
         <div class="card">
@@ -2628,6 +2681,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 <div id="iepSmartModal" class="iep-smart-modal" aria-hidden="true"></div>
 <div id="tplStudioOverlay" class="tpl-studio-overlay" aria-hidden="true"></div>
 <div id="printRoot"></div>
+<div id="pwSlipPrintArea" aria-hidden="true"></div>
 <script id="keepDemoCryptoShim">
 (function(){
 'use strict';
@@ -3709,7 +3763,7 @@ function emptyShared() { return { settings: { school: '', org: '學生支援組'
 async function newVault(school, u, name, pw) {
   const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
   const uRaw = genRaw(), mRaw = genRaw(), shRaw = genRaw();
-  const rec = { u, name, role: 'admin', scope: 'all', active: true, salt: b64(salt), it: ITER,
+  const rec = { u, name, role: 'admin', scope: 'all', active: true, mustChangePassword: false, salt: b64(salt), it: ITER,
     uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), mRaw),
     shKey: await wrapTo(uRaw, shRaw), cls: {}, created: nowStr(), lastLogin: nowStr() };
   const shRec = await encJ(imp(shRaw), emptyShared());
@@ -3994,6 +4048,14 @@ $('#fOpen').addEventListener('submit', async e => {
    ============================================================ */
 const LOCK_MS = 15 * 60 * 1000;
 function enterApp() {
+  try {
+    const _mr = meRec();
+    if (isMustChangePassword(_mr)) {
+      $('#app').classList.remove('on');
+      forceChange(_mr, () => enterApp());
+      return;
+    }
+  } catch (e) {}
   try { ensureRefs(); } catch (e) {}
   applyStorePref();
   $('#gate').style.display = 'none';
@@ -4006,7 +4068,6 @@ function enterApp() {
   const _land = canSee('stu') ? 'students' : (($$('#nav button[data-view]').find(b => b.style.display !== 'none') || {}).dataset || {}).view || 'students';
   go(_land);
   setChip('', '已儲存'); S.dirty = false; resetLock();
-  try { const _mr = meRec(); if (_mr && _mr.mustChange) forceChange(_mr); } catch (e) {}
 }
 function applyRole() {
   const admin = can('admin'), editor = can('editor');
@@ -4040,7 +4101,7 @@ function applyRole() {
   show('#navVaultLbl', admin || canSee('bat') || (_lsgOn && canSee('lsg')) || canSee('cfg'));
   show('#policyLsgGroup', _lsgOn);
   show('#btnAddStudent', editor && canEdit('stu')); show('#btnAddGroup', editor && canEdit('act'));
-  show('#btnAddUser', admin); show('#btnExportVault', admin || canEdit('cfg'));
+  show('#btnAddUser', admin); show('#btnBatchPwIssue', admin); show('#btnExportVault', admin || canEdit('cfg'));
   show('#btnImportMerge', admin); show('#btnImportRosterXlsx', editor && canEdit('stu')); show('#btnStuImportRoster', editor && canEdit('stu')); show('#btnExportCsv', editor && canSee('exp'));
   show('#btnExportXlsx', editor && canSee('exp')); show('#btnExportLamkXlsx', editor && canSee('exp'));
   show('#btnStuExportXlsx', editor && canSee('exp')); show('#btnStuExportCsv', editor && canSee('exp'));
@@ -7934,7 +7995,7 @@ function renderUsers() {
       <div><button class="btn sm ghost" data-scope="${esc(u.u)}" ${me ? 'disabled' : ''}
         style="max-width:210px;overflow:hidden;text-overflow:ellipsis;display:block">
         ${esc(scopeText(u))}</button></div>
-      <div>${needs ? '<span class="b plain">待設密碼</span>' : u.active === false ? '<span class="b plain">已停用</span>' : '<span class="b ok">使用中</span>'}</div>
+      <div>${needs ? '<span class="b plain">待設密碼</span>' : u.active === false ? '<span class="b plain">已停用</span>' : isMustChangePassword(u) ? '<span class="b warn">未改密</span>' : '<span class="b ok">已啟用</span>'}</div>
       <div class="tbl-acts" style="justify-content:flex-end">
         <button class="btn sm ghost" data-perm="${esc(u.u)}" title="${esc(permWord(u))}">欄位權限${u.perm ? '<span style="color:var(--rust)"> •</span>' : ''}</button>
         <button class="btn sm ghost" data-pw="${esc(u.u)}">${needs ? '設定密碼' : '重設密碼'}</button>
@@ -7964,6 +8025,7 @@ function renderUsers() {
   try { renderStaff(); } catch (e) {}
 }
 $('#btnAddUser').addEventListener('click', userForm);
+if ($('#btnBatchPwIssue')) $('#btnBatchPwIssue').addEventListener('click', openBatchPwIssueModal);
 
 /* ============================================================
    SETTINGS
@@ -8524,7 +8586,7 @@ function openModal(html, onOk) {
   const first = $('#mbox input, #mbox select, #mbox textarea');
   if (first) setTimeout(() => { const mb = $('#mbox'); if (mb && !mb.contains(document.activeElement)) first.focus(); }, 60);
 }
-function closeModal() { $('#mbg').classList.remove('on'); $('#mbox').innerHTML = ''; const md = $('#mbg .modal'); if (md) md.classList.remove('wide'); syncOverlayLock(); }
+function closeModal() { if (typeof window.__pwNoticeCleanup === 'function') { try { window.__pwNoticeCleanup(); } catch (e) {} } $('#mbg').classList.remove('on'); $('#mbox').innerHTML = ''; const md = $('#mbg .modal'); if (md) md.classList.remove('wide'); syncOverlayLock(); }
 function syncOverlayLock() {
   const locked = !!($('#tplStudioOverlay.on') || $('#mbg.on') || $('#drawer.on'));
   document.documentElement.classList.toggle('ov-lock', locked);
@@ -11274,8 +11336,222 @@ function readScopePicker(root){
   if (a && a.checked) return 'all';
   return $$('input[data-sb]:checked', R).map(x => x.value);
 }
+/* ---------- 初始密碼生成・通知・批量派發・A4 便條列印 ---------- */
+function generateInitialPassword(length = 8) {
+  const len = Math.max(4, Math.floor(Number(length) || 8));
+  const UPPER = 'ABCDEFGHJKLMNPQRSTUVWXYZ'; // exclude I, O
+  const LOWER = 'abcdefghijkmnpqrstuvwxyz'; // exclude l, o
+  const DIGIT = '23456789';                 // exclude 0, 1
+  const POOL = UPPER + LOWER + DIGIT;
+  const randIndex = max => {
+    const limit = Math.floor(256 / max) * max;
+    const buf = new Uint8Array(1);
+    do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+    return buf[0] % max;
+  };
+  const chars = [];
+  if (len >= 3) {
+    chars.push(UPPER[randIndex(UPPER.length)]);
+    chars.push(LOWER[randIndex(LOWER.length)]);
+    chars.push(DIGIT[randIndex(DIGIT.length)]);
+  }
+  while (chars.length < len) chars.push(POOL[randIndex(POOL.length)]);
+  for (let i = chars.length - 1; i > 0; i--) {
+    const j = randIndex(i + 1);
+    const tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+  }
+  return chars.join('');
+}
+window.generateInitialPassword = generateInitialPassword;
+
+function isMustChangePassword(rec) {
+  if (!rec) return false;
+  if (typeof rec.mustChangePassword === 'boolean') return rec.mustChangePassword;
+  return !!rec.mustChange;
+}
+function setMustChangePassword(rec, flag) {
+  if (!rec) return;
+  rec.mustChangePassword = !!flag;
+  if (flag) rec.mustChange = true;
+  else delete rec.mustChange;
+}
+function schoolDisplayName() {
+  return String((S.data && S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '').trim();
+}
+function userPositionLabel(rec) {
+  if (!rec) return '';
+  const baseRole = ROLE_LABEL[rec.role] || rec.role || '';
+  const st = (typeof staffList === 'function') ? staffList() : [];
+  const sr = st.find(x => rec.staffId && String(x.id) === String(rec.staffId))
+    || st.find(x => rec.name && String(x.name || '').trim() === String(rec.name || '').trim()) || null;
+  if (sr && sr.post) {
+    const p = String(sr.post).trim();
+    if (p) return p === baseRole ? baseRole : `${p}（${baseRole}）`;
+  }
+  if (typeof matchUserTemplate === 'function' && typeof TPL_NAME === 'object') {
+    const tpl = matchUserTemplate(rec);
+    if (tpl && TPL_NAME[tpl]) return `${TPL_NAME[tpl]}（${baseRole}）`;
+  }
+  return baseRole;
+}
+function buildLoginNoticeText(info) {
+  const nm = String((info && info.name) || (info && info.username) || '').trim();
+  const greetingName = /老師$/.test(nm) ? nm : (nm + '老師');
+  return [
+    '【KEEP 系統登入通知】',
+    `${greetingName}你好：`,
+    '你的 KEEP 系統帳號已啟用／重設，登入資料如下：',
+    `帳號：${(info && info.username) || ''}`,
+    `初始密碼：${(info && info.password) || ''}`,
+    '（請於首次登入後立即更改密碼，並妥善保管登入資料。）'
+  ].join('\n');
+}
+async function copyTextOfflineSafe(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  if (!ok) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+    throw new Error('瀏覽器不允許自動複製');
+  }
+  return true;
+}
+async function rekeyUserRecord(rec, newPw, scopeOverride) {
+  const hasExistingKey = !!(rec.uEsc || rec.mWrap || (S.uRaw && rec.u === (S.me && S.me.u)));
+  const uRaw = hasExistingKey ? await getURaw(rec) : genRaw();
+  const salt = rnd(16), kek = await deriveKEK(newPw, salt, ITER);
+  rec.salt = b64(salt);
+  rec.it = ITER;
+  rec.uKey = await aesEnc(kek, uRaw);
+  rec.mWrap = await aesEnc(imp(uRaw), S.mRaw);
+  rec.uEsc = await aesEnc(imp(S.mRaw), uRaw);
+  rec.shKey = await wrapTo(uRaw, S.keys.sharedRaw);
+  rec.cls = {};
+  rec.active = true;
+  delete rec.needsSetup;
+  if (rec.u === (S.me && S.me.u)) S.kek = kek;
+  setMustChangePassword(rec, true);
+  if (scopeOverride !== undefined && rec.role !== 'admin') rec.scope = scopeOverride;
+  if (rec.role === 'admin') rec.scope = 'all';
+  await applyScope(rec);
+}
+
+let __pwSlipCleanup = null;
+let __pwSlipTimer = null;
+function printPasswordSlips(slips, opts = {}) {
+  const area = document.getElementById('pwSlipPrintArea');
+  if (!area || !Array.isArray(slips) || !slips.length) return;
+  if (__pwSlipCleanup) { try { __pwSlipCleanup(); } catch (e) {} }
+  const school = schoolDisplayName();
+  const dfltDate = today();
+  const pages = [];
+  for (let i = 0; i < slips.length; i += 8) {
+    const chunk = slips.slice(i, i + 8);
+    const cards = chunk.map(item => `<div class="pw-slip-card">
+      <div class="pw-slip-head">
+        ${school ? `<div class="pw-slip-school">${esc(school)}</div>` : ''}
+        <div class="pw-slip-title">KEEP 系統登入通知</div>
+      </div>
+      <div class="pw-slip-meta">
+        <span>姓名：<b>${esc(item.name || item.username)}</b></span>
+        <span>職位／角色：<b>${esc(item.roleText || '')}</b></span>
+      </div>
+      <div class="pw-slip-cred">
+        <div class="pw-slip-cred-row"><span class="pw-slip-cred-lbl">登入帳號</span><span class="pw-slip-user">${esc(item.username || '')}</span></div>
+        <div class="pw-slip-cred-row"><span class="pw-slip-cred-lbl">初始密碼</span><span class="pw-slip-pass">${esc(item.password || '')}</span></div>
+      </div>
+      <div class="pw-slip-foot">
+        <div>派發日期：${esc(item.date || dfltDate)} · 請以瀏覽器開啟校內 KEEP 系統登入</div>
+        <span class="pw-slip-warn">請於首次登入後立即更改密碼，並妥善保管。</span>
+      </div>
+    </div>`).join('');
+    pages.push(`<div class="pw-slip-page">${cards}</div>`);
+  }
+  area.innerHTML = pages.join('');
+  document.body.classList.add('print-pw-slips');
+  let cleaned = false;
+  const cleanup = () => {
+    if (cleaned) return;
+    cleaned = true;
+    clearTimeout(__pwSlipTimer);
+    window.removeEventListener('afterprint', cleanup);
+    __pwSlipCleanup = null;
+    document.body.classList.remove('print-pw-slips');
+    area.innerHTML = '';
+    if (opts.wipeSource && Array.isArray(slips)) {
+      for (const s of slips) { if (s && typeof s === 'object') s.password = ''; }
+      slips.length = 0;
+    }
+  };
+  __pwSlipCleanup = cleanup;
+  window.addEventListener('afterprint', cleanup, { once: true });
+  __pwSlipTimer = setTimeout(cleanup, 60000);
+  const goPrint = () => setTimeout(() => { try { window.print(); } catch (e) { cleanup(); } }, 80);
+  if (typeof requestAnimationFrame === 'function') requestAnimationFrame(goPrint);
+  else goPrint();
+}
+
+function showLoginNoticeModal(info) {
+  let current = {
+    name: String((info && info.name) || (info && info.username) || ''),
+    roleText: String((info && info.roleText) || ''),
+    username: String((info && info.username) || ''),
+    password: String((info && info.password) || ''),
+    date: (info && info.date) || today()
+  };
+  openModal(`<h3>登入資訊通知</h3><div class="mb">
+    <div class="pw-notice-box">
+      <div class="pw-notice-grid">
+        <div class="lbl">老師姓名</div><div><b>${esc(current.name)}</b></div>
+        <div class="lbl">職位／角色</div><div>${esc(current.roleText)}</div>
+        <div class="lbl">登入帳號</div><div class="mono" style="font-weight:700">${esc(current.username)}</div>
+        <div class="lbl">初始密碼</div><div><span class="pw-notice-pass">${esc(current.password)}</span></div>
+      </div>
+    </div>
+    <div class="call warn" style="margin-top:10px">關閉此視窗後將無法再次查看明文密碼，請先列印或複製。</div>
+  </div>
+  <div class="mf">
+    <button class="btn ghost" type="button" data-close>關閉</button>
+    <button class="btn ghost" type="button" id="btnNoticeCopy">複製通知訊息</button>
+    <button class="btn" type="button" id="btnNoticePrint">列印便條</button>
+  </div>`, null);
+  window.__pwNoticeCleanup = () => {
+    if (current) { current.password = ''; current = null; }
+    window.__pwNoticeCleanup = null;
+  };
+  const bp = $('#btnNoticePrint');
+  if (bp) bp.addEventListener('click', () => {
+    if (!current || !current.password) return toast('明文密碼已清除，請重新重設密碼。');
+    printPasswordSlips([Object.assign({}, current)], { wipeSource: true });
+  });
+  const bc = $('#btnNoticeCopy');
+  if (bc) bc.addEventListener('click', async () => {
+    if (!current || !current.password) return toast('明文密碼已清除，請重新重設密碼。');
+    try {
+      await copyTextOfflineSafe(buildLoginNoticeText(current));
+      toast('已複製通知訊息。');
+    } catch (e) {
+      toast('無法自動複製，請手動選取初始密碼。');
+    }
+  });
+}
+
 function userForm(prefillStaff) {
   if (!can('admin')) return;
+  const initPw = generateInitialPassword(8);
   openModal(`<h3>新增使用者</h3><div class="mb">
     <div class="f"><label>從教職員名單選取（選填）</label><select id="uFromStaff">${staffSelectOptions()}</select>
       <p id="uPreset" class="hint">選取後會自動填入稱謂、建議帳號，並按職級與任教班別預設可查看班別；仍可逐項修改。</p></div>
@@ -11291,15 +11567,17 @@ function userForm(prefillStaff) {
     <div class="f" id="uActWrap" style="display:none"><label class="sc-it" style="cursor:pointer;display:flex;align-items:center;gap:8px"><input type="checkbox" id="uActEdit"> <span style="white-space:normal;margin-left:0">可修改「活動時間表／課外活動」</span></label>
       <p class="hint">「唯讀」一般只可檢視；主任可按此開放課外活動編輯權（若教學助理需用 iPad 點名登記出席，請設為「編輯」並套用「教學助理」範本）。特殊教育需要統籌主任為「管理員」，全部可改，不受此限。</p></div>
     <div class="f"><label>可查看班別</label><div id="uScopeWrap">${scopePickerHTML([], '')}</div></div>
-    <div class="grid2">
-      <div class="f"><label>初始密碼 <span class="req">*</span></label><input id="uPw" type="password" minlength="10"></div>
-      <div class="f"><label>再輸入</label><input id="uPw2" type="password" minlength="10"></div>
+    <div class="f"><label>初始密碼 <span class="req">*</span> <span class="small muted">（已自動排除 0、O、o、1、l、I；首次登入強制更改）</span></label>
+      <div class="pw-gen-row">
+        <input id="uPw" class="pw-gen-input" type="text" minlength="8" autocomplete="off" spellcheck="false" value="${esc(initPw)}">
+        <button class="btn sm ghost" type="button" id="btnRegenAddPw">重新生成</button>
+      </div>
     </div>
-    <div class="call info">把密碼當面告知，不要用電郵或即時通訊傳。</div>
+    <div class="call info">建立帳戶後會立即彈出「登入資訊通知」視窗，供列印 A4 便條或複製通知訊息；明文密碼不會寫入資料庫。</div>
   </div>
   <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立帳戶</button></div>`, async () => {
     const name = ($('#uName').value || '').trim(), u = ($('#uUser').value || '').trim().toLowerCase();
-    const pw = $('#uPw').value, pw2 = $('#uPw2').value, roleRaw = $('#uRole').value;
+    const pw = String($('#uPw').value || '').trim(), roleRaw = $('#uRole').value;
     const role = roleRaw === 'teacher' ? 'editor' : roleRaw;
     const actEdit = role === 'viewer' && !!($('#uActEdit') && $('#uActEdit').checked);
     const fromSel = $('#uFromStaff') ? $('#uFromStaff').value : '';
@@ -11309,15 +11587,16 @@ function userForm(prefillStaff) {
     if (!name) return toast('請填稱謂。');
     if (!/^[a-z0-9_.-]{3,20}$/.test(u)) return toast('帳號格式：3–20 字元英數。');
     if (S.vault.users.some(x => x.u === u)) return toast('此帳號已存在。');
-    if (pw.length < 10) return toast('密碼最少 10 字元。');
-    if (pw !== pw2) return toast('兩次密碼不一致。');
+    if (pw.length < 8) return toast('初始密碼最少 8 字元。');
+    const btn = $('#mOk'); if (btn) btn.disabled = true;
     try {
       const picks = readScopePicker($('#mbox'));
       const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
       const uRaw = genRaw();
-      const rec = { u, name, role, active: true, scope: role === 'admin' ? 'all' : picks, mustChange: true,
+      const rec = { u, name, role, active: true, scope: role === 'admin' ? 'all' : picks,
         salt: b64(salt), it: ITER, uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), S.mRaw), uEsc: await aesEnc(imp(S.mRaw), uRaw),
         shKey: await wrapTo(uRaw, S.keys.sharedRaw), cls: {}, created: nowStr(), lastLogin: '' };
+      setMustChangePassword(rec, true);
       if (roleRaw === 'teacher') {
         rec.perm = Object.assign({}, TPL('teacher'));
         rec.senScope = picks === 'all' ? 'all' : 'assigned';
@@ -11346,9 +11625,17 @@ function userForm(prefillStaff) {
       S.vault.users.push(rec);
       await applyScope(rec);
       audit('新增使用者', name + ' / ' + (roleRaw === 'teacher' ? '一般老師' : role) + ' / ' + scopeText(rec));
-      await save(); renderUsers(); closeModal(); toast('已建立帳戶。');
-    } catch (e) { toast('建立失敗，請再試。'); }
+      await save(); renderUsers();
+      const issued = { name: rec.name || rec.u, roleText: userPositionLabel(rec), username: rec.u, password: pw, date: today() };
+      const pwEl = $('#uPw'); if (pwEl) pwEl.value = '';
+      showLoginNoticeModal(issued);
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      toast('建立失敗，請再試。');
+    }
   });
+  const regen = $('#btnRegenAddPw');
+  if (regen) regen.addEventListener('click', () => { const el = $('#uPw'); if (el) el.value = generateInitialPassword(8); });
   bindScopePicker($('#mbox'));
   mountScope([]);
   const roleSel=$('#uRole'), actWrap=$('#uActWrap'), actBox=$('#uActEdit');
@@ -11432,33 +11719,153 @@ function scopeModal(u) {
 function pwReset(u) {
   if (!can('admin')) return;
   const rec = S.vault.users.find(x => x.u === u); if (!rec) return;
-  const init = rec.needsSetup;
-  openModal(`<h3>${init ? '設定密碼' : '重設密碼'} · ${esc(u)}</h3><div class="mb">
-    <div class="f"><label>新密碼 *</label><input id="rPw" type="password" minlength="10"></div>
-    <div class="f"><label>再輸入</label><input id="rPw2" type="password" minlength="10"></div>
-    <div class="f"><label>可查看班別</label>${scopePickerHTML(rec.scope, '')}</div>
-    ${init ? '<div class="call info">此帳戶由舊版本升級而來，需要你重新設定密碼才能使用。</div>' : '<div class="call">重設後，此帳戶手上的舊備份將無法再解開，需重新匯出。</div>'}
-  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${init ? '設定' : '重設'}</button></div>`, async () => {
-    const pw = $('#rPw').value, pw2 = $('#rPw2').value;
-    if (pw.length < 10) return toast('密碼最少 10 字元。');
-    if (pw !== pw2) return toast('兩次密碼不一致。');
+  const init = !!rec.needsSetup;
+  openModal(`<h3>${init ? '設定初始密碼' : '重設密碼'} · ${esc(rec.name || rec.u)}</h3><div class="mb">
+    <p>確定後系統會自動為 <b>${esc(rec.name || rec.u)}</b>（<span class="mono">${esc(rec.u)}</span>）生成一組新的 <b>8 位隨機易讀初始密碼</b>（排除易混淆字元），並將此帳號設為「<b>首次登入強制更改密碼</b>」。</p>
+    ${init ? `<div class="f" style="margin-top:10px"><label>可查看班別</label>${scopePickerHTML(rec.scope, '')}</div>` : ''}
+    <div class="call ${init ? 'info' : 'warn'}" style="margin-top:10px">${init ? '此帳戶由舊版本升級而來，設定新初始密碼後即可使用；完成後會顯示「登入資訊通知」視窗。' : '重設後原有密碼立即失效，對方手上的舊備份將無法再解開。完成後會顯示「登入資訊通知」視窗，供列印便條或複製通知訊息。'}</div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${init ? '確認生成初始密碼' : '確認重設並生成新密碼'}</button></div>`, async () => {
+    const btn = $('#mOk'); if (btn) btn.disabled = true;
     try {
-      const uRaw = await getURaw(rec);
-      const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
-      rec.salt = b64(salt); rec.it = ITER;
-      rec.uKey = await aesEnc(kek, uRaw);
-      rec.mWrap = await aesEnc(imp(uRaw), S.mRaw);
-      rec.uEsc = await aesEnc(imp(S.mRaw), uRaw);
-      rec.shKey = await wrapTo(uRaw, S.keys.sharedRaw);
-      rec.cls = {}; rec.active = true; delete rec.needsSetup;
-      if (u !== (S.me && S.me.u)) rec.mustChange = true;
-      rec.scope = rec.role === 'admin' ? 'all' : readScopePicker($('#mbox'));
-      await applyScope(rec);
+      const pw = generateInitialPassword(8);
+      const scopeOverride = init ? readScopePicker($('#mbox')) : undefined;
+      await rekeyUserRecord(rec, pw, scopeOverride);
       audit(init ? '設定帳戶密碼' : '重設密碼', u + ' / ' + scopeText(rec));
-      await save(); renderUsers(); closeModal(); toast('已完成。');
-    } catch (e) { toast('失敗：' + e.message); }
+      await save(); renderUsers();
+      showLoginNoticeModal({ name: rec.name || rec.u, roleText: userPositionLabel(rec), username: rec.u, password: pw, date: today() });
+    } catch (e) {
+      if (btn) btn.disabled = false;
+      toast('失敗：' + (e.message || '請再試。'));
+    }
   });
-  bindScopePicker($('#mbox'));
+  if (init) bindScopePicker($('#mbox'));
+}
+
+function openBatchPwIssueModal() {
+  if (!can('admin')) return;
+  const users = S.vault.users || [];
+  const meU = S.me && S.me.u;
+  const statusTag = u => {
+    if (u.needsSetup) return '<span class="b plain">待設密碼</span>';
+    if (u.active === false) return '<span class="b plain">已停用</span>';
+    if (isMustChangePassword(u)) return '<span class="b warn">未改密</span>';
+    return '<span class="b ok">已啟用</span>';
+  };
+  const rows = users.map(u => {
+    const isSelf = u.u === meU;
+    const activated = !u.needsSetup && u.active !== false && !isMustChangePassword(u);
+    const pending = !isSelf && u.active !== false && (isMustChangePassword(u) || !u.lastLogin || !!u.needsSetup);
+    return `<tr class="${isSelf ? 'is-self' : ''}" data-brow="${esc(u.u)}">
+      <td style="width:36px;text-align:center"><input type="checkbox" data-bchk="${esc(u.u)}" data-activated="${activated ? '1' : '0'}" data-pending="${pending ? '1' : '0'}" data-self="${isSelf ? '1' : '0'}" data-disabled="${u.active === false ? '1' : '0'}"></td>
+      <td><b>${esc(u.name || u.u)}</b>${isSelf ? ' <span class="small muted">（你）</span>' : ''}</td>
+      <td>${esc(userPositionLabel(u))}</td>
+      <td class="mono">${esc(u.u)}</td>
+      <td>${statusTag(u)}${!u.lastLogin ? ' <span class="small muted">· 未登入</span>' : ''}</td>
+    </tr>`;
+  }).join('');
+  openModal(`<h3>批量派發初始密碼及列印便條</h3><div class="mb">
+    <p class="small muted" style="margin:0 0 8px">為勾選帳號各自生成獨立的 8 位隨機易讀初始密碼，標記首次登入強制改密，並立即以 <b>A4 直向（每頁 2×4 共 8 張）</b>排版列印。明文密碼只於列印期間暫存記憶體，關閉列印後立即清除。</p>
+    <div class="pw-batch-bar">
+      <button class="btn sm" type="button" id="btnBatchPickPending">全選未登入／未改密帳號</button>
+      <button class="btn sm ghost" type="button" id="btnBatchPickAll">全選其他啟用帳號</button>
+      <button class="btn sm ghost" type="button" id="btnBatchPickNone">取消全選</button>
+      <div class="grow"></div>
+      <span class="small muted" id="batchPickSummary">已選 0 個帳號</span>
+    </div>
+    <div class="tw" style="max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px">
+      <table class="t pw-batch-tbl">
+        <thead><tr><th style="width:36px;text-align:center">選</th><th>姓名</th><th>職位／角色</th><th>帳號</th><th>狀態</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div id="batchWarnArea" style="display:none"></div>
+  </div>
+  <div class="mf">
+    <button class="btn ghost" type="button" data-close>取消</button>
+    <button class="btn" type="button" id="mOk">生成初始密碼並列印便條</button>
+  </div>`, null);
+  const md = $('#mbg .modal'); if (md) md.classList.add('wide');
+  let warnConfirmed = false;
+  const resetWarn = () => {
+    warnConfirmed = false;
+    const w = $('#batchWarnArea'); if (w) { w.style.display = 'none'; w.innerHTML = ''; }
+    const ok = $('#mOk'); if (ok) { ok.textContent = '生成初始密碼並列印便條'; ok.className = 'btn'; }
+  };
+  const syncSummary = () => {
+    const chks = $$('input[data-bchk]', $('#mbox'));
+    let n = 0, actN = 0;
+    chks.forEach(c => {
+      const tr = c.closest('tr'); if (tr) tr.classList.toggle('is-picked', c.checked);
+      if (c.checked) { n++; if (c.dataset.activated === '1') actN++; }
+    });
+    const el = $('#batchPickSummary');
+    if (el) el.textContent = actN ? `已選 ${n} 個帳號（含 ${actN} 個已啟用帳號）` : `已選 ${n} 個帳號`;
+  };
+  const setChecks = pred => {
+    $$('input[data-bchk]', $('#mbox')).forEach(c => { c.checked = !!pred(c); });
+    resetWarn(); syncSummary();
+  };
+  $('#mbox').addEventListener('change', e => {
+    if (e.target && e.target.matches('input[data-bchk]')) { resetWarn(); syncSummary(); }
+  });
+  $('#btnBatchPickPending').addEventListener('click', () => setChecks(c => c.dataset.pending === '1'));
+  $('#btnBatchPickAll').addEventListener('click', () => setChecks(c => c.dataset.self !== '1' && c.dataset.disabled !== '1'));
+  $('#btnBatchPickNone').addEventListener('click', () => setChecks(() => false));
+  // Default focus selection convenience: show summary immediately
+  syncSummary();
+
+  $('#mOk').addEventListener('click', async () => {
+    const pickedUsernames = $$('input[data-bchk]:checked', $('#mbox')).map(c => c.dataset.bchk);
+    if (!pickedUsernames.length) return toast('請先勾選至少一個帳號。');
+    const picked = users.filter(u => pickedUsernames.includes(u.u));
+    const activated = picked.filter(u => !u.needsSetup && u.active !== false && !isMustChangePassword(u));
+    if (activated.length > 0 && !warnConfirmed) {
+      warnConfirmed = true;
+      const names = activated.map(u => `${esc(u.name || u.u)}（${esc(u.u)}）`).join('、');
+      const w = $('#batchWarnArea');
+      if (w) {
+        w.style.display = '';
+        w.innerHTML = `<div class="pw-batch-warn"><b>⚠️ 二次確認警告：</b>勾選名單包含 <b>${activated.length}</b> 個「已啟用」的帳號：${names}。<br>繼續執行將會<b>覆蓋這些老師現有的密碼</b>，並強制他們於下次登入時重新更改密碼。確定要繼續嗎？</div>`;
+      }
+      const ok = $('#mOk');
+      if (ok) { ok.textContent = '確定覆蓋現有密碼並列印便條'; ok.className = 'btn danger'; }
+      return;
+    }
+    const okBtn = $('#mOk');
+    const cancelBtn = $('#mbox [data-close]');
+    if (okBtn) okBtn.disabled = true;
+    if (cancelBtn) cancelBtn.disabled = true;
+    const slips = [];
+    const issueDate = today();
+    try {
+      for (let i = 0; i < picked.length; i++) {
+        const rec = picked[i];
+        if (okBtn) okBtn.textContent = `正在生成加密金鑰 ${i + 1} / ${picked.length}…`;
+        await new Promise(r => setTimeout(r, 0));
+        const pw = generateInitialPassword(8);
+        await rekeyUserRecord(rec, pw);
+        slips.push({
+          name: rec.name || rec.u,
+          roleText: userPositionLabel(rec),
+          username: rec.u,
+          password: pw,
+          date: issueDate
+        });
+      }
+      audit('批量派發初始密碼', slips.length + ' 個帳號');
+      await save();
+      renderUsers();
+      closeModal();
+      toast(`已為 ${slips.length} 個帳號派發新初始密碼並準備列印。`, 5000);
+      printPasswordSlips(slips, { wipeSource: true });
+    } catch (e) {
+      for (const s of slips) { if (s) s.password = ''; }
+      slips.length = 0;
+      if (okBtn) { okBtn.disabled = false; okBtn.textContent = '生成初始密碼並列印便條'; okBtn.className = 'btn'; }
+      if (cancelBtn) cancelBtn.disabled = false;
+      toast('批量派發失敗：' + (e.message || '請再試。'));
+    }
+  });
 }
 
 /* ============================================================
@@ -11466,46 +11873,76 @@ function pwReset(u) {
    ============================================================ */
 async function changeOwnPw(rec, newPw) {
   if (!rec) throw new Error('找不到帳戶。');
-  if ((newPw || '').length < 10) throw new Error('密碼最少 10 字元。');
+  if ((newPw || '').length < 8) throw new Error('密碼最少 8 字元。');
   const uRaw = S.uRaw && rec.u === (S.me && S.me.u) ? S.uRaw : await getURaw(rec);
   const salt = rnd(16), kek = await deriveKEK(newPw, salt, ITER);
   rec.salt = b64(salt); rec.it = ITER;
   rec.uKey = await aesEnc(kek, uRaw);          // 只換包裹 uRaw 的外層；uRaw 不變
-  delete rec.mustChange;
+  if (rec.u === (S.me && S.me.u)) S.kek = kek;
+  setMustChangePassword(rec, false);
   rec.pwChanged = nowStr();
   await save();
   audit('更改本人密碼', rec.u);
   return true;
 }
-function forceChange(rec) {
+function forceChange(rec, onDone) {
   if (!rec || document.getElementById('pwcOv')) return;
   const ov = document.createElement('div');
   ov.id = 'pwcOv';
-  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:rgba(10,18,16,.72);display:flex;align-items:center;justify-content:center;padding:18px';
+  ov.setAttribute('role', 'dialog');
+  ov.setAttribute('aria-modal', 'true');
+  ov.style.cssText = 'position:fixed;inset:0;z-index:2147483640;background:rgba(10,18,16,.78);display:flex;align-items:center;justify-content:center;padding:18px';
   ov.innerHTML = `<div style="background:#fff;border-radius:14px;padding:22px 24px;max-width:520px;width:100%;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left">
-    <h3 style="margin:0 0 2px">首次登入：請設定你自己的密碼</h3>
+    <h3 style="margin:0 0 2px">首次登入：請更改密碼</h3>
     <p class="small muted" style="margin:0 0 14px">帳號 ${esc(rec.u)}${rec.name ? ' · ' + esc(rec.name) : ''}</p>
-    <div class="call info">你現在用的是管理員發出的臨時密碼，只可用一次。請即時改為只有你本人知道的密碼。</div>
-    <div class="f"><label>新密碼 *</label><input id="pwc1" type="password" autocomplete="new-password" style="width:100%"></div>
-    <div class="f"><label>再輸入 *</label><input id="pwc2" type="password" autocomplete="new-password" style="width:100%"></div>
+    <div class="call info">你目前使用的是系統發出的初始密碼，為保障學生資料安全，請先設定全新密碼後方可進入系統。</div>
+    <div class="f"><label>新密碼 <span class="req">*</span></label><input id="pwc1" type="password" minlength="8" autocomplete="new-password" style="width:100%"></div>
+    <div class="f"><label>確認新密碼 <span class="req">*</span></label><input id="pwc2" type="password" minlength="8" autocomplete="new-password" style="width:100%"></div>
     <div class="note" id="pwcMsg"></div>
-    <p class="small muted">最少 10 字元。此密碼同時是你的解密金鑰；忘記後只可由管理員重設，重設後你手上的舊備份會失效。</p>
-    <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" id="pwcGo">設定並繼續</button></div>
+    <p class="small muted">最少 8 位字元，兩次輸入須一致，且不可與初始密碼相同。此密碼同時是你的解密金鑰；忘記後須由管理員重設。</p>
+    <div style="display:flex;justify-content:flex-end;margin-top:14px"><button class="btn" type="button" id="pwcGo">儲存新密碼並進入系統</button></div>
   </div>`;
   document.body.appendChild(ov);
   const msg = t => { const m = document.getElementById('pwcMsg'); if (m) { m.className = 'note on err'; m.textContent = t; } };
-  document.addEventListener('keydown', e => {
+  const clearMsg = () => { const m = document.getElementById('pwcMsg'); if (m) { m.className = 'note'; m.textContent = ''; } };
+  const onEsc = e => {
     if (document.getElementById('pwcOv') && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); }
-  }, true);
-  document.getElementById('pwcGo').addEventListener('click', async () => {
+  };
+  document.addEventListener('keydown', onEsc, true);
+  // Explicitly swallow backdrop clicks so modal cannot be dismissed
+  ov.addEventListener('click', e => { if (e.target === ov) { e.preventDefault(); e.stopPropagation(); } });
+  const submit = async () => {
+    clearMsg();
     const a = document.getElementById('pwc1').value, b = document.getElementById('pwc2').value;
-    if ((a || '').length < 10) return msg('密碼最少 10 字元。');
-    if (a !== b) return msg('兩次輸入不一致。');
+    if ((a || '').length < 8) return msg('新密碼最少需 8 位字元。');
+    if (a !== b) return msg('兩次輸入的新密碼不一致。');
+    const goBtn = document.getElementById('pwcGo');
+    if (goBtn) { goBtn.disabled = true; goBtn.textContent = '驗證及更新中…'; }
     try {
+      let sameAsInit = false;
+      try {
+        const testKek = await deriveKEK(a, unb64(rec.salt), rec.it);
+        await aesDec(testKek, rec.uKey);
+        sameAsInit = true;
+      } catch (e) { sameAsInit = false; }
+      if (sameAsInit) {
+        if (goBtn) { goBtn.disabled = false; goBtn.textContent = '儲存新密碼並進入系統'; }
+        return msg('新密碼不可與初始密碼相同，請設定全新密碼。');
+      }
       await changeOwnPw(rec, a);
+      document.removeEventListener('keydown', onEsc, true);
       const d = document.getElementById('pwcOv'); if (d) d.remove();
-      toast('密碼已更改，請記住新密碼。');
-    } catch (err) { msg('更改失敗：' + (err.message || '請再試。')); }
+      toast('密碼已更改，請妥善記住新密碼。');
+      if (typeof onDone === 'function') onDone();
+    } catch (err) {
+      if (goBtn) { goBtn.disabled = false; goBtn.textContent = '儲存新密碼並進入系統'; }
+      msg('更改失敗：' + (err.message || '請再試。'));
+    }
+  };
+  document.getElementById('pwcGo').addEventListener('click', submit);
+  ['pwc1', 'pwc2'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
   });
   setTimeout(() => { const i = document.getElementById('pwc1'); if (i) i.focus(); }, 120);
 }
@@ -24929,7 +25366,7 @@ const LAN = window.LAN = {
   },
 
   async changeOwnPw(rec, newPw) {
-    if ((newPw || '').length < 10) throw new Error('密碼最少 10 字元。');
+    if ((newPw || '').length < 8) throw new Error('密碼最少 8 字元。');
     const uRaw = S.uRaw && rec.u === (S.me && S.me.u) ? S.uRaw : await getURaw(rec);
     const salt = rnd(16), kek = await deriveKEK(newPw, salt, ITER);
     const saltB64 = b64(salt);
@@ -24940,7 +25377,8 @@ const LAN = window.LAN = {
     });
     if (!res.ok) throw new Error((res.data && res.data.error) || '更新密碼失敗');
     rec.salt = saltB64; rec.it = ITER; rec.uKey = uKey;
-    delete rec.mustChange;
+    if (rec.u === (S.me && S.me.u)) S.kek = kek;
+    setMustChangePassword(rec, false);
     rec.pwChanged = pwChanged;
     this.revs.meta = res.data.rev || this.revs.meta;
     this.hashes.meta = this.metaHash();
@@ -25440,6 +25878,7 @@ const DemoServer = {
     const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
     const v0 = await newVault('香城小學', 'senco', '陳主任', DEMO_PW);
     const adminRec = v0.users[0];
+    adminRec.mustChangePassword = false;
     adminRec.senScope = 'all';
     adminRec.crossClassRoster = true;
     adminRec.years = [yr, nxtYr];
@@ -25474,7 +25913,7 @@ const DemoServer = {
       const salt = rnd(16), kek = await deriveKEK(DEMO_PW, salt, ITER);
       const uRaw = genRaw();
       const rec = {
-        u, name, role, active: true, scope,
+        u, name, role, active: true, mustChangePassword: false, scope,
         senScope: senScope || (scope === 'all' ? 'all' : 'assigned'),
         crossClassRoster: typeof crossClassRoster === 'boolean' ? crossClassRoster : (scope === 'all'),
         years: Array.isArray(years) ? years : [yr],
@@ -26274,6 +26713,7 @@ const DemoServer = {
       const rec = db.vaultMeta && (db.vaultMeta.users || []).find(x => x.u === body.u);
       if (!rec) return err('User not found', 404);
       rec.salt = body.salt; rec.it = body.it; rec.uKey = _clone(body.uKey); rec.pwChanged = body.pwChanged;
+      rec.mustChangePassword = false;
       delete rec.mustChange;
       db.metaRev = this.nextRev();
       return ok({ ok: true, rev: db.metaRev });
@@ -26390,7 +26830,18 @@ async function demoSwitchRole(u, opts = {}) {
   S.q = '';
   S.selected = null;
   LAN.stopPolling();
-  await LAN.unlock(u, DEMO_PW);
+  try {
+    await LAN.unlock(u, DEMO_PW);
+  } catch (e) {
+    $('#app')?.classList.remove('on');
+    const g = $('#gate'); if (g) g.style.display = 'flex';
+    if (typeof gateForm === 'function') gateForm('fLogin');
+    const lu = $('#liUser'), lp = $('#liPw');
+    if (lu) lu.value = u;
+    if (lp) lp.value = '';
+    toast('此示範帳號密碼已重設，請輸入新初始密碼登入以測試首次改密流程。', 5000);
+    return;
+  }
   currentDemoRole = u;
   enterApp();
   LAN.setSyncChip('', '示範同步（模擬）· ' + (LAN.lastSync || '').slice(0, 5));
