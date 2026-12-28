@@ -928,6 +928,7 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .gcard.act .copyrow{display:flex;gap:6px;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
 .gcard.act .copyrow .btn{font-size:var(--fs-1);padding:3px 10px}
 .b.arch{background:#eef1ee;border-color:#d5dbd6;color:#4c5a53;font-weight:600}
+.b.future{background:#e7f2ff;border-color:#b6d4fe;color:#1d4ed8;font-weight:600}
 .visitmark{display:inline-block;font-weight:700;font-size:var(--fs-1);padding:2px 7px;border-radius:4px;overflow-wrap:anywhere}
 .visitmark.ep{background:#ede6f8;color:#512a77}.visitmark.st{background:#d9f1ef;color:#075455}
 .visitmarks{display:flex;flex-wrap:wrap;gap:4px;margin:3px 0}
@@ -5208,7 +5209,31 @@ function reindexActYears() {
   if (n) { try { audit('更正活動學年', n + ' 項'); save(); } catch (e) {} }
   return n;
 }
-function actArchived(g) { return actYear(g) !== S.year; }
+function syStartNum(y) {
+  const m = /^(\d{4})/.exec(String(y || '').trim());
+  return m ? parseInt(m[1], 10) : NaN;
+}
+function compareSchoolYear(a, b) {
+  const na = syStartNum(a), nb = syStartNum(b);
+  if (!Number.isNaN(na) && !Number.isNaN(nb)) return na < nb ? -1 : na > nb ? 1 : 0;
+  const sa = String(a || ''), sb = String(b || '');
+  return sa < sb ? -1 : sa > sb ? 1 : 0;
+}
+function actYearState(y, refYear) {
+  const cmp = compareSchoolYear(y, refYear || S.year);
+  return cmp < 0 ? 'past' : cmp > 0 ? 'future' : 'current';
+}
+function actIsFuture(g) {
+  if (!g) return false;
+  if (compareSchoolYear(actYear(g), S.year) > 0) return true;
+  if (actStatusOf(g) === 'deferred' && g.deferredToYear && compareSchoolYear(g.deferredToYear, S.year) > 0) return true;
+  return false;
+}
+function actArchived(g) {
+  if (!g) return false;
+  if (actStatusOf(g) === 'deferred' && g.deferredToYear && compareSchoolYear(g.deferredToYear, S.year) >= 0) return false;
+  return compareSchoolYear(actYear(g), S.year) < 0;
+}
 function yearGroups() { return (S.data.groups || []).filter(g => actYear(g) === S.year); }
 function syStart(y) { const m = /^(\d{4})/.exec(String(y || '')); return m ? m[1] : String(new Date().getFullYear()); }
 const noAtt = g => g.noatt === true || (g.noatt === undefined && svcOf(g) === '10');
@@ -5465,7 +5490,9 @@ function actEnded(g){
 function actCardHTML(g, opt) {
   const st = actStats(g), dept = kindOf(g) === 'dept';
   const aSt = actStatusOf(g), stopped = actIsStopped(g), draft = actIsDraft(g);
-  const arch = !!(opt && opt.arch), end = !arch && !stopped && !draft && actEnded(g);
+  const arch = (opt && opt.arch !== undefined) ? (!!opt.arch && actArchived(g)) : actArchived(g);
+  const future = !arch && ((opt && !!opt.future) || actIsFuture(g));
+  const end = !arch && !future && !stopped && !draft && actEnded(g);
   const ds = datesOf(g), last = ds.length ? ds[ds.length - 1] : '';
   const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
   const statusChip = actStatusBadgeHTML(g);
@@ -5475,7 +5502,7 @@ function actCardHTML(g, opt) {
       <h4>${esc(g.name)}</h4>
       <div class="slot">${esc(slotTxt)}</div>
       <div class="meta">${esc(g.staff || '負責人未填')}${g.org ? ' · ' + esc(g.org) : ''}${last ? ' · 最後一節 ' + esc(last) : ''}</div>
-    </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : ''}${statusChip}${!arch && !stopped && !draft && end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
+    </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : (future && aSt !== 'deferred' ? '<span class="b future">下學年預排</span>' : '')}${statusChip}${!arch && !future && !stopped && !draft && end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
       <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${g.tierS ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
     ${reasonLine}
     <div class="astat"><span><b>${st.dates}</b> 節</span><span><b>${st.mem}</b> 人</span>
@@ -5487,7 +5514,7 @@ function actCardHTML(g, opt) {
   if (!arch && !end && !stopped) return `<button class="gcard act${draft ? ' is-draft' : ''}" data-open="${g.id}">${inner}</button>`;
   const lbl = '複製活動…';
   const cls = 'gcard act' + (arch ? ' archived' : '') + (end ? ' is-ended' : '') + (stopped ? ` is-ended is-stopped is-${aSt}` : '');
-  const foot = arch ? '封存 · 只可查看' : stopped ? `${esc(actStatusText(g))} · 可重開或複製` : '已完結 · 可重辦';
+  const foot = arch ? '封存 · 只可查看' : stopped ? `${esc(actStatusText(g))} · 可編輯或複製` : '已完結 · 可重辦';
   return `<div class="${cls}" data-open="${g.id}">${inner}
     <div class="copyrow"><button type="button" class="btn sm ghost" data-open-detail="${esc(g.id)}">詳情</button>${canCopyAct(g) ? `<button class="btn sm ghost" data-copy="${esc(g.id)}">${lbl}</button>` : ''}
     <span class="small muted" style="align-self:center">${foot}</span></div></div>`;
@@ -5502,9 +5529,12 @@ function renderActCards(body) {
   const list = otherYears.concat(trio).filter((y, i, a) => a.indexOf(y) === i).sort().reverse();
   let sel = S.gv.actYear || S.year;
   if (list.indexOf(sel) < 0) sel = S.year;
-  const arch = sel !== S.year;
+  const yrState = actYearState(sel, S.year);
+  const arch = yrState === 'past';
+  const future = yrState === 'future';
   const src = S.data.groups.filter(g => actYear(g) === sel);
-  const others = S.data.groups.filter(g => actYear(g) !== S.year).length;
+  const pastOthers = S.data.groups.filter(g => actArchived(g)).length;
+  const futureOthers = S.data.groups.filter(g => actYearState(actYear(g), S.year) === 'future').length;
   const hideEnded = !!(S.gv.hideEnded) && !arch;
   const hideStopped = !!(S.gv.hideStopped) && !arch;
   const endedN = src.filter(g => !actIsStopped(g) && !actIsDraft(g) && actEnded(g)).length;
@@ -5522,25 +5552,29 @@ function renderActCards(body) {
   const ord = (a, b) => (arch ? 0 : (statusRank(a) - statusRank(b))) || (a.name || '').localeCompare(b.name || '', 'zh-HK');
   const blocks = (tab === 'all' ? keys : [tab]).map(k => `<div class="gcat">
       <div class="gcat-h"><span class="vnum">${k}</span><h3>${esc(SVC_LABEL[k])}</h3><span class="small muted">${bucket.get(k).length} 項</span></div>
-      <div class="gcards">${bucket.get(k).slice().sort(ord).map(g => actCardHTML(g, { arch })).join('')}</div></div>`).join('');
+      <div class="gcards">${bucket.get(k).slice().sort(ord).map(g => actCardHTML(g, { arch, future })).join('')}</div></div>`).join('');
   const card = document.createElement('div');
   card.className = 'card'; card.style.marginTop = '14px';
   card.innerHTML = `<div class="card-h"><h2>活動與小組</h2>
-      <span class="hint">${arch ? '往年活動已封存' : all2hint()}</span>
+      <span class="hint">${arch ? '往年活動已封存' : future ? `${esc(sel)} 預排活動 · ${src.length} 項 · 可自由編輯及規劃` : all2hint()}</span>
       <div class="grow"></div>
       ${!arch && canEdit('act') ? '<button class="btn sm" id="acAdd">＋ 新增活動</button>' : ''}</div>
     <div class="card-b">
       <div class="yrbar"><div class="yrpills">${trio.concat(otherYears.indexOf(sel) > -1 ? [sel] : []).map(y => {
         const c = S.data.groups.filter(g => actYear(g) === y).length;
-        return `<button data-acyear="${esc(y)}" class="${y === sel ? 'on' : ''}">${y === S.year ? '本年' : y < S.year ? (y === prevYear(S.year) ? '往年' : '更早') : (y === nextYear(S.year) ? '下年' : '更後')} ${esc(y)}<b>${c}</b></button>`;
+        const yc = compareSchoolYear(y, S.year);
+        return `<button data-acyear="${esc(y)}" class="${y === sel ? 'on' : ''}">${yc === 0 ? '本年' : yc < 0 ? (y === prevYear(S.year) ? '往年' : '更早') : (y === nextYear(S.year) ? '下年' : '更後')} ${esc(y)}<b>${c}</b></button>`;
       }).join('')}</div>
       ${otherYears.length ? `<label class="small muted" style="display:inline-flex;gap:5px;align-items:center">其他學年
         <select class="sel" id="acYearMore" style="max-width:132px"><option value="">—</option>${otherYears.map(y => `<option value="${esc(y)}"${y === sel ? ' selected' : ''}>${esc(y)}（${S.data.groups.filter(g => actYear(g) === y).length}）</option>`).join('')}</select></label>` : ''}
       ${arch ? '' : `<label class="svcend"><input type="checkbox" id="acHide"${hideEnded ? ' checked' : ''}> 隱藏已完結${endedN ? `（${endedN}）` : ''}</label>${stoppedN ? `<label class="svcend"><input type="checkbox" id="acHideStopped"${hideStopped ? ' checked' : ''}> 隱藏取消／延期（${stoppedN}）</label>` : ''}`}</div>
       ${arch ? `<div class="call info" style="margin-bottom:12px">已封存的往年活動不會被刪除，可查看、列印及<b>複製到 ${esc(S.year)}</b>；為保歷史紀錄，不能修改或補記出席。</div>`
-        : (others ? `<div class="call info" style="margin-bottom:12px">另有 <b>${others}</b> 個往年活動已封存。選上方學年可查看，並將重覆的活動複製到本年。</div>` : '')}
+        : future ? `<div class="call info" style="margin-bottom:12px">這是 <b>${esc(sel)} 下學年預排活動</b>，可自由修改活動資料、日期、節數及預先加入學生與人手，以便提早規劃。</div>`
+        : (pastOthers && futureOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${pastOthers}</b> 個往年封存活動及 <b>${futureOthers}</b> 個下學年預排活動。選上方學年可查看或規劃。</div>`
+          : pastOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${pastOthers}</b> 個往年活動已封存。選上方學年可查看，並將重覆的活動複製到本年。</div>`
+          : futureOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${futureOthers}</b> 個下學年預排活動。選上方學年可繼續規劃及編輯。</div>` : '')}
       ${keys.length > 1 ? `<div class="svctabs"><button data-svctab="all" class="${tab === 'all' ? 'on' : ''}">全部<b>${show.length}</b></button>${keys.map(k => `<button data-svctab="${k}" class="${tab === k ? 'on' : ''}">${esc(SVC_SHORT[k])}<b>${bucket.get(k).length}</b></button>`).join('')}</div>` : ''}
-      ${blocks || '<div class="empty"><h3>這個學年未有活動</h3><p>' + (arch ? '可切回本年。' : '按「＋ 新增活動」建立，或從往年複製。') + '</p></div>'}
+      ${blocks || '<div class="empty"><h3>這個學年未有活動</h3><p>' + (arch ? '可切回本年。' : future ? '按「＋ 新增活動」預先建立下學年活動，或從本年活動複製。' : '按「＋ 新增活動」建立，或從往年複製。') + '</p></div>'}
     </div>`;
   body.appendChild(card);
   const open = id => { const g = S.data.groups.find(x => x.id === id); if (g) actPanel(g); };
@@ -5555,7 +5589,7 @@ function renderActCards(body) {
   const hs = $('#acHideStopped'); if (hs) hs.addEventListener('change', () => { S.gv.hideStopped = hs.checked; renderGroups(); });
   $$('[data-acyear]', card).forEach(b => b.addEventListener('click', () => { S.gv.actYear = b.dataset.acyear; S.gv.actYearFor = S.year; S.gv.svcTab = 'all'; renderGroups(); }));
   const more = $('#acYearMore'); if (more) more.addEventListener('change', () => { if (!more.value) return; S.gv.actYear = more.value; S.gv.actYearFor = S.year; S.gv.svcTab = 'all'; renderGroups(); });
-  const a = $('#acAdd'); if (a) a.addEventListener('click', () => groupForm(null));
+  const a = $('#acAdd'); if (a) a.addEventListener('click', () => groupForm(null, future ? { year: sel } : undefined));
 }
 function all2hint() {
   return S.data.groups.filter(g => actYear(g) === S.year).length + ' 項 · 按服務類別分組；灰底虛線＝已完結';
@@ -6017,9 +6051,11 @@ function actPanel(g) {
   const exDeclinedHtml = cs.exDeclined.length
     ? `<div class="act-consent-audit"><b>已移出點名名單，但保留「家長不同意」紀錄（${cs.exDeclined.length} 人）</b>：${cs.exDeclined.map(x => `<div style="margin-top:3px">• <b>${esc(x.stu ? x.stu.cls + ' ' + x.stu.name : x.sid)}</b>${x.c.no ? `（通告 ${esc(x.c.no)}）` : ''}${x.c.date ? ` · ${esc(x.c.date)}` : ''}${x.c.ch ? ` · ${esc(actConsentChannelLabel(x.c.ch))}` : ''}${x.c.note ? `　原因：${esc(x.c.note)}` : ''}</div>`).join('')}</div>`
     : '';
-  openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>${actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</h3>
+  const _apArch = actArchived(g), _apFut = !_apArch && actIsFuture(g);
+  const _apYrBadge = _apArch ? ' <span class="b arch" style="vertical-align:2px">往年</span>' : (_apFut && actStatusOf(g) !== 'deferred' ? ' <span class="b future" style="vertical-align:2px">下學年預排</span>' : '');
+  openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>${_apYrBadge}${actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</h3>
   <div class="mb">
-    ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') return ''; const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
+    ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') { if (!_apArch && actYearState(actYear(g), S.year) === 'future') return `<div class="call info" style="margin-bottom:12px">此活動屬 <b>${esc(actYear(g))} 下學年預排活動</b>，可自由修改資料、日期、節數及預先加入學生與人手。</div>`; return ''; } const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
     <dl class="kv" style="margin-bottom:14px">
       <dt>時段</dt><dd>${esc((g.start && g.end) ? `${dayFull(g.day)} ${g.start}–${g.end}${g.venue ? '　·　' + g.venue : ''}` : (g.venue ? `待定時段　·　${g.venue}` : '待定（可按下方「編輯」補填日期、時間及課室）'))}</dd>
       <dt>負責人</dt><dd>${esc(g.staff || '—')}${g.org ? ' · ' + esc(g.org) : ''}</dd>
@@ -6808,12 +6844,15 @@ function groupForm(rec, preset) {
   if (!can('editor')) return;
   const p = preset || {};
   const g = rec || {
+    year: p.year || S.year,
     name: '', staff: '', org: '', day: p.date ? String(isoDow(p.date)) : '1', start: '09:00', end: '09:40',
     venue: '', sessions: '', members: [], sdate: p.date || '', edate: p.date || '',
     dates: p.date ? [p.date] : [], att: {}, kind: p.kind || 'sen', tag: ''
   };
   const mem = new Set(g.members || []);
-  const all = yearRows().slice().sort(byClsName);
+  const targetYr = g.year || S.year;
+  const targetRows = (S.data ? S.data.students : []).filter(s => s.year === targetYr);
+  const all = (targetRows.length ? targetRows : yearRows()).slice().sort(byClsName);
   const classes = [];
   all.forEach(s => { const c = s.cls || '未分班'; if (classes.indexOf(c) < 0) classes.push(c); });
   const ds0 = datesOf(g);
@@ -6993,9 +7032,16 @@ function groupForm(rec, preset) {
     const ds = parseDates($('#gDates').value);
     if (!ds.length) { el.style.display = 'none'; return; }
     const y = syOfDate(ds[ds.length - 1]);
-    if (y === S.year) { el.style.display = 'none'; return; }
+    const st = actYearState(y, S.year);
+    if (st === 'current') { el.style.display = 'none'; return; }
     el.style.display = '';
-    el.innerHTML = `<b>此活動屬於 ${esc(y)} 學年</b>（最後一節 ${esc(ds[ds.length - 1])}），未加入學生的話仍會歸入「${esc(y)}」封存；請確認日期是否正確。`;
+    if (st === 'past') {
+      el.className = 'call warn';
+      el.innerHTML = `<b>此活動屬於往年 ${esc(y)} 學年</b>（最後一節 ${esc(ds[ds.length - 1])}），儲存後將歸入「${esc(y)}」往年封存；請確認日期是否正確。`;
+    } else {
+      el.className = 'call info';
+      el.innerHTML = `<b>此活動屬於下學年 ${esc(y)}</b>（最後一節 ${esc(ds[ds.length - 1])}），儲存後將歸入「${esc(y)}」預排活動，可隨時繼續修改及規劃。`;
+    }
   };
   $('#gDates').addEventListener('input', e => {
     const n = parseDates(e.target.value).length;
@@ -10429,7 +10475,7 @@ function permModal(u){
       </tr>`).join('')}
     </tbody></table></div>
     <div class="f" style="margin-top:12px"><label>可修改的學年</label>
-      <div class="sc-grid">${[S.liveYear, prevYear(S.liveYear), nextYear(S.liveYear)].filter(Boolean).map(y => `<label class="sc-it"><input type="checkbox" name="pmYear" value="${esc(y)}" ${yrs.indexOf(y) > -1 ? 'checked' : ''}> <span>${esc(y)}${y === S.liveYear ? '（本年度）' : y < S.liveYear ? '（往年）' : '（下學年）'}</span></label>`).join('')}</div>
+      <div class="sc-grid">${[S.liveYear, prevYear(S.liveYear), nextYear(S.liveYear)].filter(Boolean).map(y => `<label class="sc-it"><input type="checkbox" name="pmYear" value="${esc(y)}" ${yrs.indexOf(y) > -1 ? 'checked' : ''}> <span>${esc(y)}${compareSchoolYear(y, S.liveYear) === 0 ? '（本年度）' : compareSchoolYear(y, S.liveYear) < 0 ? '（往年）' : '（下學年）'}</span></label>`).join('')}</div>
       <div class="hint">未勾選的學年：可查、可列印，不能修改。這確保升年後舊年記錄不被改寫。</div></div>
     <div class="call">此表已對應左側全部頁面；未授權的頁面會自動隱藏或改為唯讀，確保介面與權限一致。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存權限</button></div>`, async () => {
@@ -10846,10 +10892,7 @@ function isSenAct(g){ return kindOf(g) !== 'dept'; }
 function canEditAct(g){
   if (pmod('act') !== 'edit') return false;
   if (!S.me) return false;
-  if (S.me.role === 'admin') {
-    if (g && actArchived(g)) toast('注意：這是往年封存活動，修改會改寫歷史紀錄。', 5000);
-    return true;
-  }
+  if (S.me.role === 'admin') return true;
   if (g && actArchived(g)) return false;      // 往年活動：老師只可查看、列印、複製
   if (!g) return true;                         // 新增：有 act=edit 即可
   const own = actOwner(g);
@@ -10910,6 +10953,9 @@ function stripActButtons(g){
   groupForm = function(rec, preset){
     if (rec && !canEditAct(rec)) { toast(actLockNote(rec)); return; }
     if (!rec && pmod('act') !== 'edit') { toast('你的權限是「' + (pmod('act') === 'none' ? '不可見' : '只檢視') + ' 活動與時間表」，不能新增。'); return; }
+    if (rec && S.me && S.me.role === 'admin' && actArchived(rec)) {
+      toast('注意：這是往年封存活動，修改會改寫歷史紀錄。', 5000);
+    }
     _gf(rec, preset);
   };
 })();
