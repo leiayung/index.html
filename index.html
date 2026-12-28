@@ -1981,7 +1981,7 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 </style>
 <style id="keepLsgCss">
 /* ============================================================
-   LSG 財政預算與報告模組（嚴格作用域隔離 · 不影響原有 KEEP 及 A4 列印）
+   LSG 資源運用與報告模組（嚴格作用域隔離 · 不影響原有 KEEP 及 A4 列印）
    ============================================================ */
 #v-lsg .lsg-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
 #v-lsg .lsg-head-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -2109,6 +2109,20 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #lsg-activity-section .lsg-zero-hint[hidden]{display:none}
 #v-lsg .lsg-rpt-btn{background:#edf6f3;color:var(--pine-d);border-color:#9fcbb9}
 #v-lsg .lsg-rpt-btn:hover{background:#dff0ea;border-color:var(--pine)}
+#v-lsg .lsg-sticky-wrap{position:sticky;top:var(--lsg-sticky-top,0px);z-index:10;background:#f5f7f6;padding:6px 0 8px;margin:0 0 10px;border-bottom:1.5px solid var(--line);box-shadow:0 4px 12px rgba(15,35,30,.06)}
+#v-lsg .lsg-sticky-ref{border-radius:10px;padding:10px 14px;border:1.5px solid var(--line);background:#fff}
+#v-lsg .lsg-sticky-ref.is-ok{background:#edf7f3;border-color:#8cc8b5;color:#0e5246}
+#v-lsg .lsg-sticky-ref.is-warn{background:#fef7e3;border-color:#e8c468;color:#7c4a03}
+#v-lsg .lsg-sticky-ref.is-danger{background:#fdeceb;border-color:#e2a29d;color:#8a221d}
+#v-lsg .lsg-sticky-ref.is-muted{background:#f4f7f8;border-color:#cfd9dc;color:#4e615b}
+#v-lsg .lsg-ref-top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:space-between}
+#v-lsg .lsg-ref-formula{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:12.5px;line-height:1.45;font-variant-numeric:tabular-nums;margin-top:6px}
+#v-lsg .lsg-ref-sep{color:rgba(20,34,31,.28);font-weight:700}
+#v-lsg .lsg-sticky-ref .lsg-stack-wrap{margin:6px 0 2px;padding-top:18px;padding-bottom:2px}
+#v-lsg .lsg-sticky-ref .lsg-stack-track{height:10px}
+#v-lsg .lsg-sticky-ref .lsg-min-line{top:14px}
+#v-lsg .lsg-sticky-ref .lsg-min-line span{top:-17px;font-size:10px;padding:0 6px}
+#v-lsg .lsg-sticky-ref .lsg-stack-legend{margin-top:4px;font-size:11.5px;gap:4px 12px}
 #v-lsg .lsg-settings-acc{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:var(--sh)}
 #v-lsg .lsg-settings-bar{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:0;background:#fafcfc;color:var(--ink);text-align:left;cursor:pointer;font:inherit;font-size:13px;transition:background .12s}
 #v-lsg .lsg-settings-bar:hover{background:#f4f8f6}
@@ -2466,7 +2480,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
         教師培訓 (BAT)</button>
       <button data-view="lsg" id="navLsg" style="display:none">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5h18v14H3z"/><path d="M7 9h10M7 13h6M16 15.5a2 2 0 100-4 2 2 0 000 4z"/></svg>
-        <span>LSG 財政預算與報告</span></button>
+        <span>LSG 資源運用與報告</span></button>
       <button data-view="settings">
         <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
         設定與備份</button>
@@ -2907,7 +2921,7 @@ window.__DEMO_SUBTLE__ = {
 'use strict';
 const LS_KEY = 'keep.filecabinet.v1';
 const APP_VERSION = 'v2.5';
-const ENABLE_LSG_MODULE = true; // Feature Flag：設為 false 可完全隱藏及停用 LSG 財政預算與報告模組
+const ENABLE_LSG_MODULE = true; // Feature Flag：設為 false 可完全隱藏及停用 LSG 資源運用與報告模組
 const APP_BUILD = '2026-12-26';
 const ITER = 250000;
 window.__keepErrLog = [];
@@ -3225,7 +3239,7 @@ const VIEW_META = {
   scores: ['成績與 LAMK', '批量輸入校內試成績、LAMK 3.0 評估換算、非學業表現及跟進結論'],
   users: ['使用者與權限', '角色 + 可查看班別'],
   bat: ['教師培訓 (BAT)', '全校基礎／高級／專題課程達標統計、同等資歷認證及 SENCO 培訓備忘'],
-  lsg: ['LSG 財政預算與報告', '學習支援津貼撥款餘款預警、聘請人手工作量與雙報表匯出'],
+  lsg: ['LSG 資源運用與報告', '學習支援津貼資源運用規劃、撥款餘款預警與 EDB 雙報表匯出'],
   settings: ['設定與備份', '每週匯出與交收'],
   audit: ['存取記錄', '誰在何時做過甚麼']
 };
@@ -4243,7 +4257,7 @@ function go(view) {
   if (!S.data) return;
   const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
   if (view === 'users' && !can('admin')) { toast('「使用者與權限」只限管理員操作。'); return; }
-  if (view === 'lsg' && (!_lsgOn || !canSee('lsg'))) { toast('你沒有「LSG 財政預算與報告」的權限。'); return; }
+  if (view === 'lsg' && (!_lsgOn || !canSee('lsg'))) { toast('你沒有「LSG 資源運用與報告」的權限。'); return; }
   if (view === 'bat' && !canSee('bat')) { toast('你沒有「教師培訓 (BAT)」的權限。'); return; }
   if (view === 'audit' && !canSee('cfg')) { toast('你沒有「存取紀錄」的權限。'); return; }
   if (view === 'yearend' && !(canSee('sum') || canSee('schrev'))) { toast('你沒有「年終檢討」的權限。'); return; }
@@ -10956,7 +10970,7 @@ const PERM_GROUPS = [
     ['schrev', '3.4 學校層面年終檢討表（SEMIS 彙總）']
   ]},
   { id: 'g4', title: '四、校政、資源與系統管理', mods: [
-    ['lsg', '4.1 LSG 財政預算與報告'],
+    ['lsg', '4.1 LSG 資源運用與報告'],
     ['bat', '4.2 教師培訓 (BAT)'],
     ['exp', '4.3 匯出資料與列印報表'],
     ['cfg', '4.4 系統設定、備份與存取紀錄']
@@ -22046,7 +22060,7 @@ window.__demoIep = { normalizeIepV2, syncIepToStudent, makeDraftItem: iepMakeDra
 'use strict';
 
 /* ============================================================
-   KEEP · LSG 財政預算與報告模組（加密檔案櫃頂層欄位 vault.lsgData · 示範版純記憶體）
+   KEEP · LSG 資源運用與報告模組（加密檔案櫃頂層欄位 vault.lsgData · 示範版純記憶體）
    Feature Flag：ENABLE_LSG_MODULE
    ============================================================ */
 const LSG_EXPORT_PREFIX = 'keep_lsg_module_data';
@@ -22654,7 +22668,7 @@ function formatDutyListText(wl, settings) {
   const lines = [
     `【LSG 人手職責清單 (Duty List)】`,
     `學校：${settings.schoolName || '—'}　學年：${settings.academicYear || '—'}`,
-    `人員：${st.name || '未填姓名'}（${st.category} · ${st.fte} FTE）${lkNote}`,
+    `人員：${st.name || '未填姓名'}（${st.category} · ${st.fte} 名編制）${lkNote}`,
     st.servicePurpose ? `服務目的：${st.servicePurpose}` : '',
     `有效統計：參與 ${wl.activityCount} 項活動｜總場數 ${wl.totalSessions} 節｜總時數 ${lsgFmtHours(wl.totalHours)} 小時｜報讀人次 ${wl.totalStudents} 人次｜實到出席 ${wl.totalPresent}${wl.totalRecorded ? '/' + wl.totalRecorded : ''} 人次${wl.stoppedCount ? `（另列 ${wl.stoppedCount} 項取消／延期，不計入有效總時數）` : ''}`,
     '----------------------------------------'
@@ -22760,13 +22774,13 @@ function renderActivityFormSection(g) {
   const metrics = calcLinkMetrics(link);
   const staffHtml = data.staff.length
     ? `<div class="lsg-chk-grid">${data.staff.map(st =>
-        (() => { const lk = resolveLinkedSchoolStaff(st.linkedStaffId); const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘'; return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="staffIds" value="${lsgEsc(st.id)}"${link.staffIds.includes(st.id) ? ' checked' : ''}><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE${lkTag})</small></span></label>`; })()
+        (() => { const lk = resolveLinkedSchoolStaff(st.linkedStaffId); const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘'; return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="staffIds" value="${lsgEsc(st.id)}"${link.staffIds.includes(st.id) ? ' checked' : ''}><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} 名編制${lkTag})</small></span></label>`; })()
       ).join('')}</div>`
-    : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先於「LSG 財政預算與報告 → 人手清單」新增人員（例如 TA Yat）。</div>';
+    : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先於「LSG 資源運用與報告 → 聘請人手」新增人員（例如 TA Yat）。</div>';
 
   return `<div id="lsg-activity-section" class="lsg-section" data-lsg-bound="${on ? '1' : '0'}">
     <div class="lsg-sec-head">
-      <label class="lsg-sec-toggle"><input type="checkbox" id="lsgActEnable"${on ? ' checked' : ''}><span>納入 LSG 財政預算與報告關聯</span></label>
+      <label class="lsg-sec-toggle"><input type="checkbox" id="lsgActEnable"${on ? ' checked' : ''}><span>納入 LSG 資源運用與報告關聯</span></label>
       <span class="small muted">隨加密檔案櫃 (vault.lsgData) 儲存 · 不改動原有活動欄位</span>
     </div>
     <div class="lsg-form-guide" id="lsgActFormGuide">如該活動已在 LSG 預算規劃建立，請直接到活動列表編輯補填詳情，毋須重複新增。</div>
@@ -23052,8 +23066,8 @@ function buildBudgetPlanReportHtml(data) {
   const sum = computeSummary(data);
   const staffMap = new Map(data.staff.map(x => [x.id, x.name]));
   const rowsHtml = [
-    ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（${sum.teacherFte} FTE），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
-    ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（${sum.taFte} FTE），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
+    ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（合計 ${sum.teacherFte} 個編制），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
+    ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（合計 ${sum.taFte} 個編制），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
     ['3. 外購專業服務', sum.bEst, `有效 ${sum.bActiveCount} 項（共 ${lsgFmtHours(sum.bHours)} 小時）${sum.bReleased > 0 ? `；取消／延期已釋放 ${lsgMoney(sum.bReleased)}` : ''}`],
     ['4. 購置學習資源', sum.dEst, `共 ${data.resources.length} 項資源採購（D 項預計金額合計）`],
     ['5. 活動/培訓/家校合作', sum.cEst, `有效 ${sum.cActiveCount} 項（共 ${lsgFmtHours(sum.cHours)} 小時）${sum.cReleased > 0 ? `；取消／延期已釋放 ${lsgMoney(sum.cReleased)}` : ''}`]
@@ -23082,12 +23096,12 @@ function buildBudgetPlanReportHtml(data) {
   <table>
     <thead><tr>
       <th style="width:12%">分類</th><th style="width:18%">活動／項目名稱</th><th style="width:16%">支援類別／人員職級</th>
-      <th style="width:14%">機構／FTE</th><th style="width:12%">時數／人數</th><th style="width:16%">表現指標／備註</th><th style="width:12%">預計金額 (HK$)</th>
+      <th style="width:14%">機構／編制</th><th style="width:12%">時數／人數</th><th style="width:16%">表現指標／備註</th><th style="width:12%">預計金額 (HK$)</th>
     </tr></thead>
     <tbody>
       ${data.staff.map(x => `<tr>
         <td class="ctr">${isTeacherCat(x.category) ? '1. 增聘教師' : '2. 增聘教學助理'}</td>
-        <td>${lsgEsc(x.name || '—')}</td><td>${lsgEsc(x.category)}</td><td class="ctr">${x.fte} FTE</td>
+        <td>${lsgEsc(x.name || '—')}</td><td>${lsgEsc(x.category)}</td><td class="ctr">${x.fte} 個編制</td>
         <td class="ctr">全年</td><td>${lsgEsc(x.servicePurpose || x.notes || '—')}</td><td class="num">${lsgMoney(x.salary + x.mpf, { dec: true })}</td>
       </tr>`).join('')}
       ${sum.bLinks.map(x => {
@@ -23143,8 +23157,8 @@ function buildFinancialReportHtml(data) {
   const staffMap = new Map(data.staff.map(x => [x.id, x.name]));
 
   const rowsHtml = [
-    ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（${sum.teacherFte} FTE），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
-    ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（${sum.taFte} FTE），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
+    ['1. 增聘教師', sum.teacherTotal, `共 ${sum.teacherStaff.length} 人（合計 ${sum.teacherFte} 個編制），薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}`],
+    ['2. 增聘教學助理', sum.taTotal, `共 ${sum.taStaff.length} 人（合計 ${sum.taFte} 個編制），薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}`],
     ['3. 外購專業服務', sum.bAct, `有效 ${sum.bActiveCount} 項（總時數 ${lsgFmtHours(sum.bHours)} 小時）${sum.bLinks.length > sum.bActiveCount ? `，另列 ${sum.bLinks.length - sum.bActiveCount} 項取消／延期` : ''}，詳見附表 B`],
     ['4. 非外購服務支出（校內活動/培訓/家校合作）', sum.cAct, `有效 ${sum.cActiveCount} 項（總時數 ${lsgFmtHours(sum.cHours)} 小時）${sum.cLinks.length > sum.cActiveCount ? `，另列 ${sum.cLinks.length - sum.cActiveCount} 項取消／延期` : ''}，詳見附表 C`],
     ['5. 購置學習資源', sum.dAct, `共 ${data.resources.length} 項學習資源採購（詳見附表 D）`],
@@ -23174,7 +23188,7 @@ function buildFinancialReportHtml(data) {
   const tableA = draftWarnHtml + `<h2>附表 A. 聘請人員資料</h2>
   <table>
     <thead><tr>
-      <th style="width:16%">姓名</th><th style="width:15%">類別</th><th style="width:7%">FTE</th>
+      <th style="width:16%">姓名</th><th style="width:15%">類別</th><th style="width:9%">人數 / 編制</th>
       <th style="width:12%">全年薪金</th><th style="width:11%">強積金</th><th style="width:12%">總開支</th>
       <th style="width:15%">服務目的</th><th style="width:12%">備註</th>
     </tr></thead>
@@ -23408,7 +23422,7 @@ function openStaffModal(existing) {
       <div class="f"><label for="lsgStCat">人員類別 *</label><select id="lsgStCat">${selectOptions(LSG_STAFF_CATEGORIES, st.category)}</select></div>
     </div>
     <div class="grid3">
-      <div class="f"><label for="lsgStFte">常額等值 (FTE)</label><select id="lsgStFte">${LSG_FTE_STEPS.map(v => `<option value="${v}"${Number(st.fte) === v ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
+      <div class="f"><label for="lsgStFte">人手數目（全職 1 / 半職 0.5）</label><select id="lsgStFte">${LSG_FTE_STEPS.map(v => `<option value="${v}"${Number(st.fte) === v ? ' selected' : ''}>${v}</option>`).join('')}</select></div>
       <div class="f"><label for="lsgStSal">全年薪金 (HK$)</label><input id="lsgStSal" type="number" min="0" step="0.01" value="${lsgEsc(st.salary)}"></div>
       <div class="f"><label for="lsgStMpf">強積金供款 (HK$)</label><input id="lsgStMpf" type="number" min="0" step="0.01" value="${lsgEsc(st.mpf)}"></div>
     </div>
@@ -23422,7 +23436,7 @@ function openStaffModal(existing) {
     <div class="call info" style="margin:0 0 12px" id="lsgStTotalPrev">薪酬＋強積金合計：<b>${lsgMoney(lsgNum(st.salary) + lsgNum(st.mpf), { dec: true })}</b></div>
     <div class="f"><label for="lsgStPurpose">服務目的／主要職責</label><input id="lsgStPurpose" maxlength="160" value="${lsgEsc(st.servicePurpose)}" placeholder="例：支援抽離訓練小組及課堂個別調適"></div>
     <div class="f"><label for="lsgStNotes">備註（選填）</label><textarea id="lsgStNotes" rows="2" maxlength="300">${lsgEsc(st.notes)}</textarea></div>
-    <div class="hint" style="margin-top:6px">安全隔離：LSG 薪金、強積金及 FTE 加密存放於檔案櫃獨立欄位 <span class="mono">vault.lsgData</span>，絕不會寫入全校教職員名單或登入帳戶；日後重新匯入 Staff List 亦不會清除或覆蓋本頁紀錄。</div>
+    <div class="hint" style="margin-top:6px">安全隔離：LSG 薪金、強積金及人手編制加密存放於檔案櫃獨立欄位 <span class="mono">vault.lsgData</span>，絕不會寫入全校教職員名單或登入帳戶；日後重新匯入 Staff List 亦不會清除或覆蓋本頁紀錄。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">${isEdit ? '儲存變更' : '新增人員'}</button></div>`, () => {
     const name = (document.getElementById('lsgStName')?.value || '').trim();
     if (!name) return lsgToast('請輸入姓名／代號。');
@@ -23479,7 +23493,7 @@ function openStaffModal(existing) {
       ? ` <button type="button" class="btn sm ghost" id="lsgStApplyName" style="margin-left:6px;padding:2px 8px;height:auto">套用姓名「${lsgEsc(r.name)}」</button>`
       : '';
     const acctTxt = lk.acct ? `<span class="lsg-pill ok">已有 KEEP 帳戶：${lsgEsc(lk.acct.u)}</span>` : '<span class="lsg-pill muted">尚未建立 KEEP 帳戶</span>';
-    const dupTxt = other ? `<div style="margin-top:4px;color:#7c4a03">⚠️ 提醒：此職員已連結另一筆 LSG 紀錄「<b>${lsgEsc(other)}</b>」；如屬同人轉約或分拆 FTE（如 0.5＋0.5）可繼續儲存。</div>` : '';
+    const dupTxt = other ? `<div style="margin-top:4px;color:#7c4a03">⚠️ 提醒：此職員已連結另一筆 LSG 紀錄「<b>${lsgEsc(other)}</b>」；如屬同人轉約或分拆編制（如 0.5＋0.5）可繼續儲存。</div>` : '';
     hint.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span>🔗 已配對：<b>${lsgEsc(r.name)}</b></span>${acctTxt}${applyBtn}</div>${dupTxt}`;
     document.getElementById('lsgStApplyName')?.addEventListener('click', () => {
       if (nameEl) nameEl.value = r.name;
@@ -23508,7 +23522,7 @@ function openPlannedActivityModal(defaultSectionType) {
     ? `<div class="lsg-chk-grid">${data.staff.map(st => {
         const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
         const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘';
-        return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="paStaffIds" value="${lsgEsc(st.id)}"><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE${lkTag})</small></span></label>`;
+        return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="paStaffIds" value="${lsgEsc(st.id)}"><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} 名編制${lkTag})</small></span></label>`;
       }).join('')}</div>`
     : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先建立支援規劃，日後再於「人手與工作量」新增並回來指派。</div>';
   openModal(`<h3>規劃${isInitC ? '校本共融活動／小組' : '外購專業服務／小組'}（LSG 支援運用）</h3><div class="mb" id="lsgPlanModalBody">
@@ -23889,7 +23903,7 @@ function openPlanSupportPickerModal() {
     <div class="lsg-picker-grid">
       <button type="button" class="lsg-pick-card" data-lsg-pick="staff">
         <b>👥 增聘支援人手 (A)</b>
-        <small>新增合約教師或教學助理（FTE、薪金及 MPF），自動連動 Duty List 工作量統計。</small>
+        <small>新增合約教師或教學助理（人手編制、薪金及強積金），自動連動 Duty List 工作量統計。</small>
       </button>
       <button type="button" class="lsg-pick-card" data-lsg-pick="B_outsourced">
         <b>🤝 規劃外購專業服務 (B)</b>
@@ -23943,14 +23957,21 @@ function renderAlertAndKpisHtml(sum) {
   const alignCls = minUtilPct >= 82 ? ' align-right' : (minUtilPct <= 18 ? ' align-left' : '');
   const capTxt = Number.isInteger(capPct) ? String(capPct) : capPct.toFixed(1);
   const warnTxt = Number.isInteger(warnPct) ? String(warnPct) : warnPct.toFixed(1);
-  const minUtilTxt = Number.isInteger(minUtilPct) ? String(minUtilPct) : minUtilPct.toFixed(1);
-  return `<div class="lsg-alert ${status.cls}" id="lsgUtilCard">
-    <div class="lsg-alert-top">
-      <div class="lsg-alert-title" id="lsgUtilMsg">${lsgEsc(status.label)}</div>
-      <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
+  const plannedTotal = lsgRound2(sum.actualSpent + sum.committedPlanned);
+  return `<div class="lsg-sticky-ref ${status.cls}" id="lsgUtilCard">
+    <div class="lsg-ref-top">
+      <div class="lsg-alert-title" id="lsgUtilMsg" style="font-size:14px">${lsgEsc(status.label)}</div>
+      <div class="row" style="gap:6px;align-items:center;flex-wrap:wrap">
         <span class="small" style="font-weight:700;font-variant-numeric:tabular-nums">已運用 ${sum.totalAvailable > 0 ? sum.utilizedRatePct.toFixed(1) + '%' : '—'}</span>
-        <button type="button" class="btn sm ghost" id="lsgBtnGotoPolicy" style="padding:3px 9px;font-size:12px">⚙️ 調整門檻</button>
+        <button type="button" class="btn sm ghost" id="lsgBtnGotoPolicy" style="padding:2px 8px;font-size:11.5px;height:auto">⚙️ 調整門檻</button>
       </div>
+    </div>
+    <div class="lsg-ref-formula">
+      <span>上年度結餘 (a) <b>${lsgMoney(sum.a)}</b> + 第一期 (b) <b>${lsgMoney(sum.b)}</b> + 第二期 (c) <b>${lsgMoney(sum.c)}</b> = 總可用金額 <b>${lsgMoney(sum.d)}</b></span>
+      <span class="lsg-ref-sep">｜</span>
+      <span>已規劃／已支出 <b>${lsgMoney(plannedTotal)}</b> <small class="muted">(實支 ${lsgMoney(sum.actualSpent)} · 預留 ${lsgMoney(sum.committedPlanned)})</small></span>
+      <span class="lsg-ref-sep">｜</span>
+      <span>預計餘款 <b>${lsgMoney(sum.remainingUnallocated)} (${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'})</b></span>
     </div>
     <div class="lsg-stack-wrap" role="img" aria-label="LSG 撥款運用率堆疊進度條">
       <div class="lsg-stack-track">
@@ -23962,26 +23983,19 @@ function renderAlertAndKpisHtml(sum) {
       </div>
     </div>
     <div class="lsg-stack-legend">
-      <span class="lsg-lg-item"><span class="lsg-lg-sw actual"></span>實際已支出：<b>${sum.totalAvailable > 0 ? sum.actualRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.actualSpent)}）</span>
-      <span class="lsg-lg-item"><span class="lsg-lg-sw committed"></span>已承諾／預留：<b>${sum.totalAvailable > 0 ? sum.committedRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.committedPlanned)}）</span>
-      <span class="lsg-lg-item"><span class="lsg-lg-sw remain"></span>未動用餘額：<b>${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'}</b>（${lsgMoney(sum.remainingUnallocated)}）</span>
+      <span class="lsg-lg-item"><span class="lsg-lg-sw actual"></span>實際已支出 <b>${sum.totalAvailable > 0 ? sum.actualRatePct.toFixed(1) + '%' : '—'}</b></span>
+      <span class="lsg-lg-item"><span class="lsg-lg-sw committed"></span>已承諾／預留 <b>${sum.totalAvailable > 0 ? sum.committedRatePct.toFixed(1) + '%' : '—'}</b></span>
+      <span class="lsg-lg-item"><span class="lsg-lg-sw remain"></span>未動用餘額 <b>${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'}</b></span>
       <span class="grow"></span>
-      <span class="small muted">目標盡用近 100% · 預警門檻 ${warnTxt}% · 最低運用線 ${minUtilTxt}%</span>
+      <span class="small muted">EDB 報表口徑餘款率：預算 <b>${sum.budgetPct === null ? '—' : sum.budgetPct.toFixed(1) + '%'}</b> ｜ 報告 <b>${sum.actualPct === null ? '—' : sum.actualPct.toFixed(1) + '%'}</b>（預警 ${warnTxt}% / 上限 ${capTxt}%）</span>
     </div>
-    <div class="small muted" style="margin-top:6px;padding-top:6px;border-top:1px dashed rgba(20,34,31,.14)">
-      EDB 報表口徑餘款率（累積餘款 ÷ 撥款基數 ${lsgMoney(sum.baseGrant)}）：預算 <b>${sum.budgetPct === null ? '—' : sum.budgetPct.toFixed(1) + '%'}</b> ｜ 實際報告 <b>${sum.actualPct === null ? '—' : sum.actualPct.toFixed(1) + '%'}</b>
-    </div>
-  </div>
-  ${sum.stoppedLinks.length ? `<div class="lsg-release-banner">
-    <b>💡 預算釋放與重新調配提示：</b>目前有 <b>${sum.stoppedLinks.length}</b> 項活動已取消／延期（原定預算 ${lsgMoney(sum.stoppedOrigEst)}${sum.stoppedForfeited > 0 ? `，已付不可退費用 ${lsgMoney(sum.stoppedForfeited)}` : ''}），共釋放預算 <b>${lsgMoney(sum.releasedBudget)}</b>。上方「尚餘未編配」與運用率進度條已自動反映此釋放額，請及早重新調配資源，避免學年結餘超過 ${capTxt}% 上限。
-  </div>` : ''}
-  ${sum.draftLinks.length ? `<div class="call info" style="margin:0 0 14px">尚有 <b>${sum.draftLinks.length}</b> 項「預算規劃中（待補詳情）」活動，未核銷部分已計入「已承諾／預留」。</div>` : ''}
-  <div class="lsg-kpis" id="lsgKpiGrid">
-    <div class="lsg-kpi" data-lsg-kpi="total"><div class="k">本年度總可用額度</div><div class="v">${lsgMoney(sum.totalAvailable)}</div><div class="s">本年度撥款 ${lsgMoney(sum.b + sum.c)} ＋ 承前盈餘 ${lsgMoney(sum.a)}</div></div>
-    <div class="lsg-kpi is-ok" data-lsg-kpi="actual"><div class="k">實際已支出</div><div class="v">${lsgMoney(sum.actualSpent)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.actualRatePct.toFixed(1) + '%' : '—'} · 已核銷開支</div></div>
-    <div class="lsg-kpi is-exp" data-lsg-kpi="committed"><div class="k">已承諾／預留</div><div class="v">${lsgMoney(sum.committedPlanned)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.committedRatePct.toFixed(1) + '%' : '—'} · 預留人手及已批預算</div></div>
-    <div class="lsg-kpi ${status.cls}" data-lsg-kpi="remaining"><div class="k">尚餘未編配（可再動用）</div><div class="v">${lsgMoney(sum.remainingUnallocated)}</div><div class="s">佔總額度 ${sum.totalAvailable > 0 ? sum.remainingRatePct.toFixed(1) + '%' : '—'} · 盈餘上限 ${capTxt}%</div></div>
   </div>`;
+}
+function renderLsgBannersHtml(sum) {
+  const capTxt = Number.isInteger(sum.capPct) ? String(sum.capPct) : sum.capPct.toFixed(1);
+  return `${sum.stoppedLinks.length ? `<div class="lsg-release-banner">
+    <b>💡 預算釋放與重新調配提示：</b>目前有 <b>${sum.stoppedLinks.length}</b> 項活動已取消／延期（原定預算 ${lsgMoney(sum.stoppedOrigEst)}${sum.stoppedForfeited > 0 ? `，已付不可退費用 ${lsgMoney(sum.stoppedForfeited)}` : ''}），共釋放預算 <b>${lsgMoney(sum.releasedBudget)}</b>。上方參考列已自動反映此釋放額，請及早重新調配資源，避免學年結餘超過 ${capTxt}% 上限。
+  </div>` : ''}${sum.draftLinks.length ? `<div class="call info" style="margin:0 0 14px">尚有 <b>${sum.draftLinks.length}</b> 項「預算規劃中（待補詳情）」支援活動，未核銷部分已計入「已規劃／已支出」。</div>` : ''}`;
 }
 
 function renderSettingsSummaryText(data, sum) {
@@ -24036,7 +24050,7 @@ function renderOverviewTab(data, sum) {
   data.staff.forEach(st => {
     const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
     const total = lsgRound2(lsgNum(st.salary) + lsgNum(st.mpf));
-    const subParts = [lsgEsc(st.category), `${st.fte} FTE`];
+    const subParts = [lsgEsc(st.category), `${st.fte} 名編制`];
     if (st.servicePurpose) subParts.push(lsgEsc(st.servicePurpose));
     const lkBadge = lk.state === 'linked' ? ` · 🔗 ${lsgEsc(lk.staff.name)}` : (lk.state === 'missing' ? ' · ⚠️ 連結失效' : ' · 待聘');
     allItems.push({
@@ -24120,39 +24134,39 @@ function renderOverviewTab(data, sum) {
 
   const quickStrip = `<div class="lsg-quick-strip" id="lsgQuickStrip">
     <div class="lsg-quick-hd">
-      <div class="lsg-quick-ttl">🌟 從學生支援需要出發，配置本學年津貼運用</div>
+      <div class="lsg-quick-ttl">🌟 資源運用情況（支援規劃）</div>
       <div class="lsg-quick-btns">
-        <button type="button" class="btn sm ghost" data-lsg-quick-add="staff">＋ 增聘人手</button>
-        <button type="button" class="btn sm ghost" data-lsg-quick-add="B_outsourced">＋ 外購服務 (B)</button>
-        <button type="button" class="btn sm ghost" data-lsg-quick-add="C_schoolBased">＋ 校本活動 (C)</button>
-        <button type="button" class="btn sm ghost" data-lsg-quick-add="resource">＋ 購置資源 (D)</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="staff">＋ 聘請人手</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="B_outsourced">＋ 外購服務／活動</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="C_schoolBased">＋ 校本活動／小組</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="resource">＋ 購置學習資源</button>
         <button type="button" class="btn sm ghost" data-lsg-quick-add="other" title="茶點、印刷等雜項支出（僅計入學年報告）">＋ 其他支出</button>
       </div>
     </div>
-    <div class="lsg-quick-guide">日常已排期小組可照舊於「2.2 活動時間表」建立並剔選 LSG 資助；學年規劃期則可在此從支援角度一次過預留人手、外購、校本活動及資源，EDB 雙報表自動彙總。</div>
+    <div class="lsg-quick-guide">從學生支援需要出發配置資源：新增「外購服務／活動」或「校本活動／小組」會自動於 KEEP 活動模組生成待補詳情草稿（<span class="mono">draft_budget</span>）；日常已排期小組亦可於「活動時間表」建立並剔選 LSG 關聯。</div>
   </div>`;
 
   const pillarsHtml = `<div class="lsg-pillars">
     <button type="button" class="lsg-pillar${uf === 'staff' ? ' on' : ''}" data-lsg-pillar="staff">
-      <div class="lsg-pillar-top"><span>👥 增聘支援人手 (A)</span></div>
-      <div class="lsg-pillar-meta">${data.staff.length} 人 · ${lsgRound2(sum.teacherFte + sum.taFte)} FTE</div>
+      <div class="lsg-pillar-top"><span>👥 聘請人手</span></div>
+      <div class="lsg-pillar-meta">${data.staff.length} 人 · 共 ${lsgRound2(sum.teacherFte + sum.taFte)} 個編制</div>
       <div class="lsg-pillar-amt">${lsgMoney(sum.staffTotal)}</div>
       <div class="lsg-pillar-sub">教師 ${sum.teacherStaff.length} 人 · TA ${sum.taStaff.length} 人</div>
     </button>
     <button type="button" class="lsg-pillar${uf === 'B_outsourced' ? ' on' : ''}" data-lsg-pillar="B_outsourced">
-      <div class="lsg-pillar-top"><span>🤝 外購專業服務 (B)</span></div>
+      <div class="lsg-pillar-top"><span>🤝 外購服務／活動</span></div>
       <div class="lsg-pillar-meta">有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)}h</div>
       <div class="lsg-pillar-amt">${lsgMoney(sum.bAct)}</div>
       <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.bEst)}${sum.bReleased > 0 ? ` · 釋放 ${lsgMoney(sum.bReleased)}` : ''}</div>
     </button>
     <button type="button" class="lsg-pillar${uf === 'C_schoolBased' ? ' on' : ''}" data-lsg-pillar="C_schoolBased">
-      <div class="lsg-pillar-top"><span>🏫 校本共融活動 (C)</span></div>
+      <div class="lsg-pillar-top"><span>🏫 校本活動／小組</span></div>
       <div class="lsg-pillar-meta">有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)}h</div>
       <div class="lsg-pillar-amt">${lsgMoney(sum.cAct)}</div>
       <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.cEst)}${sum.cReleased > 0 ? ` · 釋放 ${lsgMoney(sum.cReleased)}` : ''}</div>
     </button>
     <button type="button" class="lsg-pillar${uf === 'resources_all' ? ' on' : ''}" data-lsg-pillar="resources_all">
-      <div class="lsg-pillar-top"><span>📦 學習資源與其他 (D/6)</span></div>
+      <div class="lsg-pillar-top"><span>📦 購置學習資源</span></div>
       <div class="lsg-pillar-meta">${data.resources.length} 項資源${data.others.length ? ` ＋ ${data.others.length} 項其他` : ''}</div>
       <div class="lsg-pillar-amt">${lsgMoney(sum.dAct + sum.oAct)}</div>
       <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.dEst)} · 其他實支 ${lsgMoney(sum.oAct)}</div>
@@ -24225,8 +24239,8 @@ function renderSummaryTab(data, sum) {
     <div class="card-b"><div class="lsg-tbl-wrap"><table class="lsg-table">
       <thead><tr><th>支出項目</th><th class="lsg-num">預算（預計金額）</th><th class="lsg-num">報告（實際金額）</th><th>差異／說明</th></tr></thead>
       <tbody>
-        <tr><td><b>1. 增聘教師</b></td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td>${sum.teacherStaff.length} 人 · ${sum.teacherFte} FTE（薪金 ${lsgMoney(sum.teacherSalary)} + MPF ${lsgMoney(sum.teacherMpf)}）</td></tr>
-        <tr><td><b>2. 增聘教學助理</b></td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td>${sum.taStaff.length} 人 · ${sum.taFte} FTE（薪金 ${lsgMoney(sum.taSalary)} + MPF ${lsgMoney(sum.taMpf)}）</td></tr>
+        <tr><td><b>1. 增聘教師</b></td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td>${sum.teacherStaff.length} 人 · 共 ${sum.teacherFte} 個編制（薪金 ${lsgMoney(sum.teacherSalary)} + 強積金 ${lsgMoney(sum.teacherMpf)}）</td></tr>
+        <tr><td><b>2. 增聘教學助理</b></td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td>${sum.taStaff.length} 人 · 共 ${sum.taFte} 個編制（薪金 ${lsgMoney(sum.taSalary)} + 強積金 ${lsgMoney(sum.taMpf)}）</td></tr>
         <tr><td><b>3. 外購專業服務 (B)</b></td><td class="lsg-num">${lsgMoney(sum.bEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.bAct, { dec: true })}</td><td>有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)} 小時${sum.bReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.bReleased)}</b>` : ''}</td></tr>
         <tr><td><b>4. 校內活動/培訓/家校合作 (C)</b> <span class="small muted">（預算列第 5 項；報告列第 4 項）</span></td><td class="lsg-num">${lsgMoney(sum.cEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.cAct, { dec: true })}</td><td>有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)} 小時${sum.cReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.cReleased)}</b>` : ''}</td></tr>
         <tr><td><b>5. 購置學習資源 (D)</b> <span class="small muted">（預算列第 4 項；報告列第 5 項）</span></td><td class="lsg-num">${lsgMoney(sum.dEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.dAct, { dec: true })}</td><td>${data.resources.length} 項採購紀錄</td></tr>
@@ -24250,13 +24264,13 @@ function renderStaffTab(data, sum) {
   return `<div class="card">
       <div class="card-h">
         <h3>A. 聘請人員清單</h3>
-        <span class="hint">教師合計 ${lsgMoney(sum.teacherTotal)}（${sum.teacherFte} FTE）｜教學助理合計 ${lsgMoney(sum.taTotal)}（${sum.taFte} FTE）</span>
+        <span class="hint">教師合計 ${lsgMoney(sum.teacherTotal)}（共 ${sum.teacherFte} 個編制）｜教學助理合計 ${lsgMoney(sum.taTotal)}（共 ${sum.taFte} 個編制）</span>
         <div class="grow"></div>
         <button type="button" class="btn sm" id="lsgBtnAddStaff">＋ 新增人員</button>
       </div>
       <div class="card-b">
         ${data.staff.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
-          <thead><tr><th>姓名／代號</th><th>全校名單連結</th><th>類別</th><th class="lsg-num">FTE</th><th class="lsg-num">全年薪金</th><th class="lsg-num">強積金</th><th class="lsg-num">總數</th><th>服務目的／備註</th><th style="width:120px">操作</th></tr></thead>
+          <thead><tr><th>姓名／代號</th><th>全校名單連結</th><th>類別</th><th class="lsg-num">人數 / 編制</th><th class="lsg-num">全年薪金</th><th class="lsg-num">強積金</th><th class="lsg-num">總數</th><th>服務目的／備註</th><th style="width:120px">操作</th></tr></thead>
           <tbody>${data.staff.map(st => {
             const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
             const lkCell = lk.state === 'linked'
@@ -24290,7 +24304,7 @@ function renderStaffTab(data, sum) {
         <div class="lsg-tip" style="margin-top:0;margin-bottom:12px">＊${lsgEsc(LSG_STAFF_TIP)}</div>
         ${workloads.length ? `<div class="lsg-workload-grid">${workloads.map(wl => `<article class="lsg-workload-card">
           <div class="lsg-workload-hd">
-            <div><h4>${lsgEsc(wl.staff.name)}${(() => { const lk = wl.linkInfo || resolveLinkedSchoolStaff(wl.staff.linkedStaffId); return lk.state === 'unlinked' ? ' <span class="lsg-pill muted">待聘</span>' : (lk.state === 'linked' && lk.staff.name !== wl.staff.name ? ` <small class="muted">→ ${lsgEsc(lk.staff.name)}</small>` : ''); })()}</h4><div class="small muted">${lsgEsc(wl.staff.category)} · ${wl.staff.fte} FTE</div></div>
+            <div><h4>${lsgEsc(wl.staff.name)}${(() => { const lk = wl.linkInfo || resolveLinkedSchoolStaff(wl.staff.linkedStaffId); return lk.state === 'unlinked' ? ' <span class="lsg-pill muted">待聘</span>' : (lk.state === 'linked' && lk.staff.name !== wl.staff.name ? ` <small class="muted">→ ${lsgEsc(lk.staff.name)}</small>` : ''); })()}</h4><div class="small muted">${lsgEsc(wl.staff.category)} · ${wl.staff.fte} 名編制</div></div>
             <button type="button" class="btn sm ghost" data-lsg-copy-duty="${lsgEsc(wl.staff.id)}">📋 複製 Duty List</button>
           </div>
           <div class="lsg-workload-stats">
@@ -24449,7 +24463,7 @@ function renderLsg() {
   const wrap = document.getElementById('lsgWrap');
   if (!wrap) return;
   if (!lsgCanSee()) {
-    wrap.innerHTML = '<div class="call warn">你沒有查閱「LSG 財政預算與報告」的權限。</div>';
+    wrap.innerHTML = '<div class="call warn">你沒有查閱「LSG 資源運用與報告」的權限。</div>';
     return;
   }
   const _lsgWrite = lsgCanEdit(), _lsgExp = lsgCanExp();
@@ -24461,10 +24475,10 @@ function renderLsg() {
   const totalItems = data.staff.length + sum.active.length + data.resources.length + data.others.length;
 
   const tabHtml = `<div class="lsg-tabs" role="tablist">
-    <button type="button" role="tab" class="lsg-tab${tab === 'overview' ? ' on' : ''}" data-lsg-tab="overview">🌟 津貼運用情況 (${totalItems})</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'staff' ? ' on' : ''}" data-lsg-tab="staff">👥 人手與工作量 (${data.staff.length})</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'activities' ? ' on' : ''}" data-lsg-tab="activities">🤝 外購與校本活動 (${sum.active.length})</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'resources' ? ' on' : ''}" data-lsg-tab="resources">📦 資源與其他 (${data.resources.length + data.others.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'overview' ? ' on' : ''}" data-lsg-tab="overview">🌟 資源運用情況 (${totalItems})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'staff' ? ' on' : ''}" data-lsg-tab="staff">👥 聘請人手 (${data.staff.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'activities' ? ' on' : ''}" data-lsg-tab="activities">🤝 外購服務／校本活動 (${sum.active.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'resources' ? ' on' : ''}" data-lsg-tab="resources">📦 購置學習資源 (${data.resources.length + data.others.length})</button>
     <button type="button" role="tab" class="lsg-tab${tab === 'summary' ? ' on' : ''}" data-lsg-tab="summary">📑 EDB 收支分類對照</button>
   </div>`;
 
@@ -24474,23 +24488,23 @@ function renderLsg() {
     : '已統一納入加密檔案櫃 <span class="mono">vault.lsgData</span>（AES-256-GCM 加密，隨 <span class="mono">.kvault</span> 備份及還原）';
   const headHtml = `<div class="lsg-head">
     <div>
-      <h2 style="font-size:18px;margin:0">LSG 財政預算與報告模組${_lsgWrite ? '' : ' <span class="b plain" style="font-size:11.5px;vertical-align:middle">只檢視</span>'}</h2>
+      <h2 style="font-size:18px;margin:0">LSG 資源運用與報告${_lsgWrite ? '' : ' <span class="b plain" style="font-size:11.5px;vertical-align:middle">只檢視</span>'}</h2>
       <div class="hint" style="margin-top:3px">${storeHint}</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
       <div class="lsg-head-acts">
-        <button type="button" class="btn sm" id="lsgBtnPlanSupport">＋ 規劃支援運用</button>
-        <button type="button" class="btn sm ghost lsg-rpt-btn" id="lsgBtnBudgetRpt">📄 生成財政預算</button>
-        <button type="button" class="btn sm ghost lsg-rpt-btn" id="lsgBtnFinanceRpt">📊 生成學年財政報告</button>
+        <button type="button" class="btn sm" id="lsgBtnBudgetRpt" title="按 EDB 官方格式一鍵匯出財政預算">📄 生成財政預算</button>
+        <button type="button" class="btn sm" id="lsgBtnFinanceRpt" title="按 EDB 官方格式一鍵匯出學年財政報告">📊 生成學年財政報告</button>
+        <button type="button" class="btn sm ghost" id="lsgBtnPlanSupport">＋ 規劃支援運用</button>
         <button type="button" class="btn sm ghost" id="lsgBtnExportJson" title="僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案">⬇️ 匯出 LSG JSON</button>
         <button type="button" class="btn sm ghost" id="lsgBtnImportJson" title="匯入獨立 LSG JSON 財政資料">⬆️ 匯入 LSG JSON</button>
         <input type="file" id="lsgImpFile" accept="application/json,.json" hidden>
       </div>
-      <span class="lsg-export-note">匯出 JSON 說明：僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案。</span>
+      <span class="lsg-export-note">按 EDB 官方格式一鍵匯出結果 · 匯出 JSON 僅含財政資料，不含學生個案。</span>
     </div>
   </div>`;
 
-  const persistentGrantHtml = `<div id="lsgDashLive">${renderAlertAndKpisHtml(sum)}</div>${renderGrantSettingsPanel(data, sum)}`;
+  const persistentGrantHtml = `<div class="lsg-sticky-wrap" id="lsgDashLive">${renderAlertAndKpisHtml(sum)}</div><div id="lsgBannersLive">${renderLsgBannersHtml(sum)}</div>${renderGrantSettingsPanel(data, sum)}`;
 
   let bodyHtml = '';
   if (tab === 'overview') bodyHtml = renderOverviewTab(data, sum);
@@ -24499,6 +24513,15 @@ function renderLsg() {
   else if (tab === 'resources') bodyHtml = renderResourcesTab(data, sum);
   else bodyHtml = renderSummaryTab(data, sum);
 
+  const topEl = document.querySelector('.top');
+  let stickyTop = 0;
+  if (topEl && typeof getComputedStyle === 'function') {
+    const cs = getComputedStyle(topEl);
+    if (cs.position === 'sticky' || cs.position === 'fixed') {
+      stickyTop = Math.max(0, Math.round((parseFloat(cs.top) || 0) + topEl.getBoundingClientRect().height));
+    }
+  }
+  wrap.style.setProperty('--lsg-sticky-top', stickyTop + 'px');
   wrap.innerHTML = headHtml + persistentGrantHtml + tabHtml + bodyHtml;
   bindLsgEvents(wrap);
   if (!_lsgWrite) {
@@ -24613,6 +24636,8 @@ function bindLsgEvents(wrap) {
         live.innerHTML = renderAlertAndKpisHtml(s2);
         bindGotoPolicy();
       }
+      const banLive = wrap.querySelector('#lsgBannersLive');
+      if (banLive) banLive.innerHTML = renderLsgBannersHtml(s2);
       const sumTxt = wrap.querySelector('#lsgSettingsSummary');
       if (sumTxt) sumTxt.innerHTML = renderSettingsSummaryText(d, s2);
       const sumInc = wrap.querySelector('#lsgSumTotalIncome');
@@ -27257,7 +27282,7 @@ async function demoApplyJump(target) {
     }
     if (!can('admin')) {
       await demoSwitchRole('senco', { view: 'lsg', silent: true });
-      toast('已自動切換為「陳主任（管理員）」檢視 LSG 財政預算與報告。');
+      toast('已自動切換為「陳主任（管理員）」檢視 LSG 資源運用與報告。');
     } else {
       go('lsg');
     }
@@ -27716,7 +27741,7 @@ function mountDemoChrome() {
     if (og) {
       const opt = document.createElement('option');
       opt.value = 'lsg';
-      opt.textContent = '💰 LSG 財政預算與報告';
+      opt.textContent = '💰 LSG 資源運用與報告';
       og.appendChild(opt);
     }
     const dsGrid = sheet.querySelectorAll('.ds-grid')[1];
