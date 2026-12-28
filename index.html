@@ -13194,14 +13194,20 @@ function yeMergeResponseIntoReview(d, rec){
     if (rec.adapt.adOtherSubj) f.adOtherSubj = yeAppendUniqueText(f.adOtherSubj, rec.adapt.adOtherSubj);
     if (rec.adapt.adOtherDetail) f.adOtherDetail = yeAppendUniqueText(f.adOtherDetail, rec.adapt.adOtherDetail, '；');
   }
-  // 2) Auto-fill rate{i} only when empty and all responses agree (never overwrite existing/divergent rating)
+  // 2) Auto-fill rate{i} only when all responses agree; clear unconfirmed auto-prefill on conflict; never overwrite admin-confirmed rating
   if (rec.answers && typeof rec.answers === 'object') {
     Object.entries(rec.answers).forEach(([k, v]) => {
       if (!YE_RATES.includes(v)) return;
       const rk = 'rate' + k;
-      if (f[rk]) return;
-      const vals = [...new Set(nextResps.map(x => x && x.answers && x.answers[k]).filter(Boolean))];
-      if (vals.length === 1) f[rk] = vals[0];
+      const ck = 'rateConfirmed' + k;
+      if (f[ck] === true) return;
+      const vals = [...new Set(nextResps.map(x => x && x.answers && x.answers[k]).filter(val => YE_RATES.includes(val)))];
+      if (vals.length === 1) {
+        if (!f[rk]) f[rk] = vals[0];
+      } else if (vals.length > 1) {
+        delete f[rk];
+        delete f['rateOther' + k];
+      }
     });
   }
   // 3) Merge 「其他情況」 notes into rateOther{k} when field rating is 「其他情況」
@@ -13664,8 +13670,14 @@ function yeEditor(s){
     const label=YE_ITEMS[i];
     const seen=responses.filter(x=>x.answers?.[i]);
     const dist=YE_RATES.map(x=>[x,seen.filter(y=>y.answers[i]===x).length]).filter(x=>x[1]);
+    const hasConflict=dist.length>1;
+    const isConfirmed=r['rateConfirmed'+i]===true;
+    const needsReview=hasConflict&&!isConfirmed;
+    const effVal=needsReview?'':(r['rate'+i]||'');
+    const effOther=needsReview?'':(r['rateOther'+i]||'');
+    const conflictTag=hasConflict?(needsReview?' <span class="b sus" data-ye-cbadge="'+i+'">待覆核（有分歧）</span><div class="hint" data-ye-chint="'+i+'">各老師意見有分歧，請檢視回覆後手動選定最終評級。</div>':' <span class="b ok" data-ye-cbadge="'+i+'">已手動確認</span><div class="hint" data-ye-chint="'+i+'">老師回覆另有其他意見，已保留管理員手動選定之評級供參考。</div>'):'';
     const othNotes=[...new Set(seen.filter(y=>y.answers[i]==='其他情況'&&y.otherNotes?.[i]).map(y=>String(y.otherNotes[i]).trim()).filter(Boolean))];
-    return `<tr><th>${g.code}.${Number(i)-g.items[0][0]+1} ${esc(label)}</th><td>${dist.length?dist.map(([k,n])=>`${k} ${n}`).join('；')+(dist.length>1?' <b>（有分歧）</b>':''):'未收到該項觀察'}${othNotes.length?`<div class="hint">老師「其他情況」註明：${esc(othNotes.join('；'))}</div>`:''}</td><td><select aria-label="${esc(label)}" data-yef="rate${i}">${yeOptions(YE_RATES,r['rate'+i])}</select><div class="ye-rate-other-wrap" data-rate-other-wrap="${i}"${r['rate'+i]==='其他情況'||r['rateOther'+i]?'':' style="display:none"'}><input type="text" data-yef="rateOther${i}" maxlength="120" placeholder="請註明「其他情況」具體內容" value="${esc(r['rateOther'+i]||'')}"></div></td></tr>`;
+    return `<tr><th>${g.code}.${Number(i)-g.items[0][0]+1} ${esc(label)}</th><td>${dist.length?dist.map(([k,n])=>`${k} ${n}`).join('；')+conflictTag:'未收到該項觀察'}${othNotes.length?`<div class="hint">老師「其他情況」註明：${esc(othNotes.join('；'))}</div>`:''}</td><td><select aria-label="${esc(label)}" data-yef="rate${i}" data-confirmed="${isConfirmed?'1':'0'}" data-conflict="${hasConflict?'1':'0'}">${yeOptions(YE_RATES,effVal)}</select><div class="ye-rate-other-wrap" data-rate-other-wrap="${i}"${effVal==='其他情況'||effOther?'':' style="display:none"'}><input type="text" data-yef="rateOther${i}" maxlength="120" placeholder="請註明「其他情況」具體內容" value="${esc(effOther)}"></div></td></tr>`;
   }).join('')}`).join('')}</tbody></table></div><p class="hint" style="margin-top:6px">${esc(YE_RATE_FOOTNOTE)}</p>`;
   const ticketList=(d.tickets||[]).map(t=>{const x=responses.find(resp=>resp.ticket===t.id);return `<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line-2)"><div><b>${esc(t.subject)}</b> · ${esc(t.teacher || '未填老師姓名')} <span class="mono small muted">${esc(t.id.slice(0,8))}</span> ${x?'<span class="b ok">已收回覆'+(x.source==='paper'?'（紙本）':'（電子）')+'</span>':'<span class="b sus">待回覆</span>'}</div>${write?`<button type="button" class="btn sm danger-soft" data-ye-tdel="${esc(t.id)}">撤回刪除</button>`:''}</div>`;}).join('');
   openModal(`<h3>年終檢討 · ${esc(s.cls)} ${esc(s.name)}</h3><div class="mb sum-editor ye-editor" id="yeEditorBody">
@@ -13681,10 +13693,23 @@ function yeEditor(s){
     if(invalid){invalid.closest('details').open=true;invalid.reportValidity();return;}
     $$('[data-yef]',body).forEach(el=>fields[el.dataset.yef]=el.value.trim());
     $$('[data-yec]',body).forEach(el=>fields[el.dataset.yec]=el.checked);
-    YE_ITEMS.forEach((_,i)=>{ if(fields['rate'+i]!=='其他情況') delete fields['rateOther'+i]; });
+    YE_ITEMS.forEach((_,i)=>{
+      const selEl=$(`select[data-yef="rate${i}"]`,body);
+      if(fields['rate'+i] && selEl && selEl.dataset.confirmed==='1') fields['rateConfirmed'+i]=true;
+      else delete fields['rateConfirmed'+i];
+      if(fields['rate'+i]!=='其他情況') delete fields['rateOther'+i];
+    });
     fields._savedAt = nowStr();
     if (YE_AD.some((_,i)=>fields['na'+i] && YE_SUB.some((_,j)=>fields['ad'+i+'-'+j])) || (fields.examState && YE_EX.some((_,i)=>fields['ex'+i])) || (fields.home7 && YE_HOME.slice(0,7).some((_,i)=>fields['home'+i]))) return toast('請核對互相矛盾的調適或家長參與選項。');
-    if(fields.status==='已覆核' && (!fields.date || !fields.staff || YE_PLAN.some((_,i)=>!fields['plan'+i] || !fields['why'+i]))) return toast('標記已覆核前，請填檢討日期、教師姓名及乙部各項決定與原因。');
+    if(fields.status==='已覆核'){
+      const badIdx=YE_ITEMS.map((_,i)=>i).filter(i=>{ const selEl=$(`select[data-yef="rate${i}"]`,body); return selEl && selEl.dataset.conflict==='1' && fields['rateConfirmed'+i]!==true; });
+      if(badIdx.length){
+        const firstSel=$(`select[data-yef="rate${badIdx[0]}"]`,body);
+        if(firstSel){ const det=firstSel.closest('details'); if(det) det.open=true; firstSel.focus(); }
+        return toast(`尚有 ${badIdx.length} 項「待覆核（有分歧）」的觀察項目未手動選定評級，請先於「甲部 3」確認後再標記已覆核。`);
+      }
+      if(!fields.date || !fields.staff || YE_PLAN.some((_,i)=>!fields['plan'+i] || !fields['why'+i])) return toast('標記已覆核前，請填檢討日期、教師姓名及乙部各項決定與原因。');
+    }
     if(yeStore(s,{fields},'儲存個別年終檢討')){closeModal();toast('已儲存年終檢討。');}
   });
   const body=$('#yeEditorBody'); $('#mbg .modal').classList.add('wide');
@@ -13697,6 +13722,12 @@ function yeEditor(s){
       const i=sel.dataset.yef.slice(4);
       const w=$(`[data-rate-other-wrap="${i}"]`,body);
       const inp=$(`[data-yef="rateOther${i}"]`,body);
+      sel.dataset.confirmed = sel.value ? '1' : '0';
+      if(sel.dataset.conflict==='1'){
+        const badge=$(`[data-ye-cbadge="${i}"]`,body), hint=$(`[data-ye-chint="${i}"]`,body);
+        if(badge){ badge.className='b '+(sel.value?'ok':'sus'); badge.textContent=sel.value?'已手動確認':'待覆核（有分歧）'; }
+        if(hint){ hint.textContent=sel.value?'老師回覆另有其他意見，已保留管理員手動選定之評級供參考。':'各老師意見有分歧，請檢視回覆後手動選定最終評級。'; }
+      }
       if(sel.value==='其他情況'){
         if(w) w.style.display='';
         if(inp&&!inp.value.trim()){
@@ -13973,7 +14004,11 @@ function yeBatchIssue(students){
   const chosen=()=>pick.value ? staffList().find(x=>String(x.id)===pick.value) : null;
   const pairOf=()=>{const v=pairBox.value;if(!v)return null;const a=v.split(SEP);return a[0]?{cls:a[0],sub:a[1]||'',mode:a[2]||'class',grp:a[3]||''}:null;};
   const homeroomOf=r=>r&&r.homeroom?staffClassKey(r.homeroom):'';
-  const items=sub=>yeTeacherItems(sub).length;
+  const scopeCountTxt=(sub,r,cls)=>{
+    const taught=r?(cls?yeTaughtSubsFor(r,{cls}):staffPairs(r).map(x=>x.sub).filter(Boolean)):[];
+    const sc=yeResolveScope(sub,taught);
+    return `實際會收到：${sc.showAdapt?'2.1 調適 + ':''}${sc.items.length} 項（${sub}）`;
+  };
   function fillPairs(r){
     pairBox.innerHTML='<option value="">— 全部班別 —</option>';
     if(!r)return;
@@ -14001,11 +14036,11 @@ function yeBatchIssue(students){
       const home=homeroomOf(r);
       if(home)pairs.unshift(home+' 班主任');
       const label=subs.length===1?subs[0]:('按各班科目（'+pairs.slice(0,4).join('、')+(pairs.length>4?'…':'')+'）');
-      roleOut.textContent=`${label}${subs.length===1?`（${items(subs[0])} 項觀察）`:''}`;
+      roleOut.textContent=subs.length===1?scopeCountTxt(subs[0],r,''):`${label}（按各班實際範圍派發）`;
       return '';
     }
     const sub=pr.mode==='home'?'班主任':pr.sub;
-    roleOut.textContent=`${sub}（${items(sub)} 項觀察）`+(pr.grp?`　·　只限小組 ${pr.grp} 學生`:'');
+    roleOut.textContent=scopeCountTxt(sub,r,pr.cls)+(pr.grp?`　·　只限小組 ${pr.grp} 學生`:'');
     return sub;
   }
   const markStudents=(hits,label,note)=>{
@@ -14092,7 +14127,7 @@ function yeIssueDialog(s){
   openModal(`<h3>派發教師問卷 · ${esc(s.cls)} ${esc(s.name)}</h3><div class="mb"><p>按任教科目派發。每份問卷只包含一位學生的稱呼、本學年及觀察題目，不會載入診斷、家長資料或其他學生紀錄。</p><div class="ye-form-grid">
     <label class="f">學生稱呼／代號<input id="yeAlias" maxlength="80" value="${esc(s.name+'（'+s.cls+'）')}"></label>
     <label class="f">任教科目／角色<select id="yeSubject">${yeRoleOptions(null)}</select></label>
-    <label class="f">老師姓名（從名單選取或手動輸入）<input id="yeTeacher" list="yeTeacherStaff" maxlength="80"><datalist id="yeTeacherStaff">${yeTeacherSuggestions()}</datalist></label></div><p class="hint">校內老師登入後可直接於「個別年終檢討」填寫；如老師不方便登入，才需下載離線問卷檔或列印紙本。</p></div><div class="mf"><button class="btn ghost" type="button" id="yeBack">返回檢討</button>${canDl?'<button type="button" class="btn ghost" id="yeSinglePrint">列印紙本問卷</button><button type="button" class="btn ghost" id="yeSingleDownload">下載離線電子檔</button>':''}<button class="btn" id="mOk">直接派發至系統</button></div>`,async()=>{
+    <label class="f">老師姓名（從名單選取或手動輸入）<input id="yeTeacher" list="yeTeacherStaff" maxlength="80"><datalist id="yeTeacherStaff">${yeTeacherSuggestions()}</datalist></label></div><p id="yeSingleScopeHint" class="hint" aria-live="polite" style="margin:6px 0 2px"></p><p class="hint">校內老師登入後可直接於「個別年終檢討」填寫；如老師不方便登入，才需下載離線問卷檔或列印紙本。</p></div><div class="mf"><button class="btn ghost" type="button" id="yeBack">返回檢討</button>${canDl?'<button type="button" class="btn ghost" id="yeSinglePrint">列印紙本問卷</button><button type="button" class="btn ghost" id="yeSingleDownload">下載離線電子檔</button>':''}<button class="btn" id="mOk">直接派發至系統</button></div>`,async()=>{
     await issueOne({ downloadHtml: false });
   });
   async function issueOne({ downloadHtml }){
@@ -14126,14 +14161,25 @@ function yeIssueDialog(s){
     finally{if(btn) btn.disabled=false; if(dl) dl.disabled=false;}
   }
   const sdBtn=$('#yeSingleDownload'); if(sdBtn) sdBtn.onclick=()=>issueOne({ downloadHtml: true });
-  const tIn=$('#yeTeacher'), sSel=$('#yeSubject');
+  const tIn=$('#yeTeacher'), sSel=$('#yeSubject'), scHint=$('#yeSingleScopeHint');
+  const refreshSingleHint=()=>{
+    if(!scHint||!sSel) return;
+    const sub=sSel.value, r=tIn?staffList().find(x=>x.name===tIn.value.trim()):null;
+    const sc=yeResolveScope(sub, r?yeTaughtSubsFor(r,s):[]);
+    scHint.textContent=`實際會收到：${sc.showAdapt?'2.1 調適 + ':''}${sc.items.length} 項（${sub}）`;
+  };
+  refreshSingleHint();
+  if(sSel) sSel.addEventListener('change',refreshSingleHint);
   if(tIn&&sSel){
     const sync=()=>{
-      const r=staffList().find(x=>x.name===tIn.value.trim()); if(!r)return;
-      sSel.innerHTML=yeRoleOptions(r);
-      const own=staffSubFor(r,s);
-      const sub=own||staffPairs(r).map(x=>x.sub)[0];
-      if(sub&&[...sSel.options].some(o=>o.value===sub||o.textContent===sub))sSel.value=sub;
+      const r=staffList().find(x=>x.name===tIn.value.trim());
+      if(r){
+        sSel.innerHTML=yeRoleOptions(r);
+        const own=staffSubFor(r,s);
+        const sub=own||staffPairs(r).map(x=>x.sub)[0];
+        if(sub&&[...sSel.options].some(o=>o.value===sub||o.textContent===sub))sSel.value=sub;
+      }
+      refreshSingleHint();
     };
     tIn.addEventListener('change',sync);tIn.addEventListener('blur',sync);
   }
