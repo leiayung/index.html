@@ -2563,7 +2563,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 
       <section class="view" id="v-users">
         <div class="call info" style="margin-bottom:16px">
-          <b>班別金鑰加密 ＋ 16 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」按 4 大分類精細控制 16 個系統模組、兩層學生資料私隱範圍（SEN 敏感詳情範圍／跨班活動與點名名冊），以及各角色的「可修改的學年」（往年預設保護）。
+          <b>班別金鑰加密 ＋ 16 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」按 5 大分類精細控制 16 個系統模組、兩層學生資料私隱範圍（SEN 敏感詳情範圍／跨班活動與點名名冊），以及各角色的「可修改的學年」（往年預設保護）。
         </div>
         <div class="card">
           <div class="card-h"><h2>系統登入帳戶</h2><div class="grow"></div>
@@ -2578,7 +2578,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="card-b" id="staffList"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h3>三種系統角色與 16 項功能權限（4 大分類）對照</h3></div>
+          <div class="card-h"><h3>三種系統角色與 16 項功能權限（5 大分類）對照</h3></div>
           <div class="tw"><table class="t">
             <thead><tr><th style="width:155px">角色</th><th>可做（配合班別金鑰與欄位權限）</th><th>限制／不可做</th></tr></thead>
             <tbody>
@@ -10951,29 +10951,31 @@ document.addEventListener('click', e=>{
    v20 · 欄位權限（只在使用者頁：設定、顯示、儲存）
    ============================================================ */
 const PERM_GROUPS = [
-  { id: 'g1', title: '一、學生資料與日常追蹤', mods: [
+  { id: 'g1', title: '一、日常支援工作', mods: [
     ['stu', '1.1 學生檔案（基本資料 / SEN 類別）'],
-    ['profile', '1.2 全校概覽與統計儀表板'],
-    ['log', '1.3 事件與跟進紀錄'],
-    ['lamk', '1.4 成績與 LAMK 3.0 預警']
+    ['sup', '1.2 支援策略、調適與 IEP 中心'],
+    ['act', '1.3 活動時間表與小組管理'],
+    ['att', '1.4 點名出席管理（含 iPad 點名）'],
+    ['log', '1.5 事件與跟進紀錄']
   ]},
-  { id: 'g2', title: '二、支援計劃、活動與點名', mods: [
-    ['sup', '2.1 支援策略、調適與 IEP 中心'],
-    ['act', '2.2 活動時間表與小組管理'],
-    ['visit', '2.3 專家到校面見日程（EP / ST）'],
-    ['att', '2.4 點名出席管理（含 iPad 點名）']
+  { id: 'g2', title: '二、評估與報告生成', mods: [
+    ['profile', '2.1 全校概覽與統計儀表板'],
+    ['lamk', '2.2 成績與 LAMK 3.0 預警'],
+    ['sum', '2.3 支援摘要與個別年終檢討'],
+    ['schrev', '2.4 學校層面年終檢討表（SEMIS 彙總）']
   ]},
-  { id: 'g3', title: '三、轉銜與年終檢討', mods: [
+  { id: 'g3', title: '三、階段資料轉交', mods: [
     ['p1', '3.1 小一銜接評估'],
-    ['p6', '3.2 升中轉介檔案'],
-    ['sum', '3.3 支援摘要與個別年終檢討'],
-    ['schrev', '3.4 學校層面年終檢討表（SEMIS 彙總）']
+    ['p6', '3.2 升中轉交檔案']
   ]},
-  { id: 'g4', title: '四、校政、資源與系統管理', mods: [
-    ['lsg', '4.1 LSG 資源運用與報告'],
-    ['bat', '4.2 教師培訓 (BAT)'],
-    ['exp', '4.3 匯出資料與列印報表'],
-    ['cfg', '4.4 系統設定、備份與存取紀錄']
+  { id: 'g4', title: '四、資源與行政', mods: [
+    ['visit', '4.1 專家到校面見日程（EP / ST）'],
+    ['lsg', '4.2 LSG 資源運用與報告'],
+    ['bat', '4.3 教師培訓 (BAT)']
+  ]},
+  { id: 'g5', title: '五、系統管理', mods: [
+    ['exp', '5.1 匯出資料與列印報表'],
+    ['cfg', '5.2 系統設定、備份與存取紀錄']
   ]}
 ];
 const PERM_MODS = PERM_GROUPS.flatMap(g => g.mods);
@@ -11169,8 +11171,8 @@ function permModal(u){
   const editableMods = totalMods - 1;
   openModal(`<h3>欄位權限 · ${esc(rec.name || u)}</h3><div class="mb">
     <div class="call ${rec.role === 'admin' ? 'info' : rec.role === 'viewer' ? 'warn' : 'info'}">
-      ${rec.role === 'admin' ? `管理員除「1.2 全校概覽與統計儀表板」為系統統計唯讀頁外，其餘 ${editableMods} 項模組（共 ${totalMods} 項）均固定可改，不受此表限制。（「使用者與權限」因涉及班別加密主匙，固定只限管理員操作。）`
-        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料，且系統管理／年終彙總／LSG／BAT 等高權限模組固定不可見；可獨立設定是否顯示「1.2 全校概覽」，以及是否可修改「2.2 活動時間表與小組管理」（如需使用 iPad 點名，請將角色改為「編輯」）。'
+      ${rec.role === 'admin' ? `管理員除「2.1 全校概覽與統計儀表板」為系統統計唯讀頁外，其餘 ${editableMods} 項模組（共 ${totalMods} 項）均固定可改，不受此表限制。（「使用者與權限」因涉及班別加密主匙，固定只限管理員操作。）`
+        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料，且系統管理／年終彙總／LSG／BAT 等高權限模組固定不可見；可獨立設定是否顯示「2.1 全校概覽」，以及是否可修改「1.3 活動時間表與小組管理」（如需使用 iPad 點名，請將角色改為「編輯」）。'
         : `可先點選下方 7 個職位範本（亮起為目前符合之範本），再利用各分類列的「整組快設」或點擊表格逐項微調。套用範本會同步預設「學生資料範圍與私隱設定」及「可修改的學年」，仍可逐項調整。`}
     </div>
     ${editable ? `<div class="f"><label>職位範本（套用後仍可逐項微調）</label>
@@ -11281,7 +11283,7 @@ function permModal(u){
         crossCb.disabled = true;
         crossCb.checked = false;
         crossWrap.classList.add('is-disabled');
-        crossHint.textContent = '由於「2.2 活動管理」及「2.4 點名出席管理」皆設為「不可見」，此項目已自動停用。';
+        crossHint.textContent = '由於「1.3 活動時間表與小組管理」及「1.4 點名出席管理」皆設為「不可見」，此項目已自動停用。';
       } else {
         crossCb.disabled = false;
         crossCb.checked = crossCb.dataset.savedVal === '1';
