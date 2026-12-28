@@ -2107,6 +2107,47 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #v-lsg .lsg-workload-list li.is-stopped .ttl-name{text-decoration:line-through}
 #lsg-activity-section .lsg-zero-hint{margin:6px 0 10px;padding:10px 12px;border-radius:8px;border:1px solid #e7c262;background:#fef7e3;color:#6e4204;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 #lsg-activity-section .lsg-zero-hint[hidden]{display:none}
+#v-lsg .lsg-rpt-btn{background:#edf6f3;color:var(--pine-d);border-color:#9fcbb9}
+#v-lsg .lsg-rpt-btn:hover{background:#dff0ea;border-color:var(--pine)}
+#v-lsg .lsg-settings-acc{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:14px;overflow:hidden;box-shadow:var(--sh)}
+#v-lsg .lsg-settings-bar{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border:0;background:#fafcfc;color:var(--ink);text-align:left;cursor:pointer;font:inherit;font-size:13px;transition:background .12s}
+#v-lsg .lsg-settings-bar:hover{background:#f4f8f6}
+#v-lsg .lsg-settings-sum{flex:1;min-width:200px;color:var(--ink-3);font-size:12.5px;font-variant-numeric:tabular-nums}
+#v-lsg .lsg-settings-caret{font-size:12px;font-weight:700;color:var(--pine-d);white-space:nowrap}
+#v-lsg .lsg-settings-body{padding:14px 16px;border-top:1px solid var(--line-2);background:#fff}
+#v-lsg .lsg-settings-body[hidden]{display:none}
+#v-lsg .lsg-quick-strip{background:linear-gradient(180deg,#f2f9f6,#f8fbfa);border:1px solid #bfd9ce;border-radius:10px;padding:12px 14px;margin-bottom:14px}
+#v-lsg .lsg-quick-hd{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:space-between}
+#v-lsg .lsg-quick-ttl{font-size:14px;font-weight:700;color:var(--pine-d)}
+#v-lsg .lsg-quick-btns{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#v-lsg .lsg-quick-guide{font-size:12px;color:var(--ink-3);margin-top:7px;line-height:1.45}
+#v-lsg .lsg-pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media(max-width:1024px){#v-lsg .lsg-pillars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#v-lsg .lsg-pillars{grid-template-columns:1fr}}
+#v-lsg .lsg-pillar{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;box-shadow:var(--sh);text-align:left;cursor:pointer;transition:border-color .13s,background .13s,box-shadow .13s;font:inherit;color:var(--ink)}
+#v-lsg .lsg-pillar:hover{border-color:#8cbdae;background:#f7fbf9}
+#v-lsg .lsg-pillar.on{border-color:var(--pine);background:#edf7f3;box-shadow:0 2px 8px rgba(20,108,92,.14)}
+#v-lsg .lsg-pillar-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px;font-size:13px;font-weight:700;color:var(--ink)}
+#v-lsg .lsg-pillar.on .lsg-pillar-top{color:var(--pine-d)}
+#v-lsg .lsg-pillar-meta{font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+#v-lsg .lsg-pillar-amt{font-size:14.5px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;margin-top:2px}
+#v-lsg .lsg-pillar-sub{font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+#v-lsg .lsg-pill.staff{background:#eef2ff;color:#3730a3;border:1px solid #c7d2fe}
+#v-lsg .lsg-pill.res{background:#fef7e3;color:#7c4a03;border:1px solid #ecd18e}
+#v-lsg .lsg-pill.oth{background:#f1f4f3;color:#4e615b;border:1px solid #cdd6d3}
+#v-lsg .lsg-unlinked-det{margin-top:14px;border:1px solid var(--line);border-radius:9px;background:#fafcfb;padding:10px 14px}
+#v-lsg .lsg-unlinked-det summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px;list-style:none}
+#v-lsg .lsg-unlinked-det summary::-webkit-details-marker{display:none}
+#v-lsg .lsg-unlinked-det[open] summary{margin-bottom:10px;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+#lsgPlanPicker .lsg-picker-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+@media(max-width:620px){#lsgPlanPicker .lsg-picker-grid{grid-template-columns:1fr}}
+#lsgPlanPicker .lsg-pick-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:border-color .13s,background .13s,box-shadow .13s}
+#lsgPlanPicker .lsg-pick-card:hover{border-color:var(--pine);background:#f2f9f6;box-shadow:0 3px 10px rgba(20,108,92,.12)}
+#lsgPlanPicker .lsg-pick-card b{font-size:14.5px;color:var(--pine-d)}
+#lsgPlanPicker .lsg-pick-card small{font-size:12px;color:var(--ink-3);line-height:1.45}
+#lsgPlanPicker .lsg-pick-foot{display:flex;flex-direction:column;gap:7px;padding-top:10px;border-top:1px dashed var(--line)}
+#lsgPlanPicker .lsg-pick-link{border:1px dashed #b9ccc5;background:#f8fbfa;color:var(--pine-d);border-radius:8px;padding:8px 12px;font:inherit;font-size:12.5px;font-weight:600;text-align:left;cursor:pointer;transition:.12s}
+#lsgPlanPicker .lsg-pick-link:hover{border-color:var(--pine);background:#edf7f3}
 #v-lsg .lsg-act-ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
 #v-lsg .lsg-plan-hint{flex:1 0 100%;font-size:12px;color:var(--ink-3);line-height:1.45;margin-top:2px}
 #lsgPlanModalBody .lsg-radio-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
@@ -22117,8 +22158,10 @@ function getLinkStatusInfo(link, group) {
 }
 
 const lsgUi = {
-  tab: 'dashboard',
+  tab: 'overview',
+  usageFilter: 'all',
   actFilter: 'all',
+  showSettings: false,
   saveTimer: null
 };
 
@@ -23455,9 +23498,11 @@ function lsgSupportCatToKeepSvc(supportCategory) {
   return m ? m[1] : '9';
 }
 
-function openPlannedActivityModal() {
+function openPlannedActivityModal(defaultSectionType) {
   if (!isEnabled()) return;
   if (!lsgCanEdit()) return lsgToast('你沒有新增 LSG 規劃活動的權限。');
+  const initSec = defaultSectionType === 'C_schoolBased' ? 'C_schoolBased' : 'B_outsourced';
+  const isInitC = initSec === 'C_schoolBased';
   const data = loadData();
   const staffHtml = data.staff.length
     ? `<div class="lsg-chk-grid">${data.staff.map(st => {
@@ -23465,15 +23510,15 @@ function openPlannedActivityModal() {
         const lkTag = lk.state === 'linked' ? (lk.staff.name !== st.name ? ` · →${lsgEsc(lk.staff.name)}` : '') : lk.state === 'missing' ? ' · 連結失效' : ' · 待聘';
         return `<label class="lsg-chk-item"><input type="checkbox" data-lsg-chk="paStaffIds" value="${lsgEsc(st.id)}"><span><b>${lsgEsc(st.name)}</b> <small class="muted">(${lsgEsc(st.category)} · ${st.fte} FTE${lkTag})</small></span></label>`;
       }).join('')}</div>`
-    : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先建立規劃活動，日後再於「人手清單」新增並回來指派。</div>';
-  openModal(`<h3>新增規劃活動（LSG 預算留位）</h3><div class="mb" id="lsgPlanModalBody">
+    : '<div class="small muted" style="padding:8px 10px;border:1px dashed var(--line);border-radius:6px;background:#fff">尚未建立 LSG 聘請人手清單；可先建立支援規劃，日後再於「人手與工作量」新增並回來指派。</div>';
+  openModal(`<h3>規劃${isInitC ? '校本共融活動／小組' : '外購專業服務／小組'}（LSG 支援運用）</h3><div class="mb" id="lsgPlanModalBody">
     <div class="f"><label for="lsgPaName">活動／項目名稱 *</label><input id="lsgPaName" maxlength="40" placeholder="例：下學期專注力桌遊小組／暑期言語訓練"></div>
     <div class="grid2">
       <div class="f">
-        <label>報表分類 *</label>
+        <label>支援／報表分類 *</label>
         <div class="lsg-radio-row">
-          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="B_outsourced" checked><span>B. 外購服務</span></label>
-          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="C_schoolBased"><span>C. 校內共融活動/小組</span></label>
+          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="B_outsourced"${!isInitC ? ' checked' : ''}><span>B. 外購服務</span></label>
+          <label class="lsg-radio-pill"><input type="radio" name="lsgPaSecType" value="C_schoolBased"${isInitC ? ' checked' : ''}><span>C. 校內共融活動/小組</span></label>
         </div>
       </div>
       <div class="f">
@@ -23489,7 +23534,7 @@ function openPlannedActivityModal() {
     <div class="f" id="lsgPaDefWrap" hidden><label for="lsgPaDefYear">延至學年 *</label><input id="lsgPaDefYear" maxlength="12" placeholder="例：2027/28"></div>
     <div class="f" id="lsgPaRsnWrap" hidden><label for="lsgPaReason">原因（請註明）*</label><input id="lsgPaReason" maxlength="180" placeholder="例：導師檔期未定／報名人數不足"></div>
     <div class="grid2">
-      <div class="f"><label for="lsgPaItemName">項目名稱下拉 *</label><select id="lsgPaItemName">${selectOptions(LSG_ITEM_NAMES, LSG_ITEM_NAMES[3])}</select></div>
+      <div class="f"><label for="lsgPaItemName">項目名稱下拉 *</label><select id="lsgPaItemName">${selectOptions(LSG_ITEM_NAMES, isInitC ? '共融活動' : LSG_ITEM_NAMES[3])}</select></div>
       <div class="f"><label for="lsgPaSupportCat">支援類別 (1–8) *</label><select id="lsgPaSupportCat">${selectOptions(LSG_SUPPORT_CATEGORIES, LSG_SUPPORT_CATEGORIES[1])}</select></div>
     </div>
     <div class="grid2">
@@ -23515,8 +23560,8 @@ function openPlannedActivityModal() {
       ${staffHtml}
       <div class="lsg-tip">＊${lsgEsc(LSG_STAFF_TIP)}</div>
     </div>
-    <div class="hint" style="margin-top:6px">儲存後會自動在 KEEP 活動列表建立草稿（日期、時間、課室與組員留空，不影響今日活動及查空堂），並同步建立 LSG 預算關聯紀錄。</div>
-  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立規劃活動</button></div>`, async () => {
+    <div class="hint" style="margin-top:6px">儲存後會建立 LSG 支援運用紀錄，並同步於「活動時間表」建立待補草稿（日期、時間、課室與名單可稍後補充，不影響今日活動及查空堂）。</div>
+  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">建立支援規劃</button></div>`, async () => {
     const name = (document.getElementById('lsgPaName')?.value || '').trim();
     if (!name) return lsgToast('請輸入活動／項目名稱。');
     const initStatus = LSG_ACT_STATUSES.includes(document.getElementById('lsgPaStatus')?.value) ? document.getElementById('lsgPaStatus').value : 'draft_budget';
@@ -23626,6 +23671,8 @@ function openPlannedActivityModal() {
     const vn = document.getElementById('lsgPaVendorNa');
     if (vw) vw.hidden = !isB;
     if (vn) vn.hidden = isB;
+    const ttlEl = document.querySelector('#mbox > h3');
+    if (ttlEl) ttlEl.textContent = `規劃${isB ? '外購專業服務／小組' : '校本共融活動／小組'}（LSG 支援運用）`;
   };
   const syncCalc = () => {
     const sess = lsgNum(document.getElementById('lsgPaSessions')?.value);
@@ -23830,6 +23877,59 @@ function openOtherModal(existing) {
   });
 }
 
+function openPlanSupportPickerModal() {
+  if (!isEnabled()) return;
+  if (!lsgCanEdit()) return lsgToast('你只有 LSG 只檢視權限。');
+  const data = loadData();
+  const sum = computeSummary(data);
+  const linkedIds = new Set(sum.active.map(x => String(x.link.activityId)));
+  const unlinkedCount = getKeepGroups().filter(g => !linkedIds.has(String(g.id))).length;
+  openModal(`<h3>規劃本學年支援運用（從學生需要出發）</h3><div class="mb" id="lsgPlanPicker">
+    <div class="small muted">先從學生支援需要選擇資源配置方式；建立後會即時更新上方撥款餘額，並自動彙總至《財政預算》及《學年財政報告》。</div>
+    <div class="lsg-picker-grid">
+      <button type="button" class="lsg-pick-card" data-lsg-pick="staff">
+        <b>👥 增聘支援人手 (A)</b>
+        <small>新增合約教師或教學助理（FTE、薪金及 MPF），自動連動 Duty List 工作量統計。</small>
+      </button>
+      <button type="button" class="lsg-pick-card" data-lsg-pick="B_outsourced">
+        <b>🤝 規劃外購專業服務 (B)</b>
+        <small>例如言語治療、社交訓練等外購小組；4/5 月可先預留預算，同步至活動表待補詳情。</small>
+      </button>
+      <button type="button" class="lsg-pick-card" data-lsg-pick="C_schoolBased">
+        <b>🏫 規劃校本共融活動 (C)</b>
+        <small>例如共融日營、校本抽離小組、家長或教師培訓，同樣與活動時間表雙向互通。</small>
+      </button>
+      <button type="button" class="lsg-pick-card" data-lsg-pick="resource">
+        <b>📦 購置學習資源／教具 (D)</b>
+        <small>多感官教具、訓練教材或評估工具採購，記錄服務對象、指標及成效檢討。</small>
+      </button>
+    </div>
+    <div class="lsg-pick-foot">
+      <button type="button" class="lsg-pick-link" data-lsg-pick="other">＋ 記錄「6. 其他支出」（茶點、印刷等雜項 · 僅計入學年財政報告）</button>
+      ${unlinkedCount > 0 ? `<button type="button" class="lsg-pick-link" data-lsg-pick="link_existing">🔗 從現有「活動時間表」勾選活動納入 LSG（尚有 ${unlinkedCount} 項未關聯）</button>` : ''}
+    </div>
+  </div><div class="mf"><button class="btn ghost" data-close>關閉</button></div>`);
+  const picker = document.getElementById('lsgPlanPicker');
+  if (!picker) return;
+  picker.querySelectorAll('[data-lsg-pick]').forEach(btn => btn.onclick = () => {
+    const kind = btn.dataset.lsgPick;
+    if (kind === 'staff') { closeModal(); openStaffModal(null); }
+    else if (kind === 'B_outsourced') { closeModal(); openPlannedActivityModal('B_outsourced'); }
+    else if (kind === 'C_schoolBased') { closeModal(); openPlannedActivityModal('C_schoolBased'); }
+    else if (kind === 'resource') { closeModal(); openResourceModal(null); }
+    else if (kind === 'other') { closeModal(); openOtherModal(null); }
+    else if (kind === 'link_existing') {
+      closeModal();
+      lsgUi.tab = 'activities';
+      renderLsg();
+      setTimeout(() => {
+        const el = document.getElementById('lsgUnlinkedCard');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  });
+}
+
 /* ============================================================
    MAIN VIEW RENDERER (#v-lsg)
    ============================================================ */
@@ -23884,54 +23984,265 @@ function renderAlertAndKpisHtml(sum) {
   </div>`;
 }
 
-function renderDashboardTab(data, sum) {
+function renderSettingsSummaryText(data, sum) {
   const st = data.settings;
-  return `<div id="lsgDashLive">${renderAlertAndKpisHtml(sum)}</div>
-    <div class="card">
-      <div class="card-h">
-        <h3>撥款及基本資料設定</h3>
-        <span class="hint">修改後即時自動儲存並重算餘款百分比</span>
-        <div class="grow"></div>
+  return `${lsgEsc(st.academicYear || '未設學年')} · 承前盈餘 ${lsgMoney(sum.a)} ＋ 第一期 ${lsgMoney(sum.b)} ＋ 第二期(${st.tranche2Mode === 'actual' ? '實際' : '預計'}) ${lsgMoney(sum.c)} ＝ 總額 ${lsgMoney(sum.d)}`;
+}
+
+function renderGrantSettingsPanel(data, sum) {
+  const st = data.settings;
+  const open = !!lsgUi.showSettings;
+  return `<div class="lsg-settings-acc">
+    <button type="button" class="lsg-settings-bar" id="lsgSettingsToggle" aria-expanded="${open ? 'true' : 'false'}">
+      <b style="white-space:nowrap">⚙️ 撥款及基本資料設定</b>
+      <span class="lsg-settings-sum" id="lsgSettingsSummary">${renderSettingsSummaryText(data, sum)}</span>
+      <span class="lsg-settings-caret" id="lsgSettingsCaret">${open ? '收合設定 ▴' : '展開設定 ▾'}</span>
+    </button>
+    <div class="lsg-settings-body" id="lsgSettingsBody"${open ? '' : ' hidden'}>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px">
+        <span class="hint">修改後即時自動儲存，並同步更新上方常駐撥款總覽與餘款百分比</span>
         <button type="button" class="btn sm ghost" id="lsgSyncMeta">從 KEEP 帶入學校及學年</button>
       </div>
-      <div class="card-b">
-        <div class="lsg-form-grid">
-          <div class="f"><label for="lsgSetSchool">學校名稱</label><input id="lsgSetSchool" value="${lsgEsc(st.schoolName)}" maxlength="60" placeholder="例：香城小學"></div>
-          <div class="f"><label for="lsgSetYear">學年</label><input id="lsgSetYear" value="${lsgEsc(st.academicYear)}" maxlength="12" placeholder="例：2026/27"></div>
-          <div class="f"><label for="lsgSetDate">填報日期</label><input id="lsgSetDate" type="date" value="${lsgEsc(st.fillDate)}"></div>
-          <div class="f"><label for="lsgSetPrev">上學年累積餘款 (a) HK$</label><input id="lsgSetPrev" type="number" step="0.01" value="${lsgEsc(st.prevYearSurplus)}"></div>
-          <div class="f"><label for="lsgSetT1">第一期撥款 (b) HK$</label><input id="lsgSetT1" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche1Amount)}"></div>
-          <div class="f"><label for="lsgSetT2Mode">第二期撥款採納模式 (c)</label>
-            <select id="lsgSetT2Mode">
-              <option value="estimated"${st.tranche2Mode === 'estimated' ? ' selected' : ''}>預計金額 (Estimated)</option>
-              <option value="actual"${st.tranche2Mode === 'actual' ? ' selected' : ''}>實際金額 (Actual)</option>
-            </select>
-          </div>
-          <div class="f"><label for="lsgSetT2Est">第二期預計金額 HK$</label><input id="lsgSetT2Est" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche2Estimated)}"></div>
-          <div class="f"><label for="lsgSetT2Act">第二期實際金額 HK$</label><input id="lsgSetT2Act" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche2Actual)}"></div>
-          <div class="f"><label for="lsgSetBaseOv">分母覆寫 baseGrantOverride（選填）</label><input id="lsgSetBaseOv" type="number" min="0" step="0.01" value="${lsgEsc(st.baseGrantOverride)}" placeholder="留空則自動用 b + c"></div>
+      <div class="lsg-form-grid">
+        <div class="f"><label for="lsgSetSchool">學校名稱</label><input id="lsgSetSchool" value="${lsgEsc(st.schoolName)}" maxlength="60" placeholder="例：香城小學"></div>
+        <div class="f"><label for="lsgSetYear">學年</label><input id="lsgSetYear" value="${lsgEsc(st.academicYear)}" maxlength="12" placeholder="例：2026/27"></div>
+        <div class="f"><label for="lsgSetDate">填報日期</label><input id="lsgSetDate" type="date" value="${lsgEsc(st.fillDate)}"></div>
+        <div class="f"><label for="lsgSetPrev">上學年累積餘款 (a) HK$</label><input id="lsgSetPrev" type="number" step="0.01" value="${lsgEsc(st.prevYearSurplus)}"></div>
+        <div class="f"><label for="lsgSetT1">第一期撥款 (b) HK$</label><input id="lsgSetT1" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche1Amount)}"></div>
+        <div class="f"><label for="lsgSetT2Mode">第二期撥款採納模式 (c)</label>
+          <select id="lsgSetT2Mode">
+            <option value="estimated"${st.tranche2Mode === 'estimated' ? ' selected' : ''}>預計金額 (Estimated)</option>
+            <option value="actual"${st.tranche2Mode === 'actual' ? ' selected' : ''}>實際金額 (Actual)</option>
+          </select>
         </div>
+        <div class="f"><label for="lsgSetT2Est">第二期預計金額 HK$</label><input id="lsgSetT2Est" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche2Estimated)}"></div>
+        <div class="f"><label for="lsgSetT2Act">第二期實際金額 HK$</label><input id="lsgSetT2Act" type="number" min="0" step="0.01" value="${lsgEsc(st.tranche2Actual)}"></div>
+        <div class="f"><label for="lsgSetBaseOv">分母覆寫 baseGrantOverride（選填）</label><input id="lsgSetBaseOv" type="number" min="0" step="0.01" value="${lsgEsc(st.baseGrantOverride)}" placeholder="留空則自動用 b + c"></div>
       </div>
     </div>
+  </div>`;
+}
+
+function renderOverviewTab(data, sum) {
+  const uf = lsgUi.usageFilter || 'all';
+  const staffMap = new Map(data.staff.map(x => [x.id, x.name]));
+  const linkedIds = new Set(sum.active.map(x => String(x.link.activityId)));
+  const unlinked = getKeepGroups().filter(g => !linkedIds.has(String(g.id)));
+  const orphanBanner = sum.orphans.length
+    ? `<div class="lsg-alert is-warn" style="margin-bottom:12px"><div class="lsg-alert-top" style="margin:0"><span>偵測到 <b>${sum.orphans.length}</b> 筆已無對應活動的孤兒關聯紀錄（不計入總額及工作量）。</span><button type="button" class="btn sm ghost" id="lsgPruneOrphans">立即清理</button></div></div>`
+    : '';
+
+  const allItems = [];
+  data.staff.forEach(st => {
+    const lk = resolveLinkedSchoolStaff(st.linkedStaffId);
+    const total = lsgRound2(lsgNum(st.salary) + lsgNum(st.mpf));
+    const subParts = [lsgEsc(st.category), `${st.fte} FTE`];
+    if (st.servicePurpose) subParts.push(lsgEsc(st.servicePurpose));
+    const lkBadge = lk.state === 'linked' ? ` · 🔗 ${lsgEsc(lk.staff.name)}` : (lk.state === 'missing' ? ' · ⚠️ 連結失效' : ' · 待聘');
+    allItems.push({
+      grp: 'staff',
+      rowCls: '',
+      pill: '<span class="lsg-pill staff">👥 人手</span>',
+      titleHtml: `<b>${lsgEsc(st.name)}</b><div class="small muted">${subParts.join(' · ')}${lkBadge}</div>`,
+      statusHtml: `<span class="lsg-pill ${st.costStage === 'committed' ? 'draft' : 'ok'}">${st.costStage === 'committed' ? '已承諾／預留' : '實際已支出'}</span>`,
+      est: total,
+      estHtml: lsgMoney(total, { dec: true }),
+      act: total,
+      actHtml: `<b>${lsgMoney(total, { dec: true })}</b>`,
+      actsHtml: `<button type="button" class="btn sm ghost" data-lsg-edit-staff="${lsgEsc(st.id)}">編輯</button> <button type="button" class="btn sm ghost danger" data-lsg-del-staff="${lsgEsc(st.id)}">刪除</button>`
+    });
+  });
+
+  sum.active.forEach(x => {
+    const isB = x.link.sectionType === 'B_outsourced';
+    const stopped = x.st.isStopped;
+    const helpers = x.link.staffIds.map(id => staffMap.get(id) || '').filter(Boolean).join('、');
+    const released = stopped ? Math.max(0, lsgNum(x.link.estimatedCost) - lsgNum(x.link.actualCost)) : 0;
+    const metaParts = [lsgEsc(x.link.itemName)];
+    if (x.link.supportCategory) metaParts.push(lsgEsc(x.link.supportCategory));
+    if (isB && x.link.vendorName) metaParts.push(lsgEsc(x.link.vendorName));
+    if (x.metrics.totalHours > 0) metaParts.push(`${lsgFmtHours(x.metrics.totalHours)}h`);
+    if (helpers) metaParts.push(`協助：${lsgEsc(helpers)}`);
+    allItems.push({
+      grp: isB ? 'B_outsourced' : 'C_schoolBased',
+      rowCls: stopped ? ' class="lsg-row-stopped"' : '',
+      pill: `<span class="lsg-pill ${isB ? 'b' : 'c'}">${isB ? '🤝 外購 B' : '🏫 校本 C'}</span>`,
+      titleHtml: `<b class="lsg-act-ttl">${lsgEsc(x.group.name)}</b><div class="small muted">${metaParts.join(' · ')}${stopped && x.st.statusReason ? `<br>原因：${lsgEsc(x.st.statusReason)}` : ''}</div>`,
+      statusHtml: `<span class="lsg-pill ${x.st.badgeCls}">${lsgEsc(x.st.badgeText)}</span>`,
+      est: stopped ? lsgNum(x.link.actualCost) : lsgNum(x.link.estimatedCost),
+      estHtml: stopped ? `<span class="lsg-strike">${lsgMoney(x.link.estimatedCost, { dec: true })}</span><span class="small" style="color:#7c4a03">${released > 0 ? '釋放 ' + lsgMoney(released) : '無釋放'}</span>` : lsgMoney(x.link.estimatedCost, { dec: true }),
+      act: lsgNum(x.link.actualCost),
+      actHtml: `<b>${lsgMoney(x.link.actualCost, { dec: true })}</b>`,
+      actsHtml: `<button type="button" class="btn sm ghost" data-lsg-status-act="${lsgEsc(x.group.id)}">改狀態</button> <button type="button" class="btn sm ghost" data-lsg-open-act="${lsgEsc(x.group.id)}">編輯</button> <button type="button" class="btn sm ghost danger" data-lsg-unlink-act="${lsgEsc(x.group.id)}">解除</button>`
+    });
+  });
+
+  data.resources.forEach(r => {
+    const metaParts = [lsgEsc(r.itemName)];
+    if (r.servicePurpose) metaParts.push(lsgEsc(r.servicePurpose));
+    if (r.targetSenCategories && r.targetSenCategories.length) metaParts.push(lsgEsc(r.targetSenCategories.slice(0, 3).join('、') + (r.targetSenCategories.length > 3 ? '等' : '')));
+    allItems.push({
+      grp: 'resource',
+      rowCls: '',
+      pill: '<span class="lsg-pill res">📦 資源 D</span>',
+      titleHtml: `<b>${lsgEsc(r.servicePurpose || r.itemName)}</b><div class="small muted">${metaParts.join(' · ')}</div>`,
+      statusHtml: lsgNum(r.actualCost) > 0 ? '<span class="lsg-pill ok">已購置</span>' : '<span class="lsg-pill draft">規劃／待採購</span>',
+      est: lsgNum(r.estimatedCost),
+      estHtml: lsgMoney(r.estimatedCost, { dec: true }),
+      act: lsgNum(r.actualCost),
+      actHtml: `<b>${lsgMoney(r.actualCost, { dec: true })}</b>`,
+      actsHtml: `<button type="button" class="btn sm ghost" data-lsg-edit-res="${lsgEsc(r.id)}">編輯</button> <button type="button" class="btn sm ghost danger" data-lsg-del-res="${lsgEsc(r.id)}">刪除</button>`
+    });
+  });
+
+  data.others.forEach(o => {
+    allItems.push({
+      grp: 'other',
+      rowCls: '',
+      pill: '<span class="lsg-pill oth">🧾 其他 6</span>',
+      titleHtml: `<b>${lsgEsc(o.description || '其他支出')}</b><div class="small muted">僅計入《學年財政報告》，不列入《財政預算》</div>`,
+      statusHtml: '<span class="lsg-pill muted">報告專用</span>',
+      est: 0,
+      estHtml: '<span class="muted">不列預算</span>',
+      act: lsgNum(o.actualCost),
+      actHtml: `<b>${lsgMoney(o.actualCost, { dec: true })}</b>`,
+      actsHtml: `<button type="button" class="btn sm ghost" data-lsg-edit-oth="${lsgEsc(o.id)}">編輯</button> <button type="button" class="btn sm ghost danger" data-lsg-del-oth="${lsgEsc(o.id)}">刪除</button>`
+    });
+  });
+
+  const rows = allItems.filter(it => {
+    if (uf === 'all') return true;
+    if (uf === 'resources_all') return it.grp === 'resource' || it.grp === 'other';
+    return it.grp === uf;
+  });
+  const totEst = lsgRound2(rows.reduce((s, r) => s + r.est, 0));
+  const totAct = lsgRound2(rows.reduce((s, r) => s + r.act, 0));
+
+  const quickStrip = `<div class="lsg-quick-strip" id="lsgQuickStrip">
+    <div class="lsg-quick-hd">
+      <div class="lsg-quick-ttl">🌟 從學生支援需要出發，配置本學年津貼運用</div>
+      <div class="lsg-quick-btns">
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="staff">＋ 增聘人手</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="B_outsourced">＋ 外購服務 (B)</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="C_schoolBased">＋ 校本活動 (C)</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="resource">＋ 購置資源 (D)</button>
+        <button type="button" class="btn sm ghost" data-lsg-quick-add="other" title="茶點、印刷等雜項支出（僅計入學年報告）">＋ 其他支出</button>
+      </div>
+    </div>
+    <div class="lsg-quick-guide">日常已排期小組可照舊於「2.2 活動時間表」建立並剔選 LSG 資助；學年規劃期則可在此從支援角度一次過預留人手、外購、校本活動及資源，EDB 雙報表自動彙總。</div>
+  </div>`;
+
+  const pillarsHtml = `<div class="lsg-pillars">
+    <button type="button" class="lsg-pillar${uf === 'staff' ? ' on' : ''}" data-lsg-pillar="staff">
+      <div class="lsg-pillar-top"><span>👥 增聘支援人手 (A)</span></div>
+      <div class="lsg-pillar-meta">${data.staff.length} 人 · ${lsgRound2(sum.teacherFte + sum.taFte)} FTE</div>
+      <div class="lsg-pillar-amt">${lsgMoney(sum.staffTotal)}</div>
+      <div class="lsg-pillar-sub">教師 ${sum.teacherStaff.length} 人 · TA ${sum.taStaff.length} 人</div>
+    </button>
+    <button type="button" class="lsg-pillar${uf === 'B_outsourced' ? ' on' : ''}" data-lsg-pillar="B_outsourced">
+      <div class="lsg-pillar-top"><span>🤝 外購專業服務 (B)</span></div>
+      <div class="lsg-pillar-meta">有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)}h</div>
+      <div class="lsg-pillar-amt">${lsgMoney(sum.bAct)}</div>
+      <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.bEst)}${sum.bReleased > 0 ? ` · 釋放 ${lsgMoney(sum.bReleased)}` : ''}</div>
+    </button>
+    <button type="button" class="lsg-pillar${uf === 'C_schoolBased' ? ' on' : ''}" data-lsg-pillar="C_schoolBased">
+      <div class="lsg-pillar-top"><span>🏫 校本共融活動 (C)</span></div>
+      <div class="lsg-pillar-meta">有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)}h</div>
+      <div class="lsg-pillar-amt">${lsgMoney(sum.cAct)}</div>
+      <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.cEst)}${sum.cReleased > 0 ? ` · 釋放 ${lsgMoney(sum.cReleased)}` : ''}</div>
+    </button>
+    <button type="button" class="lsg-pillar${uf === 'resources_all' ? ' on' : ''}" data-lsg-pillar="resources_all">
+      <div class="lsg-pillar-top"><span>📦 學習資源與其他 (D/6)</span></div>
+      <div class="lsg-pillar-meta">${data.resources.length} 項資源${data.others.length ? ` ＋ ${data.others.length} 項其他` : ''}</div>
+      <div class="lsg-pillar-amt">${lsgMoney(sum.dAct + sum.oAct)}</div>
+      <div class="lsg-pillar-sub">預算 ${lsgMoney(sum.dEst)} · 其他實支 ${lsgMoney(sum.oAct)}</div>
+    </button>
+  </div>`;
+
+  const unlinkedDet = unlinked.length ? `<details class="lsg-unlinked-det">
+    <summary>🔗 尚有 <b>${unlinked.length}</b> 項「活動時間表」活動未納入 LSG（按此展開快速關聯 ▾）</summary>
+    <div class="lsg-tbl-wrap"><table class="lsg-table">
+      <thead><tr><th>活動名稱</th><th>學年</th><th>負責人／機構</th><th class="lsg-num">人數</th><th style="width:140px">操作</th></tr></thead>
+      <tbody>${unlinked.map(g => `<tr>
+        <td><b>${lsgEsc(g.name)}</b>${typeof actStatusBadgeHTML === 'function' && actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</td><td>${lsgEsc(g.year || '—')}</td>
+        <td>${lsgEsc(g.staff || '—')}${g.org ? ' · ' + lsgEsc(g.org) : ''}</td>
+        <td class="lsg-num">${(g.members || []).length}</td>
+        <td><button type="button" class="btn sm ghost" data-lsg-open-act="${lsgEsc(g.id)}" data-lsg-scroll="1">＋ 關聯至 LSG</button></td>
+      </tr>`).join('')}</tbody>
+    </table></div>
+  </details>` : '';
+
+  return `${orphanBanner}${quickStrip}${pillarsHtml}
     <div class="card">
-      <div class="card-h"><h3>收支分類對照（Budget 預計 vs Report 實際）</h3><span class="hint">人手開支僅計一次，不因活動勾選人員而重複計費</span></div>
-      <div class="card-b"><div class="lsg-tbl-wrap"><table class="lsg-table">
-        <thead><tr><th>支出項目</th><th class="lsg-num">預算（預計金額）</th><th class="lsg-num">報告（實際金額）</th><th>差異／說明</th></tr></thead>
-        <tbody>
-          <tr><td><b>1. 增聘教師</b></td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td>${sum.teacherStaff.length} 人 · ${sum.teacherFte} FTE（薪金 ${lsgMoney(sum.teacherSalary)} + MPF ${lsgMoney(sum.teacherMpf)}）</td></tr>
-          <tr><td><b>2. 增聘教學助理</b></td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td>${sum.taStaff.length} 人 · ${sum.taFte} FTE（薪金 ${lsgMoney(sum.taSalary)} + MPF ${lsgMoney(sum.taMpf)}）</td></tr>
-          <tr><td><b>3. 外購專業服務 (B)</b></td><td class="lsg-num">${lsgMoney(sum.bEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.bAct, { dec: true })}</td><td>有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)} 小時${sum.bReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.bReleased)}</b>` : ''}</td></tr>
-          <tr><td><b>4. 校內活動/培訓/家校合作 (C)</b> <span class="small muted">（預算列第 5 項；報告列第 4 項）</span></td><td class="lsg-num">${lsgMoney(sum.cEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.cAct, { dec: true })}</td><td>有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)} 小時${sum.cReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.cReleased)}</b>` : ''}</td></tr>
-          <tr><td><b>5. 購置學習資源 (D)</b> <span class="small muted">（預算列第 4 項；報告列第 5 項）</span></td><td class="lsg-num">${lsgMoney(sum.dEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.dAct, { dec: true })}</td><td>${data.resources.length} 項採購紀錄</td></tr>
-          <tr><td><b>6. 其他</b> <span class="small muted">（僅於學年財政報告計算）</span></td><td class="lsg-num muted">不列入預算</td><td class="lsg-num">${lsgMoney(sum.oAct, { dec: true })}</td><td>${data.others.length} 項其他支出</td></tr>
-        </tbody>
-        <tfoot>
-          <tr><td>總支出 (e)</td><td class="lsg-num">${lsgMoney(sum.budgetExpTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.actualExpTotal, { dec: true })}</td><td>總收入 (d)：${lsgMoney(sum.d, { dec: true })}</td></tr>
-        </tfoot>
-      </table></div>
-      <div class="lsg-note">${lsgEsc(LSG_DISCLAIMER)}</div>
+      <div class="card-h" style="flex-wrap:wrap;gap:8px">
+        <h3>本學年支援運用清單</h3>
+        <div class="grow"></div>
+        <div class="lsg-filters">
+          <button type="button" class="fchip${uf === 'all' ? ' on' : ''}" data-lsg-uf="all">全部 (${allItems.length})</button>
+          <button type="button" class="fchip${uf === 'staff' ? ' on' : ''}" data-lsg-uf="staff">👥 人手 (${data.staff.length})</button>
+          <button type="button" class="fchip${uf === 'B_outsourced' ? ' on' : ''}" data-lsg-uf="B_outsourced">🤝 外購服務 (${sum.bLinks.length})</button>
+          <button type="button" class="fchip${uf === 'C_schoolBased' ? ' on' : ''}" data-lsg-uf="C_schoolBased">🏫 校本活動 (${sum.cLinks.length})</button>
+          <button type="button" class="fchip${uf === 'resource' ? ' on' : ''}" data-lsg-uf="resource">📦 學習資源 (${data.resources.length})</button>
+          ${data.others.length ? `<button type="button" class="fchip${uf === 'other' ? ' on' : ''}" data-lsg-uf="other">🧾 其他 (${data.others.length})</button>` : ''}
+        </div>
+      </div>
+      <div class="card-b">
+        ${rows.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
+          <thead><tr><th>運用類別</th><th>支援項目與內容</th><th>狀態</th><th class="lsg-num">預計金額</th><th class="lsg-num">實際金額</th><th style="width:190px">操作</th></tr></thead>
+          <tbody>${rows.map(r => `<tr${r.rowCls}>
+            <td>${r.pill}</td>
+            <td>${r.titleHtml}</td>
+            <td>${r.statusHtml}</td>
+            <td class="lsg-num">${r.estHtml}</td>
+            <td class="lsg-num">${r.actHtml}</td>
+            <td style="white-space:nowrap">${r.actsHtml}</td>
+          </tr>`).join('')}</tbody>
+          <tfoot><tr>
+            <td colspan="3">目前篩選合計（${rows.length} 項）</td>
+            <td class="lsg-num">${lsgMoney(totEst, { dec: true })}</td>
+            <td class="lsg-num">${lsgMoney(totAct, { dec: true })}</td>
+            <td></td>
+          </tr></tfoot>
+        </table></div>` : '<div class="lsg-empty">此分類暫未有支援運用項目。請按上方按鈕從學生支援需要開始規劃。</div>'}
+        ${unlinkedDet}
       </div>
     </div>`;
+}
+
+function renderSummaryTab(data, sum) {
+  return `<div class="card">
+    <div class="card-h" style="flex-wrap:wrap;gap:8px">
+      <div>
+        <h3 style="margin:0">EDB 收支分類對照（Budget 預計 vs Report 實際）</h3>
+        <span class="hint">人手開支僅計一次，不因活動勾選人員而重複計費</span>
+      </div>
+      <div class="grow"></div>
+      <div class="row" style="gap:6px;flex-wrap:wrap">
+        <button type="button" class="btn sm ghost lsg-rpt-btn" data-lsg-rpt-trigger="budget">📄 生成財政預算</button>
+        <button type="button" class="btn sm ghost lsg-rpt-btn" data-lsg-rpt-trigger="finance">📊 生成學年財政報告</button>
+      </div>
+    </div>
+    <div class="card-b"><div class="lsg-tbl-wrap"><table class="lsg-table">
+      <thead><tr><th>支出項目</th><th class="lsg-num">預算（預計金額）</th><th class="lsg-num">報告（實際金額）</th><th>差異／說明</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. 增聘教師</b></td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.teacherTotal, { dec: true })}</td><td>${sum.teacherStaff.length} 人 · ${sum.teacherFte} FTE（薪金 ${lsgMoney(sum.teacherSalary)} + MPF ${lsgMoney(sum.teacherMpf)}）</td></tr>
+        <tr><td><b>2. 增聘教學助理</b></td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.taTotal, { dec: true })}</td><td>${sum.taStaff.length} 人 · ${sum.taFte} FTE（薪金 ${lsgMoney(sum.taSalary)} + MPF ${lsgMoney(sum.taMpf)}）</td></tr>
+        <tr><td><b>3. 外購專業服務 (B)</b></td><td class="lsg-num">${lsgMoney(sum.bEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.bAct, { dec: true })}</td><td>有效 ${sum.bActiveCount} 項 · ${lsgFmtHours(sum.bHours)} 小時${sum.bReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.bReleased)}</b>` : ''}</td></tr>
+        <tr><td><b>4. 校內活動/培訓/家校合作 (C)</b> <span class="small muted">（預算列第 5 項；報告列第 4 項）</span></td><td class="lsg-num">${lsgMoney(sum.cEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.cAct, { dec: true })}</td><td>有效 ${sum.cActiveCount} 項 · ${lsgFmtHours(sum.cHours)} 小時${sum.cReleased > 0 ? ` · <b style="color:#7c4a03">釋放 ${lsgMoney(sum.cReleased)}</b>` : ''}</td></tr>
+        <tr><td><b>5. 購置學習資源 (D)</b> <span class="small muted">（預算列第 4 項；報告列第 5 項）</span></td><td class="lsg-num">${lsgMoney(sum.dEst, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.dAct, { dec: true })}</td><td>${data.resources.length} 項採購紀錄</td></tr>
+        <tr><td><b>6. 其他</b> <span class="small muted">（僅於學年財政報告計算）</span></td><td class="lsg-num muted">不列入預算</td><td class="lsg-num">${lsgMoney(sum.oAct, { dec: true })}</td><td>${data.others.length} 項其他支出</td></tr>
+      </tbody>
+      <tfoot>
+        <tr><td>總支出 (e)</td><td class="lsg-num">${lsgMoney(sum.budgetExpTotal, { dec: true })}</td><td class="lsg-num">${lsgMoney(sum.actualExpTotal, { dec: true })}</td><td id="lsgSumTotalIncome">總收入 (d)：${lsgMoney(sum.d, { dec: true })}</td></tr>
+      </tfoot>
+    </table></div>
+    <div class="lsg-note">${lsgEsc(LSG_DISCLAIMER)}</div>
+    </div>
+  </div>`;
+}
+
+function renderDashboardTab(data, sum) {
+  return renderOverviewTab(data, sum);
 }
 
 function renderStaffTab(data, sum) {
@@ -24026,9 +24337,9 @@ function renderActivitiesTab(data, sum) {
             <button type="button" class="fchip${f === 'B_outsourced' ? ' on' : ''}" data-lsg-af="B_outsourced">B. 外購服務 (${sum.bLinks.length})</button>
             <button type="button" class="fchip${f === 'C_schoolBased' ? ' on' : ''}" data-lsg-af="C_schoolBased">C. 校內活動 (${sum.cLinks.length})</button>
           </div>
-          <button type="button" class="btn sm" id="lsgBtnAddPlannedAct">+ 新增規劃活動</button>
+          <button type="button" class="btn sm" id="lsgBtnAddPlannedAct">＋ 規劃外購／校本支援</button>
         </div>
-        <div class="lsg-plan-hint">適合 4/5 月做預算先留位（未定日期／課室／名單亦可，建立後會自動同步至活動列表待補詳情）。</div>
+        <div class="lsg-plan-hint">從學生支援需要預留外購服務或校本活動（未定日期／課室／名單亦可，會自動同步至活動時間表待補詳情）。</div>
       </div>
       <div class="card-b">
         ${rows.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
@@ -24067,7 +24378,7 @@ function renderActivitiesTab(data, sum) {
         </table></div>` : '<div class="lsg-empty">此分類暫無已關聯活動。你可按右上角「+ 新增規劃活動」先留位，或於下方點擊「＋ 關聯至 LSG」。</div>'}
       </div>
     </div>
-    <div class="card">
+    <div class="card" id="lsgUnlinkedCard">
       <div class="card-h"><h3>尚未關聯 LSG 的 KEEP 活動</h3><span class="hint">共 ${unlinked.length} 項</span></div>
       <div class="card-b">
         ${unlinked.length ? `<div class="lsg-tbl-wrap"><table class="lsg-table">
@@ -24144,13 +24455,17 @@ function renderLsg() {
   const _lsgWrite = lsgCanEdit(), _lsgExp = lsgCanExp();
   const data = loadData();
   const sum = computeSummary(data);
-  const tab = lsgUi.tab || 'dashboard';
+  const rawTab = lsgUi.tab || 'overview';
+  const tab = rawTab === 'dashboard' ? 'overview' : rawTab;
+  lsgUi.tab = tab;
+  const totalItems = data.staff.length + sum.active.length + data.resources.length + data.others.length;
 
   const tabHtml = `<div class="lsg-tabs" role="tablist">
-    <button type="button" role="tab" class="lsg-tab${tab === 'dashboard' ? ' on' : ''}" data-lsg-tab="dashboard">📊 撥款與餘款儀表板</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'staff' ? ' on' : ''}" data-lsg-tab="staff">👥 人手清單與 TA 工作量 (${data.staff.length})</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'activities' ? ' on' : ''}" data-lsg-tab="activities">🔗 活動關聯 B / C (${sum.active.length})</button>
-    <button type="button" role="tab" class="lsg-tab${tab === 'resources' ? ' on' : ''}" data-lsg-tab="resources">📦 資源 D 與其他 6 (${data.resources.length + data.others.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'overview' ? ' on' : ''}" data-lsg-tab="overview">🌟 津貼運用情況 (${totalItems})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'staff' ? ' on' : ''}" data-lsg-tab="staff">👥 人手與工作量 (${data.staff.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'activities' ? ' on' : ''}" data-lsg-tab="activities">🤝 外購與校本活動 (${sum.active.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'resources' ? ' on' : ''}" data-lsg-tab="resources">📦 資源與其他 (${data.resources.length + data.others.length})</button>
+    <button type="button" role="tab" class="lsg-tab${tab === 'summary' ? ' on' : ''}" data-lsg-tab="summary">📑 EDB 收支分類對照</button>
   </div>`;
 
   const isDemo = !!(typeof window !== 'undefined' && window.KEEP_DEMO);
@@ -24164,30 +24479,34 @@ function renderLsg() {
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
       <div class="lsg-head-acts">
+        <button type="button" class="btn sm" id="lsgBtnPlanSupport">＋ 規劃支援運用</button>
+        <button type="button" class="btn sm ghost lsg-rpt-btn" id="lsgBtnBudgetRpt">📄 生成財政預算</button>
+        <button type="button" class="btn sm ghost lsg-rpt-btn" id="lsgBtnFinanceRpt">📊 生成學年財政報告</button>
         <button type="button" class="btn sm ghost" id="lsgBtnExportJson" title="僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案">⬇️ 匯出 LSG JSON</button>
         <button type="button" class="btn sm ghost" id="lsgBtnImportJson" title="匯入獨立 LSG JSON 財政資料">⬆️ 匯入 LSG JSON</button>
         <input type="file" id="lsgImpFile" accept="application/json,.json" hidden>
-        <button type="button" class="btn sm" id="lsgBtnBudgetRpt">📄 生成財政預算</button>
-        <button type="button" class="btn sm" id="lsgBtnFinanceRpt">📊 生成學年財政報告</button>
       </div>
       <span class="lsg-export-note">匯出 JSON 說明：僅匯出 LSG 財政資料，方便交予校務處／書記對數，不含學生個案。</span>
     </div>
   </div>`;
 
+  const persistentGrantHtml = `<div id="lsgDashLive">${renderAlertAndKpisHtml(sum)}</div>${renderGrantSettingsPanel(data, sum)}`;
+
   let bodyHtml = '';
-  if (tab === 'dashboard') bodyHtml = renderDashboardTab(data, sum);
+  if (tab === 'overview') bodyHtml = renderOverviewTab(data, sum);
   else if (tab === 'staff') bodyHtml = renderStaffTab(data, sum);
   else if (tab === 'activities') bodyHtml = renderActivitiesTab(data, sum);
-  else bodyHtml = renderResourcesTab(data, sum);
+  else if (tab === 'resources') bodyHtml = renderResourcesTab(data, sum);
+  else bodyHtml = renderSummaryTab(data, sum);
 
-  wrap.innerHTML = headHtml + tabHtml + bodyHtml;
+  wrap.innerHTML = headHtml + persistentGrantHtml + tabHtml + bodyHtml;
   bindLsgEvents(wrap);
   if (!_lsgWrite) {
     wrap.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = true; });
-    wrap.querySelectorAll('#lsgBtnImportJson,#lsgBtnAddStaff,#lsgBtnAddPlannedAct,#lsgBtnAddRes,#lsgBtnAddOth,#lsgSyncMeta,#lsgPruneOrphans,[data-lsg-edit-staff],[data-lsg-del-staff],[data-lsg-status-act],[data-lsg-unlink-act],[data-lsg-edit-res],[data-lsg-del-res],[data-lsg-edit-oth],[data-lsg-del-oth]').forEach(el => { el.style.display = 'none'; });
+    wrap.querySelectorAll('#lsgBtnPlanSupport,#lsgQuickStrip,[data-lsg-quick-add],#lsgBtnImportJson,#lsgBtnAddStaff,#lsgBtnAddPlannedAct,#lsgBtnAddRes,#lsgBtnAddOth,#lsgSyncMeta,#lsgPruneOrphans,[data-lsg-edit-staff],[data-lsg-del-staff],[data-lsg-status-act],[data-lsg-unlink-act],[data-lsg-edit-res],[data-lsg-del-res],[data-lsg-edit-oth],[data-lsg-del-oth],[data-lsg-open-act][data-lsg-scroll="1"]').forEach(el => { el.style.display = 'none'; });
   }
   if (!_lsgExp) {
-    wrap.querySelectorAll('#lsgBtnExportJson,#lsgBtnBudgetRpt,#lsgBtnFinanceRpt').forEach(el => { el.style.display = 'none'; });
+    wrap.querySelectorAll('#lsgBtnExportJson,#lsgBtnBudgetRpt,#lsgBtnFinanceRpt,[data-lsg-rpt-trigger]').forEach(el => { el.style.display = 'none'; });
   }
   if (typeof canSee === 'function' && !canSee('cfg')) {
     const gp = wrap.querySelector('#lsgBtnGotoPolicy');
@@ -24201,8 +24520,39 @@ function bindLsgEvents(wrap) {
     renderLsg();
   });
 
+  wrap.querySelector('#lsgBtnPlanSupport')?.addEventListener('click', openPlanSupportPickerModal);
   wrap.querySelector('#lsgBtnBudgetRpt')?.addEventListener('click', generateBudgetPlanReport);
   wrap.querySelector('#lsgBtnFinanceRpt')?.addEventListener('click', generateFinancialReport);
+  wrap.querySelectorAll('[data-lsg-rpt-trigger]').forEach(btn => btn.onclick = () => {
+    if (btn.dataset.lsgRptTrigger === 'budget') generateBudgetPlanReport();
+    else generateFinancialReport();
+  });
+  wrap.querySelector('#lsgSettingsToggle')?.addEventListener('click', () => {
+    lsgUi.showSettings = !lsgUi.showSettings;
+    const body = wrap.querySelector('#lsgSettingsBody');
+    const tog = wrap.querySelector('#lsgSettingsToggle');
+    const caret = wrap.querySelector('#lsgSettingsCaret');
+    if (body) body.hidden = !lsgUi.showSettings;
+    if (tog) tog.setAttribute('aria-expanded', lsgUi.showSettings ? 'true' : 'false');
+    if (caret) caret.textContent = lsgUi.showSettings ? '收合設定 ▴' : '展開設定 ▾';
+  });
+  wrap.querySelectorAll('[data-lsg-quick-add]').forEach(btn => btn.onclick = () => {
+    const k = btn.dataset.lsgQuickAdd;
+    if (k === 'staff') openStaffModal(null);
+    else if (k === 'B_outsourced') openPlannedActivityModal('B_outsourced');
+    else if (k === 'C_schoolBased') openPlannedActivityModal('C_schoolBased');
+    else if (k === 'resource') openResourceModal(null);
+    else if (k === 'other') openOtherModal(null);
+  });
+  wrap.querySelectorAll('[data-lsg-uf]').forEach(btn => btn.onclick = () => {
+    lsgUi.usageFilter = btn.dataset.lsgUf;
+    renderLsg();
+  });
+  wrap.querySelectorAll('[data-lsg-pillar]').forEach(btn => btn.onclick = () => {
+    const target = btn.dataset.lsgPillar;
+    lsgUi.usageFilter = (lsgUi.usageFilter === target) ? 'all' : target;
+    renderLsg();
+  });
 
   wrap.querySelector('#lsgBtnExportJson')?.addEventListener('click', () => {
     const data = loadData();
@@ -24263,6 +24613,10 @@ function bindLsgEvents(wrap) {
         live.innerHTML = renderAlertAndKpisHtml(s2);
         bindGotoPolicy();
       }
+      const sumTxt = wrap.querySelector('#lsgSettingsSummary');
+      if (sumTxt) sumTxt.innerHTML = renderSettingsSummaryText(d, s2);
+      const sumInc = wrap.querySelector('#lsgSumTotalIncome');
+      if (sumInc) sumInc.textContent = `總收入 (d)：${lsgMoney(s2.d, { dec: true })}`;
     });
   };
   bindSetting('lsgSetSchool', 'schoolName', false);
@@ -24320,7 +24674,7 @@ function bindLsgEvents(wrap) {
   });
 
   // Activities tab
-  wrap.querySelector('#lsgBtnAddPlannedAct')?.addEventListener('click', openPlannedActivityModal);
+  wrap.querySelector('#lsgBtnAddPlannedAct')?.addEventListener('click', () => openPlannedActivityModal());
   wrap.querySelectorAll('[data-lsg-af]').forEach(btn => btn.onclick = () => {
     lsgUi.actFilter = btn.dataset.lsgAf;
     renderLsg();
@@ -24413,6 +24767,7 @@ window.KEEP_LSG = {
   getLinkStatusInfo,
   getSchoolStaffList,
   resolveLinkedSchoolStaff,
+  openPlanSupportPickerModal,
   openPlannedActivityModal,
   openLsgActivityStatusModal,
   getActivityLink,
