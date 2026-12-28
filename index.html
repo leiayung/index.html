@@ -6869,7 +6869,7 @@ function phCoverage() {
   const c = phCountByYear(), ys = Object.keys(c).map(Number).sort();
   const tot = Object.values(c).reduce((a, b) => a + b, 0);
   const m = (S.data && S.data.phMeta) || null;
-  const src = m ? `最近讀取檔案：${m.at}` : '內置憲報表';
+  const src = (m && m.at) ? `最近讀取檔案：${m.at}` : '內建預設';
   const thin = ys.filter(y => c[y] < PH_FULL);
   if (!ys.length) return { ys, tot, src, text: '' };
   return { ys, tot, src, text: `${ys.join('、')} 年｜${tot} 日｜${src}` + (thin.length ? `（${thin.join('、')} 年只收錄部分日期）` : '') };
@@ -6926,6 +6926,147 @@ function phParseFile(txt, fallbackYr) {
   });
   return out;
 }
+function calSplitCsvRow(line, delim) {
+  const cells = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === delim && !inQ) {
+      cells.push(cur.trim()); cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  cells.push(cur.trim());
+  return cells;
+}
+function calCsvToLines(txt) {
+  const clean = String(txt || '').replace(/^\uFEFF/, '');
+  const rawLines = clean.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (const ln of rawLines) {
+    const delim = ln.includes('\t') ? '\t' : ',';
+    const cells = calSplitCsvRow(ln, delim).filter(Boolean);
+    if (!cells.length) continue;
+    if (/^(日期或範圍|日期|date|start)$/i.test(cells[0])) continue;
+    out.push(cells.join(' '));
+  }
+  return out;
+}
+function calIcsToLines(txt) {
+  const clean = String(txt || '').replace(/^\uFEFF/, '').replace(/\r?\n[ \t]/g, '');
+  const out = [];
+  clean.split(/BEGIN:VEVENT/i).slice(1).forEach(blk => {
+    const dm = /DTSTART(?:;([^:\r\n]*))?:([^\r\n]+)/i.exec(blk);
+    if (!dm) return;
+    const sRaw = dm[2].trim(), s8 = sRaw.replace(/[^0-9]/g, '').slice(0, 8);
+    if (s8.length !== 8) return;
+    const sIso = `${s8.slice(0, 4)}-${s8.slice(4, 6)}-${s8.slice(6, 8)}`;
+    if (isoAdd(sIso, 0) !== sIso) return;
+    let eIso = sIso;
+    const em = /DTEND(?:;([^:\r\n]*))?:([^\r\n]+)/i.exec(blk);
+    if (em) {
+      const eRaw = em[2].trim(), e8 = eRaw.replace(/[^0-9]/g, '').slice(0, 8);
+      if (e8.length === 8) {
+        let cand = `${e8.slice(0, 4)}-${e8.slice(4, 6)}-${e8.slice(6, 8)}`;
+        const isAllDay = !sRaw.includes('T') && !eRaw.includes('T');
+        if (isAllDay && cand > sIso) cand = isoAdd(cand, -1);
+        if (isoAdd(cand, 0) === cand && cand >= sIso) eIso = cand;
+      }
+    }
+    const sm = /SUMMARY(?:;[^:\r\n]*)?:([^\r\n]*)/i.exec(blk);
+    const sum = (sm ? sm[1] : '').replace(/\\,/g, ',').replace(/\\;/g, ';').replace(/\\n/gi, ' ').replace(/\\\\/g, '\\').trim();
+    let tp = '假期';
+    if (/考試|測驗|評估|exam|test/i.test(sum)) tp = '考試';
+    else if (/活動|運動會|陸運會|水運會|旅行|家長日|週年|開放日|結業|開學|典禮|activity|event/i.test(sum)) tp = '學校活動';
+    out.push(`${sIso}${eIso > sIso ? ' ~ ' + eIso : ''} ${tp} ${sum || '學校假期'}`);
+  });
+  return out;
+}
+function calParseDateToken(str, fallbackYr) {
+  const p2 = x => String(x).padStart(2, '0');
+  let m = /^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})(?!\d)/.exec(str);
+  if (m) {
+    const iso = `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+    return { iso, hasYear: true, valid: isoAdd(iso, 0) === iso, len: m[0].length };
+  }
+  m = /^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})(?!\d)/.exec(str);
+  if (m) {
+    const iso = `${m[3]}-${p2(m[2])}-${p2(m[1])}`;
+    return { iso, hasYear: true, valid: isoAdd(iso, 0) === iso, len: m[0].length };
+  }
+  m = /^(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日?/.exec(str);
+  if (m) {
+    const iso = `${m[1]}-${p2(m[2])}-${p2(m[3])}`;
+    return { iso, hasYear: true, valid: isoAdd(iso, 0) === iso, len: m[0].length };
+  }
+  m = /^(\d{1,2})\s*月\s*(\d{1,2})\s*日/.exec(str);
+  if (m) {
+    const iso = `${fallbackYr}-${p2(m[1])}-${p2(m[2])}`;
+    return { iso, hasYear: false, valid: isoAdd(iso, 0) === iso, len: m[0].length };
+  }
+  m = /^(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s*(\d{4})?/i.exec(str);
+  if (m && (m[3] || fallbackYr)) {
+    const iso = `${m[3] || fallbackYr}-${p2(PH_MON[m[2].toLowerCase()])}-${p2(m[1])}`;
+    return { iso, hasYear: !!m[3], valid: isoAdd(iso, 0) === iso, len: m[0].length };
+  }
+  return null;
+}
+function calParseDraft(text, fallbackYr) {
+  const valid = [], errors = [];
+  let totalDays = 0;
+  const lines = String(text || '').split(/\r?\n/);
+  lines.forEach((rawLine, idx) => {
+    const raw = rawLine.trim();
+    if (!raw) return;
+    let ln = raw;
+    if (ln.includes('\t') || (ln.includes(',') && !/^[A-Za-z0-9\s]+,\s*\d{4}/.test(ln))) {
+      const delim = ln.includes('\t') ? '\t' : ',';
+      const cells = calSplitCsvRow(ln, delim).filter(Boolean);
+      if (cells.length && /^(日期或範圍|日期|date|start)$/i.test(cells[0])) return;
+      ln = cells.join(' ');
+    }
+    ln = ln.replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
+    const d1 = calParseDateToken(ln, fallbackYr);
+    if (!d1) { errors.push({ line: idx + 1, raw, reason: '缺少有效日期' }); return; }
+    if (!d1.valid) { errors.push({ line: idx + 1, raw, reason: '無效日期（請檢查月份與日數）' }); return; }
+    let rest = ln.slice(d1.len).trim();
+    let eIso = d1.iso;
+    const sepM = /^(?:~|～|至|到|to\b|-)\s*/i.exec(rest);
+    if (sepM) {
+      const afterSep = rest.slice(sepM[0].length).trim();
+      const d2 = calParseDateToken(afterSep, fallbackYr);
+      if (!d2 || !d2.valid) { errors.push({ line: idx + 1, raw, reason: '結束日期無效或格式不符' }); return; }
+      eIso = d2.iso;
+      if (!d2.hasYear && eIso < d1.iso) {
+        const nextIso = `${Number(eIso.slice(0, 4)) + 1}${eIso.slice(4)}`;
+        if (isoAdd(nextIso, 0) === nextIso) eIso = nextIso;
+      }
+      if (eIso < d1.iso) { errors.push({ line: idx + 1, raw, reason: '結束日期早於開始日期' }); return; }
+      rest = afterSep.slice(d2.len).trim();
+    }
+    let days = 0, cur = d1.iso;
+    while (cur <= eIso && days <= 400) { days++; cur = isoAdd(cur, 1); }
+    if (days > 400) { errors.push({ line: idx + 1, raw, reason: '日期範圍超過 400 日上限' }); return; }
+    rest = rest.replace(/^[,，\s]+/, '').trim();
+    let t = 'hol';
+    const tm = /^(假期|公眾假期|學校假期|考試|測驗|評估|學校活動|活動|holiday|exam|school|event)\b\s*/i.exec(rest) || /^(假期|公眾假期|學校假期|考試|測驗|評估|學校活動|活動)\s*/.exec(rest);
+    if (tm) {
+      const k = tm[1].toLowerCase();
+      if (/考試|測驗|評估|exam/.test(k)) t = 'exam';
+      else if (/活動|school|event/.test(k)) t = 'sch';
+      else t = 'hol';
+      rest = rest.slice(tm[0].length).replace(/^[,，\s]+/, '').trim();
+    }
+    const nm = rest || CAL_T[t];
+    totalDays += days;
+    valid.push({ s: d1.iso, e: eIso, days, t, typeLabel: CAL_T[t], nm });
+  });
+  return { valid, errors, totalDays };
+}
 function calModal() {
   const D = calDays();
   const list = Object.keys(D).sort();
@@ -6941,12 +7082,19 @@ function calModal() {
 2027-02-08 假期 農曆年假期
 2027-06-15 考試 期末考
 2027-05-20 學校活動 運動會"></textarea>
-      <div class="hint">每行一項：日期或日期範圍、假期／考試／學校活動、名稱。只有日期亦可。</div>
+      <div class="hint">每行一項：日期或日期範圍（支援 YYYY-MM-DD、YYYY/MM/DD、DD/MM/YYYY、MM月DD日；範圍可用 ~、-、至、to）、假期／考試／學校活動、名稱。</div>
+      <div class="hint" style="margin-top:3px">如使用 Word 或 Excel 校曆表，可直接複製貼上至上方文字框，或另存為 .csv 匯入。</div>
     </div>
     <div class="cal-actions" style="justify-content:space-between">
-      <label class="small muted" for="phYr">無年份的清單用：<input id="phYr" class="mono" type="number" min="2020" max="2100" step="1" value="${Y0}" style="width:84px;padding:4px 7px"></label>
-      <button class="btn sm" type="button" id="calImport" disabled>寫入校曆</button>
+      <div class="cal-actions">
+        <label class="small muted" for="phYr">無年份的清單用：<input id="phYr" class="mono" type="number" min="2020" max="2100" step="1" value="${Y0}" style="width:84px;padding:4px 7px"></label>
+        <button class="btn sm ghost" type="button" id="calFileBtn">匯入 CSV / ICS</button>
+        <button class="btn sm ghost" type="button" id="calCsvTpl">下載 CSV 範本</button>
+        <input id="calFileIn" type="file" accept=".csv,.ics,.txt,text/csv,text/calendar" hidden>
+      </div>
+      <button class="btn sm" type="button" id="calImport" disabled>確認寫入校曆</button>
     </div>
+    <div id="calPreview" hidden style="margin-top:10px"></div>
     </section>
     <section class="cal-section" aria-labelledby="calHolidayTitle">
       <h4 id="calHolidayTitle">香港公眾假期</h4>
@@ -6975,9 +7123,64 @@ function calModal() {
     </section>
   </div>
   <div class="mf"><button class="btn" data-close>完成</button></div>`);
-  const draft = $('#calTxt'), write = $('#calImport');
-  const syncDraft = () => { write.disabled = !draft.value.trim(); };
+  const draft = $('#calTxt'), write = $('#calImport'), prevEl = $('#calPreview');
+  let lastParsed = { valid: [], errors: [], totalDays: 0 };
+  const syncDraft = () => {
+    const raw = draft.value || '';
+    if (!raw.trim()) {
+      lastParsed = { valid: [], errors: [], totalDays: 0 };
+      write.disabled = true;
+      prevEl.hidden = true;
+      prevEl.innerHTML = '';
+      return;
+    }
+    const yr = parseInt($('#phYr')?.value, 10) || Y0;
+    lastParsed = calParseDraft(raw, yr);
+    const { valid, errors, totalDays } = lastParsed;
+    write.disabled = !valid.length;
+    let html = '';
+    if (valid.length) {
+      html += `<div class="note ok" style="padding:8px 10px;border-radius:8px;margin-bottom:${errors.length ? 8 : 0}px">
+        <div class="small" style="font-weight:700;margin-bottom:4px">可匯入 ${valid.length} 項（共 ${totalDays} 日）— 請核對後按「確認寫入校曆」</div>
+        <div style="max-height:130px;overflow:auto">${valid.map(v => `<div class="small" style="padding:2px 0;border-top:1px solid rgba(20,108,92,.12)"><span class="mono">${v.s}${v.e > v.s ? ' ~ ' + v.e : ''}</span> · <b>${esc(v.typeLabel)}</b> · ${esc(v.nm)}</div>`).join('')}</div>
+      </div>`;
+    }
+    if (errors.length) {
+      html += `<div class="note err" style="padding:8px 10px;border-radius:8px">
+        <div class="small" style="font-weight:700;margin-bottom:4px">需修正／未辨識 ${errors.length} 行（不會自動略過，請修改上方文字後重試）</div>
+        <div style="max-height:110px;overflow:auto">${errors.map(er => `<div class="small" style="padding:2px 0;border-top:1px solid rgba(184,50,44,.14)">第 ${er.line} 行：<b>${esc(er.reason)}</b> — <span class="mono">${esc(er.raw)}</span></div>`).join('')}</div>
+      </div>`;
+    }
+    prevEl.innerHTML = html;
+    prevEl.hidden = !html;
+  };
   draft.addEventListener('input', syncDraft);
+  $('#phYr').addEventListener('input', syncDraft);
+  $('#calCsvTpl').addEventListener('click', () => {
+    const csv = '\uFEFF日期或範圍,類型,名稱\r\n2026-12-21 ~ 2027-01-01,假期,聖誕假期\r\n2027-02-08,假期,農曆年假期\r\n2027-06-15 ~ 2027-06-18,考試,期末考\r\n2027-05-20,學校活動,運動會\r\n';
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'KEEP_校曆範本.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('已下載 CSV 範本（KEEP_校曆範本.csv）。', 4000);
+  });
+  $('#calFileBtn').addEventListener('click', () => $('#calFileIn').click());
+  $('#calFileIn').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    e.target.value = '';
+    let txt = '';
+    try { txt = await f.text(); } catch (err) { txt = ''; }
+    if (!txt) { toast('讀不到檔案內容。', 4000); return; }
+    const isIcs = /\.ics$/i.test(f.name) || /BEGIN:VEVENT/i.test(txt);
+    const lines = isIcs ? calIcsToLines(txt) : calCsvToLines(txt);
+    if (!lines.length) { toast('檔案內找不到可讀取的校曆項目。', 4500); return; }
+    draft.value = [draft.value.trimEnd(), lines.join('\n')].filter(Boolean).join('\n');
+    syncDraft();
+    toast('已讀取檔案並產生預覽報告，請核對下方結果後再按「確認寫入校曆」。', 5500);
+  });
   $('#phAll').addEventListener('click', () => {
     const items = phItems(), lines = Object.keys(items).sort().map(k => `${k} 假期 ${items[k]}`);
     if (!lines.length) { toast('未有假期資料。', 4000); return; }
@@ -7014,35 +7217,16 @@ function calModal() {
     toast('已讀取 ' + keys.length + ' 日（' + ys.join('、') + ' 年）。按「倒入清單（全部年份）」預覽。', 6500);
   });
   $('#calImport').addEventListener('click', () => {
-    const phYr = parseInt($('#phYr')?.value, 10) || 0;
-    const MON = { january: 1, february: 2, march: 3, april: 4, may: 5, june: 6, july: 7, august: 8, september: 9, october: 10, november: 11, december: 12 };
-    const p2 = x => String(x).padStart(2, '0');
-    const phNorm = raw => {
-      let ln = raw.replace(/\t+/g, ' | ').replace(/\s*\|\s*/g, ' ').replace(/\s+/g, ' ').trim();
-      if (/^\d{4}-\d{2}-\d{2}/.test(ln)) return ln;
-      let m = /(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/.exec(ln);
-      if (m) return `${m[1]}-${p2(m[2])}-${p2(m[3])} 假期 ${ln.replace(m[0], ' ').replace(/\s+/g, ' ').trim() || '公眾假期'}`;
-      m = /(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s*,?\s*(\d{4})?/i.exec(ln);
-      if (m && (m[3] || phYr)) {
-        const rest = ln.replace(m[0], ' ').replace(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi, ' ')
-          .replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/gi, ' ')
-          .replace(/\s+/g, ' ').trim();
-        return `${m[3] || phYr}-${p2(MON[m[2].toLowerCase()])}-${p2(m[1])} 假期 ${rest || '公眾假期'}`;
-      }
-      return ln;
-    };
-    const lines = ($('#calTxt').value || '').split('\n').map(x => x.trim()).filter(Boolean).map(phNorm);
-    let n = 0, bad = 0;
-    lines.forEach(ln => {
-      const m = /^(\d{4}-\d{2}-\d{2})(?:\s*[~至]\s*(\d{4}-\d{2}-\d{2}))?\s*(假期|考試|學校活動)?\s*(.*)$/.exec(ln);
-      if (!m) { bad++; return; }
-      const s = m[1], e = m[2] || s, t = { '假期': 'hol', '考試': 'exam', '學校活動': 'sch' }[m[3] || '假期'] || 'hol', nm = (m[4] || '').trim();
-      if (e < s) { bad++; return; }
-      let d = s, g = 0;
-      while (d <= e && g++ < 400) { setCal(d, t, nm); n++; d = isoAdd(d, 1); }
+    syncDraft();
+    const { valid, errors } = lastParsed;
+    if (!valid.length) { toast('沒有可寫入的有效校曆項目。', 4000); return; }
+    let n = 0;
+    valid.forEach(v => {
+      let d = v.s, g = 0;
+      while (d <= v.e && g++ < 400) { setCal(d, v.t, v.nm); n++; d = isoAdd(d, 1); }
     });
     closeModal(); renderGroups();
-    toast('已匯入 ' + n + ' 日' + (bad ? '，' + bad + ' 行格式不符已略過' : '') + '。', 5000);
+    toast('已寫入 ' + n + ' 日' + (errors.length ? '，' + errors.length + ' 行未辨識已略過' : '') + '。', 5000);
   });
   $('#calClear').addEventListener('click', () => {
     const n0 = Object.keys(calDays()).length;
