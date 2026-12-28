@@ -817,6 +817,20 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .ysr-missing{margin-top:8px;font-size:12.5px}
 .ysr-missing summary{cursor:pointer;color:var(--rust);font-weight:600}
 .ysr-missing-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ye-q-other-row td{background:#fdfaf0;padding:6px 10px;text-align:left}
+.ye-q-other-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;margin:0}
+.ye-q-other-inline input[type=text]{flex:1;min-width:200px;padding:4px 8px;font-size:13px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.ye-rate-other-wrap{margin-top:5px}
+.ye-rate-other-wrap input[type=text]{width:100%;padding:4px 7px;font-size:12.5px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.ysr-semis-lead{padding:9px 12px;background:#f3f8f6;border:1px solid #c9dfd6;border-radius:8px;margin-bottom:10px;font-size:14px;line-height:1.6;color:var(--ink)}
+.ysr-n-box{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:1px 9px;margin:0 3px;border:1.5px solid var(--pine);border-radius:6px;background:#fff;color:var(--pine-d);font-weight:800;font-variant-numeric:tabular-nums}
+.ysr-val-ok{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e4f5ec;color:#14633e;border:1px solid #9fd4b8;white-space:nowrap}
+.ysr-val-warn{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#fdecec;color:#a61d24;border:1px solid #e9a3a6;white-space:nowrap}
+.ysr-row-mismatch td{background:#fff8f6}
+.ysr-other-zero{background:#f4f6f5!important;color:var(--muted);border-color:var(--line-2)!important;cursor:not-allowed}
+.ysr-reset-mini{padding:1px 6px;font-size:11px;margin-left:4px;vertical-align:middle}
+.ysr-mismatch-banner{margin-bottom:14px;border-left:5px solid #c92a2a;background:#fff5f5;border-color:#f1b5b5}
+.ysr-other-cell-wrap{display:flex;align-items:center;gap:4px}
 .ysr-paper.paper{font:9.8pt/1.48 var(--sans);color:#111;padding:12mm 13mm}
 .ysr-paper h2.ysr-title{text-align:center;font-size:14pt;margin:0 0 2mm;line-height:1.38}
 .ysr-paper .ysr-sub{text-align:center;font-size:10.5pt;margin:0 0 4mm;font-weight:700}
@@ -11560,6 +11574,29 @@ function yeStudents(){return yearRows().filter(s=>yeScope(s) && yeGrade(s)).sort
 const yeTick = v => v ? '☑' : '□';
 const yeOptions = (choices,v) => `<option value="">— 未填／未觀察</option>${choices.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}`;
 const yeTeacherItems = raw => { const sub=String(raw||'').split(/[：:]/)[0].split(/[（(]/)[0]; return [0,1,2,3,...({中文:[4],中國語文:[4],英文:[5],英國語文:[5],數學:[6],'其他科目':[7],班主任:[4,5,6,7]}[sub] || [7]),8,9,10]; };
+function yeSyncAdaptOtherVisibility(root){
+  if (!root) return;
+  const subjWrap = root.querySelector('[data-yead-wrap="adOtherSubj"]');
+  if (subjWrap) {
+    const anyOtherSubj = [0,1,2,3].some(i => {
+      const el = root.querySelector(`[data-yec="ad${i}-3"],[data-yead="ad${i}-3"]`);
+      return !!(el && el.checked);
+    });
+    const subjIn = root.querySelector('[data-yef="adOtherSubj"],[data-yead-txt="adOtherSubj"]');
+    const hasSubjText = !!(subjIn && subjIn.value.trim());
+    subjWrap.style.display = (anyOtherSubj || hasSubjText) ? '' : 'none';
+  }
+  const detWrap = root.querySelector('[data-yead-wrap="adOtherDetail"]');
+  if (detWrap) {
+    const anyOtherDet = [0,1,2,3].some(j => {
+      const el = root.querySelector(`[data-yec="ad3-${j}"],[data-yead="ad3-${j}"]`);
+      return !!(el && el.checked);
+    });
+    const detIn = root.querySelector('[data-yef="adOtherDetail"],[data-yead-txt="adOtherDetail"]');
+    const hasDetText = !!(detIn && detIn.value.trim());
+    detWrap.style.display = (anyOtherDet || hasDetText) ? '' : 'none';
+  }
+}
 function yeBindAdaptExclusion(root, onChange){
   if (!root) return;
   const syncRow = (row, src) => {
@@ -11586,10 +11623,12 @@ function yeBindAdaptExclusion(root, onChange){
       }
     }
   };
+  yeSyncAdaptOtherVisibility(root);
   root.addEventListener('change', e => {
     const k = e.target.dataset && (e.target.dataset.yec || e.target.dataset.yead);
     if (k && (/^na[0-3]$/.test(k) || /^ad[0-3]-[0-3]$/.test(k))) {
       syncRow(e.target.closest('tr'), k);
+      yeSyncAdaptOtherVisibility(root);
       if (typeof onChange === 'function') onChange(k);
     }
   });
@@ -11652,7 +11691,8 @@ function yeMergeResponseIntoReview(d, rec){
       matched = true;
       const mAns = Object.assign({}, x.answers || {}, rec.answers || {});
       const mAd = (x.adapt || rec.adapt) ? yeMergeAdaptObj(x.adapt, rec.adapt) : undefined;
-      return Object.assign({}, x, rec, { answers: mAns, ...(mAd ? { adapt: mAd } : {}) });
+      const mOth = (x.otherNotes || rec.otherNotes) ? Object.assign({}, x.otherNotes || {}, rec.otherNotes || {}) : undefined;
+      return Object.assign({}, x, rec, { answers: mAns, ...(mAd ? { adapt: mAd } : {}), ...(mOth ? { otherNotes: mOth } : {}) });
     }
     return x;
   });
@@ -11680,6 +11720,15 @@ function yeMergeResponseIntoReview(d, rec){
       if (f[rk]) return;
       const vals = [...new Set(nextResps.map(x => x && x.answers && x.answers[k]).filter(Boolean))];
       if (vals.length === 1) f[rk] = vals[0];
+    });
+  }
+  // 3) Merge 「其他情況」 notes into rateOther{k} when field rating is 「其他情況」
+  if (rec.otherNotes && typeof rec.otherNotes === 'object') {
+    Object.entries(rec.otherNotes).forEach(([k, txt]) => {
+      const clean = String(txt || '').trim().slice(0, 120);
+      if (clean && f['rate' + k] === '其他情況') {
+        f['rateOther' + k] = yeAppendUniqueText(f['rateOther' + k], clean, '；');
+      }
     });
   }
   if (f.status === '已覆核') f.status = '草稿';
@@ -12128,13 +12177,14 @@ function yeEditor(s){
     const label=YE_ITEMS[i];
     const seen=responses.filter(x=>x.answers?.[i]);
     const dist=YE_RATES.map(x=>[x,seen.filter(y=>y.answers[i]===x).length]).filter(x=>x[1]);
-    return `<tr><th>${g.code}.${Number(i)-g.items[0][0]+1} ${esc(label)}</th><td>${dist.length?dist.map(([k,n])=>`${k} ${n}`).join('；')+(dist.length>1?' <b>（有分歧）</b>':''):'未收到該項觀察'}</td><td><select aria-label="${esc(label)}" data-yef="rate${i}">${yeOptions(YE_RATES,r['rate'+i])}</select></td></tr>`;
+    const othNotes=[...new Set(seen.filter(y=>y.answers[i]==='其他情況'&&y.otherNotes?.[i]).map(y=>String(y.otherNotes[i]).trim()).filter(Boolean))];
+    return `<tr><th>${g.code}.${Number(i)-g.items[0][0]+1} ${esc(label)}</th><td>${dist.length?dist.map(([k,n])=>`${k} ${n}`).join('；')+(dist.length>1?' <b>（有分歧）</b>':''):'未收到該項觀察'}${othNotes.length?`<div class="hint">老師「其他情況」註明：${esc(othNotes.join('；'))}</div>`:''}</td><td><select aria-label="${esc(label)}" data-yef="rate${i}">${yeOptions(YE_RATES,r['rate'+i])}</select><div class="ye-rate-other-wrap" data-rate-other-wrap="${i}"${r['rate'+i]==='其他情況'||r['rateOther'+i]?'':' style="display:none"'}><input type="text" data-yef="rateOther${i}" maxlength="120" placeholder="請註明「其他情況」具體內容" value="${esc(r['rateOther'+i]||'')}"></div></td></tr>`;
   }).join('')}`).join('')}</tbody></table></div><p class="hint" style="margin-top:6px">${esc(YE_RATE_FOOTNOTE)}</p>`;
   const ticketList=(d.tickets||[]).map(t=>{const x=responses.find(resp=>resp.ticket===t.id);return `<div class="row" style="justify-content:space-between;padding:5px 0;border-bottom:1px dashed var(--line-2)"><div><b>${esc(t.subject)}</b> · ${esc(t.teacher || '未填老師姓名')} <span class="mono small muted">${esc(t.id.slice(0,8))}</span> ${x?'<span class="b ok">已收回覆'+(x.source==='paper'?'（紙本）':'（電子）')+'</span>':'<span class="b sus">待回覆</span>'}</div>${write?`<button type="button" class="btn sm danger-soft" data-ye-tdel="${esc(t.id)}">撤回刪除</button>`:''}</div>`;}).join('');
   openModal(`<h3>年終檢討 · ${esc(s.cls)} ${esc(s.name)}</h3><div class="mb sum-editor ye-editor" id="yeEditorBody">
     ${detail('基本資料及參與人員',`<p>${esc(s.year)} 學年 · ${esc(yeSchool())} · ${esc(s.name)} · 小${esc(yeGrade(s))} · ${p6TransferSEN(s).codes.map(k=>esc(SEN_LABEL[k])).join('、') || '未有可帶入的類別'}</p>${grid(fld('date','檢討日期','date')+fld('teachers','教師人數','number')+fld('eps','教育心理學家人數','number')+fld('social','學校社工／學生輔導人員人數','number')+fld('edb','教育局代表（組別）')+fld('relative','家長與學生關係')+sel('studentHere','學生參與',['有','沒有'])+fld('participants','其他參與者')+sel('ncs','非華語學生（可修訂）',['是','否']))}`,true)}
-    ${detail('甲部 1–2｜主要支援及調適',`<p class="hint">只將明確對應的檔案紀錄帶入勾選；若勾選「不需要調適」，會自動取消該行各科選項。</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">${write?'<button class="btn sm ghost" type="button" id="yePrefill">帶入可對應的調適</button>':''}${write&&tAdaptRows.length?'<button class="btn sm ghost" type="button" id="yeApplyTeacherAdapt">套用老師勾選的 2.1 調適</button>':''}</div>${evidence.groups.length?`<p>已連結的小組（供核對，不會自行判定科目）：${evidence.groups.map(esc).join('、')}</p>`:''}<h4>1. 主要支援</h4>${matrix(YE_SUPPORT,'support')}${chips(YE_MORE.map((x,i)=>ck('more'+i,x)).join(''))}${fld('supportNote','補充主要支援及非華語學生支援（請註明對應項目）','area')}<h4>2.1 學與教方面調適（可複選，「不需要調適」與各科互斥）</h4>${matrix(YE_AD,'ad',true)}${grid(fld('adOtherSubj','其他科目註明（如：小學人文、小學科學、常識、視藝等）')+fld('adOtherDetail','2.1.4 其他＊調適註明'))}${tAdaptRows.length?`<div class="call info" style="margin:8px 0"><b>老師回報的 2.1 調適紀錄：</b><ul style="margin:4px 0 0 18px;padding:0">${tAdaptRows.map(x=>`<li><b>${esc(x.teacher)}（${esc(x.subject)}）</b>：${esc(yeFormatAdaptSummary(x.adapt).join('；'))}</li>`).join('')}</ul></div>`:''}${fld('learningNote','學與教調適補充詳情','area')}<h4>2.2 測考方面調適</h4>${chips(YE_EX.map((x,i)=>ck('ex'+i,x)).join(''))}${fld('examNote','讀卷科目、豁免或其他詳情','area')}${grid(sel('examState','如沒有測考調適',['學生不需要測考調適','沒有提供測考調適'])+fld('examWhy','沒有提供的原因','area'))}`)}
-    ${detail('甲部 3｜教師回覆及學生表現（3.1–3.3）',`<p class="hint">未觀察不計入。各老師的結果分開保留；有分歧時不會自動選定最終評級。</p>${write?'<button class="btn sm ghost" type="button" id="yeIssue">派發教師問卷</button>':''} ${write?'<button class="btn sm ghost" type="button" id="yePaperEntry">登記紙本回覆</button>':''}<div style="margin:8px 0">${ticketList || '<p class="small muted">尚未派發問卷。</p>'}</div>${compare()}${fld('performanceNote','非學科範疇或「其他情況」說明','area')}<details><summary>逐份教師回覆與觀察例子</summary>${responses.map(x=>{const adLines=yeFormatAdaptSummary(x.adapt);return `<div style="border-bottom:1px dashed var(--line-2);padding:8px 0"><div class="row" style="justify-content:space-between"><p><b>${esc(x.teacher)} · ${esc(x.subject)}</b> <span class="small muted">${esc(x.date)}</span></p>${write&&x.ticket?`<button type="button" class="btn sm danger-soft" data-ye-rdel="${esc(x.ticket)}">重設／刪除此回覆</button>`:''}</div>${adLines.length?`<p class="small"><b>2.1 學與教調適：</b>${esc(adLines.join('；'))}</p>`:''}${Object.keys(x.answers||{}).length?`<ul>${Object.entries(x.answers || {}).map(([i,v])=>`<li>${esc(YE_ITEMS[i])}：${esc(v)}</li>`).join('')}</ul>`:''}<p class="ye-answer">${esc(x.note || '沒有補充')}</p></div>`;}).join('') || '<p>尚未收到教師回覆。</p>'}</details>`)}
+    ${detail('甲部 1–2｜主要支援及調適',`<p class="hint">只將明確對應的檔案紀錄帶入勾選；若勾選「不需要調適」，會自動取消該行各科選項。</p><div class="row" style="gap:8px;flex-wrap:wrap;margin-bottom:8px">${write?'<button class="btn sm ghost" type="button" id="yePrefill">帶入可對應的調適</button>':''}${write&&tAdaptRows.length?'<button class="btn sm ghost" type="button" id="yeApplyTeacherAdapt">套用老師勾選的 2.1 調適</button>':''}</div>${evidence.groups.length?`<p>已連結的小組（供核對，不會自行判定科目）：${evidence.groups.map(esc).join('、')}</p>`:''}<h4>1. 主要支援</h4>${matrix(YE_SUPPORT,'support')}${chips(YE_MORE.map((x,i)=>ck('more'+i,x)).join(''))}${fld('supportNote','補充主要支援及非華語學生支援（請註明對應項目）','area')}<h4>2.1 學與教方面調適（可複選，「不需要調適」與各科互斥）</h4>${matrix(YE_AD,'ad',true)}${grid(`<div data-yead-wrap="adOtherSubj">${fld('adOtherSubj','其他科目（請註明具體科目，例：小學人文、小學科學、視覺藝術）')}</div><div data-yead-wrap="adOtherDetail">${fld('adOtherDetail','2.1.4 其他＊（請註明具體調適內容）')}</div>`)}${tAdaptRows.length?`<div class="call info" style="margin:8px 0"><b>老師回報的 2.1 調適紀錄：</b><ul style="margin:4px 0 0 18px;padding:0">${tAdaptRows.map(x=>`<li><b>${esc(x.teacher)}（${esc(x.subject)}）</b>：${esc(yeFormatAdaptSummary(x.adapt).join('；'))}</li>`).join('')}</ul></div>`:''}${fld('learningNote','學與教調適補充詳情','area')}<h4>2.2 測考方面調適</h4>${chips(YE_EX.map((x,i)=>ck('ex'+i,x)).join(''))}${fld('examNote','讀卷科目、豁免或其他詳情','area')}${grid(sel('examState','如沒有測考調適',['學生不需要測考調適','沒有提供測考調適'])+fld('examWhy','沒有提供的原因','area'))}`)}
+    ${detail('甲部 3｜教師回覆及學生表現（3.1–3.3）',`<p class="hint">未觀察不計入。各老師的結果分開保留；有分歧時不會自動選定最終評級。</p>${write?'<button class="btn sm ghost" type="button" id="yeIssue">派發教師問卷</button>':''} ${write?'<button class="btn sm ghost" type="button" id="yePaperEntry">登記紙本回覆</button>':''}<div style="margin:8px 0">${ticketList || '<p class="small muted">尚未派發問卷。</p>'}</div>${compare()}${fld('performanceNote','非學科範疇或「其他情況」說明','area')}<details><summary>逐份教師回覆與觀察例子</summary>${responses.map(x=>{const adLines=yeFormatAdaptSummary(x.adapt);return `<div style="border-bottom:1px dashed var(--line-2);padding:8px 0"><div class="row" style="justify-content:space-between"><p><b>${esc(x.teacher)} · ${esc(x.subject)}</b> <span class="small muted">${esc(x.date)}</span></p>${write&&x.ticket?`<button type="button" class="btn sm danger-soft" data-ye-rdel="${esc(x.ticket)}">重設／刪除此回覆</button>`:''}</div>${adLines.length?`<p class="small"><b>2.1 學與教調適：</b>${esc(adLines.join('；'))}</p>`:''}${Object.keys(x.answers||{}).length?`<ul>${Object.entries(x.answers || {}).map(([i,v])=>`<li>${esc(YE_ITEMS[i])}：${esc(v)}${x.otherNotes?.[i]?`（註明：${esc(x.otherNotes[i])}）`:''}</li>`).join('')}</ul>`:''}<p class="ye-answer">${esc(x.note || '沒有補充')}</p></div>`;}).join('') || '<p>尚未收到教師回覆。</p>'}</details>`)}
     ${detail('甲部 4｜家校合作及家長意見書',`${chips(YE_HOME.map((x,i)=>ck('home'+i,x)).join(''))}${grid(fld('homeOther','家長參與其他活動')+sel('parentReceived','有否以家長意見書表達意見',['有','沒有'])+sel('parentRating','家長整體評價',YE_PARENT)+fld('parentDate','意見書日期','date'))}${fld('parentReason','滿意程度的原因（照錄）','area')}${fld('parentOther','其他意見（照錄）','area')}${fld('parentNext','家長對下學年支援計劃的意見','area')}${write?'<button class="btn sm ghost" type="button" id="yeParentCopy">將其他意見帶入下學年意見</button>':''}<p class="hint">登記紙本後，整體評價及有否提交會在甲部顯示；原因及其他意見保留於校內紀錄。只有確認屬於下學年支援的內容才帶入檢討表。</p>`)}
     ${detail('乙部｜下學年的教育計劃',`${YE_PLAN.map((x,i)=>grid(sel('plan'+i,x+'：會否調整',['會','不會'])+fld('why'+i,'原因','area'))).join('')}${grid(fld('staff','教師姓名')+fld('role','職位')+fld('signDate','填寫日期','date')+sel('status','檢討狀態',['草稿','已覆核']))}`)}
     </div><div class="mf">${write&&d.fields&&Object.keys(d.fields).length?'<button type="button" class="btn danger-soft" id="yeClearDraft" style="margin-right:auto">清除草稿</button>':''}<button class="btn ghost" data-close>關閉</button>${canSee('exp')?'<button class="btn ghost" id="yePreviewSaved">預覽已儲存的檢討表</button>':''}${write?'<button class="btn" id="mOk">儲存檢討</button>':''}</div>`,()=>{
@@ -12144,6 +12194,7 @@ function yeEditor(s){
     if(invalid){invalid.closest('details').open=true;invalid.reportValidity();return;}
     $$('[data-yef]',body).forEach(el=>fields[el.dataset.yef]=el.value.trim());
     $$('[data-yec]',body).forEach(el=>fields[el.dataset.yec]=el.checked);
+    YE_ITEMS.forEach((_,i)=>{ if(fields['rate'+i]!=='其他情況') delete fields['rateOther'+i]; });
     fields._savedAt = nowStr();
     if (YE_AD.some((_,i)=>fields['na'+i] && YE_SUB.some((_,j)=>fields['ad'+i+'-'+j])) || (fields.examState && YE_EX.some((_,i)=>fields['ex'+i])) || (fields.home7 && YE_HOME.slice(0,7).some((_,i)=>fields['home'+i]))) return toast('請核對互相矛盾的調適或家長參與選項。');
     if(fields.status==='已覆核' && (!fields.date || !fields.staff || YE_PLAN.some((_,i)=>!fields['plan'+i] || !fields['why'+i]))) return toast('標記已覆核前，請填檢討日期、教師姓名及乙部各項決定與原因。');
@@ -12154,6 +12205,23 @@ function yeEditor(s){
   if(!write) $$('input,select,textarea',body).forEach(el=>el.disabled=true);
   let dirty=false; body.addEventListener('input',()=>dirty=true);
   yeBindAdaptExclusion(body, ()=>{ dirty=true; });
+  $$('select[data-yef^="rate"]',body).forEach(sel=>{
+    sel.addEventListener('change',()=>{
+      const i=sel.dataset.yef.slice(4);
+      const w=$(`[data-rate-other-wrap="${i}"]`,body);
+      const inp=$(`[data-yef="rateOther${i}"]`,body);
+      if(sel.value==='其他情況'){
+        if(w) w.style.display='';
+        if(inp&&!inp.value.trim()){
+          const tNotes=[...new Set(responses.filter(y=>y.answers?.[i]==='其他情況'&&y.otherNotes?.[i]).map(y=>String(y.otherNotes[i]).trim()).filter(Boolean))];
+          if(tNotes.length) inp.value=tNotes.join('；').slice(0,120);
+        }
+      }else if(w){
+        w.style.display='none';
+      }
+      dirty=true;
+    });
+  });
   const appAdBtn=$('#yeApplyTeacherAdapt',body);
   if(appAdBtn) appAdBtn.onclick=()=>{
     if(!yeEdit(s)) return;
@@ -12176,6 +12244,7 @@ function yeEditor(s){
       if(el){ const next=yeAppendUniqueText(el.value,merged[k],k==='adOtherDetail'?'；':'、'); if(next!==el.value){el.value=next;changed++;} }
     });
     if(changed) dirty=true;
+    yeSyncAdaptOtherVisibility(body);
     toast(changed?'已合併老師勾選的 2.1 調適，請核對後儲存。':'沒有需要新增的 2.1 調適勾選。');
   };
   const guard=fn=>()=>dirty?toast('請先儲存更改，再使用此功能。'):fn();
@@ -12237,7 +12306,7 @@ function yeAdaptGrid(scope,mode){
   const rowsHtml = YE_AD.map((lbl,i)=>`<tr><th scope="row">${esc(lbl)}</th>${cols.map(j=>`<td>${mode==='print'?'□':`<input type="checkbox" aria-label="${esc(lbl+'：'+YE_SUB[j])}" data-yead="ad${i}-${j}">`}</td>`).join('')}<td class="ye-na-cell">${mode==='print'?'□':`<input type="checkbox" aria-label="${esc(lbl+'：不需要調適')}" data-yead="na${i}">`}</td></tr>`).join('');
   const notesHtml = mode==='print'
     ? `<p class="small">${hasOther?'其他科目（請註明）：＿＿＿＿＿＿＿＿＿＿　':''}2.1.4 其他＊（請註明）：＿＿＿＿＿＿＿＿＿＿＿＿</p>`
-    : `<div class="ye-form-grid" style="margin-top:6px">${hasOther?'<label class="f"><span>其他科目註明（如：小學人文、小學科學、常識、視藝等）</span><input type="text" data-yead-txt="adOtherSubj" maxlength="120" placeholder="例：小學人文"></label>':''}<label class="f"><span>2.1.4 其他＊調適註明（選填）</span><input type="text" data-yead-txt="adOtherDetail" maxlength="300"></label></div>`;
+    : `<div class="ye-form-grid" style="margin-top:6px">${hasOther?'<div data-yead-wrap="adOtherSubj" style="display:none"><label class="f"><span>其他科目（請註明具體科目）</span><input type="text" data-yead-txt="adOtherSubj" maxlength="120" placeholder="例：小學人文、小學科學、視覺藝術"></label></div>':''}<div data-yead-wrap="adOtherDetail" style="display:none"><label class="f"><span>2.1.4 其他＊（請註明具體調適內容）</span><input type="text" data-yead-txt="adOtherDetail" maxlength="300" placeholder="請註明具體調適內容"></label></div></div>`;
   return `<div class="ye-adapt-block" style="margin-bottom:12px"><h4 style="margin:6px 0">2.1 學與教方面調適 <span class="hint" style="font-weight:400">（可複選；若勾選「不需要調適」會自動與各科互斥）</span></h4><div class="tw"><table class="ye-table ye-adapt-table"><thead><tr><th scope="col">項目</th>${cols.map(j=>`<th scope="col">${esc(YE_SUB_HDR[j])}</th>`).join('')}<th scope="col">不需要調適</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>${notesHtml}</div>`;
 }
 function yeCollectAdapt(root){
@@ -12247,19 +12316,47 @@ function yeCollectAdapt(root){
   root.querySelectorAll('input[data-yead-txt]').forEach(el => { const v = el.value.trim(); if (v) raw[el.dataset.yeadTxt] = v; });
   return Object.keys(raw).length ? raw : null;
 }
+function yeCollectQOtherNotes(root, answers){
+  const out = {};
+  if (!root || !answers) return out;
+  root.querySelectorAll('input[data-yeq-other]').forEach(el => {
+    const i = el.dataset.yeqOther;
+    if (answers[i] === '其他情況') {
+      const v = el.value.trim().slice(0, 120);
+      if (v) out[i] = v;
+    }
+  });
+  return out;
+}
 function yeQGrid(subject,mode,scope){
   const allowed = scope && Array.isArray(scope.items) ? scope.items : yeTeacherItems(subject);
   if (!allowed.length) return '';
+  const isPrint = mode === 'print';
   const body = YE_ITEM_GROUPS.map(g=>{
     const hit = g.items.filter(([i])=>allowed.includes(i));
     if (!hit.length) return '';
-    return `<tr class="ye-sec-row"><th colspan="${YE_RATES.length+1}">${esc(g.title)}</th></tr>`+
-      hit.map(([i,code],idx)=>`<tr><th scope="row">${g.code}.${i-g.items[0][0]+1} ${esc(YE_ITEMS[i])}</th>${YE_RATES.map(x=>`<td>${mode==='print'?'□':`<input type="checkbox" aria-label="${esc(YE_ITEMS[i]+'：'+x)}" data-yeq="${i}" value="${x}">`}</td>`).join('')}</tr>`).join('');
+    return `<tr class="ye-sec-row"><th colspan="${YE_RATES.length+(isPrint?2:1)}">${esc(g.title)}</th></tr>`+
+      hit.map(([i,code])=>{
+        const mainRow = `<tr><th scope="row">${g.code}.${i-g.items[0][0]+1} ${esc(YE_ITEMS[i])}</th>${YE_RATES.map(x=>`<td>${isPrint?'□':`<input type="checkbox" aria-label="${esc(YE_ITEMS[i]+'：'+x)}" data-yeq="${i}" value="${x}">`}</td>`).join('')}${isPrint?'<td></td>':''}</tr>`;
+        if (isPrint) return mainRow;
+        return mainRow + `<tr class="ye-q-other-row" data-yeq-other-row="${i}" hidden><td colspan="${YE_RATES.length+1}"><label class="ye-q-other-inline"><span>↳ 註明「其他情況」具體情況：</span><input type="text" data-yeq-other="${i}" maxlength="120" placeholder="請簡短註明具體情況（例：插班生／長期病假／暫未評核）"></label></td></tr>`;
+      }).join('');
   }).join('');
-  return `<div class="tw"><table class="ye-table ye-qtable"><thead><tr><th scope="col">觀察項目</th>${YE_RATES.map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>${body}</tbody></table></div><p class="hint" style="margin:4px 0 0">${esc(YE_RATE_FOOTNOTE)}</p>`;
+  return `<div class="tw"><table class="ye-table ye-qtable"><thead><tr><th scope="col">觀察項目</th>${YE_RATES.map(x=>`<th scope="col">${x}</th>`).join('')}${isPrint?'<th scope="col" style="width:32mm">「其他情況」，請註明</th>':''}</tr></thead><tbody>${body}</tbody></table></div><p class="hint" style="margin:4px 0 0">${esc(YE_RATE_FOOTNOTE)}</p>`;
 }
 function yeQChecks(root){
-  root.addEventListener('change',e=>{const i=e.target.dataset.yeq;if(i!==undefined&&e.target.checked)root.querySelectorAll(`[data-yeq="${i}"]`).forEach(x=>{if(x!==e.target)x.checked=false;});});
+  root.addEventListener('change',e=>{
+    const i=e.target.dataset.yeq;
+    if(i!==undefined){
+      if(e.target.checked)root.querySelectorAll(`[data-yeq="${i}"]`).forEach(x=>{if(x!==e.target)x.checked=false;});
+      const oRow=root.querySelector(`[data-yeq-other-row="${i}"]`);
+      if(oRow){
+        const isOther=[...root.querySelectorAll(`[data-yeq="${i}"]:checked`)].some(x=>x.value==='其他情況');
+        oRow.hidden=!isOther;
+        if(isOther&&e.target.checked&&e.target.value==='其他情況'){const inp=oRow.querySelector('input[data-yeq-other]');if(inp)inp.focus();}
+      }
+    }
+  });
   yeBindAdaptExclusion(root);
   root.addEventListener('click',e=>{const td=e.target.closest('td');if(td&&e.target===td){const cb=td.querySelector('input[data-yeq],input[data-yead]');if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));}}});
 }
@@ -12300,8 +12397,9 @@ function yeManual(s){
     if(!teacher||(!Object.keys(answers).length&&!adapt&&!note))return toast('請填老師姓名，及至少一項調適、觀察或建議。');
     if(picked&&(!(cur.tickets||[]).some(t=>t.id===picked&&t.subject===subject)||(cur.responses||[]).some(x=>x.ticket===picked)))return toast('這份問卷已登記或不適用。');
     if((cur.responses||[]).some(x=>x.subject===subject&&x.teacher===teacher))return toast('已有同一位老師及科目的回覆，請先核對。');
+    const otherNotes=yeCollectQOtherNotes($('#yePaperGrid'),answers);
     const id=picked||((globalThis.crypto && globalThis.crypto.randomUUID) ? globalThis.crypto.randomUUID() : window.__demoUuid());
-    const rec={ticket:id,teacher,subject,note,answers,...(adapt?{adapt}:{}),date:today(),source:'paper'};
+    const rec={ticket:id,teacher,subject,note,answers,...(Object.keys(otherNotes).length?{otherNotes}:{}),...(adapt?{adapt}:{}),date:today(),source:'paper'};
     if(yeRecordResponse(s,cur,rec,picked?null:{id,teacher,subject,scope:scObj,issued:today()})){yeEditor(s);toast('已登記紙本回覆。');}
   });
   $('#mbg .modal').classList.add('wide');
@@ -12310,6 +12408,7 @@ function yeManual(s){
     const t=pending.find(x=>x.id===$('#yePaperTicket').value);
     const sc=t?yeTicketScope(t):yeResolveScope(sub.value,[]);
     root.innerHTML=(sc.showAdapt?yeAdaptGrid(sc,'edit'):'')+yeQGrid(sub.value,'edit',sc);
+    yeSyncAdaptOtherVisibility(root);
   };
   yeQChecks(root);refresh();
   sub.onchange=refresh;$('#yePaperTicket').onchange=e=>{const t=pending.find(x=>x.id===e.target.value);sub.disabled=!!t;if(t){sub.value=t.subject;$('#yePaperTeacher').value=t.teacher||'';}refresh();};
@@ -12581,7 +12680,7 @@ function yeTeacherPack(p){
   return `<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>年終檢討｜教師觀察問卷</title>
   <style>${document.getElementById("keepFont").textContent}
   :root{--sans:"Microsoft JhengHei","PingFang HK","PingFang TC","KEEP HK Sans","Noto Sans CJK HK","Noto Sans CJK TC","Heiti TC",sans-serif}
-  body{margin:0;background:#f4f6f3;color:#183027;font:16px/1.55 var(--sans)}main{max-width:880px;margin:auto;padding:24px 16px}.cover,.sheet{background:#fff;border:1px solid #c9d6cd;padding:22px;margin:0 0 14px}.cover{border-top:5px solid #17594a}h1{margin:.2rem 0 .8rem;font-size:1.5rem}h2{margin:.2rem 0 .5rem;font-size:1.2rem}.eyebrow{margin:0;font-size:10pt;letter-spacing:.04em;color:#4a6357}table.meta,table.roll{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}table.meta th{width:88px;text-align:left;background:#f2f6f3;border:1px solid #cfdcd4;padding:6px 8px;font-weight:600}table.meta td{border:1px solid #cfdcd4;padding:6px 8px}table.roll th,table.roll td{border:1px solid #cfdcd4;padding:5px 7px;text-align:left}table.roll thead th{background:#f2f6f3}table.roll td.mono{font-family:var(--sans)}label{display:block;margin:9px 0}input:not([type=checkbox]),textarea{display:block;width:100%;box-sizing:border-box;padding:8px;font:inherit;background:#fff;border:1px solid #718d7a;border-radius:4px}button{padding:9px 14px;font:inherit;background:#17594a;color:#fff;border:0;border-radius:4px;cursor:pointer}button.ghost{background:#eef3ef;color:#17594a;border:1px solid #b9cbc0}button:disabled{opacity:.6}.tw{overflow:auto}table.ye-qtable{width:100%;border-collapse:collapse;font-size:.9rem}table.ye-qtable th,table.ye-qtable td{border:1px solid #96aaa0;padding:6px;text-align:center}table.ye-qtable th:first-child{text-align:left}table.ye-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}table.ye-table th,table.ye-table td{border:1px solid #96aaa0;padding:6px;text-align:center}table.ye-table th:first-child{text-align:left}table.ye-table tr.ye-sec-row th{background:#e7f1ed;color:#145447;font-weight:700}table.ye-qtable td input,table.ye-adapt-table td input{width:17px;height:17px;accent-color:#17594a}table.ye-adapt-table td:has(input:checked){background:#e5f2ec}table.ye-adapt-table td.ye-na-cell:has(input:checked){background:#f8ece8}.ye-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px;margin:6px 0}small{color:#40534a}.note{font-size:.85rem;color:#40534a;margin:6px 0}.acts{margin:10px 0 0}.print-only{display:none}@media print{@page{size:A4;margin:12mm}body{background:#fff;color:#000}main{max-width:none;padding:0}.cover,.sheet{border:0;padding:0;margin:0}.cover{break-after:page}.sheet{break-before:page}section.sheet:first-of-type{break-before:auto}button,.screen-only,.st,.acts{display:none!important}.print-only{display:block}table.ye-qtable{font-size:10pt}tr{break-inside:avoid}textarea{min-height:25mm}}
+  body{margin:0;background:#f4f6f3;color:#183027;font:16px/1.55 var(--sans)}main{max-width:880px;margin:auto;padding:24px 16px}.cover,.sheet{background:#fff;border:1px solid #c9d6cd;padding:22px;margin:0 0 14px}.cover{border-top:5px solid #17594a}h1{margin:.2rem 0 .8rem;font-size:1.5rem}h2{margin:.2rem 0 .5rem;font-size:1.2rem}.eyebrow{margin:0;font-size:10pt;letter-spacing:.04em;color:#4a6357}table.meta,table.roll{width:100%;border-collapse:collapse;font-size:.88rem;margin:10px 0}table.meta th{width:88px;text-align:left;background:#f2f6f3;border:1px solid #cfdcd4;padding:6px 8px;font-weight:600}table.meta td{border:1px solid #cfdcd4;padding:6px 8px}table.roll th,table.roll td{border:1px solid #cfdcd4;padding:5px 7px;text-align:left}table.roll thead th{background:#f2f6f3}table.roll td.mono{font-family:var(--sans)}label{display:block;margin:9px 0}input:not([type=checkbox]),textarea{display:block;width:100%;box-sizing:border-box;padding:8px;font:inherit;background:#fff;border:1px solid #718d7a;border-radius:4px}button{padding:9px 14px;font:inherit;background:#17594a;color:#fff;border:0;border-radius:4px;cursor:pointer}button.ghost{background:#eef3ef;color:#17594a;border:1px solid #b9cbc0}button:disabled{opacity:.6}.tw{overflow:auto}table.ye-qtable{width:100%;border-collapse:collapse;font-size:.9rem}table.ye-qtable th,table.ye-qtable td{border:1px solid #96aaa0;padding:6px;text-align:center}table.ye-qtable th:first-child{text-align:left}table.ye-table{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}table.ye-table th,table.ye-table td{border:1px solid #96aaa0;padding:6px;text-align:center}table.ye-table th:first-child{text-align:left}table.ye-table tr.ye-sec-row th{background:#e7f1ed;color:#145447;font-weight:700}table.ye-qtable td input,table.ye-adapt-table td input{width:17px;height:17px;accent-color:#17594a}table.ye-adapt-table td:has(input:checked){background:#e5f2ec}table.ye-adapt-table td.ye-na-cell:has(input:checked){background:#f8ece8}.ye-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 14px;margin:6px 0}.ye-q-other-row td{background:#fdfaf0;padding:6px 10px;text-align:left}.ye-q-other-inline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.85rem;margin:0}.ye-q-other-inline input[type=text]{flex:1;min-width:190px;padding:4px 8px;font:inherit;background:#fff;border:1px solid #718d7a;border-radius:4px}small{color:#40534a}.note{font-size:.85rem;color:#40534a;margin:6px 0}.acts{margin:10px 0 0}.print-only{display:none}@media print{@page{size:A4;margin:12mm}body{background:#fff;color:#000}main{max-width:none;padding:0}.cover,.sheet{border:0;padding:0;margin:0}.cover{break-after:page}.sheet{break-before:page}section.sheet:first-of-type{break-before:auto}button,.screen-only,.st,.acts{display:none!important}.print-only{display:block}table.ye-qtable{font-size:10pt}tr{break-inside:avoid}textarea{min-height:25mm}}
     h1,h2{line-height:1.34}h1{font-size:28px}h2{font-size:22px}body{line-height:1.65}
     small{font-size:10pt}table.ye-qtable th,table.ye-qtable td{line-height:1.45}
     @media(max-width:560px){.cover,.sheet{padding:14px}.tw{max-width:100%}table.ye-qtable{min-width:520px}}
@@ -12592,14 +12691,30 @@ function yeTeacherPack(p){
   <script>const P=${cfg};const enc=new TextEncoder(),b64=u=>btoa(String.fromCharCode(...new Uint8Array(u)));
   document.querySelectorAll('.sheet').forEach(sec=>{
     const i=Number(sec.dataset.i), cfg=P.students[i], f=sec.querySelector('form'), st=sec.querySelector('.st'), btn=f.querySelector('button[type=submit]');
+    const syncAdaptNotes=()=>{
+      const sw=f.querySelector('[data-yead-wrap="adOtherSubj"]');
+      if(sw){const on=[0,1,2,3].some(r=>{const el=f.querySelector('[data-yead="ad'+r+'-3"]');return !!(el&&el.checked);});const si=f.querySelector('[data-yead-txt="adOtherSubj"]');sw.style.display=(on||(si&&si.value.trim()))?'':'none';}
+      const dw=f.querySelector('[data-yead-wrap="adOtherDetail"]');
+      if(dw){const on=[0,1,2,3].some(c=>{const el=f.querySelector('[data-yead="ad3-'+c+'"]');return !!(el&&el.checked);});const di=f.querySelector('[data-yead-txt="adOtherDetail"]');dw.style.display=(on||(di&&di.value.trim()))?'':'none';}
+    };
+    syncAdaptNotes();
     f.addEventListener('change',e=>{
       const k=e.target.dataset.yeq;
-      if(k!==undefined&&e.target.checked)f.querySelectorAll('[data-yeq="'+k+'"]').forEach(x=>{if(x!==e.target)x.checked=false;});
+      if(k!==undefined){
+        if(e.target.checked)f.querySelectorAll('[data-yeq="'+k+'"]').forEach(x=>{if(x!==e.target)x.checked=false;});
+        const oRow=f.querySelector('[data-yeq-other-row="'+k+'"]');
+        if(oRow){
+          const isOther=[...f.querySelectorAll('[data-yeq="'+k+'"]:checked')].some(x=>x.value==='其他情況');
+          oRow.hidden=!isOther;
+          if(isOther&&e.target.checked&&e.target.value==='其他情況'){const inp=oRow.querySelector('input[data-yeq-other]');if(inp)inp.focus();}
+        }
+      }
       const ak=e.target.dataset.yead;
       if(ak){
         const mn=/^na([0-3])$/.exec(ak), ma=/^ad([0-3])-([0-3])$/.exec(ak);
         if(mn&&e.target.checked){[0,1,2,3].forEach(j=>{const el=f.querySelector('[data-yead="ad'+mn[1]+'-'+j+'"]');if(el)el.checked=false;});}
         else if(ma&&e.target.checked){const na=f.querySelector('[data-yead="na'+ma[1]+'"]');if(na)na.checked=false;}
+        syncAdaptNotes();
       }
     });
     sec.querySelector('[data-print]').onclick=()=>window.print();
@@ -12607,6 +12722,8 @@ function yeTeacherPack(p){
       e.preventDefault();
       const teacher=f.querySelector('.teacher').value.trim(), note=f.querySelector('.note').value.trim();
       const answers=Object.fromEntries([...f.querySelectorAll('[data-yeq]:checked')].map(x=>[x.dataset.yeq,x.value]));
+      const otherNotes={};
+      f.querySelectorAll('input[data-yeq-other]').forEach(x=>{if(answers[x.dataset.yeqOther]==='其他情況'){const v=x.value.trim().slice(0,120);if(v)otherNotes[x.dataset.yeqOther]=v;}});
       const adapt={};
       f.querySelectorAll('[data-yead]:checked').forEach(x=>{adapt[x.dataset.yead]=true;});
       f.querySelectorAll('[data-yead-txt]').forEach(x=>{const v=x.value.trim();if(v)adapt[x.dataset.yeadTxt]=v;});
@@ -12619,6 +12736,7 @@ function yeTeacherPack(p){
         const aes=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).generateKey({name:'AES-GCM',length:256},true,['encrypt']);
         const iv=crypto.getRandomValues(new Uint8Array(12)), raw=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).exportKey('raw',aes);
         const payload={id:cfg.id,year:P.year,subject:cfg.subject,teacher,note,answers,date:new Date().toISOString().slice(0,10)};
+        if(Object.keys(otherNotes).length) payload.otherNotes=otherNotes;
         if(hasAdapt) payload.adapt=adapt;
         const ct=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'AES-GCM',iv,additionalData:enc.encode(cfg.id)},aes,enc.encode(JSON.stringify(payload)));
         const ek=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'RSA-OAEP'},rsa,raw);
@@ -12659,7 +12777,17 @@ async function yeImport(files){
       if(ans.some(([k,v])=>!allowed.includes(k) || !YE_RATES.includes(v)) || (!ans.length&&!adapt&&!z.note.trim())) throw Error();
       if(!yeEdit(s)) throw Error();
       if((yeData(s).responses||[]).some(r=>r.ticket===t.id)){duplicate++;continue;}
-      const rec={ticket:t.id,teacher:z.teacher.trim(),subject:t.subject,note:z.note.trim(),answers:Object.fromEntries(ans),...(adapt?{adapt}:{}),date:today()};
+      const ansObj=Object.fromEntries(ans);
+      const otherNotes={};
+      if(z.otherNotes&&typeof z.otherNotes==='object'&&!Array.isArray(z.otherNotes)){
+        Object.entries(z.otherNotes).forEach(([k,v])=>{
+          if(allowed.includes(k)&&ansObj[k]==='其他情況'&&typeof v==='string'){
+            const clean=v.trim().slice(0,120);
+            if(clean) otherNotes[k]=clean;
+          }
+        });
+      }
+      const rec={ticket:t.id,teacher:z.teacher.trim(),subject:t.subject,note:z.note.trim(),answers:ansObj,...(Object.keys(otherNotes).length?{otherNotes}:{}),...(adapt?{adapt}:{}),date:today()};
       const d=yeData(s);
       if((d.responses||[]).some(r=>r.subject===rec.subject&&r.teacher===rec.teacher)){duplicate++;continue;}
       if(!yeRecordResponse(s,d,rec)) throw Error();
@@ -12729,7 +12857,7 @@ async function yeReplyFile(t,s,rec){
   const ek=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'RSA-OAEP'},pub,raw);
   const aes=await imp(raw);
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  const body=JSON.stringify({id:t.id,subject:t.subject,year:s.year,teacher:rec.teacher,note:rec.note,answers:rec.answers,...(rec.adapt?{adapt:rec.adapt}:{})});
+  const body=JSON.stringify({id:t.id,subject:t.subject,year:s.year,teacher:rec.teacher,note:rec.note,answers:rec.answers,...(rec.otherNotes&&Object.keys(rec.otherNotes).length?{otherNotes:rec.otherNotes}:{}),...(rec.adapt?{adapt:rec.adapt}:{})});
   const ct=await (window.__DEMO_SUBTLE__ || (globalThis.crypto && globalThis.crypto.subtle)).encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(t.id)},aes,new TextEncoder().encode(body));
   return {kind:'keep-review-1',id:t.id,ek:b64(new Uint8Array(ek)),iv:b64(iv),ct:b64(new Uint8Array(ct))};
 }
@@ -12764,19 +12892,21 @@ function yeFillMine(s,t){
   const cl=$('#yfClear');
   if(cl) cl.onclick=()=>{
     $('#yfGrid').innerHTML=renderFormGrid();
+    yeSyncAdaptOtherVisibility($('#yfGrid'));
     const note=$('#yfNote'); if(note) note.value='';
     toast('已清空選項及建議。');
   };
   const gather=()=>{
     const name=($('#yfName').value||'').trim();
     const answers=Object.fromEntries($$('#yfGrid [data-yeq]:checked').map(x=>[x.dataset.yeq,x.value]));
+    const otherNotes=yeCollectQOtherNotes($('#yfGrid'),answers);
     const rawAd=yeCollectAdapt($('#yfGrid'));
     const adapt=rawAd?yeSanitizeAdapt(rawAd,sc.adaptCols):null;
     const note=($('#yfNote').value||'').trim();
     if(!name){ toast('請填教師姓名。'); return null; }
     if(adapt&&adapt.error==='conflict'){ toast('2.1 調適不可同時勾選各科與「不需要調適」。'); return null; }
     if(!Object.keys(answers).length&&!adapt&&!note){ toast('請至少剔一項調適／觀察，或寫下觀察建議。'); return null; }
-    return {ticket:t.id,teacher:name,subject:t.subject,note,answers,...(adapt?{adapt}:{}),date:today()};
+    return {ticket:t.id,teacher:name,subject:t.subject,note,answers,...(Object.keys(otherNotes).length?{otherNotes}:{}),...(adapt?{adapt}:{}),date:today()};
   };
   const sv=$('#yfSave');
   if(sv) sv.onclick=async()=>{
@@ -12836,7 +12966,7 @@ function yeViewMine(x){
    +'<p>'+esc(x.s.year)+' 學年　科目／角色：<b>'+esc(x.t.subject||rec.subject||'')+'</b>　交回日期：'+esc(String(rec.date||'').slice(0,10))+'</p>'
    +(adLines.length?'<div class="call info" style="margin:8px 0"><b>2.1 學與教調適：</b><br>'+adLines.map(esc).join('<br>')+'</div>':'')
    +(Object.keys(answers).length?'<div class="tw"><table class="ye-table"><thead><tr><th>觀察項目</th><th style="width:180px">你的評語</th></tr></thead><tbody>'
-   +Object.keys(answers).map(i=>'<tr><th scope="row">'+esc(YE_ITEMS[i]||i)+'</th><td>'+esc(answers[i])+'</td></tr>').join('')
+   +Object.keys(answers).map(i=>'<tr><th scope="row">'+esc(YE_ITEMS[i]||i)+'</th><td>'+esc(answers[i])+(rec.otherNotes&&rec.otherNotes[i]?'<div class="hint">註明：'+esc(rec.otherNotes[i])+'</div>':'')+'</td></tr>').join('')
    +'</tbody></table></div>':'')
    +(rec.note?'<label class="f">觀察例子或建議<textarea rows="4" readonly>'+esc(rec.note)+'</textarea></label>':'')
    +'<p class="hint">已交回的回覆不能在老師端修改。</p></div><div class="mf"><button class="btn ghost" data-close>關閉</button></div>',()=>{});
@@ -13054,7 +13184,7 @@ function yeReviewPaper(s){
     ${grid(['項目',...YE_SUB_HDR,'不需要調適'],YE_AD.map((x,i)=>[esc(x),...YE_SUB.map((_,j)=>chk('ad'+i+'-'+j)),chk('na'+i)]))}<p class="ye-answer">其他科目註明：${txt('adOtherSubj')}　｜　2.1.4 其他＊：${txt('adOtherDetail')}</p><p class="ye-answer">補充說明：${txt('learningNote')}</p>
     <p>2.2 測考方面</p><p>${YE_EX.map((x,i)=>chk('ex'+i)+' '+esc(x)).join('　')}</p><p class="ye-answer">詳情（包括讀卷科目）：${txt('examNote')}</p><p>${yeTick(r.examState==='學生不需要測考調適')} 學生不需要測考調適　${yeTick(r.examState==='沒有提供測考調適')} 沒有提供測考調適，原因：${txt('examWhy')}</p>
     <div class="ye-review-next"><p class="ye-review-ref">個別學生年終檢討表（續）　${esc(s.year)} 學年　${esc(s.cls)}　${esc(s.name)}</p><h3>3. 學生在學期終與學期初的表現比較</h3>
-    <table class="ye-table"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${YE_ITEM_GROUPS.map(g=>`<tr class="ye-sec-row"><th colspan="${YE_RATES.length+1}">${esc(g.title)}</th></tr>${g.items.map(([i])=>`<tr><td>${g.code}.${i-g.items[0][0]+1} ${esc(YE_ITEMS[i])}</td>${YE_RATES.map(y=>`<td>${yeTick(y===r['rate'+i])}</td>`).join('')}</tr>`).join('')}`).join('')}</tbody></table>
+    <table class="ye-table"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th>${esc(x)}</th>`).join('')}<th style="width:28mm">「其他情況」，請註明</th></tr></thead><tbody>${YE_ITEM_GROUPS.map(g=>`<tr class="ye-sec-row"><th colspan="${YE_RATES.length+2}">${esc(g.title)}</th></tr>${g.items.map(([i])=>`<tr><td>${g.code}.${i-g.items[0][0]+1} ${esc(YE_ITEMS[i])}</td>${YE_RATES.map(y=>`<td>${yeTick(y===r['rate'+i])}</td>`).join('')}<td class="ye-answer" style="text-align:left">${r['rate'+i]==='其他情況'?esc(r['rateOther'+i]||''):''}</td></tr>`).join('')}`).join('')}</tbody></table>
     <p>${esc(YE_RATE_FOOTNOTE)}</p><p class="ye-answer">非學科範疇／其他情況：${txt('performanceNote')}</p>
     <h3>4. 家校合作</h3><p>家長參與活動：${YE_HOME.map((x,i)=>chk('home'+i)+' '+esc(x)).join('　')}</p><p>其他活動：${txt('homeOther')}</p>
     <p>家長對整體支援的評價：${YE_PARENT.map(x=>yeTick(r.parentRating===x)+' '+x).join('　')}</p><p>有否以家長意見書表達意見：${txt('parentReceived')}</p><p class="ye-answer">家長對下學年支援計劃的意見：${txt('parentNext')}</p>
@@ -13253,10 +13383,16 @@ function ysrSave(patch, opts={}){
   if (!S.data.settings) S.data.settings = {};
   if (!S.data.settings.schoolReviews || typeof S.data.settings.schoolReviews !== 'object') S.data.settings.schoolReviews = {};
   const cur = ysrData(y);
-  const next = Object.assign({}, cur, patch, {
+  const nextText = Object.assign({}, cur.text, patch.text || {});
+  if (Array.isArray(patch.deleteTextKeys)) {
+    patch.deleteTextKeys.forEach(k => { delete nextText[k]; });
+  }
+  const cleanPatch = Object.assign({}, patch);
+  delete cleanPatch.deleteTextKeys;
+  const next = Object.assign({}, cur, cleanPatch, {
     p1: Object.assign({}, cur.p1, patch.p1 || {}),
     checks: Object.assign({}, cur.checks, patch.checks || {}),
-    text: Object.assign({}, cur.text, patch.text || {}),
+    text: nextText,
     lsgOverrides: patch.lsgOverrides !== undefined ? patch.lsgOverrides : Object.assign({}, cur.lsgOverrides),
     updatedAt: nowStr()
   });
@@ -13281,15 +13417,42 @@ function ysrComputeAuto(includeDrafts){
   const currCounts = [0,1,2,3].map(j => counted.filter(s => !!(yeData(s).fields || {})[`ad0-${j}`]).length);
   const currOtherNames = [];
   counted.forEach(s => {
-    const f = yeData(s).fields || {};
-    if (f['ad0-3'] && f.adOtherSubj) {
-      String(f.adOtherSubj).split(/[、,，;；]+/).map(x=>x.trim()).filter(Boolean).forEach(n => {
-        if (!currOtherNames.includes(n)) currOtherNames.push(n);
+    const d = yeData(s), f = d.fields || {};
+    if (f['ad0-3']) {
+      const raw = String(f.adOtherSubj || '').trim();
+      const sources = raw ? [raw] : (d.responses || []).filter(r => r && r.adapt && r.adapt['ad0-3'] && r.adapt.adOtherSubj).map(r => String(r.adapt.adOtherSubj));
+      sources.forEach(srcTxt => {
+        srcTxt.split(/[、,，;；]+/).map(x=>x.trim()).filter(Boolean).forEach(n => {
+          if (!currOtherNames.includes(n)) currOtherNames.push(n);
+        });
       });
     }
   });
-  // 2.II / III / IV 11x5 matrix
+  // 2.II / III / IV 11x5 matrix + 「其他情況」 notes + row validation
   const matrix = YE_ITEMS.map((_, i) => YE_RATES.map(rate => counted.filter(s => (yeData(s).fields || {})['rate'+i] === rate).length));
+  const otherNotesAuto = YE_ITEMS.map((_, i) => {
+    const notes = [];
+    counted.forEach(s => {
+      const d = yeData(s), f = d.fields || {};
+      if (f['rate'+i] !== '其他情況') return;
+      const raw = String(f['rateOther'+i] || '').trim();
+      const sources = raw ? [raw] : (d.responses || []).filter(r => r && r.answers && r.answers[i] === '其他情況' && r.otherNotes && r.otherNotes[i]).map(r => String(r.otherNotes[i]));
+      sources.forEach(srcTxt => {
+        srcTxt.split(/[;；\n]+/).map(x => x.trim()).filter(Boolean).forEach(n => {
+          if (!notes.includes(n)) notes.push(n);
+        });
+      });
+    });
+    return notes.join('；');
+  });
+  const rowChecks = YE_ITEMS.map((_, i) => {
+    const sum = matrix[i].reduce((a, b) => a + b, 0);
+    const expected = counted.length;
+    const diff = expected - sum;
+    const missingStudents = counted.filter(s => !YE_RATES.includes((yeData(s).fields || {})['rate'+i]));
+    return { idx: i, sum, expected, diff, ok: sum === expected, missingStudents };
+  });
+  const mismatchRows = rowChecks.filter(rc => !rc.ok);
   const parentCounts = YE_PARENT.map(rate => counted.filter(s => (yeData(s).fields || {}).parentRating === rate).length);
   // Part 7 LSG auto-pull
   let lsgAuto = { available: false, a: 0, b: 0, d_n: 0, d_amt: 0, e_n: 0, e_amt: 0, f_n: 0, f_amt: 0, g_n: 0, g_amt: 0, h_amt: 0, h_est: 0, i_amt: 0, j_amt: 0, note: '' };
@@ -13331,7 +13494,7 @@ function ysrComputeAuto(includeDrafts){
   return {
     all, reviewed, draftWithData, counted, missing,
     totalX: all.length, doneY: counted.length, remainZ: missing.length,
-    currCounts, currOtherNames, matrix, parentCounts,
+    currCounts, currOtherNames, matrix, otherNotesAuto, rowChecks, mismatchRows, parentCounts,
     lsgAuto,
     p6: { all: p6All, excludedAla: p6Ala, sen: p6Sen, a: p6A, b: p6B, c: p6C, pending: p6Pending, bPct: p6Pct(p6B), cPct: p6Pct(p6C), balanced: p6A === p6B + p6C }
   };
@@ -13370,6 +13533,17 @@ function renderSchoolYearEnd(slot){
   };
   const part2StatusCls = auto.remainZ > 0 ? 'warn' : 'ok';
   const p6BalancedCls = auto.p6.balanced ? 'ok' : 'warn';
+  const autoOtherSubj = auto.currOtherNames.join('、');
+  const hasManualOtherSubj = Object.prototype.hasOwnProperty.call(sr.text, 'p2_other_subj');
+  const p2OtherSubjVal = hasManualOtherSubj ? sr.text.p2_other_subj : autoOtherSubj;
+  const p2OtherNoteVal = i => Object.prototype.hasOwnProperty.call(sr.text, 'p2_other_' + i) ? sr.text['p2_other_' + i] : auto.otherNotesAuto[i];
+  const itemCodeLabel = i => {
+    for (const g of YE_ITEM_GROUPS) {
+      const hit = g.items.find(([idx]) => idx === i);
+      if (hit) return `${g.schTitle.split(' ')[0]} ${hit[1]} ${YE_ITEMS[i]}`;
+    }
+    return YE_ITEMS[i] || '';
+  };
   const principalDef = sr.text.principal || (typeof schoolDefaultPrincipal === 'function' ? schoolDefaultPrincipal() : '');
   const schoolDef = sr.text.schoolName || yeSchool();
   const dateDef = sr.text.signDate || today();
@@ -13386,6 +13560,17 @@ function renderSchoolYearEnd(slot){
       </div>
     </div>
 
+    ${auto.mismatchRows.length ? `<div class="call err ysr-mismatch-banner" id="ysrTopMismatchBanner" role="alert">
+      <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <b>⚠ 核數警告：第 2 部分有 ${auto.mismatchRows.length} 個項目橫向總和與總份數（${auto.doneY} 份）不符</b>
+        <button type="button" class="btn sm ghost" id="ysrJumpPart2">前往第 2 部分核對 ↓</button>
+      </div>
+      <p class="small" style="margin:4px 0 6px">抄入 SEMIS 前請先修正漏填或重複的個別年終檢討紀錄，確保各項橫向總和皆等於 ${auto.doneY}。</p>
+      <details class="ysr-missing"><summary>展開查看未夾數項目明細（${auto.mismatchRows.length} 項）</summary>
+        <ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px">${auto.mismatchRows.map(rc => `<li style="margin:4px 0"><b>${esc(itemCodeLabel(rc.idx))}</b>：目前 ${rc.sum} / ${rc.expected}（${rc.diff > 0 ? '尚欠 ' + rc.diff : '超出 ' + (-rc.diff)} 份）${rc.missingStudents.length ? ' — 待補填：' + rc.missingStudents.map(s => `<button type="button" class="btn sm ghost" style="padding:1px 6px;font-size:11.5px;margin:2px 2px 0 0" data-ysr-open-stu="${esc(s.id)}">${esc(s.cls + ' ' + s.name)}</button>`).join('') : ''}</li>`).join('')}</ul>
+      </details>
+    </div>` : ''}
+
     <div class="card ysr-card"><div class="card-h ysr-part-h"><h3>1. 本校在照顧有特殊教育需要學生方面的情況</h3><span class="hint">管理層自評 · 請於每項選一格</span></div><div class="card-b">
       <div class="tw"><table class="ysr-matrix"><thead><tr><th>範疇</th>${YSR_SAT.map(x=>`<th style="width:82px">${x}</th>`).join('')}</tr></thead><tbody>
       ${YSR_P1_SECTIONS.map(sec=>`<tr class="ysr-sec"><th colspan="5">${esc(sec.title)}</th></tr>${sec.items.map(([code,label,noteKey,notePh])=>{
@@ -13395,7 +13580,8 @@ function renderSchoolYearEnd(slot){
       </tbody></table></div>
     </div></div>
 
-    <div class="card ysr-card"><div class="card-h ysr-part-h"><h3>2. 個別學生年終檢討自動彙總</h3><span class="ysr-badge-auto">自動抓數</span></div><div class="card-b">
+    <div class="card ysr-card" id="ysrPart2Card"><div class="card-h ysr-part-h"><h3>2. 個別學生年終檢討自動彙總（對齊 SEMIS）</h3><div class="row" style="gap:6px;flex-wrap:wrap"><span class="ysr-badge-auto">自動抓數</span><span class="${auto.mismatchRows.length?'ysr-val-warn':'ysr-val-ok'}">${auto.mismatchRows.length?`⚠ ${auto.mismatchRows.length} 項未夾數`:'✓ 全部 11 項已夾數'}</span></div></div><div class="card-b">
+      <div class="ysr-semis-lead"><b>2.</b> 根據 <span class="ysr-n-box" id="ysrCountN">${auto.doneY}</span> 份「個別學生年終檢討表」所搜集的資料，統計全校在下列各項目的數目：</div>
       <div class="call ${part2StatusCls}" style="margin-bottom:10px">
         <b>本學年共 ${auto.totalX} 名 SEN 學生，已完成 ${auto.doneY} 份個別年終檢討（尚欠 ${auto.remainZ} 份未計入）</b>
         <div class="row" style="gap:14px;margin-top:6px;flex-wrap:wrap;align-items:center">
@@ -13404,12 +13590,24 @@ function renderSchoolYearEnd(slot){
         ${auto.missing.length?`<details class="ysr-missing"><summary>查看未計入學生（${auto.missing.length} 名，按姓名可直接開啟補填）</summary><div class="ysr-missing-list">${auto.missing.map(s=>`<button type="button" class="btn sm ghost" data-ysr-open-stu="${esc(s.id)}">${esc(s.cls+' '+s.name)}</button>`).join('')}</div></details>`:''}
       </div>
       <h4 style="margin:8px 0 6px">I. 需要課程調適的科目及學生人數（統計「2.1.1 課程」）</h4>
-      <div class="tw"><table class="ysr-matrix" style="max-width:560px"><thead><tr><th>科目</th><th style="width:140px">學生人數</th></tr></thead><tbody>
-        ${YE_SUB.map((sub,j)=>`<tr><td>${esc(sub)}${j===3&&auto.currOtherNames.length?` <span class="hint">（已註明：${esc(auto.currOtherNames.join('、'))}）</span>`:''}</td><td class="ctr"><b>${auto.currCounts[j]}</b></td></tr>`).join('')}
+      <div class="tw"><table class="ysr-matrix" style="max-width:740px"><thead><tr><th>科目</th><th style="width:120px">學生人數</th></tr></thead><tbody>
+        ${YE_SUB.map((sub,j)=>`<tr><td>${j===3?`其他科目（請註明：<input type="text" class="ysr-inline-in" data-ysr-txt="p2_other_subj" maxlength="200" placeholder="自動彙整個別表格填寫的科目，可手動編輯" value="${esc(p2OtherSubjVal)}">）${write&&hasManualOtherSubj&&p2OtherSubjVal!==autoOtherSubj?`<button type="button" class="btn sm ghost ysr-reset-mini" data-ysr-reset-txt="p2_other_subj" title="還原為自動彙整：${esc(autoOtherSubj||'（空）')}">↺ 還原自動彙整</button>`:''}`:esc(sub)}</td><td class="ctr"><b>${auto.currCounts[j]}</b></td></tr>`).join('')}
       </tbody></table></div>
       <h4 style="margin:14px 0 6px">II. 社交適應行為、III. 學習表現、IV. 學習態度和自我效能（各評級人數分佈）</h4>
-      <div class="tw"><table class="ysr-matrix"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th style="width:94px">${esc(x)}</th>`).join('')}</tr></thead><tbody>
-        ${YE_ITEM_GROUPS.map(g=>`<tr class="ysr-sec"><th colspan="6">${esc(g.schTitle)}</th></tr>${g.items.map(([i,code])=>`<tr><td><b>${code}</b> ${esc(YE_ITEMS[i])}</td>${YE_RATES.map((_,ri)=>`<td class="ctr"><b>${auto.matrix[i][ri]}</b></td>`).join('')}</tr>`).join('')}`).join('')}
+      <div class="tw"><table class="ysr-matrix"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th style="width:74px">${esc(x)}</th>`).join('')}<th style="width:168px">橫向核對（應為 ${auto.doneY}）</th><th style="min-width:190px">「其他情況」，請註明</th></tr></thead><tbody>
+        ${YE_ITEM_GROUPS.map(g=>`<tr class="ysr-sec"><th colspan="8">${esc(g.schTitle)}</th></tr>${g.items.map(([i,code])=>{
+          const rc = auto.rowChecks[i];
+          const othCnt = auto.matrix[i][4];
+          const val = othCnt > 0 ? p2OtherNoteVal(i) : '';
+          const isMan = othCnt > 0 && Object.prototype.hasOwnProperty.call(sr.text, 'p2_other_' + i) && val !== auto.otherNotesAuto[i];
+          const othCell = othCnt > 0
+            ? `<div class="ysr-other-cell-wrap"><input type="text" data-ysr-txt="p2_other_${i}" maxlength="200" placeholder="請註明「其他情況」內容" value="${esc(val)}">${write&&isMan?`<button type="button" class="btn sm ghost ysr-reset-mini" data-ysr-reset-txt="p2_other_${i}" title="還原自動彙整：${esc(auto.otherNotesAuto[i]||'（空）')}">↺</button>`:''}</div>`
+            : `<input type="text" class="ysr-other-zero" value="" readonly tabindex="-1" placeholder="—" title="本項「其他情況」人數為 0">`;
+          const valBadge = rc.ok
+            ? `<span class="ysr-val-ok">✓ 符合（${rc.expected}/${rc.expected}）</span>`
+            : `<span class="ysr-val-warn">⚠ 不符（${rc.sum} / ${rc.expected}，${rc.diff>0?'尚欠 '+rc.diff:'超出 '+(-rc.diff)} 份）</span>`;
+          return `<tr${rc.ok?'':' class="ysr-row-mismatch"'}><td><b>${code}</b> ${esc(YE_ITEMS[i])}</td>${YE_RATES.map((_,ri)=>`<td class="ctr"><b>${auto.matrix[i][ri]}</b></td>`).join('')}<td class="ctr">${valBadge}</td><td>${othCell}</td></tr>`;
+        }).join('')}`).join('')}
       </tbody></table></div>
       <p class="hint" style="margin-top:6px">${esc(YE_RATE_FOOTNOTE)}</p>
     </div></div>
@@ -13500,6 +13698,13 @@ function renderSchoolYearEnd(slot){
   if (refBtn) refBtn.onclick = () => { renderSchoolYearEnd(slot); toast('已重新同步最新個別檢討、LSG 及升中轉交數據。'); };
   const prBtn = $('#ysrPrintBtn', slot);
   if (prBtn) prBtn.onclick = yeSchoolPrintDialog;
+  const jpBtn = $('#ysrJumpPart2', slot);
+  if (jpBtn) jpBtn.onclick = () => $('#ysrPart2Card', slot)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  $$('[data-ysr-reset-txt]', slot).forEach(b => b.onclick = () => {
+    ysrSave({ deleteTextKeys: [b.dataset.ysrResetTxt] });
+    renderSchoolYearEnd(slot);
+    toast('已還原為自動彙整內容。');
+  });
   $$('[data-ysr-open-stu]', slot).forEach(b => b.onclick = () => {
     const s = yeStudents().find(x => x.id === b.dataset.ysrOpenStu);
     if (s) yeEditor(s);
@@ -13530,6 +13735,8 @@ function yeSchoolReviewPaper(){
   const lsg = ysrResolveLsg(auto.lsgAuto, sr.lsgOverrides);
   const prevYr = ysrPrevYearStr(S.year) || '____/__';
   const _st = (S.data && S.data.settings) || {};
+  const p2OtherSubjPaper = Object.prototype.hasOwnProperty.call(sr.text, 'p2_other_subj') ? sr.text.p2_other_subj : auto.currOtherNames.join('、');
+  const p2OtherNotePaper = i => Object.prototype.hasOwnProperty.call(sr.text, 'p2_other_' + i) ? sr.text['p2_other_' + i] : auto.otherNotesAuto[i];
   const principal = sr.text.principal || (typeof schoolDefaultPrincipal === 'function' ? schoolDefaultPrincipal() : '');
   const school = sr.text.schoolName || yeSchool();
   const signDate = sr.text.signDate || '';
@@ -13551,10 +13758,10 @@ function yeSchoolReviewPaper(){
       <h3>2. 根據 ${auto.doneY} 份「個別學生年終檢討表」所搜集的資料，統計全校在下列各項目的數目：</h3>
       <h4>I 需要課程調適的科目及學生人數：</h4>
       <table class="ye-table" style="width:72%"><thead><tr><th>科目</th><th style="width:32mm">學生人數</th></tr></thead><tbody>
-        ${YE_SUB.map((sub,j)=>`<tr><td>${esc(sub)}${j===3&&auto.currOtherNames.length?`（${esc(auto.currOtherNames.join('、'))}）`:''}</td><td class="ctr"><b>${auto.currCounts[j]}</b></td></tr>`).join('')}
+        ${YE_SUB.map((sub,j)=>`<tr><td>${j===3?`其他科目（請註明：${esc(p2OtherSubjPaper||'＿＿＿＿＿＿')}）`:esc(sub)}</td><td class="ctr"><b>${auto.currCounts[j]}</b></td></tr>`).join('')}
       </tbody></table>
-      <table class="ye-table"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th style="width:18mm">${esc(x)}</th>`).join('')}</tr></thead><tbody>
-        ${YE_ITEM_GROUPS.map(g=>`<tr class="ysr-sec"><th colspan="6">${esc(g.schTitle)}</th></tr>${g.items.map(([i,code])=>`<tr><td>${code} ${esc(YE_ITEMS[i])}</td>${YE_RATES.map((_,ri)=>`<td class="ctr">${auto.matrix[i][ri]}</td>`).join('')}</tr>`).join('')}`).join('')}
+      <table class="ye-table"><thead><tr><th>範疇</th>${YE_RATES.map(x=>`<th style="width:16mm">${esc(x)}</th>`).join('')}<th style="width:30mm">「其他情況」，請註明</th></tr></thead><tbody>
+        ${YE_ITEM_GROUPS.map(g=>`<tr class="ysr-sec"><th colspan="7">${esc(g.schTitle)}</th></tr>${g.items.map(([i,code])=>`<tr><td>${code} ${esc(YE_ITEMS[i])}</td>${YE_RATES.map((_,ri)=>`<td class="ctr">${auto.matrix[i][ri]}</td>`).join('')}<td style="text-align:left">${auto.matrix[i][4]>0?esc(p2OtherNotePaper(i)):''}</td></tr>`).join('')}`).join('')}
       </tbody></table>
       <p class="ysr-note">${esc(YE_RATE_FOOTNOTE)}</p>
       <h3>3. 大部分有特殊教育需要學生的家長對學校提供的支援措施感到：</h3>
@@ -23187,7 +23394,8 @@ function mergeAnnualReview(a, b) {
     if (existing) {
       const mAns = Object.assign({}, existing.answers || {}, r.answers || {});
       const mAd = (existing.adapt || r.adapt) ? yeMergeAdaptObj(existing.adapt, r.adapt) : undefined;
-      rMap.set(r.ticket, Object.assign({}, existing, r, { answers: mAns, ...(mAd ? { adapt: mAd } : {}) }));
+      const mOth = (existing.otherNotes || r.otherNotes) ? Object.assign({}, existing.otherNotes || {}, r.otherNotes || {}) : undefined;
+      rMap.set(r.ticket, Object.assign({}, existing, r, { answers: mAns, ...(mAd ? { adapt: mAd } : {}), ...(mOth ? { otherNotes: mOth } : {}) }));
       return;
     }
     const sk = String(r.subject || '') + '|' + String(r.teacher || '');
@@ -24602,10 +24810,11 @@ const DemoServer = {
 
     // Generate RSA ticket pairs for Year-End demo
     const kChen1 = await yeKeys(), kChen2 = await yeKeys();
-    const kLee1  = await yeKeys(), kLee2  = await yeKeys();
+    const kLee1  = await yeKeys(), kLee2  = await yeKeys(), kSup1 = await yeKeys();
     const tChen1 = { id: 'ye-chen-1a-01', teacher: '陳主任', staffId: stSenco.id, subject: '班主任', scope: { role: 'homeroom', taughtSubs: ['中文'], showAdapt: true, adaptCols: [0,1,2,3], items: [0,1,2,3,4,5,6,7,8,9,10] }, issued: tPrev3, ch: 'el', pub: kChen1.pub, priv: kChen1.priv };
     const tLee1  = { id: 'ye-lee-1a-01',  teacher: '李老師', staffId: stLee.id,   subject: '中文',   scope: { role: 'subject', taughtSubs: ['中文'], showAdapt: true, adaptCols: [0], items: [4] }, issued: tPrev3, ch: 'el', pub: kLee1.pub,  priv: kLee1.priv };
     const tLee2  = { id: 'ye-lee-1a-02',  teacher: '李老師', staffId: stLee.id,   subject: '中文',   scope: { role: 'subject', taughtSubs: ['中文'], showAdapt: false, adaptCols: [], items: [4] }, issued: tPrev3, ch: 'el', pub: kLee2.pub,  priv: kLee2.priv };
+    const tSup1  = { id: 'ye-sup-1a-01',  teacher: '張支援', staffId: stSup.id,   subject: '小學人文', scope: { role: 'subject', taughtSubs: ['小學人文'], showAdapt: true, adaptCols: [3], items: [7] }, issued: tPrev3, ch: 'el', pub: kSup1.pub, priv: kSup1.priv };
 
     const students = [
       {
@@ -24651,10 +24860,10 @@ const DemoServer = {
             status: '已覆核', date: tPrev1, staff: '陳主任', role: '特殊教育需要統籌主任', signDate: tPrev1,
             teachers: '2', eps: '1', social: '0', studentHere: '有', ncs: '否',
             'support0-0': true, 'support2-0': true, 'more0': true,
-            'ad0-0': true, 'ad1-0': true, 'ad1-1': true, 'na2': true, 'na3': true,
+            'ad0-0': true, 'ad0-3': true, adOtherSubj: '小學人文', 'ad1-0': true, 'ad1-1': true, 'na2': true, 'ad3-0': true, adOtherDetail: '座位靠近講台並使用視覺時間表',
             'ex1': true, 'ex4': true,
             rate0: '一向良好', rate1: '有少許進步', rate2: '一向良好', rate3: '有顯著進步',
-            rate4: '有顯著進步', rate5: '有少許進步', rate6: '一向良好', rate7: '有顯著進步',
+            rate4: '有顯著進步', rate5: '有少許進步', rate6: '一向良好', rate7: '其他情況', rateOther7: '本學期轉入新興趣小組，持續觀察中',
             rate8: '有少許進步', rate9: '有顯著進步', rate10: '有少許進步',
             parentReceived: '有', parentRating: '十分滿意', home0: true, home1: true,
             plan0: '不會', why0: '現行支援適切，下學年繼續保留。',
@@ -24664,9 +24873,10 @@ const DemoServer = {
             summary: '課堂專注時間較學期初明顯延長，可繼續使用視覺時間表。',
             _savedAt: tPrev1 + ' 16:30'
           },
-          tickets: [tChen1, tLee1],
+          tickets: [tChen1, tLee1, tSup1],
           responses: [
-            { ticket: tLee1.id, teacher: '李老師', subject: '中文', answers: { 4: '有顯著進步' }, adapt: { 'ad0-0': true, 'ad1-0': true }, note: '參與小組朗讀時專注度提升。', date: tPrev1 }
+            { ticket: tLee1.id, teacher: '李老師', subject: '中文', answers: { 4: '有顯著進步' }, adapt: { 'ad0-0': true, 'ad1-0': true }, note: '參與小組朗讀時專注度提升。', date: tPrev1 },
+            { ticket: tSup1.id, teacher: '張支援', subject: '小學人文', answers: { 7: '其他情況' }, otherNotes: { 7: '本學期轉入新興趣小組，持續觀察中' }, adapt: { 'ad0-3': true, adOtherSubj: '小學人文' }, note: '於人文科小組活動中漸適應協作流程。', date: tPrev1 }
           ]
         },
         p1d: { pre: { got: true, cats: ['自閉症／發展遲緩'] }, t1: { got: true, from: '幼稚園到校支援' }, consent: { state: 'agree', date: '2026-09-10' }, eii: { state: 'done', result: '有輕微學習困難', date: '2026-10-15' } }
