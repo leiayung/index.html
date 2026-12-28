@@ -1947,6 +1947,8 @@ html.demo-embed #demoBarRestore,
 html.demo-embed #demoStage,
 html.demo-embed #demoPill,
 html.demo-embed #demoSheet { display: none !important; }
+html.demo-embed.demo-dev-iphone .rail { padding-top: 26px !important; }
+html.demo-embed.demo-dev-iphone #gate { padding-top: 26px; }
 
 #demoStudioBar {
   display: none;
@@ -2020,34 +2022,36 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 .demo-stage-row {
   flex: 1; width: 100%; min-height: 0; display: flex; align-items: flex-start; justify-content: center; gap: 22px;
 }
-.demo-dev-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.demo-dev-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; min-width: 0; }
 .demo-dev-head {
-  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px; min-height: 34px; box-sizing: border-box;
   background: rgba(255,255,255,.86); border: 1px solid var(--line);
   border-radius: 999px; padding: 4px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink);
-  box-shadow: 0 2px 6px rgba(15,35,30,.08);
+  box-shadow: 0 2px 6px rgba(15,35,30,.08); white-space: nowrap;
 }
 .demo-dev-head select, .demo-dev-head button {
   font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line);
   background: #fff; color: var(--ink); cursor: pointer; font-weight: 600; height: 24px;
 }
 .demo-dev-head button.on { background: var(--pine); color: #fff; border-color: var(--pine); }
-.demo-scale-slot { position: relative; overflow: visible; }
+.demo-scale-slot { position: relative; overflow: visible; margin: 0; }
 .demo-bezel {
   background: #141a19; border: 2px solid #2b3533;
-  box-shadow: 0 24px 60px rgba(10,25,22,.32), inset 0 0 0 2px rgba(255,255,255,.06);
-  position: relative; transform-origin: top left;
+  padding: 10px; border-radius: 24px;
+  box-shadow: 0 20px 50px rgba(10,25,22,.26), inset 0 0 0 1px rgba(255,255,255,.08);
+  position: relative; transform-origin: top left; box-sizing: border-box;
 }
-.demo-bezel.ipad { padding: 16px; border-radius: 26px; }
-.demo-bezel.iphone { padding: 18px 12px 14px; border-radius: 42px; }
+.demo-bezel.ipad { padding: 10px; border-radius: 24px; }
+.demo-bezel.iphone { padding: 10px; border-radius: 34px; }
 .demo-bezel.iphone::before {
-  content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
-  width: 84px; height: 6px; border-radius: 99px; background: #2d3835; z-index: 3;
+  content: ''; position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  width: 76px; height: 12px; border-radius: 999px; background: #141a19; z-index: 3;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.08); pointer-events: none;
 }
 .demo-bezel iframe {
   display: block; border: 0; background: #fff; border-radius: 14px;
 }
-.demo-bezel.iphone iframe { border-radius: 28px; }
+.demo-bezel.iphone iframe { border-radius: 24px; }
 
 /* Mobile / iPad top-level floating Demo pill & sheet (hidden on desktop & inside embeds) */
 #demoPill, #demoSheet { display: none; }
@@ -23409,7 +23413,11 @@ const embedCfg = window.__DEMO_EMBED_CFG__ || null;
 const hashStr = (location.hash || '').replace(/^#/, '');
 const hashParams = new URLSearchParams(hashStr);
 const IS_EMBED = !!embedCfg || hashParams.get('demo-embed') === '1';
-if (IS_EMBED) document.documentElement.classList.add('demo-embed');
+const EMBED_DEV = (embedCfg && embedCfg.dev) || hashParams.get('dev') || '';
+if (IS_EMBED) {
+  document.documentElement.classList.add('demo-embed');
+  if (EMBED_DEV) document.documentElement.classList.add('demo-dev-' + EMBED_DEV);
+}
 
 function safeToday() {
   try { if (typeof today === 'function') return today(); } catch (e) {}
@@ -24436,18 +24444,18 @@ renderSettings = function() {
 
 /* ---------- Top-Level Studio Chrome (Desktop + Mobile Pill) ---------- */
 let PRISTINE_DOC = '';
-function frameHashUrl(role, view, fid) {
+function frameHashUrl(role, view, fid, dev) {
   const base = location.href.split('#')[0];
-  return `${base}#demo-embed=1&role=${encodeURIComponent(role)}&view=${encodeURIComponent(view || 'students')}&fid=${encodeURIComponent(fid)}`;
+  return `${base}#demo-embed=1&role=${encodeURIComponent(role)}&view=${encodeURIComponent(view || 'students')}&fid=${encodeURIComponent(fid)}&dev=${encodeURIComponent(dev || '')}`;
 }
-function mountDeviceIframe(fid, role, view) {
+function mountDeviceIframe(fid, role, view, dev) {
   const fr = document.getElementById(fid);
   if (!fr) return;
   if ((location.protocol === 'about:' || location.protocol === 'blob:') && PRISTINE_DOC) {
-    const inject = '<script>window.__DEMO_EMBED_CFG__=' + JSON.stringify({ role, view: view || 'students', fid }) + ';<' + '/script>';
+    const inject = '<script>window.__DEMO_EMBED_CFG__=' + JSON.stringify({ role, view: view || 'students', fid, dev: dev || '' }) + ';<' + '/script>';
     fr.srcdoc = PRISTINE_DOC.replace(/<head[^>]*>/i, m => m + inject);
   } else {
-    fr.src = frameHashUrl(role, view || 'students', fid);
+    fr.src = frameHashUrl(role, view || 'students', fid, dev);
   }
 }
 
@@ -24509,7 +24517,7 @@ function renderStageDevices() {
           </div></div>
         </div>
       </div>`;
-    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView);
+    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView, 'ipad');
     stage.querySelectorAll('[data-ori]').forEach(b => b.onclick = () => { currentIpadOrient = b.dataset.ori; renderStageDevices(); });
   } else if (currentDeviceMode === 'iphone') {
     const curView = S.view || 'students';
@@ -24523,7 +24531,7 @@ function renderStageDevices() {
           </div></div>
         </div>
       </div>`;
-    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView);
+    mountDeviceIframe('demoFrameSingle', currentDemoRole, curView, 'iphone');
   } else if (currentDeviceMode === 'dual') {
     stage.innerHTML = `
       <div class="demo-stage-tip">🔀 <span>校內雙機即時同步示範：在右側手機新增跟進／點名，按左側「立即同步」即見自動合併（零覆蓋）</span></div>
@@ -24547,8 +24555,8 @@ function renderStageDevices() {
           </div></div>
         </div>
       </div>`;
-    mountDeviceIframe('demoFrameLeft', 'senco', 'students');
-    mountDeviceIframe('demoFrameRight', 'lee', 'students');
+    mountDeviceIframe('demoFrameLeft', 'senco', 'students', 'ipad');
+    mountDeviceIframe('demoFrameRight', 'lee', 'students', 'iphone');
     document.getElementById('demoDualLeftRole').onchange = e => sendFrameCmd('demoFrameLeft', { cmd: 'switchRole', role: e.target.value });
     document.getElementById('demoDualRightRole').onchange = e => sendFrameCmd('demoFrameRight', { cmd: 'switchRole', role: e.target.value });
   }
