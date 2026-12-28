@@ -162,13 +162,13 @@ input:disabled,select:disabled,textarea:disabled,input[readonly],textarea[readon
   border-radius:6px;font-size:var(--fs-2);transition:background .14s,border-color .14s}
 .lockbtn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.36)}
 
-.main{display:flex;flex-direction:column;min-width:0}
-.top{display:flex;align-items:center;gap:10px;padding:12px 24px;background:rgba(255,255,255,.92);
-  border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:30;flex-wrap:nowrap}
+.main{display:flex;flex-direction:column;min-width:0;overflow-x:hidden;overflow-x:clip}
+.top{display:flex;align-items:center;gap:8px 10px;padding:12px 24px;background:rgba(255,255,255,.92);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(8px);position:sticky;top:0;z-index:30;flex-wrap:wrap}
 .top h1{font-size:var(--type-title);white-space:nowrap}
-.top .sub{font-size:var(--fs-2);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:260px}
+.top .sub{font-size:var(--fs-2);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px;flex:0 1 auto;min-width:0}
 .top .grow{flex:1;min-width:8px}
-.search{position:relative;width:220px;max-width:24vw;flex:0 1 auto}
+.search{position:relative;width:200px;min-width:140px;max-width:24vw;flex:0 1 200px}
 .search input{width:100%;padding:7px 46px 7px 30px;border:1.5px solid var(--line);border-radius:6px;background:#fff;
   font-size:13.5px;transition:border-color .15s,box-shadow .15s,width .2s}
 .search input:focus{outline:none;border-color:var(--pine);background:#fff;box-shadow:0 0 0 3px rgba(20,108,92,.12)}
@@ -443,7 +443,7 @@ table.t tr:last-child td{border-bottom:0}
 .steps li{counter-increment:s;position:relative;padding:0 0 10px 26px;font-size:var(--fs-2);line-height:1.6;color:var(--ink-2)}
 .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;
   border:1px solid var(--pine);color:var(--pine);font-family:var(--mono);font-size:var(--fs-1);text-align:center;line-height:15px}
-.call{border-left:3px solid var(--rust);background:var(--rust-l);padding:10px 13px;border-radius:0 4px 4px 0;
+.call{box-sizing:border-box;max-width:100%;overflow-wrap:break-word;border-left:3px solid var(--rust);background:var(--rust-l);padding:10px 13px;border-radius:0 4px 4px 0;
   font-size:var(--fs-2);color:#8a2b21;line-height:1.6}
 .call.ok{border-color:var(--pine);background:var(--pine-l);color:var(--pine-d)}
 .call.info{border-color:var(--blue);background:var(--blue-l);color:#33566a}
@@ -652,7 +652,16 @@ button.kpi.kpi-btn:hover{border-color:var(--pine);transform:translateY(-1px);box
 .sc-it>span{white-space:nowrap}.sc-it .small{margin-left:2px}
 .sc-it:hover{border-color:#b9c6be;background:#f6f8f5}
 .f label.sc-it,.sc-grid label.sc-it,.scope-pick label.sc-all,.f label.sc-all,label.sc-all,.sc-it{display:flex;align-items:center;gap:8px}.sc-it>input[type=checkbox],.sc-all>input[type=checkbox]{flex:0 0 auto;width:15px;height:15px;margin:0;accent-color:#17594a}.sc-it>span:last-child,.sc-all>span{margin-left:0}
-.urow{grid-template-columns:minmax(170px,1.4fr) 150px minmax(150px,1fr) 96px auto}
+.urow-wrap{overflow-x:auto;max-width:100%}
+.urow{grid-template-columns:minmax(150px,1.15fr) minmax(220px,1.45fr) 78px auto;gap:10px;padding:10px 0}
+.urow-role-top{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
+.urow-role-top .sel{flex:none}
+.urow-role-top [data-scope]{max-width:165px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow-role-sub{margin-top:4px;line-height:1.35}
+#v-users .card-h{flex-wrap:wrap;gap:8px}
+#v-users .tbl-acts{gap:4px}
+#v-users .tbl-acts .btn.sm{padding:4px 8px;font-size:12.5px}
+#v-users table.t th,#v-users table.t td{padding:8px 10px}
 @media (max-width:980px){.urow{grid-template-columns:1fr 1fr;gap:8px}}
 
 .nostore{display:flex;gap:9px;align-items:flex-start;margin:14px 0 4px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfaf6;cursor:pointer}
@@ -1770,7 +1779,7 @@ html.ov-lock,body.ov-lock{overflow:hidden!important;overscroll-behavior:none!imp
   :root{--mob-bar-h:calc(60px + env(safe-area-inset-bottom,0px))}
   .main,.content,.card{min-width:0}
   #app.on .content{padding:12px 14px calc(84px + env(safe-area-inset-bottom,0px)) 14px}
-  #app.on #mobBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;background:rgba(255,255,255,.97);border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,33,29,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;align-items:stretch;justify-content:space-around}
+  #app.on #mobBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:850;background:#fff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 18px rgba(22,33,29,.08);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));gap:4px;align-items:stretch;justify-content:space-around}
   body:has(#iepStudioOverlay.on) #mobBar,body:has(#tplStudioOverlay.on) #mobBar{display:none!important}
   #mobBar button{flex:1;min-width:0;min-height:46px;touch-action:manipulation;border:0;border-radius:10px;background:transparent;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:700;padding:4px 2px;-webkit-tap-highlight-color:transparent}
   #mobBar button svg{width:19px;height:19px;flex:none}
@@ -1801,6 +1810,10 @@ html.ov-lock,body.ov-lock{overflow:hidden!important;overscroll-behavior:none!imp
   .dlrow > div:last-child{flex:1 1 100%;display:flex;gap:8px;flex-wrap:wrap}
   .att-tbtns{grid-template-columns:repeat(2,minmax(0,1fr))}
   #iepStudioOverlay .iep-main{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .search kbd{display:none}
+  .search input{padding-right:12px}
 }
 
 /* ============================================================
@@ -2120,6 +2133,16 @@ html.demo-embed #demoPill,
 html.demo-embed #demoSheet { display: none !important; }
 html.demo-embed.demo-dev-iphone .rail { padding-top: 26px !important; }
 html.demo-embed.demo-dev-iphone #gate { padding-top: 26px; }
+html.demo-embed, html.demo-embed body { height: 100%; overflow: hidden; }
+html.demo-embed #app.on { height: 100%; min-height: 0; overflow: hidden; position: relative; }
+html.demo-embed #app.on .main { min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+@media (max-width: 900px) {
+  html.demo-embed #app.on { display: flex; flex-direction: column; }
+  html.demo-embed #app.on .rail { flex: none; }
+  html.demo-embed #app.on .main { flex: 1; min-height: 0; overflow-y: auto; }
+  html.demo-embed #app.on .content { padding-bottom: 84px; }
+  html.demo-embed #app.on #mobBar { position: absolute; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e5e7eb; z-index: 20; }
+}
 
 #demoStudioBar {
   display: none;
@@ -2210,7 +2233,8 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
   background: #141a19; border: 2px solid #2b3533;
   padding: 10px; border-radius: 24px;
   box-shadow: 0 20px 50px rgba(10,25,22,.26), inset 0 0 0 1px rgba(255,255,255,.08);
-  position: relative; transform-origin: top left; box-sizing: border-box;
+  position: relative; overflow: hidden; display: flex; flex-direction: column;
+  transform-origin: top left; box-sizing: border-box;
 }
 .demo-bezel.ipad { padding: 10px; border-radius: 24px; }
 .demo-bezel.iphone { padding: 10px; border-radius: 34px; }
@@ -7983,18 +8007,16 @@ function userRoleSummaryBadge(u) {
 }
 function renderUsers() {
   if (!can('admin') || !$('#userList')) return;
-  $('#userList').innerHTML = S.vault.users.map(u => {
+  $('#userList').innerHTML = `<div class="urow-wrap">` + S.vault.users.map(u => {
     const me = u.u === S.me.u;
     const needs = u.needsSetup;
     return `<div class="urow">
       <div><div class="nm">${esc(u.name || u.u)}${me ? ' <span class="small muted">（你）</span>' : ''}</div>
         <div class="id">${esc(u.u)}${u.lastLogin ? ' · 最近登入 ' + esc(u.lastLogin.slice(0, 16)) : ''}</div></div>
-      <div><select class="sel" data-role="${esc(u.u)}" ${me ? 'disabled' : ''}>
+      <div><div class="urow-role-top"><select class="sel" data-role="${esc(u.u)}" ${me ? 'disabled' : ''}>
         ${['admin', 'editor', 'viewer'].map(r => `<option value="${r}"${u.role === r ? ' selected' : ''}>${ROLE_LABEL[r]}</option>`).join('')}
-      </select><div style="margin-top:4px">${userRoleSummaryBadge(u)}</div></div>
-      <div><button class="btn sm ghost" data-scope="${esc(u.u)}" ${me ? 'disabled' : ''}
-        style="max-width:210px;overflow:hidden;text-overflow:ellipsis;display:block">
-        ${esc(scopeText(u))}</button></div>
+      </select><button class="btn sm ghost" data-scope="${esc(u.u)}" ${me ? 'disabled' : ''} title="${esc(scopeText(u))}">${esc(scopeText(u))}</button></div>
+      <div class="urow-role-sub">${userRoleSummaryBadge(u)}</div></div>
       <div>${needs ? '<span class="b plain">待設密碼</span>' : u.active === false ? '<span class="b plain">已停用</span>' : isMustChangePassword(u) ? '<span class="b warn">未改密</span>' : '<span class="b ok">已啟用</span>'}</div>
       <div class="tbl-acts" style="justify-content:flex-end">
         <button class="btn sm ghost" data-perm="${esc(u.u)}" title="${esc(permWord(u))}">欄位權限${u.perm ? '<span style="color:var(--rust)"> •</span>' : ''}</button>
@@ -8002,7 +8024,7 @@ function renderUsers() {
         ${me ? '' : `<button class="btn sm ghost" data-toggle="${esc(u.u)}">${u.active === false ? '啟用' : '停用'}</button>
         <button class="btn sm danger-soft" data-del="${esc(u.u)}" title="移除登入帳戶（學生資料不受影響）">刪除</button>`}
       </div></div>`;
-  }).join('') + `<p class="small muted" style="margin:14px 0 0">
+  }).join('') + `</div><p class="small muted" style="margin:14px 0 0">
     管理員永遠可看全部班別。其他人只會拿到你指派班別的金鑰——他們開同一個檔案，也解不開其他班別的內容。</p>`;
 
   $$('[data-role]').forEach(sel => sel.addEventListener('change', async () => {
