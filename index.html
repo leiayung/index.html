@@ -831,6 +831,13 @@ th.col-acts,td.col-acts{white-space:nowrap;width:1%}
 .ysr-reset-mini{padding:1px 6px;font-size:11px;margin-left:4px;vertical-align:middle}
 .ysr-mismatch-banner{margin-bottom:14px;border-left:5px solid #c92a2a;background:#fff5f5;border-color:#f1b5b5}
 .ysr-other-cell-wrap{display:flex;align-items:center;gap:4px}
+#permMatrix tr.pm-grp-row th{background:#ebf4ef;color:var(--pine-d);font-weight:700;padding:8px 10px;border-top:2px solid #c5dbd0;text-align:left}
+.pm-grp-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pm-grp-title{font-size:13.5px;font-weight:700;color:var(--pine-d)}
+.pm-grp-quick{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:11.5px;font-weight:500;color:var(--ink-2)}
+.pm-grp-quick button{padding:2px 7px;font-size:11.5px;line-height:1.35;border:1px solid #b5cfc3;border-radius:5px;background:#fff;color:var(--pine-d);cursor:pointer}
+.pm-grp-quick button:hover{background:#dff0e8;border-color:var(--pine)}
+#permMatrix td.pm-mod-name{padding-left:18px}
 .ysr-paper.paper{font:9.8pt/1.48 var(--sans);color:#111;padding:12mm 13mm}
 .ysr-paper h2.ysr-title{text-align:center;font-size:14pt;margin:0 0 2mm;line-height:1.38}
 .ysr-paper .ysr-sub{text-align:center;font-size:10.5pt;margin:0 0 4mm;font-weight:700}
@@ -2396,7 +2403,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 
       <section class="view" id="v-users">
         <div class="call info" style="margin-bottom:16px">
-          <b>班別金鑰加密 ＋ 13 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」精細控制 13 個系統模組（含 IEP 中心、成績與 LAMK、iPad 點名、專家面見、年終檢討及往年唯讀保護）。
+          <b>班別金鑰加密 ＋ 16 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」按 4 大分類精細控制 16 個系統模組（含學校層面年終檢討 SEMIS 彙總、LSG 財政預算、教師培訓 BAT、IEP 中心、成績與 LAMK、iPad 點名、專家面見及往年唯讀保護）。
         </div>
         <div class="card">
           <div class="card-h"><h2>系統登入帳戶</h2><div class="grow"></div>
@@ -2410,7 +2417,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
           <div class="card-b" id="staffList"></div>
         </div>
         <div class="card">
-          <div class="card-h"><h3>三種系統角色與 13 項最新功能權限對照</h3></div>
+          <div class="card-h"><h3>三種系統角色與 16 項功能權限（4 大分類）對照</h3></div>
           <div class="tw"><table class="t">
             <thead><tr><th style="width:155px">角色</th><th>可做（配合班別金鑰與欄位權限）</th><th>限制／不可做</th></tr></thead>
             <tbody>
@@ -3856,33 +3863,44 @@ function enterApp() {
 }
 function applyRole() {
   const admin = can('admin'), editor = can('editor');
+  const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
+  const viewAllowed = v => {
+    if (v === 'users') return admin;
+    if (v === 'lsg') return _lsgOn && canSee('lsg');
+    if (v === 'bat') return canSee('bat');
+    if (v === 'audit') return canSee('cfg');
+    if (v === 'yearend') return canSee('sum') || canSee('schrev');
+    const m = PERM_NAV[v];
+    return m ? canSee(m) : true;
+  };
   $('#profileNavLabel').textContent = profileIsSchoolwide() ? '全校概覽' : '班別概覽';
   if (!canSee('profile')) $('#schoolStats').replaceChildren();
   const show = (sel, on) => { const el = $(sel); if (el) el.style.display = on ? '' : 'none'; };
   try {
     $$('#nav button[data-view]').forEach(b => {
-      const m = PERM_NAV[b.dataset.view];
-      if (m && !canSee(m)) b.style.display = 'none';
-      else if (m) b.style.display = '';
+      b.style.display = viewAllowed(b.dataset.view) ? '' : 'none';
     });
-    if (S.view && PERM_NAV[S.view] && !canSee(PERM_NAV[S.view])) {
-      const next = $$('#nav button[data-view]').find(b => b.style.display !== 'none' && PERM_NAV[b.dataset.view] && canSee(PERM_NAV[b.dataset.view]));
+    if (S.view && !viewAllowed(S.view)) {
+      const next = $$('#nav button[data-view]').find(b => b.style.display !== 'none' && viewAllowed(b.dataset.view));
       if (next) go(next.dataset.view);
       else { S.view = ''; $$('.view.on,#nav button.on').forEach(el=>el.classList.remove('on')); $('#vTitle').textContent=''; $('#vSub').textContent=''; }
     }
   } catch (e) {}
-  const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
-  show('#navUsers', admin); show('#navBat', admin); show('#navLsg', _lsgOn && admin); show('#navAudit', admin); show('#navVaultLbl', admin || canSee('cfg'));
+  show('#navUsers', admin);
+  show('#navBat', canSee('bat'));
+  show('#navLsg', _lsgOn && canSee('lsg'));
+  show('#navAudit', canSee('cfg'));
+  show('#navVaultLbl', admin || canSee('bat') || (_lsgOn && canSee('lsg')) || canSee('cfg'));
   show('#policyLsgGroup', _lsgOn);
-  if (S.view === 'lsg' && (!_lsgOn || !admin)) go('students');
   show('#btnAddStudent', editor && canEdit('stu')); show('#btnAddGroup', editor && canEdit('act'));
-  show('#btnAddUser', admin); show('#btnExportVault', admin);
+  show('#btnAddUser', admin); show('#btnExportVault', admin || canEdit('cfg'));
   show('#btnImportMerge', admin); show('#btnImportRosterXlsx', editor && canEdit('stu')); show('#btnStuImportRoster', editor && canEdit('stu')); show('#btnExportCsv', editor && canSee('exp'));
   show('#btnExportXlsx', editor && canSee('exp')); show('#btnExportLamkXlsx', editor && canSee('exp'));
   show('#btnStuExportXlsx', editor && canSee('exp')); show('#btnStuExportCsv', editor && canSee('exp'));
-  show('#btnAddHandover', editor); show('#btnAuditCsv', admin);
-  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff', 'setLsgSurplusCap', 'setLsgWarnPct', 'setBatTargetB', 'setBatTargetA', 'setBatTargetT', 'setBatHoursB', 'setBatHoursA', 'setBatHoursT', 'btnSavePolicyThresholds', 'btnResetPolicyThresholds'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !admin; });
-  show('#btnSaveSettings', admin);
+  const cfgEdit = canEdit('cfg');
+  show('#btnAddHandover', cfgEdit); show('#btnAuditCsv', canSee('cfg') && canSee('exp'));
+  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff', 'setLsgSurplusCap', 'setLsgWarnPct', 'setBatTargetB', 'setBatTargetA', 'setBatTargetT', 'setBatHoursB', 'setBatHoursA', 'setBatHoursT', 'btnSavePolicyThresholds', 'btnResetPolicyThresholds'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !cfgEdit; });
+  show('#btnSaveSettings', cfgEdit);
   show('#btnUploadLamkXlsx', admin); show('#btnResetLamkTable', admin);
   try { renderMobBar(); } catch (e) {}
 }
@@ -3927,9 +3945,13 @@ window.addEventListener('beforeunload', () => { if (!S.persist) purgeLocal(); })
    ============================================================ */
 function go(view) {
   if (!S.data) return;
-  if (view === 'lsg' && (!(typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true) || !can('admin'))) return;
-  if ((view === 'users' || view === 'audit' || view === 'bat') && !can('admin')) return;
-  const _pm = PERM_NAV[view]; if (_pm && !canSee(_pm)) { toast('你沒有此頁的權限。'); return; }
+  const _lsgOn = typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true;
+  if (view === 'users' && !can('admin')) { toast('「使用者與權限」只限管理員操作。'); return; }
+  if (view === 'lsg' && (!_lsgOn || !canSee('lsg'))) { toast('你沒有「LSG 財政預算與報告」的權限。'); return; }
+  if (view === 'bat' && !canSee('bat')) { toast('你沒有「教師培訓 (BAT)」的權限。'); return; }
+  if (view === 'audit' && !canSee('cfg')) { toast('你沒有「存取紀錄」的權限。'); return; }
+  if (view === 'yearend' && !(canSee('sum') || canSee('schrev'))) { toast('你沒有「年終檢討」的權限。'); return; }
+  const _pm = PERM_NAV[view]; if (_pm && view !== 'yearend' && !canSee(_pm)) { toast('你沒有此頁的權限。'); return; }
   S.view = view;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.view === view));
   $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + view));
@@ -4024,7 +4046,7 @@ function renderAll() {
   if (S.view === 'yearend') renderYearEnd();
   if (S.view === 'p1') renderP1();
   if (S.view === 'summary') renderSum();
-  renderGroups(); renderUsers(); if (S.view === 'bat' && typeof renderBat === 'function') renderBat(); if (S.view === 'lsg' && typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && typeof renderLsg === 'function') renderLsg(); renderSettings(); renderHandover(); renderAudit();
+  renderGroups(); renderUsers(); if (S.view === 'bat' && canSee('bat') && typeof renderBat === 'function') renderBat(); if (S.view === 'lsg' && typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true && canSee('lsg') && typeof renderLsg === 'function') renderLsg(); renderSettings(); renderHandover(); if (canSee('cfg')) renderAudit();
   renderP6(); renderFollow();
   try{ yeNavBadge(); yeNotifyMine(); }catch(e){}
   $('#ctStudents').textContent = yearRows().length;
@@ -7696,8 +7718,9 @@ function renderSettings() {
   if (typeof renderTrashCard === 'function') renderTrashCard();
   if (!S.data || !$('#setSchool')) return;
   const st = S.data.settings;
+  const cfgEdit = canEdit('cfg');
   $('#setLiveYear').value = S.liveYear || acYear();
-  $('#setLiveYear').disabled = !can('admin');
+  $('#setLiveYear').disabled = !cfgEdit;
   $('#setSchool').value = st.school || S.vault.school || '';
   $('#setOrg').value = st.org || '';
   if ($('#setPhone')) $('#setPhone').value = st.phone || '';
@@ -7709,16 +7732,16 @@ function renderSettings() {
     const names = [...new Set((typeof staffList === 'function' ? staffList() : []).map(r => String(r && r.name || '').trim()).filter(Boolean))];
     dlSt.innerHTML = names.map(n => `<option value="${esc(n)}"></option>`).join('');
   }
-  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !can('admin'); });
-  if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !can('admin'); }
+  ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'btnSyncSchoolStaff'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !cfgEdit; });
+  if ($('#setExamTerms')) { $('#setExamTerms').value = String(examTermsCount()); $('#setExamTerms').disabled = !cfgEdit; }
   if (typeof renderPolicySettings === 'function') renderPolicySettings();
   if (typeof renderLamkSettings === 'function') renderLamkSettings();
   if (typeof renderDocTplSettings === 'function') renderDocTplSettings();
   if (typeof renderTimetableSettingsCard === 'function') renderTimetableSettingsCard();
   const lg = $('#logoPrev'), lgi = $('#setLogo'), lgc = $('#btnLogoClear');
   if (lg) lg.innerHTML = st.logo ? `<img src="${esc(st.logo)}" alt="校徽預覽">` : '未上載';
-  if (lgc) lgc.disabled = !st.logo || !can('admin');
-  if (lgi) lgi.disabled = !can('admin');
+  if (lgc) lgc.disabled = !st.logo || !cfgEdit;
+  if (lgi) lgi.disabled = !cfgEdit;
   const h = exportHealth();
   const accN=(S.vault.users||[]).length, stfN=(S.vault.staff||[]).length, stuN=(S.data.students||[]).filter(x=>x.year===S.liveYear).length;
   let issN=0, dnN=0;
@@ -7743,6 +7766,7 @@ function renderSettings() {
   $('#healthSlot').style.display = can('admin') || can('editor') ? '' : 'none';
 }
 $('#setLogo').addEventListener('change', async e => {
+  if (!canEdit('cfg')) { e.target.value = ''; return; }
   const f = e.target.files && e.target.files[0];
   if (!f) return;
   if (!/^image\/(jpeg|png|webp)$/.test(f.type)) { toast('請選擇 JPG 或 PNG 圖檔。'); e.target.value = ''; return; }
@@ -7768,7 +7792,7 @@ $('#setLogo').addEventListener('change', async e => {
   finally { e.target.value = ''; }
 });
 $('#btnLogoClear').addEventListener('click', async () => {
-  if (!can('admin') || !S.data.settings.logo) return;
+  if (!canEdit('cfg') || !S.data.settings.logo) return;
   delete S.data.settings.logo;
   await audit('移除校徽', '', true);
   renderRailBrand();
@@ -7853,11 +7877,11 @@ function applyPolicyInputsToState(persistWarnClamp = false) {
   const el = $('#' + id);
   if (!el) return;
   el.addEventListener('input', () => {
-    if (!can('admin') || !S.data) return;
+    if (!canEdit('cfg') || !S.data) return;
     applyPolicyInputsToState(false);
   });
   el.addEventListener('change', async () => {
-    if (!can('admin') || !S.data) return;
+    if (!canEdit('cfg') || !S.data) return;
     const res = applyPolicyInputsToState(true);
     S.data.settings.policyUpdatedAt = nowStr();
     const p = getPolicyThresholds();
@@ -7867,7 +7891,7 @@ function applyPolicyInputsToState(persistWarnClamp = false) {
   });
 });
 $('#btnSavePolicyThresholds')?.addEventListener('click', async () => {
-  if (!can('admin') || !S.data) return;
+  if (!canEdit('cfg') || !S.data) return;
   const res = applyPolicyInputsToState(true);
   S.data.settings.policyUpdatedAt = nowStr();
   const p = getPolicyThresholds();
@@ -7876,7 +7900,7 @@ $('#btnSavePolicyThresholds')?.addEventListener('click', async () => {
   toast(res && res.clamped ? `已儲存門檻設定（預警門檻已自動對齊上限 ${p.lsgWarnPct}%）。` : '已儲存並即時套用政策門檻設定。');
 });
 $('#btnResetPolicyThresholds')?.addEventListener('click', async () => {
-  if (!can('admin') || !S.data) return;
+  if (!canEdit('cfg') || !S.data) return;
   S.data.settings.lsgSurplusCapPct = DEFAULT_POLICY_THRESHOLDS.lsgSurplusCapPct;
   S.data.settings.lsgWarnPct = DEFAULT_POLICY_THRESHOLDS.lsgWarnPct;
   S.data.settings.policyUpdatedAt = nowStr();
@@ -7897,7 +7921,7 @@ $('#btnResetPolicyThresholds')?.addEventListener('click', async () => {
   toast('已還原系統預設門檻並即時套用。');
 });
 $('#btnSaveSettings').addEventListener('click', async e => {
-  if (!can('admin')) return;
+  if (!canEdit('cfg')) return;
   const btn = e.currentTarget, field = $('#setLiveYear');
   const year = field.value.trim().replace(/／/g, '/');
   if (!validSchoolYear(year)) { toast('請輸入有效學年，例如 2026/27。'); field.focus(); return; }
@@ -8180,7 +8204,7 @@ function renderHandover() {
   }
 }
 $('#btnAddHandover').addEventListener('click', () => {
-  if (!can('editor')) return;
+  if (!canEdit('cfg')) return;
   openModal(`<h3>記錄交收</h3><div class="mb">
     <div class="f"><label>事項</label><input id="hoWhat" maxlength="120" placeholder="例：USB-A（11月26日）交 SENCO 帶回家備份"></div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">記錄</button></div>`, () => {
@@ -8195,7 +8219,7 @@ $('#btnAddHandover').addEventListener('click', () => {
    AUDIT
    ============================================================ */
 function renderAudit() {
-  if (!S.data || !can('admin') || !$('#auditList')) return;
+  if (!S.data || !canSee('cfg') || !$('#auditList')) return;
   const list = S.data.audit.slice(0, 300);
   if (!list.length) { $('#auditList').innerHTML = '<div class="small muted">尚無記錄。</div>'; return; }
   $('#auditList').innerHTML = `<div class="tw"><table class="t"><thead><tr>
@@ -8206,7 +8230,7 @@ function renderAudit() {
       <td class="small muted">${esc(a.d)}</td></tr>`).join('')}</tbody></table></div>`;
 }
 $('#btnAuditCsv').addEventListener('click', () => {
-  if (!can('admin')) return;
+  if (!(canSee('cfg') && canSee('exp'))) return;
   const csv = buildCsvText(['時間','帳戶','權限','動作','對象'], S.data.audit.map(a => [a.t, a.u, a.r, a.a, a.d]), false);
   triggerBlobDownload(new Blob([csv], { type: 'text/csv;charset=utf-8' }), 'access-log-' + today() + '.csv');
   toast('已匯出存取記錄。');
@@ -10449,33 +10473,46 @@ document.addEventListener('click', e=>{
 /* ============================================================
    v20 · 欄位權限（只在使用者頁：設定、顯示、儲存）
    ============================================================ */
-const PERM_MODS = [
-  ['stu','學生檔案（基本資料／SEN 類別）'],
-  ['profile','全校概覽與統計儀表板'],
-  ['sup','支援策略、調適與 IEP 中心'],
-  ['p1','小一銜接評估'],
-  ['p6','升中轉介追蹤'],
-  ['act','活動時間表與小組管理'],
-  ['visit','專家到校面見日程（EP／ST）'],
-  ['att','點名出席管理（含 iPad 點名）'],
-  ['log','事件與跟進記錄'],
-  ['sum','個別支援摘要與年終檢討'],
-  ['lamk','成績與 LAMK 3.0 換算'],
-  ['exp','匯出資料與列印報表'],
-  ['cfg','系統設定、備份與檔案櫃']];
-const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', scores:'lamk', yearend:'sum', settings:'cfg' };
+const PERM_GROUPS = [
+  { id: 'g1', title: '一、學生資料與日常追蹤', mods: [
+    ['stu', '1.1 學生檔案（基本資料 / SEN 類別）'],
+    ['profile', '1.2 全校概覽與統計儀表板'],
+    ['log', '1.3 事件與跟進紀錄'],
+    ['lamk', '1.4 成績與 LAMK 3.0 預警']
+  ]},
+  { id: 'g2', title: '二、支援計劃、活動與點名', mods: [
+    ['sup', '2.1 支援策略、調適與 IEP 中心'],
+    ['act', '2.2 活動時間表與小組管理'],
+    ['visit', '2.3 專家到校面見日程（EP / ST）'],
+    ['att', '2.4 點名出席管理（含 iPad 點名）']
+  ]},
+  { id: 'g3', title: '三、轉銜與年終檢討', mods: [
+    ['p1', '3.1 小一銜接評估'],
+    ['p6', '3.2 升中轉介檔案'],
+    ['sum', '3.3 支援摘要與個別年終檢討'],
+    ['schrev', '3.4 學校層面年終檢討表（SEMIS 彙總）']
+  ]},
+  { id: 'g4', title: '四、校政、資源與系統管理', mods: [
+    ['lsg', '4.1 LSG 財政預算與報告'],
+    ['bat', '4.2 教師培訓 (BAT)'],
+    ['exp', '4.3 匯出資料與列印報表'],
+    ['cfg', '4.4 系統設定、備份與存取紀錄']
+  ]}
+];
+const PERM_MODS = PERM_GROUPS.flatMap(g => g.mods);
+const PERM_NAV = { students:'stu', profile:'profile', groups:'act', p1:'p1', p6:'p6', follow:'log', summary:'sum', iep:'sup', scores:'lamk', yearend:'sum', lsg:'lsg', bat:'bat', settings:'cfg', audit:'cfg' };
 const PERM_INHERIT = { p1:'stu', p6:'stu', sum:'stu', lamk:'stu' };
-const TPL_NAME = { principal:'校長', vp:'副校長', head:'科主任', teacher:'一般科任',
-  support:'支援老師', ta:'教學助理', senco:'統籌主任' };
+const PERM_RESTRICTED_DEFAULT_NONE = new Set(['visit', 'schrev', 'lsg', 'bat', 'cfg']);
+const TPL_NAME = { senco:'統籌主任', principal:'校長', vp:'副校長', support:'支援老師', head:'科主任', teacher:'一般科任', ta:'教學助理' };
 const TPL_LABEL_FIX = 1;
 const TPL = t => ({
-  principal:{ stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'view', lamk:'view', exp:'edit', cfg:'view' },
-  vp:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'view', att:'view', log:'view', sum:'edit', lamk:'view', exp:'edit', cfg:'view' },
-  head:     { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'edit', visit:'none', att:'edit', log:'edit', sum:'edit', lamk:'edit', exp:'view', cfg:'none' },
-  teacher:  { stu:'view', profile:'view', sup:'view', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', lamk:'view', exp:'none', cfg:'none' },
-  support:  { stu:'view', profile:'view', sup:'edit', p1:'view', p6:'view', act:'view', visit:'none', att:'edit', log:'edit', sum:'view', lamk:'view', exp:'view', cfg:'none' },
-  ta:       { stu:'view', profile:'view', sup:'view', p1:'view', p6:'none', act:'edit', visit:'none', att:'edit', log:'none', sum:'none', lamk:'edit', exp:'none', cfg:'none' },
-  senco:    { stu:'edit', profile:'view', sup:'edit', p1:'edit', p6:'edit', act:'edit', visit:'edit', att:'edit', log:'edit', sum:'edit', lamk:'edit', exp:'edit', cfg:'edit' }
+  senco:     { stu:'edit', profile:'view', log:'edit', lamk:'edit', sup:'edit', act:'edit', visit:'edit', att:'edit', p1:'edit', p6:'edit', sum:'edit', schrev:'edit', lsg:'edit', bat:'edit', exp:'edit', cfg:'edit' },
+  principal: { stu:'view', profile:'view', log:'view', lamk:'view', sup:'view', act:'view', visit:'view', att:'view', p1:'view', p6:'view', sum:'view', schrev:'view', lsg:'view', bat:'view', exp:'edit', cfg:'view' },
+  vp:        { stu:'view', profile:'view', log:'edit', lamk:'view', sup:'view', act:'view', visit:'view', att:'view', p1:'view', p6:'view', sum:'view', schrev:'edit', lsg:'edit', bat:'edit', exp:'edit', cfg:'view' },
+  support:   { stu:'edit', profile:'view', log:'edit', lamk:'edit', sup:'edit', act:'edit', visit:'edit', att:'edit', p1:'edit', p6:'edit', sum:'edit', schrev:'none', lsg:'none', bat:'none', exp:'edit', cfg:'none' },
+  head:      { stu:'view', profile:'none', log:'edit', lamk:'edit', sup:'edit', act:'view', visit:'view', att:'none', p1:'none', p6:'none', sum:'edit', schrev:'none', lsg:'none', bat:'none', exp:'none', cfg:'none' },
+  teacher:   { stu:'view', profile:'none', log:'edit', lamk:'view', sup:'view', act:'view', visit:'view', att:'none', p1:'none', p6:'none', sum:'view', schrev:'none', lsg:'none', bat:'none', exp:'none', cfg:'none' },
+  ta:        { stu:'view', profile:'none', log:'edit', lamk:'none', sup:'view', act:'view', visit:'view', att:'edit', p1:'none', p6:'none', sum:'none', schrev:'none', lsg:'none', bat:'none', exp:'none', cfg:'none' }
 }[t] || {});
 function meRec(){ return ((S.vault && S.vault.users) || []).find(x => x.u === (S.me && S.me.u)) || null; }
 function profilePermission(rec){
@@ -10490,15 +10527,15 @@ function pmodKey(m){
   const inh = PERM_INHERIT[m];
   if (inh && p && p[inh]) return p[inh];
   if (inh && p && p.rev && m === 'sum') return p.rev;
-  if (m === 'cfg' || m === 'visit') return 'none';
+  if (PERM_RESTRICTED_DEFAULT_NONE.has(m)) return 'none';
   return 'edit';
 }
 function pmod(m){
   if (!S.me) return 'none';
   if (m === 'profile') return profilePermission(meRec() || S.me);
-  if (m === 'visit' && S.me.role === 'viewer') return 'none';
   if (S.me.role === 'admin') return 'edit';
   if (S.me.role === 'viewer') {
+    if (PERM_RESTRICTED_DEFAULT_NONE.has(m)) return 'none';
     const p = (meRec() || {}).perm || {};
     if (m === 'act' && p.act === 'edit') return 'edit';   // VIEWER 例外：只限課外活動／活動時間表
     return 'view';
@@ -10515,13 +10552,16 @@ function permCellValue(rec, k){
   const p = rec.perm || {};
   if (k === 'profile') return profilePermission(rec);
   if (rec.role === 'admin') return 'edit';
-  if (rec.role === 'viewer') return k === 'act' ? (p.act === 'edit' ? 'edit' : 'view') : (k === 'visit' ? 'none' : 'view');
+  if (rec.role === 'viewer') {
+    if (PERM_RESTRICTED_DEFAULT_NONE.has(k)) return 'none';
+    return k === 'act' ? (p.act === 'edit' ? 'edit' : 'view') : 'view';
+  }
   if (p[k]) return p[k];
   if (k === 'sum' && p.rev) return p.rev;
   const inh = PERM_INHERIT[k];
   if (inh && p[inh]) return p[inh];
   if (inh && p.rev && k === 'sum') return p.rev;
-  if (k === 'cfg' || k === 'visit') return 'none';
+  if (PERM_RESTRICTED_DEFAULT_NONE.has(k)) return 'none';
   return 'edit';
 }
 function canSee(m){ return pmod(m) !== 'none'; }
@@ -10547,19 +10587,21 @@ function permModal(u){
   const viewerAct = rec.role === 'viewer';
   const p = rec.perm || {};
   const yrs = rec.years || [S.liveYear];
+  const totalMods = PERM_MODS.length;
+  const editableMods = totalMods - 1;
   openModal(`<h3>欄位權限 · ${esc(rec.name || u)}</h3><div class="mb">
     <div class="call ${rec.role === 'admin' ? 'info' : rec.role === 'viewer' ? 'warn' : 'info'}">
-      ${rec.role === 'admin' ? '管理員除「全校概覽」為系統統計唯讀頁外，其餘 11 項模組均固定可改，不受此表限制。'
-        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料；可獨立設定是否顯示全校概覽，以及是否可修改「活動時間表／課外活動」（如需使用 iPad 點名登記出席，請將角色改為「編輯」）。'
-        : '可先點選下方職位範本（亮起為目前符合之範本），再點擊表格逐項微調。「支援策略、調適與 IEP 中心」與「個別支援摘要與年終檢討」等 12 個模組已全面納入控制。'}
+      ${rec.role === 'admin' ? `管理員除「1.2 全校概覽與統計儀表板」為系統統計唯讀頁外，其餘 ${editableMods} 項模組（共 ${totalMods} 項）均固定可改，不受此表限制。（「使用者與權限」因涉及班別加密主匙，固定只限管理員操作。）`
+        : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料，且系統管理／年終彙總／LSG／BAT 等高權限模組固定不可見；可獨立設定是否顯示「1.2 全校概覽」，以及是否可修改「2.2 活動時間表與小組管理」（如需使用 iPad 點名，請將角色改為「編輯」）。'
+        : `可先點選下方 7 個職位範本（亮起為目前符合之範本），再利用各分類列的「整組快設」或點擊表格逐項微調。以下 4 大分類共 ${totalMods} 個系統模組均與左側導覽列及功能開關即時對應，並與「限任教班別／獲派學生」資料範圍過濾並存。`}
     </div>
-    ${editable ? `<div class="f"><label>職位範本</label>
+    ${editable ? `<div class="f"><label>職位範本（套用後仍可逐項微調）</label>
       <div class="row" style="gap:6px;flex-wrap:wrap">
         ${Object.keys(TPL_NAME).map(t => `<button type="button" class="btn sm ghost" data-tpl="${t}">${TPL_NAME[t]}</button>`).join('')}
       </div></div>` : ''}
-    <div class="tw"><table class="t" id="permMatrix"><thead><tr><th>系統模組（13 項）</th>
+    <div class="tw"><table class="t" id="permMatrix"><thead><tr><th>系統模組（${totalMods} 項）</th>
       <th style="width:78px" class="c">不可見</th><th style="width:78px" class="c">只檢視</th><th style="width:78px" class="c">可修改</th></tr></thead><tbody>
-      ${PERM_MODS.map(([k, label]) => `<tr><td><b>${esc(label)}</b></td>
+      ${PERM_GROUPS.map(g => `<tr class="pm-grp-row" data-pm-grp-row="${g.id}"><th colspan="4"><div class="pm-grp-head"><span class="pm-grp-title">【${esc(g.title)}】</span>${editable ? `<span class="pm-grp-quick"><span>整組快設：</span><button type="button" data-pm-grp="${g.id}" data-pm-val="none">不可見</button><button type="button" data-pm-grp="${g.id}" data-pm-val="view">只檢視</button><button type="button" data-pm-grp="${g.id}" data-pm-val="edit">可修改</button></span>` : ''}</div></th></tr>${g.mods.map(([k, label]) => `<tr><td class="pm-mod-name"><b>${esc(label)}</b></td>
         ${['none', 'view', 'edit'].map(v => {
           const na = (k === 'profile' && v === 'edit') || (viewerAct && k === 'act' && v === 'none');
           if (na) return '<td class="c muted" style="background:#f5f7f8">—</td>';
@@ -10567,7 +10609,7 @@ function permModal(u){
           const chk = permCellValue(rec, k) === v;
           return `<td class="c" style="${dis ? 'background:#f8fafb;' : 'cursor:pointer;'}"><input type="radio" name="pm_${k}" value="${v}" ${chk ? 'checked' : ''} ${dis ? 'disabled' : ''}></td>`;
         }).join('')}
-      </tr>`).join('')}
+      </tr>`).join('')}`).join('')}
     </tbody></table></div>
     <div class="f" style="margin-top:12px"><label>可修改的學年</label>
       <div class="sc-grid">${[S.liveYear, prevYear(S.liveYear), nextYear(S.liveYear)].filter(Boolean).map(y => `<label class="sc-it"><input type="checkbox" name="pmYear" value="${esc(y)}" ${yrs.indexOf(y) > -1 ? 'checked' : ''}> <span>${esc(y)}${compareSchoolYear(y, S.liveYear) === 0 ? '（本年度）' : compareSchoolYear(y, S.liveYear) < 0 ? '（往年）' : '（下學年）'}</span></label>`).join('')}</div>
@@ -10575,7 +10617,7 @@ function permModal(u){
     <div class="call">此表已對應左側全部頁面；未授權的頁面會自動隱藏或改為唯讀，確保介面與權限一致。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存權限</button></div>`, async () => {
     if (editable) {
-      const o = {}; PERM_MODS.forEach(([k]) => { const el = $('#mbox input[name=pm_' + k + ']:checked'); o[k] = el ? el.value : (k === 'profile' ? profilePermission(rec) : 'edit'); });
+      const o = {}; PERM_MODS.forEach(([k]) => { const el = $('#mbox input[name=pm_' + k + ']:checked'); o[k] = el ? el.value : (PERM_RESTRICTED_DEFAULT_NONE.has(k) ? 'none' : (k === 'profile' ? profilePermission(rec) : 'edit')); });
       rec.perm = o;
     } else if (rec.role === 'viewer') {
       const pv = $('#mbox input[name=pm_profile]:checked')?.value || profilePermission(rec);
@@ -10586,6 +10628,7 @@ function permModal(u){
     audit('更改欄位權限', rec.u + ' · ' + PERM_MODS.map(([k, l]) => l + ':' + permCellValue(rec, k)).join(' ') + ' · 學年 ' + rec.years.join(','));
     await save(); renderUsers(); closeModal(); toast('已更新權限設定。');
   });
+  $('#mbg .modal').classList.add('wide');
   const syncPermUI = () => {
     $$('#permMatrix td', $('#mbox')).forEach(td => {
       const inp = $('input[type="radio"]', td);
@@ -10597,7 +10640,7 @@ function permModal(u){
       PERM_MODS.forEach(([k]) => { const el = $('#mbox input[name=pm_' + k + ']:checked'); if (el) cur[k] = el.value; });
       $$('#mbox [data-tpl]').forEach(btn => {
         const m = TPL(btn.dataset.tpl);
-        const hit = PERM_MODS.every(([k]) => cur[k] === (m[k] || 'edit'));
+        const hit = PERM_MODS.every(([k]) => cur[k] === (m[k] || (PERM_RESTRICTED_DEFAULT_NONE.has(k) ? 'none' : (k === 'profile' ? 'view' : 'edit'))));
         btn.classList.toggle('ghost', !hit);
       });
     }
@@ -10608,10 +10651,20 @@ function permModal(u){
     td.onclick = e => { if (e.target !== inp) inp.checked = true; syncPermUI(); };
     inp.onchange = syncPermUI;
   });
+  $$('#mbox [data-pm-grp]').forEach(b => b.addEventListener('click', () => {
+    const g = PERM_GROUPS.find(x => x.id === b.dataset.pmGrp);
+    const val = b.dataset.pmVal;
+    if (!g || !val) return;
+    g.mods.forEach(([k]) => {
+      const target = (k === 'profile' && val === 'edit') ? 'view' : val;
+      $$('#mbox input[name="pm_' + k + '"]').forEach(el => { if (el.value === target && !el.disabled) el.checked = true; });
+    });
+    syncPermUI();
+  }));
   $$('#mbox [data-tpl]').forEach(b => b.addEventListener('click', () => {
     const t = TPL(b.dataset.tpl);
     PERM_MODS.forEach(([k]) => {
-      const v = t[k] || (k === 'profile' ? (t.stu === 'none' ? 'none' : 'view') : k === 'visit' ? (b.dataset.tpl === 'senco' ? 'edit' : 'none') : 'edit');
+      const v = t[k] || (PERM_RESTRICTED_DEFAULT_NONE.has(k) ? 'none' : (k === 'profile' ? 'view' : 'edit'));
       $$('#mbox input[name="pm_' + k + '"]').forEach(el => { if (el.value === v) el.checked = true; });
     });
     syncPermUI();
@@ -10623,7 +10676,7 @@ function permModal(u){
    v21 · 可查看班別：年度切換 + 分級／分班／全選；移除列上權限摘要
    ============================================================ */
 function permWord(u){
-  if (u.role === 'admin') return '全校權限（11 項可改，概覽唯讀）';
+  if (u.role === 'admin') return `全校權限（${PERM_MODS.length - 1} 項可改，概覽唯讀）`;
   if (u.role === 'viewer') return (u.perm && u.perm.act === 'edit') ? '只檢視 · 課外活動可改' : '全系統只檢視';
   if (!u.perm) return '跟角色預設';
   return PERM_MODS.map(([k, l]) => { const v = permCellValue(u, k); return l + '：' + (v === 'edit' ? '改' : v === 'view' ? '看' : '不可見'); }).join('、');
@@ -10756,7 +10809,7 @@ function userForm(prefillStaff) {
       const rec = { u, name, role, active: true, scope: role === 'admin' ? 'all' : picks, mustChange: true,
         salt: b64(salt), it: ITER, uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), S.mRaw), uEsc: await aesEnc(imp(S.mRaw), uRaw),
         shKey: await wrapTo(uRaw, S.keys.sharedRaw), cls: {}, created: nowStr(), lastLogin: '' };
-      if (roleRaw === 'teacher') rec.perm = Object.assign({ profile: 'view', visit: 'none' }, TPL('teacher'));
+      if (roleRaw === 'teacher') rec.perm = Object.assign({}, TPL('teacher'));
       else if (actEdit) rec.perm = { act: 'edit' };
       if (sr) rec.staffId = String(sr.id);
       S.vault.users.push(rec);
@@ -11980,14 +12033,19 @@ function renderYearEndMineBody(container, { isAdminSelf = false } = {}){
   $$('[data-mv]', container).forEach(b => b.onclick = () => yeViewMine(done[Number(b.dataset.mv)]));
 }
 function renderYearEnd(){
-  const wrap = $('#yeWrap'); if (!wrap || !canSee('sum')) return;
-  if (yeTeacherOnly()) { renderYearEndTeacher(wrap); return; }
-  const rows = yeStudents(), cls = [...new Set(rows.map(s => s.cls))];
-  const mine = yeMinePending(), myDone = yeMyDone();
-  const chase = yeChaseSummary(), chIssued = chase.reduce((a, b) => a + b.issued, 0), chDone = chase.reduce((a, b) => a + b.done, 0);
-  const plan = canEdit('sum') ? yeDispatchPlan() : [];
+  const wrap = $('#yeWrap');
+  const showSum = canSee('sum'), showSchRev = canSee('schrev');
+  if (!wrap || !(showSum || showSchRev)) return;
+  if (!showSchRev && yeTeacherOnly()) { renderYearEndTeacher(wrap); return; }
+  const rows = showSum ? yeStudents() : [];
+  const cls = [...new Set(rows.map(s => s.cls))];
+  const mine = showSum ? yeMinePending() : [], myDone = showSum ? yeMyDone() : [];
+  const chase = showSum ? yeChaseSummary() : [], chIssued = chase.reduce((a, b) => a + b.issued, 0), chDone = chase.reduce((a, b) => a + b.done, 0);
+  const plan = (showSum && canEdit('sum')) ? yeDispatchPlan() : [];
   const planTotal = plan.reduce((a, b) => a + b.items.length, 0);
-  if (!S.yeTab) S.yeTab = (!canEdit('sum') && mine.length) ? 'mine' : 'manage';
+  if (S.yeTab === 'school' && !showSchRev) S.yeTab = 'manage';
+  if ((S.yeTab === 'manage' || S.yeTab === 'mine') && !showSum && showSchRev) S.yeTab = 'school';
+  if (!S.yeTab) S.yeTab = (!showSum && showSchRev) ? 'school' : ((!canEdit('sum') && mine.length) ? 'mine' : 'manage');
 
   const prior = $('#yeClass', wrap)?.value || 'all', filter = cls.includes(prior) ? prior : 'all';
   const list = filter === 'all' ? rows : rows.filter(s => s.cls === filter);
@@ -12040,9 +12098,9 @@ function renderYearEnd(){
       <p>管理員可在此<b>設定派卷題目範圍、逐位或一鍵派發問卷、覆核個別檢討</b>，並一鍵自動彙總至<b>學校層面年終檢討表（供 SEMIS 填報參考及 A4 列印）</b>。</p>
     </div>
     <div class="ye-tabs" role="tablist" aria-label="年終檢討工作模式">
-      <button type="button" class="ye-tab${S.yeTab === 'manage' ? ' on' : ''}" data-yetab="manage" role="tab" aria-selected="${S.yeTab === 'manage'}">📋 派發與收回管理<span class="ye-tab-badge">已交 ${chDone}/${chIssued}</span></button>
-      <button type="button" class="ye-tab${S.yeTab === 'school' ? ' on' : ''}" data-yetab="school" role="tab" aria-selected="${S.yeTab === 'school'}">🏫 學校層面年終檢討表<span class="ye-tab-badge">已覆核 ${ysrDone}/${rows.length}</span></button>
-      <button type="button" class="ye-tab${S.yeTab === 'mine' ? ' on' : ''}" data-yetab="mine" role="tab" aria-selected="${S.yeTab === 'mine'}">✍️ 我要填寫的問卷<span class="ye-tab-badge${mine.length ? ' pending' : ''}">${mine.length ? mine.length + ' 待填' : '已交 ' + myDone.length}</span></button>
+      ${showSum ? `<button type="button" class="ye-tab${S.yeTab === 'manage' ? ' on' : ''}" data-yetab="manage" role="tab" aria-selected="${S.yeTab === 'manage'}">📋 派發與收回管理<span class="ye-tab-badge">已交 ${chDone}/${chIssued}</span></button>` : ''}
+      ${showSchRev ? `<button type="button" class="ye-tab${S.yeTab === 'school' ? ' on' : ''}" data-yetab="school" role="tab" aria-selected="${S.yeTab === 'school'}">🏫 學校層面年終檢討表<span class="ye-tab-badge">已覆核 ${ysrDone}/${rows.length}</span></button>` : ''}
+      ${showSum ? `<button type="button" class="ye-tab${S.yeTab === 'mine' ? ' on' : ''}" data-yetab="mine" role="tab" aria-selected="${S.yeTab === 'mine'}">✍️ 我要填寫的問卷<span class="ye-tab-badge${mine.length ? ' pending' : ''}">${mine.length ? mine.length + ' 待填' : '已交 ' + myDone.length}</span></button>` : ''}
     </div>
     <div id="yeBodySlot"></div>`;
 
@@ -13378,7 +13436,7 @@ function ysrData(yr){
 }
 let _ysrSaveTimer = null;
 function ysrSave(patch, opts={}){
-  if (!canEdit('sum')) return;
+  if (!canEdit('schrev')) return;
   const y = S.year;
   if (!S.data.settings) S.data.settings = {};
   if (!S.data.settings.schoolReviews || typeof S.data.settings.schoolReviews !== 'object') S.data.settings.schoolReviews = {};
@@ -13516,10 +13574,14 @@ function ysrResolveLsg(auto, overrides){
 }
 const ysrFmtMoney = n => (Number(n) < 0 ? '-$' : '$') + Math.abs(Number(n) || 0).toLocaleString('en-HK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 function renderSchoolYearEnd(slot){
+  if (!canSee('schrev')) {
+    slot.innerHTML = '<div class="call warn">你沒有查閱「學校層面年終檢討表」的權限。</div>';
+    return;
+  }
   const sr = ysrData(S.year);
   const auto = ysrComputeAuto(!!sr.includeDrafts);
   const lsg = ysrResolveLsg(auto.lsgAuto, sr.lsgOverrides);
-  const write = canEdit('sum');
+  const write = canEdit('schrev');
   const prevYr = ysrPrevYearStr(S.year) || '____/__';
   const chk = (k, label) => `<label class="ysr-chk-item"><input type="checkbox" data-ysr-ck="${k}"${sr.checks[k]?' checked':''}><span>${esc(label)}</span></label>`;
   const txt = (k, ph='', rows=0) => rows
@@ -13689,7 +13751,10 @@ function renderSchoolYearEnd(slot){
       </div>
     </div></div>`;
 
-  if (!write) $$('input,textarea,select', slot).forEach(el => { if (el.id !== 'ysrIncludeDrafts') el.disabled = true; });
+  if (!write) {
+    $$('input,textarea,select', slot).forEach(el => { el.disabled = true; });
+    $$('#ysrLsgReset,[data-ysr-reset-txt]', slot).forEach(el => { el.style.display = 'none'; });
+  }
   const markSaved = () => { const st = $('#ysrSaveSt', slot); if (st) st.textContent = '已自動儲存 ' + nowStr().slice(11,16); };
 
   const incCb = $('#ysrIncludeDrafts', slot);
@@ -13831,6 +13896,7 @@ function yeSchoolReviewPaper(){
   </article>`;
 }
 function yeSchoolPrintDialog(){
+  if (!canSee('schrev')) return toast('你沒有「學校層面年終檢討表」的權限。');
   if (!guardVisible('exp', '列印學校層面年終檢討表')) return;
   openModal(`<h3>預覽學校層面年終檢討表（${esc(S.year)} 學年 · A4）</h3><div class="mb"><div id="ysrEditBar"></div><div class="ye-preview" id="ysrPrintPreview"></div></div><div class="mf"><button class="btn ghost" data-close>關閉</button><button class="btn" id="mOk">列印 A4 完整檢討表</button></div>`, () => {
     const prev = $('#ysrPrintPreview');
@@ -18358,7 +18424,12 @@ function staffBatBadgesHTML(s) {
 
 function renderBat() {
   const wrap = $('#batWrap');
-  if (!wrap || !can('admin') || !S.data) return;
+  if (!wrap || !S.data) return;
+  if (!canSee('bat')) {
+    wrap.innerHTML = '<div class="call warn">你沒有查閱「教師培訓 (BAT)」的權限。</div>';
+    return;
+  }
+  const batWrite = canEdit('bat'), batCanExp = canSee('exp'), batIsAdm = can('admin');
   if (!S.bat) S.bat = { f: 'all', q: '' };
   const cfg = getBatConfig();
   const stats = computeBatStats(cfg);
@@ -18366,7 +18437,7 @@ function renderBat() {
 
   const headerHtml = `<div class="card" style="margin-bottom:14px"><div class="card-h" style="flex-wrap:wrap;gap:10px">
       <div>
-        <h2 style="margin:0">全校教師培訓 (BAT) 達標統計</h2>
+        <h2 style="margin:0">全校教師培訓 (BAT) 達標統計${batWrite ? '' : ' <span class="b plain" style="font-size:11.5px;vertical-align:middle">只檢視</span>'}</h2>
         <div class="hint" style="margin-top:3px">
           計算基數：<b>${stats.denom}</b> 人${stats.isOverride ? `（已手動指定核准編制；名單內標記編制內現職 ${stats.activeBase.length} 人）` : '（名單內編制內現職教師）'}
           · 編制外／非教師 <b>${stats.activeNonBase.length}</b> 人
@@ -18375,27 +18446,27 @@ function renderBat() {
       </div>
       <div class="grow"></div>
       <div class="bat-head-acts">
-        <button type="button" class="btn sm ghost" id="batBtnSettings">⚙️ 目標 % 與編制設定</button>
-        <button type="button" class="btn sm ghost" id="batBtnTpl">📥 下載匯入範本</button>
-        <button type="button" class="btn sm ghost" id="batBtnImport">📤 批次匯入</button>
-        <button type="button" class="btn sm" id="batBtnExport">📊 匯出 BAT 報表 (.xlsx)</button>
-        <button type="button" class="btn sm ghost" id="batBtnStaff">管理教職員名單</button>
+        ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnSettings">⚙️ 目標 % 與編制設定</button>' : ''}
+        ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnTpl">📥 下載匯入範本</button>' : ''}
+        ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnImport">📤 批次匯入</button>' : ''}
+        ${batCanExp ? '<button type="button" class="btn sm" id="batBtnExport">📊 匯出 BAT 報表 (.xlsx)</button>' : ''}
+        ${batIsAdm ? '<button type="button" class="btn sm ghost" id="batBtnStaff">管理教職員名單</button>' : ''}
       </div>
     </div>${(() => {
       if (stats.denom === 0) {
         return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef6e4;border:1px solid #f0c975;color:#7a4a06;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
           <span>⚠️ <b>基數為 0：</b>教職員名單暫無「編制內現職教師」，百分比未能計算。</span>
           <span class="grow"></span>
-          <button type="button" class="btn sm ghost" id="batBtnCheckStaff">前往核對名單</button>
-          <button type="button" class="btn sm ghost" id="batBtnCheckSet">手動設定編制</button>
+          ${batIsAdm ? '<button type="button" class="btn sm ghost" id="batBtnCheckStaff">前往核對名單</button>' : ''}
+          ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnCheckSet">手動設定編制</button>' : ''}
         </div>`;
       }
       if (!stats.isOverride && (stats.denom < 15 || stats.activeNonBase.length >= stats.denom)) {
         return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef9ec;border:1px solid #ecd496;color:#724a0a;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
           <span>💡 <b>基數核對提醒：</b>現正以名單內 <b>${stats.denom}</b> 位編制內教師計算達標率（另 ${stats.activeNonBase.length} 位為編制外／非教師）。如全校名單尚未齊全，百分比容易失真，建議先核對名單或手動指定核准編制人數。</span>
           <span class="grow"></span>
-          <button type="button" class="btn sm ghost" id="batBtnCheckStaff">核對教職員名單</button>
-          <button type="button" class="btn sm ghost" id="batBtnCheckSet">指定編制人數</button>
+          ${batIsAdm ? '<button type="button" class="btn sm ghost" id="batBtnCheckStaff">核對教職員名單</button>' : ''}
+          ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnCheckSet">指定編制人數</button>' : ''}
         </div>`;
       }
       return '';
@@ -18449,7 +18520,7 @@ function renderBat() {
         ${pill('B', r.b)}${pill('A', r.a)}${pill('T', r.t)}${sBadge}
         ${r.sencoNote ? `<span class="small muted">· ${esc(r.sencoNote)}</span>` : ''}
         <span class="grow"></span>
-        <button type="button" class="btn sm ghost" data-bat-det="${idx}">更新備忘</button>
+        <button type="button" class="btn sm ghost" data-bat-det="${idx}">${batWrite ? '更新備忘' : '查看'}</button>
       </div>`;
     }).join('') : '<div class="small muted">教職員名單中暫未標記「特殊教育需要統籌主任」或 SENCO 課程紀錄；可按任一教職員右側「詳情」設定 SENCO 課程備忘。</div>'}
   </section>`;
@@ -18473,7 +18544,7 @@ function renderBat() {
       </div>
       <div id="batTableSlot"></div>
     </section>
-    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限管理員查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>
+    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限獲授權帳戶查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>
     <p class="small muted" style="margin:6px 0 0">培訓報名參考：<a href="https://tcs.edb.gov.hk" target="_blank" rel="noopener noreferrer" style="color:var(--pine);font-weight:600">教育局培訓行事曆系統（TCS · tcs.edb.gov.hk）</a>（僅供有網絡時手動查閱；KEEP 100% 離線不自動連線）。</p>`;
 
   const renderRows = () => {
@@ -18505,7 +18576,7 @@ function renderBat() {
       slot.innerHTML = '<div class="empty"><h3>沒有符合篩選條件的教職員</h3><p>請清除搜尋字詞或切換上方篩選標籤。</p></div>';
       return;
     }
-    const selHtml = (idx, k, val) => `<select class="bat-sel" data-bat-idx="${idx}" data-bat-k="${k}" data-bst="${esc(val)}" aria-label="${k.toUpperCase()} 狀態">${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === val ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>`;
+    const selHtml = (idx, k, val) => `<select class="bat-sel" data-bat-idx="${idx}" data-bat-k="${k}" data-bst="${esc(val)}" aria-label="${k.toUpperCase()} 狀態"${batWrite ? '' : ' disabled'}>${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === val ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>`;
     slot.innerHTML = `<div class="tw"><table class="t"><thead><tr>
       <th style="min-width:165px">教職員／職位</th>
       <th style="width:82px;text-align:center">編制基數</th>
@@ -18516,23 +18587,23 @@ function renderBat() {
       <th style="width:76px">詳情</th>
     </tr></thead><tbody>${filtered.map(({ s, idx, r }) => `<tr${r.active ? '' : ' class="bat-row-off"'}>
       <td><b>${esc(s.name)}</b>${r.active ? '' : ' <span class="bat-pill nb">已離職</span>'}${s.en ? ` <span class="small muted">${esc(s.en)}</span>` : ''}<div class="small muted">${esc(s.post || staffKind(s))}</div></td>
-      <td style="text-align:center"><input type="checkbox" data-bat-base="${idx}"${r.inBase ? ' checked' : ''}${r.active ? '' : ' disabled'} title="勾選＝計入 BAT 達標率分母"></td>
+      <td style="text-align:center"><input type="checkbox" data-bat-base="${idx}"${r.inBase ? ' checked' : ''}${r.active && batWrite ? '' : ' disabled'} title="勾選＝計入 BAT 達標率分母"></td>
       <td>${selHtml(idx, 'b', r.b)}${r.bYear ? `<div class="hint">${esc(r.bYear)}</div>` : ''}</td>
       <td>${selHtml(idx, 'a', r.a)}${r.aYear ? `<div class="hint">${esc(r.aYear)}</div>` : ''}</td>
       <td>${selHtml(idx, 't', r.t)}${r.tCats.length ? `<div class="bat-tmini">${r.tCats.map(c => `<span>${esc(BAT_T_SHORT[c] || c)}</span>`).join('')}</div>` : ''}${r.tYear ? `<div class="hint">${esc(r.tYear)}</div>` : ''}</td>
       <td class="small">${r.sencoCourse === 'done' ? `<span class="bat-pill senco">已完成</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : r.sencoCourse === 'studying' ? `<span class="bat-pill studying">修讀中</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
-      <td><button type="button" class="btn sm ghost" data-bat-det="${idx}">詳情</button></td>
+      <td><button type="button" class="btn sm ghost" data-bat-det="${idx}">${batWrite ? '詳情' : '查看'}</button></td>
     </tr>`).join('')}</tbody></table></div>`;
 
     $$('[data-bat-base]', slot).forEach(cb => cb.onchange = async () => {
-      const s = staffList()[Number(cb.dataset.batBase)]; if (!s || !can('admin')) return;
+      const s = staffList()[Number(cb.dataset.batBase)]; if (!s || !canEdit('bat')) return;
       batSetRecord(s, { inBase: cb.checked });
       await audit('更新 BAT 編制基數', `${s.name} → ${cb.checked ? '編制內' : '編制外'}`, true);
       renderBat();
       toast(`已將「${s.name}」設為${cb.checked ? '計入' : '不計入'} BAT 編制基數。`);
     });
     $$('[data-bat-k]', slot).forEach(sel => sel.onchange = async () => {
-      const s = staffList()[Number(sel.dataset.batIdx)]; if (!s || !can('admin')) return;
+      const s = staffList()[Number(sel.dataset.batIdx)]; if (!s || !canEdit('bat')) return;
       const k = sel.dataset.batK, v = sel.value;
       const rec = batRecordOf(s);
       batSetRecord(s, { [k]: v });
@@ -18559,7 +18630,8 @@ function renderBat() {
 }
 
 function batDetailModal(s) {
-  if (!s || !can('admin')) return;
+  if (!s || !canSee('bat')) return;
+  const batWrite = canEdit('bat');
   const r = batRecordOf(s);
   const stOpts = val => BAT_STATES.map(([v, l]) => `<option value="${v}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join('');
   const cBlock = (k, title) => `<div class="p1blk" style="margin-top:8px">
@@ -18592,8 +18664,8 @@ function batDetailModal(s) {
       <div class="f" style="margin-bottom:0"><label for="bdCertAt">資歷核實日期（選填）</label><input id="bdCertAt" type="date" value="${esc(r.certCheckedAt)}"></div>
     </div>
     <div class="f" style="margin-top:10px"><label for="bdNote">其他備註</label><textarea id="bdNote" rows="2" maxlength="300">${esc(r.note)}</textarea></div>
-  </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存紀錄</button></div>`, async () => {
-    if (!can('admin')) return;
+  </div><div class="mf"><button class="btn ghost" data-close>${batWrite ? '取消' : '關閉'}</button>${batWrite ? '<button class="btn" id="mOk">儲存紀錄</button>' : ''}</div>`, async () => {
+    if (!canEdit('bat')) return;
     batSetRecord(s, {
       active: $('#bdActive').checked,
       inBase: $('#bdInBase').checked,
@@ -18611,11 +18683,12 @@ function batDetailModal(s) {
     renderStaff();
     toast('已儲存「' + s.name + '」的 BAT 進修與 SENCO 紀錄。');
   });
+  if (!batWrite) $$('input,select,textarea', $('#mbox')).forEach(el => el.disabled = true);
   $('#mbg .modal').classList.add('wide');
 }
 
 function openBatSettingsModal() {
-  if (!can('admin')) return;
+  if (!canEdit('bat')) return;
   const cfg = getBatConfig();
   const autoBase = computeBatStats(cfg).activeBase.length;
   openModal(`<h3>⚙️ BAT 目標百分比、時數與編制基數設定</h3><div class="mb">
@@ -18636,7 +18709,7 @@ function openBatSettingsModal() {
       <div class="hint">目前名單內標記「編制內且現職」共 <b>${autoBase}</b> 人。如開學初有教席空缺（例如核准 52 席、實有 50 人），可填 52 令百分比分母與核准編制對齊。</div>
     </div>
   </div><div class="mf"><button type="button" class="btn ghost" id="bsReset" style="margin-right:auto">還原系統預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存設定</button></div>`, async () => {
-    if (!can('admin')) return;
+    if (!canEdit('bat')) return;
     const c = batEnsureConfig();
     c.targets = {
       b: _clampNum($('#bsB').value, 0, 100, DEFAULT_POLICY_THRESHOLDS.batTargets.b),
@@ -18667,7 +18740,7 @@ function openBatSettingsModal() {
 }
 
 function downloadBatTemplateXlsx() {
-  if (!can('admin')) return;
+  if (!canEdit('bat')) return;
   const headers = ['姓名', '職位', '編制內(是/否)', '基礎課程(B)', 'B完成年份', '高級課程(A)', 'A完成年份', '專題課程(T)', 'T範疇', 'T完成年份', 'SENCO課程', '備註'];
   const ex = [
     ['陳大文', '特殊教育需要統籌主任', '是', '已修畢', '2020/21', '已修畢', '2021/22', '已修畢', '認知及學習、行為、情緒及社群', '2022/23', '已完成', '範例列'],
@@ -18698,7 +18771,7 @@ function parseBatSencoToken(raw) {
   return 'none';
 }
 function openBatImportDialog() {
-  if (!can('admin')) return;
+  if (!canEdit('bat')) return;
   const inp = document.createElement('input');
   inp.type = 'file'; inp.accept = '.xlsx,.csv';
   inp.onchange = async () => {
@@ -18767,9 +18840,9 @@ function openBatImportDialog() {
         </div>
         ${bad.length ? `<div class="imp-errs">${bad.slice(0, 10).map(esc).join('<br>')}</div>` : ''}
         ${matched.length ? `<label class="cfgrow" style="margin-top:8px"><input type="checkbox" id="biOverwrite"><span>允許以匯入檔覆蓋既有非空進修狀態（一般不建議）</span></label>` : ''}
-        ${newOnes.length ? `<label class="cfgrow" style="margin-top:6px"><input type="checkbox" id="biAddNew" checked><span>同步將 ${newOnes.length} 位新教職員加入「教職員名單」</span></label>` : ''}
-      </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${matched.length || newOnes.length ? '' : ' disabled'}>確認匯入</button></div>`, async () => {
-        if (!can('admin')) return;
+        ${newOnes.length && can('admin') ? `<label class="cfgrow" style="margin-top:6px"><input type="checkbox" id="biAddNew" checked><span>同步將 ${newOnes.length} 位新教職員加入「教職員名單」</span></label>` : ''}
+      </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk"${matched.length || (newOnes.length && can('admin')) ? '' : ' disabled'}>確認匯入</button></div>`, async () => {
+        if (!canEdit('bat')) return;
         const allowOverwrite = !!$('#biOverwrite')?.checked;
         const applyPatch = (sObj, rec) => {
           const cur = batRecordOf(sObj);
@@ -18789,7 +18862,7 @@ function openBatImportDialog() {
         };
         matched.forEach(m => applyPatch(m.staff, m.rec));
         let added = 0;
-        if ($('#biAddNew')?.checked) {
+        if (can('admin') && $('#biAddNew')?.checked) {
           newOnes.forEach(rec => {
             const kind = /校長/.test(rec.post) && !/副/.test(rec.post) ? '校長'
               : /副校長/.test(rec.post) ? '副校長'
@@ -18817,7 +18890,7 @@ function openBatImportDialog() {
 }
 
 function exportBatXlsx() {
-  if (!can('admin')) return;
+  if (!canSee('bat') || !canSee('exp')) return;
   const cfg = getBatConfig(), stats = computeBatStats(cfg);
   const yr = S.year || S.liveYear || '';
   const sch = (S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '';
@@ -20913,6 +20986,9 @@ window.__demoIep = { normalizeIepV2, syncIepToStudent, makeDraftItem: iepMakeDra
    Feature Flag：ENABLE_LSG_MODULE
    ============================================================ */
 const LSG_EXPORT_PREFIX = 'keep_lsg_module_data';
+const lsgCanSee = () => typeof canSee === 'function' ? canSee('lsg') : (typeof can === 'function' ? can('admin') : true);
+const lsgCanEdit = () => typeof canEdit === 'function' ? canEdit('lsg') : (typeof can === 'function' ? can('admin') : true);
+const lsgCanExp = () => typeof canSee === 'function' ? canSee('exp') : true;
 const LSG_LEGACY_KEYS = ['keep_lsg_module_data', 'keep_lsg_demo_ver'];
 (function purgeLegacyLsgStorage() {
   try {
@@ -21198,7 +21274,7 @@ function flushPendingSave(skipSaveCall) {
 }
 
 function saveData(data, opts) {
-  if (!isEnabled()) return normalizeData(null);
+  if (!isEnabled() || !lsgCanEdit()) return normalizeData(data);
   const norm = normalizeData(data);
   norm.updatedAt = (typeof nowStr === 'function') ? nowStr() : new Date().toISOString();
   if (typeof S !== 'undefined' && S) {
@@ -22223,6 +22299,7 @@ function generateFinancialReport() {
    MODALS: STAFF / RESOURCE / OTHER CRUD
    ============================================================ */
 function openStaffModal(existing) {
+  if (!lsgCanEdit()) return lsgToast('你只有 LSG 只檢視權限。');
   const isEdit = !!existing;
   const st = existing || { id: '', name: '', category: LSG_STAFF_CATEGORIES[2], fte: 1, salary: 0, mpf: 0, costStage: 'committed', servicePurpose: '', notes: '', linkedStaffId: null };
   const allData = loadData();
@@ -22357,7 +22434,7 @@ function lsgSupportCatToKeepSvc(supportCategory) {
 
 function openPlannedActivityModal() {
   if (!isEnabled()) return;
-  if (typeof can === 'function' && !can('admin')) return lsgToast('只限管理員新增 LSG 規劃活動。');
+  if (!lsgCanEdit()) return lsgToast('你沒有新增 LSG 規劃活動的權限。');
   const data = loadData();
   const staffHtml = data.staff.length
     ? `<div class="lsg-chk-grid">${data.staff.map(st => {
@@ -22563,6 +22640,7 @@ function openPlannedActivityModal() {
 }
 
 function openLsgActivityStatusModal(gid) {
+  if (!lsgCanEdit()) return lsgToast('你只有 LSG 只檢視權限。');
   const g = getGroupById(gid);
   const data = loadData();
   const link = data.activityLinks.find(x => String(x.activityId) === String(gid));
@@ -22653,6 +22731,7 @@ function openLsgActivityStatusModal(gid) {
 }
 
 function openResourceModal(existing) {
+  if (!lsgCanEdit()) return lsgToast('你只有 LSG 只檢視權限。');
   const isEdit = !!existing;
   const r = existing || { id: '', itemName: '購置學習資源', servicePurpose: '', targetSenCategories: [], indicator: LSG_INDICATORS[0], evaluation: '', estimatedCost: 0, actualCost: 0 };
   openModal(`<h3>${isEdit ? '編輯' : '新增'} D. 購置學習資源</h3><div class="mb">
@@ -22695,6 +22774,7 @@ function openResourceModal(existing) {
 }
 
 function openOtherModal(existing) {
+  if (!lsgCanEdit()) return lsgToast('你只有 LSG 只檢視權限。');
   const isEdit = !!existing;
   const o = existing || { id: '', description: '', estimatedCost: 0, actualCost: 0 };
   openModal(`<h3>${isEdit ? '編輯' : '新增'} 6. 其他支出（僅財政報告顯示）</h3><div class="mb">
@@ -23034,10 +23114,11 @@ function renderLsg() {
   if (!isEnabled()) return;
   const wrap = document.getElementById('lsgWrap');
   if (!wrap) return;
-  if (typeof can === 'function' && !can('admin')) {
-    wrap.innerHTML = '<div class="call warn">LSG 財政預算與報告模組只限管理員查閱。</div>';
+  if (!lsgCanSee()) {
+    wrap.innerHTML = '<div class="call warn">你沒有查閱「LSG 財政預算與報告」的權限。</div>';
     return;
   }
+  const _lsgWrite = lsgCanEdit(), _lsgExp = lsgCanExp();
   const data = loadData();
   const sum = computeSummary(data);
   const tab = lsgUi.tab || 'dashboard';
@@ -23055,7 +23136,7 @@ function renderLsg() {
     : '已統一納入加密檔案櫃 <span class="mono">vault.lsgData</span>（AES-256-GCM 加密，隨 <span class="mono">.kvault</span> 備份及還原）';
   const headHtml = `<div class="lsg-head">
     <div>
-      <h2 style="font-size:18px;margin:0">LSG 財政預算與報告模組</h2>
+      <h2 style="font-size:18px;margin:0">LSG 財政預算與報告模組${_lsgWrite ? '' : ' <span class="b plain" style="font-size:11.5px;vertical-align:middle">只檢視</span>'}</h2>
       <div class="hint" style="margin-top:3px">${storeHint}</div>
     </div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px">
@@ -23078,6 +23159,17 @@ function renderLsg() {
 
   wrap.innerHTML = headHtml + tabHtml + bodyHtml;
   bindLsgEvents(wrap);
+  if (!_lsgWrite) {
+    wrap.querySelectorAll('input,select,textarea').forEach(el => { el.disabled = true; });
+    wrap.querySelectorAll('#lsgBtnImportJson,#lsgBtnAddStaff,#lsgBtnAddPlannedAct,#lsgBtnAddRes,#lsgBtnAddOth,#lsgSyncMeta,#lsgPruneOrphans,[data-lsg-edit-staff],[data-lsg-del-staff],[data-lsg-status-act],[data-lsg-unlink-act],[data-lsg-edit-res],[data-lsg-del-res],[data-lsg-edit-oth],[data-lsg-del-oth]').forEach(el => { el.style.display = 'none'; });
+  }
+  if (!_lsgExp) {
+    wrap.querySelectorAll('#lsgBtnExportJson,#lsgBtnBudgetRpt,#lsgBtnFinanceRpt').forEach(el => { el.style.display = 'none'; });
+  }
+  if (typeof canSee === 'function' && !canSee('cfg')) {
+    const gp = wrap.querySelector('#lsgBtnGotoPolicy');
+    if (gp) gp.style.display = 'none';
+  }
 }
 
 function bindLsgEvents(wrap) {
@@ -24125,6 +24217,17 @@ const LAN = window.LAN = {
           this.revs.meta = res.data.rev;
           this.hashes.meta = this.metaHash();
           if (lsgSynced) S.lsgDirty = false;
+        } else if (curMetaHash !== this.hashes.meta && !can('admin') && lsgSynced && canEdit('lsg')) {
+          const curRes = await this.api('GET', '/api/meta');
+          if (curRes.ok && curRes.data && curRes.data.vaultMeta) {
+            const vm = Object.assign({}, curRes.data.vaultMeta, { lsgData: S.vault.lsgData });
+            const putRes = await this.api('PUT', '/api/meta', { baseRev: curRes.data.rev || '', vaultMeta: vm });
+            if (putRes.ok) {
+              this.revs.meta = putRes.data.rev;
+              this.hashes.meta = this.metaHash();
+              S.lsgDirty = false;
+            }
+          }
         } else if (curMetaHash !== this.hashes.meta && !can('admin')) {
           // Non-admin must not overwrite meta.json
           this.hashes.meta = curMetaHash;
@@ -24134,7 +24237,7 @@ const LAN = window.LAN = {
 
         // 2. Shared changes (excluding pure audit additions)
         const curShHash = this.sharedHash();
-        if (curShHash !== this.hashes.shared && (can('admin') || canEdit('act') || canEdit('att') || canEdit('cfg') || canEdit('visit'))) {
+        if (curShHash !== this.hashes.shared && (can('admin') || canEdit('act') || canEdit('att') || canEdit('cfg') || canEdit('visit') || canEdit('bat') || canEdit('schrev'))) {
           let payload = sharedPayload();
           let encSh = await encJ(S.keys.shared, payload);
           let supAudit = can('admin') ? [...this.revs.auditSlipIds] : [];
