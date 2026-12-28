@@ -5651,7 +5651,7 @@ function studentForm(rec) {
     <div class="fsec">
       <div class="fsec-h"><span>三、調適安排與備註</span></div>
       <div class="f"><label>調適安排</label><div class="hint">點選適用項目；如需填寫次數、數量或百分比，選中後會顯示數字欄。</div>${adaptPickerHTML(A)}</div>
-      <div class="f"><label for="stActCareNote">活動照顧提示（非診斷性 · 供跨班活動／點名老師參考）</label><textarea id="stActCareNote" rows="2" maxlength="200" placeholder="例：需要視覺提示及預告轉換活動；排隊時請給予清晰分段指示（切勿填寫 SEN 診斷或醫療資料）">${esc(s0.actCareNote || '')}</textarea><div class="hint">此欄會同步至「基本名冊層」，僅供未具 SEN 查閱權之活動／點名老師於精簡名片查看，請勿填寫任何診斷或敏感醫療資訊。</div></div>
+      <div class="f"><label for="stActCareNote">活動照顧提示（非診斷性 · 供跨班活動／點名老師參考）</label><textarea id="stActCareNote" rows="2" maxlength="200" placeholder="輸入照顧提示…">${esc(s0.actCareNote || '')}</textarea><div class="hint">請寫活動時可採取的做法，例如「轉場前提早提示」。請勿填寫診斷、評估結果或醫療資料。</div></div>
       <div class="f" style="margin-bottom:0"><label>備註</label><textarea id="stNotes" rows="2" maxlength="400" placeholder="選填：其他教學或生活照料須注意細節">${esc(s0.notes || '')}</textarea></div>
     </div>
     ${studentScoreSecHTML(s0, canEditScores)}
@@ -6775,7 +6775,7 @@ function actPanel(g) {
     </div>
   </div>
   <div class="mf"><button class="btn ghost" data-close>關閉</button>
-    ${na ? '<button class="btn ghost" id="apPrint">列印名單</button>' : '<button class="btn ghost" id="apAtt">出席紀錄</button><button class="btn ghost" id="apPrint">列印出席表</button>'}
+    ${na ? (canSee('exp') ? '<button class="btn ghost" id="apPrint">列印名單</button>' : '') : `<button class="btn ghost" id="apAtt">出席紀錄</button>${canSee('exp') ? '<button class="btn ghost" id="apPrint">列印出席表</button>' : ''}`}
     ${canCopyAct(g) ? '<button class="btn ghost" id="apCopy">複製活動…</button>' : ''}
     ${canEditAct(g) ? '<button class="btn ghost" id="apDel" style="color:var(--rust);border-color:#d9b3ad">刪除</button>' : ''}
     ${can('editor') ? '<button class="btn" id="apEdit">編輯</button>' : ''}</div>`);
@@ -6783,7 +6783,7 @@ function actPanel(g) {
   const attB = $('#apAtt'); if (attB) attB.addEventListener('click', () => { closeModal(); attSheet(g.id); });
   $('#apNotice')?.addEventListener('click', () => { closeModal(); openActNoticeModal(g.id); });
   $('#apConsent')?.addEventListener('click', () => { closeModal(); openActConsentModal(g.id); });
-  $('#apPrint').addEventListener('click', () => { printAtt(g.id); });
+  $('#apPrint')?.addEventListener('click', () => { printAtt(g.id); });
   const ed = $('#apEdit'); if (ed) ed.addEventListener('click', () => { closeModal(); groupForm(g); });
   const dl = $('#apDel'); if (dl) dl.addEventListener('click', () => deleteAct(g));
   const cp = $('#apCopy'); if (cp) cp.addEventListener('click', () => { closeModal(); copyAct(g); });
@@ -9243,8 +9243,7 @@ function attSheet(gid, focusDate) {
         <button type="button" id="attModeTouch" role="tab">📱 觸控點名（單節大掣）</button>
         <button type="button" id="attModeGrid" role="tab">🖥️ 完整表格（全期）</button>
       </div>
-      ${canSee('exp') ? '<button class="btn sm ghost" id="attCsv" type="button">匯出出席 CSV</button>' : ''}
-      <button class="btn sm ghost" id="attPrint" type="button">列印出席表</button>
+      ${canSee('exp') ? '<button class="btn sm ghost" id="attCsv" type="button">匯出出席 CSV</button><button class="btn sm ghost" id="attPrint" type="button">列印出席表</button>' : ''}
     </div>
     <div id="attBodyWrap"></div>
     <div class="hint" style="margin-top:8px">每次點選即時加密同步；未填項目不計入出席率。</div>
