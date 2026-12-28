@@ -2038,6 +2038,27 @@ details.fsec:not([open])>summary.fsec-h{margin-bottom:0;padding-bottom:0;border-
 #lsg-activity-section .lsg-form-guide{margin-top:8px;font-size:12px;color:var(--ink-2);background:#edf6f3;border-left:3px solid var(--pine);padding:6px 10px;border-radius:4px;line-height:1.45}
 .act-dup-warn{margin-top:6px;padding:9px 12px;border-radius:8px;border:1.5px solid #e7c262;background:#fef7e3;color:#6e4204;font-size:12.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .act-dup-warn[hidden]{display:none}
+.pm-priv-box{margin-top:12px;padding:12px 14px;border:1px solid #c5dbd0;border-radius:10px;background:#f5faf7}
+.pm-priv-title{font-size:13.5px;font-weight:700;color:var(--pine-d);margin:0 0 8px}
+.pm-priv-sub{font-size:12.5px;font-weight:700;color:var(--ink-2);margin:8px 0 5px}
+.pm-priv-opts{display:flex;flex-wrap:wrap;gap:8px}
+.pm-radio-card{flex:1;min-width:210px;display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border:1px solid #c5dbd0;border-radius:8px;background:#fff;cursor:pointer;font-size:13px;line-height:1.4}
+.pm-radio-card input{margin-top:3px;flex:0 0 auto;accent-color:var(--pine)}
+.pm-radio-card:has(input:checked){border-color:var(--pine);background:#e8f5ef}
+.pm-radio-card small{display:block;color:var(--ink-3);font-size:11.5px;margin-top:2px}
+.pm-cross-wrap{margin-top:8px;padding:8px 10px;border:1px dashed #b5cfc3;border-radius:8px;background:#fff;transition:opacity .15s}
+.pm-cross-wrap.is-disabled{opacity:.6;background:#f4f6f5}
+.pm-cross-wrap label{display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:12.5px;line-height:1.45;margin:0}
+.pm-cross-wrap input[type=checkbox]{margin-top:3px;flex:0 0 auto;accent-color:var(--pine)}
+.pm-cross-wrap.is-disabled label{cursor:not-allowed}
+.att-stu-btn{border:0;background:transparent;padding:0;margin:0;cursor:pointer;color:inherit;text-align:left;text-decoration:underline;text-decoration-color:rgba(20,108,92,.35);text-underline-offset:3px}
+.att-stu-btn:hover{color:var(--pine-d)}
+.minicard-lock{display:flex;align-items:flex-start;gap:8px}
+.minicard-care{background:#f2f8f5;border:1px solid #c5dbd0;border-left:3px solid var(--pine);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+.minicard-att-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px;margin-top:6px}
+.minicard-att-stat{background:#f6f8f7;border:1px solid var(--line);border-radius:7px;padding:6px 8px;text-align:center}
+.minicard-att-stat b{display:block;font-size:15px;font-family:var(--mono);color:var(--ink)}
+.minicard-att-stat span{font-size:11px;color:var(--ink-3)}
 </style>
 <style id="keepDemoCss">
 html.demo-embed #demoStudioBar,
@@ -2403,7 +2424,7 @@ html:not(.demo-embed) body.demo-bar-off #demoStage { top: 0; }
 
       <section class="view" id="v-users">
         <div class="call info" style="margin-bottom:16px">
-          <b>班別金鑰加密 ＋ 16 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」按 4 大分類精細控制 16 個系統模組（含學校層面年終檢討 SEMIS 彙總、LSG 財政預算、教師培訓 BAT、IEP 中心、成績與 LAMK、iPad 點名、專家面見及往年唯讀保護）。
+          <b>班別金鑰加密 ＋ 16 項模組欄位權限，內外兼顧。</b> 系統按「學年＋班別」獨立加密：管理員可看全校；一般老師／編輯／唯讀帳戶<b>只會獲發指定任教班別的金鑰</b>，即使開啟同一個檔案櫃，加密層亦物理上無法解密未授權班別的學生資料。另可於「欄位權限」按 4 大分類精細控制 16 個系統模組、兩層學生資料私隱範圍（SEN 敏感詳情範圍／跨班活動與點名名冊），以及各角色的「可修改的學年」（往年預設保護）。
         </div>
         <div class="card">
           <div class="card-h"><h2>系統登入帳戶</h2><div class="grow"></div>
@@ -2973,7 +2994,17 @@ function specialistBadgesHTML(s) {
 }
 function stuCalloutBtn(id, innerHtml, clsExtra = '') {
   if (!id) return innerHtml;
-  return `<button type="button" class="stu-callout${clsExtra ? ' ' + clsExtra : ''}" data-callout-stu="${esc(id)}" title="點按開啟此學生的個案檔案">${innerHtml}</button>`;
+  const canFull = (typeof canViewStudentSenDetails === 'function') ? canViewStudentSenDetails(null, id) : true;
+  const ttl = canFull ? '點按開啟此學生的個案檔案' : '點按檢視基本名片與活動照顧提示';
+  return `<button type="button" class="stu-callout${clsExtra ? ' ' + clsExtra : ''}" data-callout-stu="${esc(id)}" title="${ttl}">${innerHtml}</button>`;
+}
+function stuActCalloutBtn(stuOrId, g, innerHtml, clsExtra = '') {
+  const sid = typeof stuOrId === 'string' ? stuOrId : (stuOrId && stuOrId.id) || '';
+  if (!sid) return innerHtml;
+  const gid = typeof g === 'string' ? g : (g && g.id) || '';
+  const canFull = (typeof canViewStudentSenDetails === 'function') ? canViewStudentSenDetails(null, sid) : true;
+  const ttl = canFull ? '點按開啟此學生的個案檔案' : '點按檢視基本名片、此活動出席紀錄及活動照顧提示';
+  return `<button type="button" class="stu-callout${clsExtra ? ' ' + clsExtra : ''}" data-callout-stu="${esc(sid)}"${gid ? ` data-callout-gid="${esc(gid)}"` : ''} title="${ttl}">${innerHtml}</button>`;
 }
 function unassignedGroupStudents() {
   return yearRows().filter(s => !studentHasAnySupport(s));
@@ -3204,7 +3235,119 @@ const keepCaseFilename = s => {
   return `${yr}-${cls}-${code}.kvault`;
 };
 function acYear() { const d = new Date(), y = d.getFullYear(), s0 = d.getMonth() >= 8 ? y : y - 1; return s0 + '/' + String((s0 + 1) % 100).padStart(2, '0'); }
-function yearRows() { return (S.data ? S.data.students : []).filter(s => s.year === S.year); }
+/* ---------- 兩層資料存取：基本名冊層 (Directory Layer) ---------- */
+const DIR_ALLOWED_KEYS = ['id', 'sid', 'year', 'cls', 'no', 'name', 'ename', 'actCareNote', 'updatedAt'];
+function toDirectoryEntry(s) {
+  if (!s) return null;
+  const yr = String(s.year || S.year || S.liveYear || '').trim();
+  const sid = String(s.sid || (String(s.id || '').includes('@') ? String(s.id).split('@')[0] : s.id) || '').trim();
+  const id = String(s.id || (sid && yr ? sid + '@' + yr : sid)).trim();
+  if (!id) return null;
+  return {
+    id,
+    sid: sid || id,
+    year: yr,
+    cls: String(s.cls || '').trim(),
+    no: String(s.no || '').trim(),
+    name: String(s.name || '').trim(),
+    ename: String(s.ename || s.en || '').trim(),
+    actCareNote: String(s.actCareNote || '').trim(),
+    updatedAt: String(s.updatedAt || '').trim()
+  };
+}
+function syncDirectoryFromStudents() {
+  if (!S.data) return [];
+  const delMap = new Map();
+  (S.data.studentDel || []).forEach(d => {
+    if (d && d.id) delMap.set(d.id, String(d.at || ''));
+  });
+  const dirMap = new Map();
+  (Array.isArray(S.data.directory) ? S.data.directory : []).forEach(e => {
+    const clean = toDirectoryEntry(e);
+    if (!clean) return;
+    const bk = BK(clean.year, clean.cls);
+    const hasKey = !!(S.keys && S.keys.cls && S.keys.cls[bk]);
+    // 保留無權解密班別的既有基本名冊條目，避免非管理員覆蓋清除他班名冊
+    if (!hasKey) {
+      const dt = delMap.get(clean.id);
+      if (dt && dt > clean.updatedAt) return;
+      dirMap.set(clean.id, clean);
+    }
+  });
+  (S.data.students || []).forEach(s => {
+    const clean = toDirectoryEntry(s);
+    if (!clean) return;
+    const dt = delMap.get(clean.id);
+    if (dt && dt > clean.updatedAt) return;
+    dirMap.set(clean.id, clean);
+  });
+  S.data.directory = [...dirMap.values()].sort(byClsName);
+  return S.data.directory;
+}
+function getDirectoryStudent(id) {
+  if (!id || !S.data) return null;
+  const fromDir = (Array.isArray(S.data.directory) ? S.data.directory : []).find(x => x && x.id === id);
+  if (fromDir) return toDirectoryEntry(fromDir);
+  const fromStu = (S.data.students || []).find(x => x && x.id === id);
+  return fromStu ? toDirectoryEntry(fromStu) : null;
+}
+function getDirectoryList(year) {
+  if (!S.data) return [];
+  const y = year || S.year;
+  const map = new Map();
+  (Array.isArray(S.data.directory) ? S.data.directory : []).forEach(e => {
+    const clean = toDirectoryEntry(e);
+    if (clean && (!y || clean.year === y)) map.set(clean.id, clean);
+  });
+  (S.data.students || []).forEach(s => {
+    const clean = toDirectoryEntry(s);
+    if (clean && (!y || clean.year === y)) map.set(clean.id, clean);
+  });
+  return [...map.values()].sort(byClsName);
+}
+function directoryMatchesQuery(d, rawQ) {
+  const q = String(rawQ || '').trim().toLowerCase();
+  if (!q) return true;
+  if (!d) return false;
+  const noRaw = String(d.no || '').trim();
+  const noTrim = noRaw.replace(/^0+/, '');
+  const clsRaw = String(d.cls || '').trim();
+  const hay = [
+    d.name,
+    d.ename,
+    clsRaw,
+    noRaw,
+    noTrim,
+    clsRaw && noRaw ? clsRaw + noRaw : '',
+    clsRaw && noTrim ? clsRaw + noTrim : '',
+    clsRaw && noRaw ? clsRaw + '-' + noRaw : ''
+  ].filter(Boolean).join(' ').toLowerCase();
+  return q.split(/\s+/).every(tok => hay.indexOf(tok) > -1);
+}
+function actMembersResolved(g) {
+  if (!g) return [];
+  const rec = (typeof meRec === 'function') ? meRec() : null;
+  return (g.members || []).map(id => {
+    const senOk = (typeof canViewStudentSenDetails === 'function') ? canViewStudentSenDetails(rec, id) : false;
+    if (senOk) {
+      const stu = (S.data?.students || []).find(s => s.id === id);
+      if (stu) return Object.assign({}, toDirectoryEntry(stu), { _senOk: true, _stu: stu });
+    }
+    const dir = getDirectoryStudent(id);
+    if (!dir) return null;
+    return Object.assign({}, dir, { _senOk: false, _stu: null });
+  }).filter(Boolean).sort(byClsName);
+}
+function actCanShowSenMeta(g, mem) {
+  if (typeof canSee !== 'function' || !canSee('stu')) return false;
+  const rec = (typeof meRec === 'function') ? meRec() : null;
+  if (typeof userSenScope === 'function' && userSenScope(rec) === 'all') return true;
+  const list = Array.isArray(mem) ? mem : actMembersResolved(g);
+  return list.length > 0 && list.every(m => m._senOk);
+}
+function yearRows() {
+  return (S.data ? S.data.students : []).filter(s => s.year === S.year && (typeof canViewStudentSenDetails !== 'function' || canViewStudentSenDetails(meRec(), s)));
+}
 function scopeHit(scope, bk) {
   const p = SPLIT_BK(bk);
   const legacyYear = S.data?.settings?.legacyScopeYear || S.liveYear;
@@ -3498,7 +3641,8 @@ function sharedPayload() {
   const trCut = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
   const trash = Array.isArray(d.trash) ? d.trash.filter(x => x && x.id && String(x.deletedAt || '').slice(0, 10) >= trCut).slice(0, 50) : [];
   d.studentDel = sDel; d.groupDel = gDel; d.trash = trash;
-  return { settings: d.settings, groups: d.groups, audit: d.audit, handovers: d.handovers, handoverDel: d.handoverDel || [], studentDel: sDel, groupDel: gDel, trash, exports: d.exports, cal: d.cal, visitDays: d.visitDays, visitBusy: d.visitBusy, phLib: d.phLib, phMeta: d.phMeta };
+  try { syncDirectoryFromStudents(); } catch (e) {}
+  return { settings: d.settings, groups: d.groups, directory: Array.isArray(d.directory) ? d.directory : [], audit: d.audit, handovers: d.handovers, handoverDel: d.handoverDel || [], studentDel: sDel, groupDel: gDel, trash, exports: d.exports, cal: d.cal, visitDays: d.visitDays, visitBusy: d.visitBusy, phLib: d.phLib, phMeta: d.phMeta };
 }
 async function _doLocalSave({settingsOnly = false} = {}) {
   if (!S.vault || !S.data) return;
@@ -3561,7 +3705,7 @@ function audit(action, detail, settingsOnly = false) {
 }
 
 /* ---------- 帳戶 / 金鑰 ---------- */
-function emptyShared() { return { settings: { school: '', org: '學生支援組' }, groups: [], audit: [], handovers: [], handoverDel: [], studentDel: [], groupDel: [], trash: [], exports: [] }; }
+function emptyShared() { return { settings: { school: '', org: '學生支援組' }, groups: [], directory: [], audit: [], handovers: [], handoverDel: [], studentDel: [], groupDel: [], trash: [], exports: [] }; }
 async function newVault(school, u, name, pw) {
   const salt = rnd(16), kek = await deriveKEK(pw, salt, ITER);
   const uRaw = genRaw(), mRaw = genRaw(), shRaw = genRaw();
@@ -3700,6 +3844,7 @@ async function enterFromUnlock(rec, r) {
       S.data.students.push(Object.assign({}, x, { sid, year: y, cls: x.cls || p[1], id: sid + '@' + y }));
     });
   }
+  try { syncDirectoryFromStudents(); } catch (e) {}
   S.liveYear = [S.data.settings?.liveYear, S.vault.settings?.liveYear].find(validSchoolYear) || acYear();
   S.year = S.liveYear;
   S.sum = { scope: 'all', year: S.year, pick: '', override: '' };
@@ -3857,7 +4002,9 @@ function enterApp() {
   $('#whoName').textContent = S.me.name || S.me.u;
   $('#whoRole').textContent = ROLE_LABEL[S.me.role] || S.me.role;
   $('#whoAv').textContent = (S.me.name || S.me.u).slice(0, 1);
-  applyRole(); renderAll(); go('students');
+  applyRole(); renderAll();
+  const _land = canSee('stu') ? 'students' : (($$('#nav button[data-view]').find(b => b.style.display !== 'none') || {}).dataset || {}).view || 'students';
+  go(_land);
   setChip('', '已儲存'); S.dirty = false; resetLock();
   try { const _mr = meRec(); if (_mr && _mr.mustChange) forceChange(_mr); } catch (e) {}
 }
@@ -3902,6 +4049,21 @@ function applyRole() {
   ['setLiveYear', 'setSchool', 'setOrg', 'setPhone', 'setPrincipal', 'setSenco', 'setContact', 'setExamTerms', 'btnSyncSchoolStaff', 'setLsgSurplusCap', 'setLsgWarnPct', 'setBatTargetB', 'setBatTargetA', 'setBatTargetT', 'setBatHoursB', 'setBatHoursA', 'setBatHoursT', 'btnSavePolicyThresholds', 'btnResetPolicyThresholds'].forEach(id => { const el = $('#' + id); if (el) el.disabled = !cfgEdit; });
   show('#btnSaveSettings', cfgEdit);
   show('#btnUploadLamkXlsx', admin); show('#btnResetLamkTable', admin);
+  try {
+    const _sw = $('.search'), _qi = $('#qGlobal');
+    const _canStu = canSee('stu');
+    if (_sw) _sw.style.display = _canStu ? '' : 'none';
+    if (_qi) {
+      _qi.disabled = !_canStu;
+      if (_canStu) {
+        const _sc = (typeof userSenScope === 'function') ? userSenScope(meRec()) : 'all';
+        _qi.placeholder = _sc === 'assigned' ? '搜尋任教班別學生（中/英文名、班別、學號）…' : '搜尋中/英文名、班別、學號、STRN…';
+      } else {
+        _qi.value = '';
+        S.q = '';
+      }
+    }
+  } catch (e) {}
   try { renderMobBar(); } catch (e) {}
 }
 function lock(reason) {
@@ -4723,7 +4885,67 @@ function drawerSupportSectionHTML(s) {
   }
   return parts.join('') + drawerActConsentAuditHTML(s);
 }
+function openStudentMiniCard(sid, groupOrId) {
+  if (!sid || !S.data) return;
+  const d = getDirectoryStudent(sid);
+  if (!d) { toast('找不到此學生的基本名冊紀錄。'); return; }
+  const g = typeof groupOrId === 'string'
+    ? ((S.data.groups || []).find(x => x.id === groupOrId) || null)
+    : (groupOrId && groupOrId.id ? groupOrId : null);
+  let attBlock = '';
+  if (g) {
+    const na = (typeof noAtt === 'function') && noAtt(g);
+    const ds = (typeof gDates === 'function') ? gDates(g) : [];
+    if (na) {
+      attBlock = `<div class="dsec"><div class="h">此活動的出席紀錄 · ${esc(g.name || '')}</div><div class="small muted">此活動設定為不需點名，沒有個人出席統計。</div></div>`;
+    } else {
+      const st = (typeof attStat === 'function') ? attStat(g, d.id) : { p: 0, l: 0, e: 0, a: 0, n: 0, rate: null };
+      const stLabel = { P: '● 出席', L: '▲ 遲到', E: '○ 請假', A: '✕ 缺席' };
+      const recent = ds.map(dt => ({ dt, v: attOf(g, dt, d.id) })).filter(x => x.v);
+      attBlock = `<div class="dsec"><div class="h">此活動的出席紀錄 · ${esc(g.name || '')}</div>
+        <div class="minicard-att-grid">
+          <div class="minicard-att-stat"><b>${st.rate === null ? '—' : st.rate + '%'}</b><span>出席率</span></div>
+          <div class="minicard-att-stat"><b>${st.p}</b><span>出席</span></div>
+          <div class="minicard-att-stat"><b>${st.l}</b><span>遲到</span></div>
+          <div class="minicard-att-stat"><b>${st.e}</b><span>請假</span></div>
+          <div class="minicard-att-stat"><b style="${st.a ? 'color:var(--rust)' : ''}">${st.a}</b><span>缺席</span></div>
+        </div>
+        ${recent.length ? `<div class="tw" style="margin-top:8px"><table class="t"><thead><tr><th>日期</th><th style="width:90px">狀態</th></tr></thead><tbody>${recent.slice(-12).reverse().map(x => `<tr><td class="mono small">${esc(x.dt)}</td><td class="small">${esc(stLabel[x.v] || x.v)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="small muted" style="margin-top:6px">暫未有已點名節次紀錄。</div>'}
+      </div>`;
+    }
+  }
+  const careText = String(d.actCareNote || '').trim();
+  openModal(`<h3>學生精簡名片 · ${esc(d.name)} <span class="b plain" style="vertical-align:2px">基本名冊</span></h3>
+  <div class="mb">
+    <div class="call warn minicard-lock" role="status"><span>🔒</span><div><b>你沒有權限查閱此學生的 SEN 詳細檔案</b><div class="small" style="margin-top:2px">依據「按需要知道（Need-to-Know）」私隱原則，此處只顯示基本識別資料、由統籌主任填寫的非診斷性活動照顧提示及此活動的出席紀錄。</div></div></div>
+    <div class="dsec" style="margin-top:12px"><div class="h">基本資料</div>
+      <dl class="kv">
+        <dt>中文姓名</dt><dd><b>${esc(d.name || '—')}</b></dd>
+        ${d.ename ? `<dt>英文姓名</dt><dd>${esc(d.ename)}</dd>` : ''}
+        <dt>班別</dt><dd class="mono">${esc(d.cls || '未分班')}</dd>
+        <dt>學號</dt><dd class="mono">${esc(d.no || '—')}</dd>
+      </dl>
+    </div>
+    <div class="dsec"><div class="h">活動照顧提示（非診斷性提示）</div>
+      ${careText ? `<div class="minicard-care">${esc(careText)}</div>` : '<div class="small muted">統籌主任暫未填寫特別活動照顧提示。</div>'}
+    </div>
+    ${attBlock}
+  </div>
+  <div class="mf"><button class="btn" data-close>關閉</button></div>`);
+}
+function openStudentOrMiniCard(sid, groupOrId, opts = {}) {
+  if (!sid || !S.data) return;
+  if (!canViewStudentSenDetails(meRec(), sid)) {
+    openStudentMiniCard(sid, groupOrId);
+    return;
+  }
+  openDrawer(sid, opts);
+}
 function openDrawer(id, opts = {}) {
+  if (!canViewStudentSenDetails(meRec(), id)) {
+    openStudentMiniCard(id, opts && (opts.gid || opts.groupId));
+    return;
+  }
   const s = S.data.students.find(x => x.id === id); if (!s) return;
   S.selected = id;
   const drawerEl = $('#drawer'), scrimEl = $('#scrim');
@@ -4822,6 +5044,7 @@ function openDrawer(id, opts = {}) {
               ${canEdit('log') ? `<div class="row" style="gap:6px;margin-top:5px">${l.status !== 'done' ? `<button class="btn sm ghost" data-fin="${l.id}" data-rid="${l.rid}">標記完成</button>` : ''}<button class="btn sm ghost" data-ledit="${l.id}" data-rid="${l.rid}">修改</button><button class="btn sm danger-soft" data-ldel="${l.id}" data-rid="${l.rid}">刪除</button></div>` : ''}
             </div>`).join('')}</div>` : '<div class="small muted">未有記錄。事件、與家長聯絡、會議摘要都可記在這裏，其他老師一開檔案就見到。</div>'}
           </div>
+          ${s.actCareNote ? `<div class="dsec"><div class="h">活動照顧提示（非診斷性）</div><div class="minicard-care">${esc(s.actCareNote)}</div></div>` : ''}
           <div class="dsec"><div class="h">備註</div>${blk(s.notes)}</div>
           ${hist.length > 1 ? `<div class="dsec"><div class="h">歷年記錄</div>
             <div class="tw"><table class="t"><thead><tr><th>學年</th><th>班別</th><th>類別</th><th>程度</th></tr></thead><tbody>
@@ -4882,12 +5105,16 @@ $('#scrim').addEventListener('click', () => closeDrawer());
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-callout-stu]');
   if (!b || !S.data) return;
-  if (!canSee('stu')) { toast('你的帳戶未有查看學生檔案權限。'); return; }
   const sid = b.dataset.calloutStu;
-  if (!S.data.students.some(x => x.id === sid)) return;
+  const gid = b.dataset.calloutGid || '';
+  if (!sid) return;
   e.stopPropagation();
+  if (!canViewStudentSenDetails(meRec(), sid)) {
+    openStudentMiniCard(sid, gid);
+    return;
+  }
   if ($('#mbg')?.classList.contains('on')) closeModal();
-  openDrawer(sid, { mode: S.view === 'students' ? 'float' : 'side' });
+  openDrawer(sid, { mode: S.view === 'students' ? 'float' : 'side', gid });
 });
 async function restoreDeletedStudent(trashId) {
   if (!guardEditable('stu', '學生基本資料')) return;
@@ -4919,6 +5146,7 @@ async function restoreDeletedStudent(trashId) {
   });
   S.data.trash.splice(idx, 1);
   S.data.studentDel = (S.data.studentDel || []).filter(d => d && d.id !== stu.id);
+  try { syncDirectoryFromStudents(); } catch (e) {}
   await audit('還原刪除學生', stu.name + '（' + stu.cls + '）');
   renderAll();
   if (S.view === 'settings') renderTrashCard();
@@ -4981,6 +5209,7 @@ function confirmDel(s) {
     S.data.studentDel = Array.isArray(S.data.studentDel) ? S.data.studentDel : [];
     S.data.studentDel.push({ id: s.id, at: ts });
     S.data.students = S.data.students.filter(x => x.id !== s.id);
+    try { syncDirectoryFromStudents(); } catch (e) {}
     await audit('刪除學生', s.name);
     renderAll(); closeModal(); closeDrawer();
     toast('已移至回收站：' + s.name, 8000, { type: 'warn', actionLabel: '↩ 復原', onAction: () => restoreDeletedStudent(trId) });
@@ -5111,6 +5340,7 @@ function studentForm(rec) {
     <div class="fsec">
       <div class="fsec-h"><span>三、調適安排與備註</span></div>
       <div class="f"><label>調適安排</label><div class="hint">點選適用項目；如需填寫次數、數量或百分比，選中後會顯示數字欄。</div>${adaptPickerHTML(A)}</div>
+      <div class="f"><label for="stActCareNote">活動照顧提示（非診斷性 · 供跨班活動／點名老師參考）</label><textarea id="stActCareNote" rows="2" maxlength="200" placeholder="例：需要視覺提示及預告轉換活動；排隊時請給予清晰分段指示（切勿填寫 SEN 診斷或醫療資料）">${esc(s0.actCareNote || '')}</textarea><div class="hint">此欄會同步至「基本名冊層」，僅供未具 SEN 查閱權之活動／點名老師於精簡名片查看，請勿填寫任何診斷或敏感醫療資訊。</div></div>
       <div class="f" style="margin-bottom:0"><label>備註</label><textarea id="stNotes" rows="2" maxlength="400" placeholder="選填：其他教學或生活照料須注意細節">${esc(s0.notes || '')}</textarea></div>
     </div>
     ${studentScoreSecHTML(s0, canEditScores)}
@@ -5138,6 +5368,7 @@ function studentForm(rec) {
       lamk: exData.lamk,
       nonAcademic: exData.nonAcademic,
       followStatus: exData.followStatus,
+      actCareNote: ($('#stActCareNote')?.value || '').trim(),
       notes: $('#stNotes').value.trim(), updatedAt: nowStr(), updatedBy: S.me.u
     };
     if (rec) {
@@ -5146,6 +5377,7 @@ function studentForm(rec) {
         obj.cat = rec.cat;
       }
       if (!canEdit('sup')) obj.adapt = rec.adapt || {};
+      if (!canEdit('stu') && !canEdit('sup')) obj.actCareNote = rec.actCareNote || '';
       if (!canEditScores) {
         obj.exams = rec.exams; obj.lamk = rec.lamk; obj.nonAcademic = rec.nonAcademic; obj.followStatus = rec.followStatus;
       }
@@ -5169,8 +5401,8 @@ function studentForm(rec) {
       if (S.me.role !== 'admin') return toast('你沒有「' + obj.cls + '」的權限，請聯絡 SENCO 開設該班。');
       await ensureClass(obj.cls, obj.year);
     }
-    if (rec) { Object.assign(rec, obj); audit('修改學生', name + '（' + obj.year + '）'); }
-    else { S.data.students.push(obj); audit('新增學生', name + '（' + obj.year + '）'); }
+    if (rec) { Object.assign(rec, obj); try { syncDirectoryFromStudents(); } catch (e) {} audit('修改學生', name + '（' + obj.year + '）'); }
+    else { S.data.students.push(obj); try { syncDirectoryFromStudents(); } catch (e) {} audit('新增學生', name + '（' + obj.year + '）'); }
     await save(); renderAll(); closeModal(); toast(rec ? '已儲存。' : '已新增。');
     if (obj.tier === '3') setTimeout(() => iepPrompt(obj.id), 260); else openDrawer(obj.id);
   });
@@ -5413,7 +5645,7 @@ function clashes() {
         if ((b.members || []).indexOf(sid) < 0) return;
         const key = d + '|' + sid;
         if (seen.has(key)) return; seen.add(key);
-        out.push({ k: 'stu', d, a, b, st: S.data.students.find(s => s.id === sid), sid });
+        out.push({ k: 'stu', d, a, b, st: getDirectoryStudent(sid), sid });
       });
     }
   });
@@ -5611,7 +5843,8 @@ function actCardHTML(g, opt) {
   const future = !arch && ((opt && !!opt.future) || actIsFuture(g));
   const end = !arch && !future && !stopped && !draft && actEnded(g);
   const ds = datesOf(g), last = ds.length ? ds[ds.length - 1] : '';
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
+  const mem = actMembersResolved(g);
+  const showSenMeta = actCanShowSenMeta(g, mem);
   const statusChip = actStatusBadgeHTML(g);
   const reasonLine = (stopped && g.statusReason) ? `<div class="act-st-reason">原因：${esc(g.statusReason)}</div>` : '';
   const slotTxt = (g.start && g.end) ? `${dayFull(g.day)} ${g.start}–${g.end}${g.venue ? ' · ' + g.venue : ''}` : (g.venue ? `待定時段 · ${g.venue}` : '待定日期／時間／課室');
@@ -5620,7 +5853,7 @@ function actCardHTML(g, opt) {
       <div class="slot">${esc(slotTxt)}</div>
       <div class="meta">${esc(g.staff || '負責人未填')}${g.org ? ' · ' + esc(g.org) : ''}${last ? ' · 最後一節 ' + esc(last) : ''}</div>
     </div><div class="rbadge">${arch ? '<span class="b arch">往年</span>' : (future && aSt !== 'deferred' ? '<span class="b future">下學年預排</span>' : '')}${statusChip}${!arch && !future && !stopped && !draft && end ? '<span class="b done">已完結</span>' : ''}<span class="b ${dept ? 'role' : 'ok'}">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>
-      <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${g.tierS ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
+      <span class="b plain">${SVC_SHORT[svcOf(g)] || svcOf(g)}</span>${(showSenMeta && g.tierS) ? `<span class="b tier t${g.tierS}">T${g.tierS}</span>` : ''}</div></div>
     ${reasonLine}
     <div class="astat"><span><b>${st.dates}</b> 節</span><span><b>${st.mem}</b> 人</span>
       ${st.noatt ? '<span>不需點名</span>' : `<span>出席 <b>${st.rate === null ? '—' : st.rate + '%'}</b></span>`}
@@ -5649,6 +5882,7 @@ function renderActCards(body) {
   const yrState = actYearState(sel, S.year);
   const arch = yrState === 'past';
   const future = yrState === 'future';
+  const selWritable = yearWritable(sel);
   const src = S.data.groups.filter(g => actYear(g) === sel);
   const pastOthers = S.data.groups.filter(g => actArchived(g)).length;
   const futureOthers = S.data.groups.filter(g => actYearState(actYear(g), S.year) === 'future').length;
@@ -5673,9 +5907,9 @@ function renderActCards(body) {
   const card = document.createElement('div');
   card.className = 'card'; card.style.marginTop = '14px';
   card.innerHTML = `<div class="card-h"><h2>活動與小組</h2>
-      <span class="hint">${arch ? '往年活動已封存' : future ? `${esc(sel)} 預排活動 · ${src.length} 項 · 可自由編輯及規劃` : all2hint()}</span>
+      <span class="hint">${arch ? '往年活動已封存' : future ? `${esc(sel)} 預排活動 · ${src.length} 項 · ${selWritable && canEdit('act') ? '可自由編輯及規劃' : '唯讀：未開放下學年修改權限'}` : all2hint()}</span>
       <div class="grow"></div>
-      ${!arch && canEdit('act') ? '<button class="btn sm" id="acAdd">＋ 新增活動</button>' : ''}</div>
+      ${!arch && canEdit('act') && selWritable ? '<button class="btn sm" id="acAdd">＋ 新增活動</button>' : ''}</div>
     <div class="card-b">
       <div class="yrbar"><div class="yrpills">${trio.concat(otherYears.indexOf(sel) > -1 ? [sel] : []).map(y => {
         const c = S.data.groups.filter(g => actYear(g) === y).length;
@@ -5686,7 +5920,7 @@ function renderActCards(body) {
         <select class="sel" id="acYearMore" style="max-width:132px"><option value="">—</option>${otherYears.map(y => `<option value="${esc(y)}"${y === sel ? ' selected' : ''}>${esc(y)}（${S.data.groups.filter(g => actYear(g) === y).length}）</option>`).join('')}</select></label>` : ''}
       ${arch ? '' : `<label class="svcend"><input type="checkbox" id="acHide"${hideEnded ? ' checked' : ''}> 隱藏已完結${endedN ? `（${endedN}）` : ''}</label>${stoppedN ? `<label class="svcend"><input type="checkbox" id="acHideStopped"${hideStopped ? ' checked' : ''}> 隱藏取消／延期（${stoppedN}）</label>` : ''}`}</div>
       ${arch ? `<div class="call info" style="margin-bottom:12px">已封存的往年活動不會被刪除，可查看、列印及<b>複製到 ${esc(S.year)}</b>；為保歷史紀錄，不能修改或補記出席。</div>`
-        : future ? `<div class="call info" style="margin-bottom:12px">這是 <b>${esc(sel)} 下學年預排活動</b>，可自由修改活動資料、日期、節數及預先加入學生與人手，以便提早規劃。</div>`
+        : future ? `<div class="call info" style="margin-bottom:12px">這是 <b>${esc(sel)} 下學年預排活動</b>，${selWritable && canEdit('act') ? '可自由修改活動資料、日期、節數及預先加入學生與人手，以便提早規劃。' : '你目前只可查閱此學年活動（如需修改，請管理員於「欄位權限 → 可修改的學年」開啟下學年）。'}</div>`
         : (pastOthers && futureOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${pastOthers}</b> 個往年封存活動及 <b>${futureOthers}</b> 個下學年預排活動。選上方學年可查看或規劃。</div>`
           : pastOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${pastOthers}</b> 個往年活動已封存。選上方學年可查看，並將重覆的活動複製到本年。</div>`
           : futureOthers ? `<div class="call info" style="margin-bottom:12px">另有 <b>${futureOthers}</b> 個下學年預排活動。選上方學年可繼續規劃及編輯。</div>` : '')}
@@ -5722,7 +5956,7 @@ function copyAct(g) {
   const match = y => original.map(id=>{
     const src = visible(id);
     if (!src?.sid) return null;
-    const rows = S.data.students.filter(s=>s.sid===src.sid && s.year===y && S.keys.cls[BK(s.year,s.cls)]);
+    const rows = S.data.students.filter(s=>s.sid===src.sid && s.year===y && canViewStudentSenDetails(meRec(), s));
     return rows.length===1 ? rows[0] : null;
   });
   openModal(`<h3>複製活動 · ${esc(g.name)}</h3><div class="mb">
@@ -5775,7 +6009,8 @@ function renderDay(body) {
   const senM = new Set(), depM = new Set();
   acts.forEach(g => (g.members || []).forEach(m => (kindOf(g) === 'sen' ? senM : depM).add(m)));
   const both = [...senM].filter(x => depM.has(x));
-  const nm = id => { const s = S.data.students.find(x => x.id === id); return s ? s.name : '?'; };
+  const nm = id => { const s = getDirectoryStudent(id); return s ? s.name : '?'; };
+  const nmLbl = id => { const s = getDirectoryStudent(id); return s ? `${s.cls ? s.cls + ' ' : ''}${s.no ? s.no + ' ' : ''}${s.name}` : '?'; };
   let h = '';
   if (c) h += `<div class="call" style="margin-bottom:14px"><b>校曆：${esc(CAL_T[c.t])}${c.n && c.n !== CAL_T[c.t] ? ' · ' + esc(c.n) : ''}</b>
     ${c.t === 'hol' ? '　全校放假，不應安排活動。' : c.t === 'exam' ? '　考試日，一般不宜抽離。' : '　學校活動日，請確認學生是否可抽離。'}
@@ -5792,7 +6027,7 @@ function renderDay(body) {
       <div class="nm"><b>${esc(g.name)}</b>
         <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:6px">${kindOf(g) === 'dept' ? esc(g.tag || '科組') : '支援組'}</span>${cChip}
         <div class="small muted">${esc(g.staff || '負責人未填')}${g.venue ? ' · ' + esc(g.venue) : ''} · ${(g.members || []).length} 人${g.org ? ' · ' + esc(g.org) : ''}</div>
-        <div class="small" style="margin-top:3px">${(g.members || []).map(id => stuCalloutBtn(id, esc(nm(id)), 'inline')).join('、') || '<span class="muted">未加入學生</span>'}</div></div>
+        <div class="small" style="margin-top:3px">${(g.members || []).map(id => stuActCalloutBtn(id, g, esc(nmLbl(id)), 'inline')).join('、') || '<span class="muted">未加入學生</span>'}</div></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap">${!noAtt(g) && (canEditAtt(g) || canSee('att')) ? `<button class="btn sm" data-gatt="${g.id}">點名</button>` : ''}${(canSee('exp') || canEditAct(g)) ? `<button class="btn sm ghost" data-gnotice="${g.id}">通告</button>` : ''}<button class="btn sm ghost" data-gview="${g.id}">詳情</button></div></div>`;
     }).join('') + '</div>';
   h += '</div></div>';
@@ -5835,7 +6070,8 @@ function renderDay(body) {
 
 /* ---------- 學生 ---------- */
 function renderStu(body) {
-  const allRows = yearRows().slice().sort(byClsName);
+  const _useDir = (typeof canUseCrossClassDirectory === 'function') && canUseCrossClassDirectory(meRec());
+  const allRows = (_useDir ? getDirectoryList(S.year) : yearRows()).slice().sort(byClsName);
   const bar = $('#gvStuBar');
   const setBar = html => { if (bar) bar.innerHTML = html; else gvNav(html, {}); };
   if (!allRows.length) {
@@ -5851,7 +6087,7 @@ function renderStu(body) {
   if (S.gv.stuCls && !clsMap.has(S.gv.stuCls)) S.gv.stuCls = '';
   setBar(
     `<select id="gvStuCls" aria-label="篩選班別" style="width:126px"><option value="">全部班別 (${allRows.length})</option>${classes.map(c => `<option value="${esc(c)}"${c === S.gv.stuCls ? ' selected' : ''}>${esc(c)} (${clsMap.get(c)})</option>`).join('')}</select>
-     <input id="gvStuQ" type="search" aria-label="搜尋學生" placeholder="搜尋中/英文名、班別、學號、STRN…" value="${esc(S.gv.stuQ)}" style="flex:1;min-width:190px;max-width:260px">
+     <input id="gvStuQ" type="search" aria-label="搜尋學生" placeholder="${canSee('stu') ? '搜尋中/英文名、班別、學號…' : '搜尋基本名冊（姓名、班別、學號）…'}" value="${esc(S.gv.stuQ)}" style="flex:1;min-width:190px;max-width:260px">
      <div class="gv-stepper">
        <button type="button" class="btn sm ghost" id="gvStuPrev" aria-label="上一位學生" title="上一位學生">‹</button>
        <select id="gvStu" aria-label="選擇學生"></select>
@@ -5865,7 +6101,12 @@ function renderStu(body) {
   body.innerHTML = `<div id="gvStuPills"></div><div id="gvStuDetail"></div>`;
   const getMatches = () => allRows.filter(r => {
     if (S.gv.stuCls && (r.cls || '未分班') !== S.gv.stuCls) return false;
-    if (S.gv.stuQ && !studentMatchesQuery(r, S.gv.stuQ)) return false;
+    if (S.gv.stuQ) {
+      const ok = canViewStudentSenDetails(meRec(), r.id)
+        ? studentMatchesQuery((S.data.students || []).find(x => x.id === r.id) || r, S.gv.stuQ)
+        : directoryMatchesQuery(r, S.gv.stuQ);
+      if (!ok) return false;
+    }
     return true;
   });
   const renderStuDetail = s => {
@@ -5898,21 +6139,27 @@ function renderStu(body) {
       <div class="kpi e"><div class="k">科組／課後</div><div class="v">${nDep}<small>節</small></div></div>
       <div class="kpi ${clashN ? 'd' : 'b'}"><div class="k">撞時間</div><div class="v">${clashN}<small>次</small></div></div>
       <div class="kpi c"><div class="k">參與活動</div><div class="v">${new Set(evs.map(e => e.g.id)).size}<small>項</small></div></div></div>`;
-    const cov = svcCoverage(s), hints = svcHints(s);
-    const gaps = hints.filter(x => cov[x.k] && cov[x.k].n === 0 && x.k !== '10');
-    h += `<div class="card" style="margin-bottom:14px"><div class="card-h"><h2>支援涵蓋</h2>
-      <span class="hint">按十類服務看這名學生「有無」相應支援</span><div class="grow"></div>
-      ${can('editor') ? '<button class="btn sm ghost" id="covAdd">＋ 為他安排活動</button>' : ''}</div>
-      <div class="card-b">
-        ${gaps.length ? `<div class="call" style="margin-bottom:12px"><b>${gaps.length} 項建議支援尚未安排</b>：${gaps.map(x => '類別 ' + x.k + ' ' + esc(SVC_LABEL[x.k]) + '（' + esc(x.why) + '）').join('；')}。提示按 SEN 類別推導，<b>IEP 只對智力障礙列為必須</b>，其餘請按校本判斷及學生實際需要決定。</div>` : ''}
-        <div class="covgrid">${SVC.map(x => {
-          const c = cov[x[0]], hit = c.n > 0, want = hints.some(y => y.k === x[0]);
-          const st2 = hit ? 'ok' : (want ? 'gap' : 'no');
-          return `<div class="cov ${st2}"><em>${x[0]}</em><div><b>${esc(x[1])}</b>
-            <div class="small">${hit ? c.n + ' 節' + (c.tv.size ? ' · T' + [...c.tv].join('/T') : '') : (st2 === 'gap' ? '建議安排 · 未有' : '未有')}</div></div>
-            ${hit ? '<span class="cvmark">✓</span>' : ''}</div>`;
-        }).join('')}</div>
-      </div></div>`;
+    const _canSenStu = canViewStudentSenDetails(meRec(), s.id);
+    if (_canSenStu) {
+      const fullStu = (S.data.students || []).find(x => x.id === s.id) || s;
+      const cov = svcCoverage(fullStu), hints = svcHints(fullStu);
+      const gaps = hints.filter(x => cov[x.k] && cov[x.k].n === 0 && x.k !== '10');
+      h += `<div class="card" style="margin-bottom:14px"><div class="card-h"><h2>支援涵蓋</h2>
+        <span class="hint">按十類服務看這名學生「有無」相應支援</span><div class="grow"></div>
+        ${canEdit('act') ? '<button class="btn sm ghost" id="covAdd">＋ 為他安排活動</button>' : ''}</div>
+        <div class="card-b">
+          ${gaps.length ? `<div class="call" style="margin-bottom:12px"><b>${gaps.length} 項建議支援尚未安排</b>：${gaps.map(x => '類別 ' + x.k + ' ' + esc(SVC_LABEL[x.k]) + '（' + esc(x.why) + '）').join('；')}。提示按 SEN 類別推導，<b>IEP 只對智力障礙列為必須</b>，其餘請按校本判斷及學生實際需要決定。</div>` : ''}
+          <div class="covgrid">${SVC.map(x => {
+            const c = cov[x[0]], hit = c.n > 0, want = hints.some(y => y.k === x[0]);
+            const st2 = hit ? 'ok' : (want ? 'gap' : 'no');
+            return `<div class="cov ${st2}"><em>${x[0]}</em><div><b>${esc(x[1])}</b>
+              <div class="small">${hit ? c.n + ' 節' + (c.tv.size ? ' · T' + [...c.tv].join('/T') : '') : (st2 === 'gap' ? '建議安排 · 未有' : '未有')}</div></div>
+              ${hit ? '<span class="cvmark">✓</span>' : ''}</div>`;
+          }).join('')}</div>
+        </div></div>`;
+    } else {
+      h += `<div class="call warn" style="margin-bottom:14px">🔒 <b>你沒有權限查閱此學生的 SEN 詳細檔案</b>（下方僅列出基本資料及活動時間表，已隱藏所有 SEN 類別、支援層級與支援涵蓋分析）。</div>`;
+    }
     h += `<div class="card"><div class="card-h"><h2>${esc(s.name)} · 全年活動</h2><span class="hint">${esc(S.year)}　${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span></div>
       <div class="card-b">${evs.length ? `<div class="tw"><table class="t"><thead><tr>
         <th style="width:102px">日期</th><th style="width:34px">週</th><th style="width:112px">時間</th><th>活動</th>
@@ -5985,7 +6232,8 @@ function renderStu(body) {
   updateStuList();
 }
 function printStuYear(id) {
-  const s = S.data.students.find(x => x.id === id); if (!s) return;
+  const s = canViewStudentSenDetails(meRec(), id) ? S.data.students.find(x => x.id === id) : getDirectoryStudent(id);
+  if (!s) return;
   const evs = [];
   yearGroups().filter(actIsActive).forEach(g => { if ((g.members || []).indexOf(s.id) < 0) return; datesOf(g).forEach(d => evs.push({ d, g })); });
   evs.sort((a, b) => a.d.localeCompare(b.d) || timeMin(a.g.start) - timeMin(b.g.start));
@@ -6011,6 +6259,11 @@ function printStuYear(id) {
 
 /* ---------- 全校覆蓋矩陣 ---------- */
 function renderCov(body) {
+  if (!canSee('stu')) {
+    gvNav('<span class="small muted">支援涵蓋統計</span>', {});
+    body.innerHTML = '<div class="call warn">🔒 你沒有「1.1 學生檔案」查閱權限，無法檢視或匯出 SEN 支援涵蓋統計。</div>';
+    return;
+  }
   const rows = yearRows().slice().sort(byClsName);
   gvNav(`<span class="small muted">十類服務 × 每名學生；<span style="color:var(--rust);font-weight:600">紅色「!」</span>＝按 SEN 類別建議但未安排</span>
     <button class="btn sm ghost" id="covCsv">匯出 CSV</button>`, {
@@ -6117,11 +6370,13 @@ function deleteAct(g){
 }
 function actPanel(g) {
   if (!g) return;
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const mem = actMembersResolved(g);
+  const showSenMeta = actCanShowSenMeta(g, mem);
+  const showSenCol = mem.length > 0 && mem.every(m => m._senOk);
   const ds = datesOf(g), dept = kindOf(g) === 'dept';
   const cls2 = clashes().filter(c => (c.k === 'stu' && (c.a.id === g.id || c.b.id === g.id)) || (c.k === 'cal' && c.g.id === g.id));
   const byD = {}; cls2.forEach(c => { (byD[c.d] = byD[c.d] || []).push(c); });
-  const nmOf = id => { const s = S.data.students.find(x => x.id === id); return s ? s.name : '?'; };
+  const nmOf = id => { const s = getDirectoryStudent(id); return s ? s.name : '?'; };
   const st = actStats(g);
   const na = noAtt(g);
   const dayRows = ds.map(d => {
@@ -6157,7 +6412,7 @@ function actPanel(g) {
   const stuRows = mem.map(m => {
     const a = attStat(g, m.id);
     const c = actConsentOf(g, m);
-    return `<tr><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.cls || '')}</td>
+    return `<tr><td>${stuActCalloutBtn(m.id, g, `<b>${esc(m.name)}</b>`, 'inline')}</td><td class="mono small">${esc(m.cls || '')}${m.no ? ' · ' + esc(m.no) : ''}</td>
       <td style="text-align:center">${actConsentBadge(c.st)}${c.date ? `<div class="small muted mono">${esc(shortDate(c.date))}</div>` : ''}</td>
       <td class="mono small" style="text-align:center">${a.n}</td>
       <td class="mono small" style="text-align:center">${a.p}</td><td class="mono small" style="text-align:center">${a.l}</td>
@@ -6166,17 +6421,17 @@ function actPanel(g) {
       <td class="mono small" style="text-align:center">${a.rate === null ? '—' : a.rate + '%'}</td></tr>`;
   }).join('');
   const exDeclinedHtml = cs.exDeclined.length
-    ? `<div class="act-consent-audit"><b>已移出點名名單，但保留「家長不同意」紀錄（${cs.exDeclined.length} 人）</b>：${cs.exDeclined.map(x => `<div style="margin-top:3px">• <b>${esc(x.stu ? x.stu.cls + ' ' + x.stu.name : x.sid)}</b>${x.c.no ? `（通告 ${esc(x.c.no)}）` : ''}${x.c.date ? ` · ${esc(x.c.date)}` : ''}${x.c.ch ? ` · ${esc(actConsentChannelLabel(x.c.ch))}` : ''}${x.c.note ? `　原因：${esc(x.c.note)}` : ''}</div>`).join('')}</div>`
+    ? `<div class="act-consent-audit"><b>已移出點名名單，但保留「家長不同意」紀錄（${cs.exDeclined.length} 人）</b>：${cs.exDeclined.map(x => { const _ds = x.stu || getDirectoryStudent(x.sid); return `<div style="margin-top:3px">• <b>${esc(_ds ? (_ds.cls ? _ds.cls + ' ' : '') + _ds.name : x.sid)}</b>${x.c.no ? `（通告 ${esc(x.c.no)}）` : ''}${x.c.date ? ` · ${esc(x.c.date)}` : ''}${x.c.ch ? ` · ${esc(actConsentChannelLabel(x.c.ch))}` : ''}${x.c.note ? `　原因：${esc(x.c.note)}` : ''}</div>`; }).join('')}</div>`
     : '';
   const _apArch = actArchived(g), _apFut = !_apArch && actIsFuture(g);
   const _apYrBadge = _apArch ? ' <span class="b arch" style="vertical-align:2px">往年</span>' : (_apFut && actStatusOf(g) !== 'deferred' ? ' <span class="b future" style="vertical-align:2px">下學年預排</span>' : '');
   openModal(`<h3>${esc(g.name)}　<span class="b ${dept ? 'role' : 'ok'}" style="vertical-align:2px">${dept ? esc(g.tag || '科組／課後') : '支援組'}</span>${_apYrBadge}${actStatusBadgeHTML(g) ? ' ' + actStatusBadgeHTML(g) : ''}</h3>
   <div class="mb">
-    ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') { if (!_apArch && actYearState(actYear(g), S.year) === 'future') return `<div class="call info" style="margin-bottom:12px">此活動屬 <b>${esc(actYear(g))} 下學年預排活動</b>，可自由修改資料、日期、節數及預先加入學生與人手。</div>`; return ''; } const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
+    ${(() => { const _st = actStatusOf(g); if (_st === 'confirmed') { if (!_apArch && actYearState(actYear(g), S.year) === 'future') return `<div class="call info" style="margin-bottom:12px">此活動屬 <b>${esc(actYear(g))} 下學年預排活動</b>，${canEditAct(g) ? '可自由修改資料、日期、節數及預先加入學生與人手。' : '你目前只可查閱此學年活動（如需修改，請聯絡管理員開啟下學年修改權限）。'}</div>`; return ''; } const _cls = _st === 'cancelled' ? 'warn' : _st === 'deferred' ? 'warn' : 'info'; const _msg = _st === 'draft_budget' ? '此活動屬「<b>預算規劃中（待補詳情）</b>」，尚未列入今日活動、月曆及撞期檢查。' : `<b>活動狀態：${esc(actStatusText(g))}</b>${g.statusReason ? `<br>原因：${esc(g.statusReason)}` : ''}<br><span class="small">已自動從今日活動、月曆及撞期檢查隱藏；原有紀錄與 LSG 預算對照均保留。</span>`; return `<div class="call ${_cls}" style="margin-bottom:12px">${_msg}</div>`; })()}
     <dl class="kv" style="margin-bottom:14px">
       <dt>時段</dt><dd>${esc((g.start && g.end) ? `${dayFull(g.day)} ${g.start}–${g.end}${g.venue ? '　·　' + g.venue : ''}` : (g.venue ? `待定時段　·　${g.venue}` : '待定（可按下方「編輯」補填日期、時間及課室）'))}</dd>
       <dt>負責人</dt><dd>${esc(g.staff || '—')}${g.org ? ' · ' + esc(g.org) : ''}</dd>
-      <dt>服務類別</dt><dd><b>${esc(SVC_LABEL[svcOf(g)] || '未設定')}</b>${g.tierS ? `　<span class="b tier t${g.tierS}">T${g.tierS} 支援</span>` : ''}${g.tag ? '　<span class="b plain">' + esc(g.tag) + '</span>' : ''}</dd>
+      <dt>服務類別</dt><dd><b>${esc(SVC_LABEL[svcOf(g)] || '未設定')}</b>${(showSenMeta && g.tierS) ? `　<span class="b tier t${g.tierS}">T${g.tierS} 支援</span>` : ''}${g.tag ? '　<span class="b plain">' + esc(g.tag) + '</span>' : ''}</dd>
       <dt>規模</dt><dd>${ds.length} 節 · ${mem.length} 人${st.rate !== null ? ' · 平均出席 ' + st.rate + '%' : ''}</dd>
     </dl>
     ${note && note.trim() ? `<div class="call" style="margin-bottom:14px">${note.trim()}</div>` : ''}
@@ -6200,10 +6455,10 @@ function actPanel(g) {
       ${exDeclinedHtml}
     </div>
     <div class="dsec"><div class="h">參與者${na ? '（不需點名）' : '與出席'}</div>
-      ${mem.length ? (na ? `<div><table class="t"><thead><tr><th>姓名</th><th style="width:64px">班別</th><th style="width:92px;text-align:center">家長意願</th><th style="width:150px">SEN 類別</th></tr></thead>
-        <tbody>${mem.map(m => { const c = actConsentOf(g, m); return `<tr><td><b>${esc(m.name)}</b></td><td class="mono small">${esc(m.cls || '')}</td><td style="text-align:center">${actConsentBadge(c.st)}${c.date ? `<div class="small muted mono">${esc(shortDate(c.date))}</div>` : ''}</td><td class="small">${esc(codesText(m.codes) || m.cat || '—')}</td></tr>`; }).join('')}</tbody></table></div>`
+      ${mem.length ? (na ? `<div><table class="t"><thead><tr><th>姓名</th><th style="width:88px">班別／學號</th><th style="width:92px;text-align:center">家長意願</th>${showSenCol ? '<th style="width:150px">SEN 類別</th>' : ''}</tr></thead>
+        <tbody>${mem.map(m => { const c = actConsentOf(g, m); const senTxt = (showSenCol && m._stu) ? esc(codesText(m._stu.codes) || m._stu.cat || '—') : ''; return `<tr><td>${stuActCalloutBtn(m.id, g, `<b>${esc(m.name)}</b>`, 'inline')}</td><td class="mono small">${esc(m.cls || '')}${m.no ? ' · ' + esc(m.no) : ''}</td><td style="text-align:center">${actConsentBadge(c.st)}${c.date ? `<div class="small muted mono">${esc(shortDate(c.date))}</div>` : ''}</td>${showSenCol ? `<td class="small">${senTxt}</td>` : ''}</tr>`; }).join('')}</tbody></table></div>`
         : `<div><table class="t"><thead><tr>
-        <th>姓名</th><th style="width:58px">班別</th><th style="width:82px;text-align:center">家長意願</th><th style="width:50px">已記</th><th style="width:46px">出席</th>
+        <th>姓名</th><th style="width:84px">班別／學號</th><th style="width:82px;text-align:center">家長意願</th><th style="width:50px">已記</th><th style="width:46px">出席</th>
         <th style="width:46px">遲到</th><th style="width:46px">請假</th><th style="width:46px">缺席</th><th style="width:60px">出席率</th></tr></thead>
         <tbody>${stuRows}</tbody></table></div>`) : '<div class="small muted">未加入學生。</div>'}
     </div>
@@ -6227,7 +6482,7 @@ function actPanel(g) {
 /* ---------- 某日面板 ---------- */
 function dayPanel(d) {
   const acts = actsOn(d), c = calOf(d);
-  const nm = id => { const s = S.data.students.find(x => x.id === id); return s ? s.name + '（' + (s.cls || '') + '）' : '?'; };
+  const nmBtn = (g, id) => { const s = getDirectoryStudent(id); return s ? stuActCalloutBtn(id, g, esc(`${s.name}（${s.cls || ''}${s.no ? ' · ' + s.no : ''}）`), 'inline') : '?'; };
   openModal(`<h3>${d}　${dayFull(isoDow(d))}</h3><div class="mb">
     <div class="grid3">
       <div class="f"><label>校曆標記</label><select id="dpT"><option value="">— 正常上課日</option>
@@ -6238,7 +6493,7 @@ function dayPanel(d) {
     <div class="dsec"><div class="h">當日活動 ${acts.length ? '（' + acts.length + '）' : ''}</div>
       ${acts.length ? acts.map(g => `<div class="gitem"><span class="dot"></span><div><b>${esc(g.name)}</b>
         <span class="b ${kindOf(g) === 'dept' ? 'role' : 'ok'}" style="margin-left:5px">${kindOf(g) === 'dept' ? '科組' : '支援組'}</span>
-        <div class="small muted">${esc(g.start)}–${esc(g.end)}　${esc(g.staff || '')}　${(g.members || []).map(nm).join('、')}</div></div></div>`).join('')
+        <div class="small muted">${esc(g.start)}–${esc(g.end)}　${esc(g.staff || '')}　${(g.members || []).map(id => nmBtn(g, id)).join('、')}</div></div></div>`).join('')
         : '<div class="small muted">沒有活動。</div>'}
     </div>
   </div>
@@ -6621,7 +6876,7 @@ function visitImport(){
      await saveVisitDates(parsed.map(({date,type,name})=>({date,type,name})));
   });
 }
-function visitRoster(d){return canSee('stu') ? S.data.students.filter(s=>s.year===syOfDate(d)&&S.keys.cls[BK(s.year,s.cls)]).sort(byClsName) : [];}
+function visitRoster(d){return canSee('stu') ? S.data.students.filter(s=>s.year===syOfDate(d)&&canViewStudentSenDetails(meRec(), s)).sort(byClsName) : [];}
 function visitRows(v){return visitRoster(v.date).flatMap(s=>(s.visitMeetings||[]).filter(m=>m.visit===v.id).map(m=>({s,m}))).sort((a,b)=>a.m.start.localeCompare(b.m.start));}
 function visitMoveMonth(d,n){const [y,m]=d.split('-').map(Number);const t=new Date(y,m-1+n,1);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-01`;}
 function visitRange(d,mode){
@@ -6968,8 +7223,18 @@ function groupForm(rec, preset) {
   };
   const mem = new Set(g.members || []);
   const targetYr = g.year || S.year;
-  const targetRows = (S.data ? S.data.students : []).filter(s => s.year === targetYr);
-  const all = (targetRows.length ? targetRows : yearRows()).slice().sort(byClsName);
+  const _allowCrossDir = canUseCrossClassDirectory(meRec());
+  const _dirPool = _allowCrossDir
+    ? (getDirectoryList(targetYr).length ? getDirectoryList(targetYr) : getDirectoryList(S.year))
+    : ((S.data ? S.data.students : []).filter(s => s.year === targetYr && canViewStudentSenDetails(meRec(), s)).map(toDirectoryEntry).filter(Boolean));
+  const _existingExtra = [];
+  (g.members || []).forEach(mid => {
+    if (!_dirPool.some(x => x.id === mid)) {
+      const dm = getDirectoryStudent(mid);
+      if (dm) _existingExtra.push(dm);
+    }
+  });
+  const all = _dirPool.concat(_existingExtra).filter(Boolean).sort(byClsName);
   const classes = [];
   all.forEach(s => { const c = s.cls || '未分班'; if (classes.indexOf(c) < 0) classes.push(c); });
   const ds0 = datesOf(g);
@@ -7016,9 +7281,10 @@ function groupForm(rec, preset) {
       <div class="hint">自動排期會<b>跳過校曆上的假期與考試日</b>；之後仍可自行刪改。</div>
     </div>
     <div class="f"><label>組員 <span class="small muted" id="gPickN" style="font-weight:400;letter-spacing:0"></span></label>
+      <div class="hint" style="margin:0 0 6px">${_allowCrossDir ? '已開啟「跨班活動與點名名冊」：可從全校基本名冊選取跨班學生（僅顯示班別、學號及姓名，自動隱藏所有 SEN 標籤與詳情）。' : '只限從你獲授權的班別基本名冊選取學生（僅顯示班別、學號及姓名）。'}</div>
       <div class="pickwrap">
         <div class="pick-h">
-          <input id="gPickQ" placeholder="搜尋中/英文名、班別、學號、STRN…">
+          <input id="gPickQ" placeholder="搜尋中/英文名、班別、學號…">
           <select id="gPickCls" style="max-width:112px"><option value="">全部班別</option>${classes.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}</select>
           <button class="btn sm ghost" type="button" id="gPickAll">全選</button>
           <button class="btn sm ghost" type="button" id="gPickNone">清除</button>
@@ -7060,6 +7326,7 @@ function groupForm(rec, preset) {
       by: (g && g.by) || S.me.u,
       updatedAt: nowStr(), updatedBy: S.me.u
     };
+    if (!yearWritable(obj.year)) return toast('你沒有修改 ' + obj.year + ' 學年活動的權限（可由管理員於「欄位權限 → 可修改的學年」開啟）。');
     const hasConflict=activityHitsVisit(obj);
     if (rec) { Object.assign(rec, obj); audit('修改活動', name); }
     else { S.data.groups.push(obj); audit('新增活動', name); }
@@ -7105,10 +7372,10 @@ function groupForm(rec, preset) {
   const paint = () => {
     const q = ($('#gPickQ').value || '').toLowerCase(), cls = $('#gPickCls').value;
     const rows = all.filter(s => (!cls || (s.cls || '未分班') === cls) &&
-      studentMatchesQuery(s, q));
+      directoryMatchesQuery(s, q));
     $('#gPickList').innerHTML = rows.length ? rows.map(s =>
       `<label class="pickrow"><input type="checkbox" value="${s.id}"${mem.has(s.id) ? ' checked' : ''}>
-        <span class="pn">${esc(s.name)}</span><span class="pc">${esc(s.cls || '—')}</span></label>`).join('')
+        <span class="pn">${esc(s.name)}${s.ename ? ` <span class="small muted">${esc(s.ename)}</span>` : ''}</span><span class="pc">${esc(s.cls || '—')}${s.no ? ' · ' + esc(s.no) : ''}</span></label>`).join('')
       : '<div class="small muted" style="padding:10px 2px">沒有符合的學生。</div>';
     $$('#gPickList input').forEach(cb => cb.addEventListener('change', () => {
       if (cb.checked) mem.add(cb.value); else mem.delete(cb.value);
@@ -7129,7 +7396,7 @@ function groupForm(rec, preset) {
   $('#gPickCls').addEventListener('change', paint);
   $('#gPickAll').addEventListener('click', () => {
     const q = ($('#gPickQ').value || '').toLowerCase(), cls = $('#gPickCls').value;
-    all.filter(s => (!cls || (s.cls || '未分班') === cls) && studentMatchesQuery(s, q))
+    all.filter(s => (!cls || (s.cls || '未分班') === cls) && directoryMatchesQuery(s, q))
       .forEach(s => mem.add(s.id));
     paint();
   });
@@ -7155,9 +7422,12 @@ function groupForm(rec, preset) {
     if (st === 'past') {
       el.className = 'call warn';
       el.innerHTML = `<b>此活動屬於往年 ${esc(y)} 學年</b>（最後一節 ${esc(ds[ds.length - 1])}），儲存後將歸入「${esc(y)}」往年封存；請確認日期是否正確。`;
-    } else {
+    } else if (yearWritable(y)) {
       el.className = 'call info';
       el.innerHTML = `<b>此活動屬於下學年 ${esc(y)}</b>（最後一節 ${esc(ds[ds.length - 1])}），儲存後將歸入「${esc(y)}」預排活動，可隨時繼續修改及規劃。`;
+    } else {
+      el.className = 'call warn';
+      el.innerHTML = `<b>此活動屬於下學年 ${esc(y)}</b>（最後一節 ${esc(ds[ds.length - 1])}），但你的帳戶未獲開放修改此學年；請調整日期或聯絡管理員於「欄位權限 → 可修改的學年」開啟。`;
     }
   };
   $('#gDates').addEventListener('input', e => {
@@ -7244,7 +7514,7 @@ function groupForm(rec, preset) {
 const byClsName = (a, b) => ((a.cls || '').localeCompare(b.cls || '')) || ((a.name || '').localeCompare(b.name || ''));
 function sumPool() {
   const y = S.sum.year ?? S.year;
-  return canSee('sum') ? S.data.students.filter(s => !y || (s.year || '未填') === y).sort(byClsName) : [];
+  return canSee('sum') ? S.data.students.filter(s => (!y || (s.year || '未填') === y) && canViewStudentSenDetails(meRec(), s)).sort(byClsName) : [];
 }
 function sumOptions() {
   const st = sumPool();
@@ -7643,17 +7913,12 @@ function scopeText(u) {
 }
 function userRoleSummaryBadge(u) {
   if (u.role === 'admin') return '<span class="b ok" style="font-size:11px">全校權限</span>';
-  if (u.role === 'viewer') return `<span class="b plain" style="font-size:11px">${u.perm && u.perm.act === 'edit' ? '只檢視 · 課外活動可改' : '全系統只檢視'}</span>`;
+  const senTag = userSenScope(u) === 'all' ? '全校 SEN' : (userCrossClassRoster(u) ? '限班別 · 跨班名冊' : '限班別');
+  if (u.role === 'viewer') return `<span class="b plain" style="font-size:11px">${u.perm && u.perm.act === 'edit' ? '只檢視 · 課外活動可改' : '全系統只檢視'} · ${senTag}</span>`;
   const edits = PERM_MODS.filter(([k]) => k !== 'profile' && permCellValue(u, k) === 'edit').length;
-  let tplHit = '';
-  if (u.perm && typeof TPL_NAME !== 'undefined' && typeof TPL === 'function') {
-    tplHit = Object.keys(TPL_NAME).find(t => {
-      const m = TPL(t);
-      return PERM_MODS.every(([k]) => permCellValue(u, k) === (m[k] || 'edit'));
-    }) || '';
-  }
+  const tplHit = u.perm ? matchUserTemplate(u) : '';
   const tag = tplHit ? `${TPL_NAME[tplHit]}範本` : (u.perm ? '自訂權限' : '預設編輯');
-  return `<span class="b ${u.perm && !tplHit ? 'sus' : 'plain'}" style="font-size:11px">${esc(tag)} · ${edits}/11 可改</span>`;
+  return `<span class="b ${u.perm && !tplHit ? 'sus' : 'plain'}" style="font-size:11px">${esc(tag)} · ${edits}/${PERM_MODS.length - 1} 可改 · ${senTag}</span>`;
 }
 function renderUsers() {
   if (!can('admin') || !$('#userList')) return;
@@ -8116,6 +8381,17 @@ $('#btnImportMerge').addEventListener('click', () => {
       if (v.shared) {
         try { shared = await decJ(S.keys.shared, v.shared); } catch (e) { shared = null; }
       }
+      if (shared && Array.isArray(shared.directory)) {
+        const dm = new Map((Array.isArray(S.data.directory) ? S.data.directory : []).map(x => [x.id, toDirectoryEntry(x)]).filter(([, v]) => v));
+        shared.directory.forEach(e => {
+          const clean = toDirectoryEntry(e);
+          if (!clean) return;
+          const prev = dm.get(clean.id);
+          if (!prev || clean.updatedAt >= prev.updatedAt) dm.set(clean.id, clean);
+        });
+        S.data.directory = [...dm.values()].sort(byClsName);
+      }
+      try { syncDirectoryFromStudents(); } catch (e) {}
       if (shared) (shared.groups || []).forEach(g => {
         seen++;
         const mine = S.data.groups.find(x => x.id === g.id);
@@ -8299,7 +8575,9 @@ document.addEventListener('keydown', e => {
   if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
     if (tplOpen || smartOpen || iepOpen) return;
     e.preventDefault();
-    if (S.me) { go('students'); $('#qGlobal').focus(); $('#qGlobal').select(); }
+    if (!S.me) return;
+    if (!canSee('stu')) { toast('你沒有「1.1 學生檔案」查閱權限，無法使用全域學生搜尋。'); return; }
+    go('students'); $('#qGlobal').focus(); $('#qGlobal').select();
     return;
   }
   if (e.key === 'Escape') {
@@ -8313,6 +8591,7 @@ document.addEventListener('keydown', e => {
   if (!typing && S.me && e.key.toLowerCase() === 'n' && canEdit('stu')) { e.preventDefault(); studentForm(null); }
 });
 $('#qGlobal').addEventListener('input', e => {
+  if (!canSee('stu')) { e.target.value = ''; S.q = ''; toast('你沒有「1.1 學生檔案」查閱權限，無法搜尋學生檔案。'); return; }
   S.q = e.target.value;
   if (S.view !== 'students') go('students');
   renderStudents();
@@ -8443,7 +8722,7 @@ function attSheet(gid, focusDate) {
     return;
   }
   const ds = gDates(g);
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean);
+  const mem = actMembersResolved(g);
   if (!ds.length) {
     openModal(`<h3>出席紀錄 · ${esc(g.name)}</h3><div class="mb">
       <div class="call">這個小組還未排節次日期。先設定開始／結束日期，再按「按星期自動排期」。</div></div>
@@ -8465,6 +8744,7 @@ function attSheet(gid, focusDate) {
         <button type="button" id="attModeTouch" role="tab">📱 觸控點名（單節大掣）</button>
         <button type="button" id="attModeGrid" role="tab">🖥️ 完整表格（全期）</button>
       </div>
+      ${canSee('exp') ? '<button class="btn sm ghost" id="attCsv" type="button">匯出出席 CSV</button>' : ''}
       <button class="btn sm ghost" id="attPrint" type="button">列印出席表</button>
     </div>
     <div id="attBodyWrap"></div>
@@ -8489,9 +8769,10 @@ function attSheet(gid, focusDate) {
       const cards = mem.map(s => {
         const curV = attOf(g, curDate, s.id);
         const st = attStat(g, s.id);
+        const consentTag = s._senOk ? (() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus">家長不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交回條</span>'; return ''; })() : '';
         return `<div class="att-tcard" data-sid="${s.id}">
           <div class="att-tcard-h">
-            <div><span class="att-tcard-name">${esc(s.name)}</span> <span class="b plain">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''}</span>${(() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus">家長不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交回條</span>'; return ''; })()}</div>
+            <div>${stuActCalloutBtn(s.id, g, `<span class="att-tcard-name">${esc(s.name)}</span>`, 'att-stu-btn')} <span class="b plain">${esc(s.cls || '未分班')}${s.no ? ' · ' + esc(s.no) : ''}</span>${consentTag}</div>
             <span class="mono small muted" id="trate_${s.id}">全期 ${st.rate === null ? '—' : st.rate + '%'}</span>
           </div>
           <div class="att-tbtns">${ATT_ST.map(([code, lbl]) =>
@@ -8545,12 +8826,12 @@ function attSheet(gid, focusDate) {
     }
 
     const head = ds.map(d => `<th title="${esc(d)}">${esc(shortDate(d))}<div class="small muted" style="font-weight:400">${DAY_SHORT[isoDow(d) - 1]}</div></th>`).join('');
-    const body = mem.map(s => `<tr><td class="sn"><b>${esc(s.name)}</b> <span class="small muted">${esc(s.cls || '')}</span>${(() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus" title="家長不同意參加">不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交</span>'; return ''; })()}</td>
+    const body = mem.map(s => { const consentTag = s._senOk ? (() => { const cs = actConsentSummary(g), c = actConsentOf(g, s); if (c.st === 'disagree') return ' <span class="b sus" title="家長不同意參加">不同意</span>'; if (cs.tracked && !c.st) return ' <span class="b plain">未交</span>'; return ''; })() : ''; return `<tr><td class="sn">${stuActCalloutBtn(s.id, g, `<b>${esc(s.name)}</b>`, 'inline')} <span class="small muted">${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}</span>${consentTag}</td>
       ${ds.map(d => `<td><select class="attsel" data-d="${esc(d)}" data-sid="${s.id}"${editable ? '' : ' disabled'}>
         <option value=""${!attOf(g, d, s.id) ? ' selected' : ''}>–</option>
         ${ATT_ST.map(a => `<option value="${a[0]}"${attOf(g, d, s.id) === a[0] ? ' selected' : ''}>${ATT_CH[a[0]]} ${a[1]}</option>`).join('')}
       </select></td>`).join('')}
-      <td class="mono" id="rate_${s.id}">${attStat(g, s.id).rate === null ? '—' : attStat(g, s.id).rate + '%'}</td></tr>`).join('');
+      <td class="mono" id="rate_${s.id}">${attStat(g, s.id).rate === null ? '—' : attStat(g, s.id).rate + '%'}</td></tr>`; }).join('');
 
     wrap.innerHTML = `<div class="row" style="margin-bottom:8px;gap:8px;align-items:center">
       ${editable ? '<button class="btn sm ghost" id="attAll" type="button">未填的全部標出席</button>' : ''}
@@ -8574,21 +8855,22 @@ function attSheet(gid, focusDate) {
 
   $('#attModeTouch')?.addEventListener('click', () => { mode = 'touch'; renderAttBody(); });
   $('#attModeGrid')?.addEventListener('click', () => { mode = 'grid'; renderAttBody(); });
+  $('#attCsv')?.addEventListener('click', () => exportAttCsv(gid));
   $('#attPrint')?.addEventListener('click', () => printAtt(gid));
   renderAttBody();
 }
 function attPrintHTML(g) {
-  const ds = gDates(g), mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const ds = gDates(g), mem = actMembersResolved(g);
   const row = ds.map(d => `<th>${esc(shortDate(d))}<div style="font-weight:400;font-size:10pt">${DAY_SHORT[isoDow(d) - 1]}</div></th>`).join('');
   return `<div style="font-family:var(--sans);color:#111">
   <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #17594a;padding-bottom:6px">
     <div><div style="font-size:10pt;letter-spacing:.2em">${esc((S.data.settings.school || ''))} · 學生支援組</div>
       <div style="font-size:17pt;font-weight:600;margin-top:2px">${esc(g.name)}　出席紀錄</div></div>
-    <div style="font-size:10pt;text-align:right">${esc(S.year)}<br>${esc(gDateText(g))}</div></div>
+    <div style="font-size:10pt;text-align:right">${esc(actYear(g))}<br>${esc(gDateText(g))}</div></div>
   <div style="font-size:10pt;margin:8px 0 10px">負責人：${esc(g.staff || '—')}${g.org ? '（' + esc(g.org) + '）' : ''}　時間：${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}　地點：${esc(g.venue || '—')}</div>
   <table style="width:100%;border-collapse:collapse;font-size:10pt">
     <thead><tr><th style="border:1px solid #bbb;padding:4px;text-align:left">學生</th>${row}<th style="border:1px solid #bbb;padding:4px">出席率</th></tr></thead>
-    <tbody>${mem.map(s => `<tr><td style="border:1px solid #ddd;padding:4px">${esc(s.name)}（${esc(s.cls || '')}）</td>
+    <tbody>${mem.map(s => `<tr><td style="border:1px solid #ddd;padding:4px">${esc(s.name)}（${esc(s.cls || '')}${s.no ? ' · ' + esc(s.no) : ''}）</td>
       ${ds.map(d => `<td style="border:1px solid #ddd;padding:4px;text-align:center">${ATT_CH[attOf(g, d, s.id)] || ''}</td>`).join('')}
       <td style="border:1px solid #ddd;padding:4px;text-align:center">${attStat(g, s.id).rate === null ? '' : attStat(g, s.id).rate + '%'}</td></tr>`).join('')}</tbody></table>
   <div style="font-size:10pt;color:#555;margin-top:8px">● 出席　▲ 遲到　○ 請假　✕ 缺席　·　出席率＝（出席＋遲到）÷ 已記節數</div>
@@ -8602,24 +8884,63 @@ function printAtt(gid) {
   if (noAtt(g)) { printRoster(g); return; }
   printDoc(attPrintHTML(g));
 }
-function printRoster(g) {
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+function rosterPrintHTML(g) {
+  const mem = actMembersResolved(g);
+  const showSen = mem.length > 0 && mem.every(m => m._senOk);
   const ds = gDates(g);
-  printDoc(`<div style="font-family:var(--sans);color:#111;font-size:10pt">
+  return `<div style="font-family:var(--sans);color:#111;font-size:10pt">
     <div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #17594a;padding-bottom:6px">
       <div><div style="font-size:10pt;letter-spacing:.2em">${esc(S.data.settings.school || '')} · 學生支援組</div>
         <div style="font-size:17pt;font-weight:600;margin-top:2px">${esc(g.name)}　參與名單</div></div>
-      <div style="font-size:10pt;text-align:right">${esc(S.year)}<br>${esc(gDateText({ dates: ds }))}</div></div>
+      <div style="font-size:10pt;text-align:right">${esc(actYear(g))}<br>${esc(gDateText({ dates: ds }))}</div></div>
     <div style="font-size:10pt;margin:8px 0 10px">負責人：${esc(g.staff || '—')}${g.org ? '（' + esc(g.org) + '）' : ''}　時間：${esc(dayFull(g.day))} ${esc(g.start)}–${esc(g.end)}　地點：${esc(g.venue || '—')}</div>
     <table style="width:100%;border-collapse:collapse;font-size:10pt">
-      <thead><tr style="background:#f2f5f2"><th style="border:1px solid #bbb;padding:4px;width:8%">#</th>
-      <th style="border:1px solid #bbb;padding:4px;text-align:left">姓名</th><th style="border:1px solid #bbb;padding:4px;width:12%">班別</th>
-      <th style="border:1px solid #bbb;padding:4px;width:24%">SEN 類別</th><th style="border:1px solid #bbb;padding:4px;width:18%">備註</th></tr></thead>
+      <thead><tr style="background:#f2f5f2"><th style="border:1px solid #bbb;padding:4px;width:7%">#</th>
+      <th style="border:1px solid #bbb;padding:4px;text-align:left">姓名</th><th style="border:1px solid #bbb;padding:4px;width:12%">班別</th><th style="border:1px solid #bbb;padding:4px;width:10%">學號</th>
+      ${showSen ? '<th style="border:1px solid #bbb;padding:4px;width:24%">SEN 類別</th>' : ''}<th style="border:1px solid #bbb;padding:4px;width:18%">備註</th></tr></thead>
       <tbody>${mem.map((m, i) => `<tr><td style="border:1px solid #ddd;padding:4px;text-align:center">${i + 1}</td>
         <td style="border:1px solid #ddd;padding:4px">${esc(m.name)}</td><td style="border:1px solid #ddd;padding:4px;text-align:center">${esc(m.cls || '')}</td>
-        <td style="border:1px solid #ddd;padding:4px">${esc(codesText(m.codes) || m.cat || '')}</td>
+        <td style="border:1px solid #ddd;padding:4px;text-align:center">${esc(m.no || '')}</td>
+        ${showSen ? `<td style="border:1px solid #ddd;padding:4px">${esc(m._stu ? (codesText(m._stu.codes) || m._stu.cat || '') : '')}</td>` : ''}
         <td style="border:1px solid #ddd;padding:4px"></td></tr>`).join('')}</tbody></table>
-    <div style="font-size:10pt;color:#777;margin-top:9px">此活動不設點名，出席紀錄不在本表。全學年共 ${ds.length} 節。</div></div>`);
+    <div style="font-size:10pt;color:#777;margin-top:9px">此活動不設點名，出席紀錄不在本表。全學年共 ${ds.length} 節。${showSen ? '' : '（已依私隱權限自動隱藏 SEN 類別與支援層級欄位）'}</div></div>`;
+}
+function printRoster(g) {
+  printDoc(rosterPrintHTML(g));
+}
+function buildAttCsv(gid) {
+  const g = (S.data?.groups || []).find(x => x.id === gid);
+  if (!g) return null;
+  const mem = actMembersResolved(g);
+  const showSen = mem.length > 0 && mem.every(m => m._senOk);
+  const ds = gDates(g);
+  const head = ['班別', '學號', '姓名']
+    .concat(showSen ? ['SEN 類別', '支援層級'] : [])
+    .concat(noAtt(g) ? [] : ds.concat(['出席率']));
+  const rows = mem.map(m => {
+    const base = [m.cls || '', m.no || '', m.name || ''];
+    if (showSen) {
+      const s = m._stu;
+      base.push(s ? (codesText(s.codes) || s.cat || '') : '');
+      base.push(s && s.tier ? 'T' + s.tier : '');
+    }
+    if (!noAtt(g)) {
+      ds.forEach(d => base.push(attOf(g, d, m.id) || ''));
+      const st = attStat(g, m.id);
+      base.push(st.rate === null ? '' : st.rate + '%');
+    }
+    return base;
+  });
+  return { g, showSen, head, rows, csv: buildCsvText(head, rows, false) };
+}
+function exportAttCsv(gid) {
+  if (!guardVisible('exp', '匯出／列印')) return;
+  const res = buildAttCsv(gid);
+  if (!res) return;
+  const safeName = String(res.g.name || '活動').replace(/[\\/:*?"<>|]/g, '_');
+  triggerBlobDownload(new Blob([res.csv], { type: 'text/csv;charset=utf-8' }), `活動出席表_${safeName}_${today()}.csv`);
+  audit('匯出活動出席 CSV', `${res.g.name} · ${res.rows.length} 人${res.showSen ? '' : '（已隱藏 SEN 欄位）'}`);
+  toast(`已匯出出席表 CSV（${res.rows.length} 人）${res.showSen ? '' : '，已依私隱權限自動隱藏 SEN 類別與層級欄位'}。`);
 }
 
 /* ---------- 小六升中轉交 ---------- */
@@ -9120,7 +9441,7 @@ function setActConsent(g, stu, patch = {}, opts = {}) {
 function actConsentSummary(g) {
   if (!g) return { total: 0, agree: 0, disagree: 0, pending: 0, tracked: false, exDeclined: [] };
   const memIds = new Set(g.members || []);
-  const mem = (g.members || []).map(id => (S.data?.students || []).find(s => s.id === id)).filter(Boolean);
+  const mem = actMembersResolved(g);
   let agree = 0, disagree = 0, pending = 0, anyEntry = false;
   mem.forEach(s => {
     const c = actConsentOf(g, s);
@@ -9133,7 +9454,7 @@ function actConsentSummary(g) {
   const seenSid = new Set();
   Object.keys(g.consent || {}).forEach(sid => {
     if (memIds.has(sid)) return;
-    const stu = (S.data?.students || []).find(s => s.id === sid) || null;
+    const stu = (S.data?.students || []).find(s => s.id === sid) || getDirectoryStudent(sid) || null;
     const c = actConsentOf(g, stu || sid);
     if (c.st === 'disagree') {
       seenSid.add(sid);
@@ -9372,14 +9693,14 @@ const ACT_MERGE_HEADERS = [
 function buildActMailMergeRows(g, pickedIds, meta = {}) {
   const ds = datesOf(g);
   const idSet = pickedIds ? new Set(pickedIds) : new Set(g.members || []);
-  const mem = (g.members || []).filter(id => idSet.has(id)).map(id => (S.data?.students || []).find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const mem = actMembersResolved(g).filter(m => idSet.has(m.id));
   const vBase = actNoticeVars(g, null, meta);
   return mem.map(s => {
-    const c = actConsentOf(g, s);
+    const c = actConsentOf(g, s._stu || s.id);
     const stTxt = c.st === 'agree' ? '同意' : c.st === 'disagree' ? '不同意' : '未交';
     return [
       meta.noticeNo || '', meta.issued || '', meta.due || '', actYear(g),
-      s.cls || '', s.no || '', s.name || '', stuEname(s), s.strn || '',
+      s.cls || '', s.no || '', s.name || '', stuEname(s), (s._senOk && s._stu ? (s._stu.strn || '') : ''),
       g.name || '', vBase.svcLabel, vBase.weekday, vBase.time, vBase.dateRange,
       ds.join(', '), String(ds.length || g.sessions || ''), g.venue || '',
       g.staff || '', g.org || '', meta.fee || '全免', meta.remark || '',
@@ -9422,7 +9743,7 @@ function openActNoticeModal(gid) {
   const g = (S.data?.groups || []).find(x => x.id === gid);
   if (!g) return;
   if (!canSee('exp') && !canEditAct(g)) return toast('沒有產生通告權限。');
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const mem = actMembersResolved(g);
   const nm = g.noticeMeta || {};
   const initContact = nm.contact || schoolDefaultContact(g.staff);
   openModal(`<h3>📨 活動家長通告／Mail Merge · ${esc(g.name)}</h3><div class="mb">
@@ -9735,7 +10056,7 @@ function parseConsentImportRows(text, mem) {
 function openActConsentModal(gid) {
   const g = (S.data?.groups || []).find(x => x.id === gid);
   if (!g) return;
-  const mem = (g.members || []).map(id => S.data.students.find(s => s.id === id)).filter(Boolean).sort(byClsName);
+  const mem = actMembersResolved(g);
   const cs = actConsentSummary(g);
   const nm = g.noticeMeta || {};
   const editable = canEditAct(g);
@@ -9866,7 +10187,6 @@ function openActConsentModal(gid) {
     $$('#acRows .act-c-row').forEach(row => {
       const sid = row.dataset.cid;
       const stu = (S.data?.students || []).find(s => s.id === sid);
-      if (!stu) return;
       const st = $('[data-cf="st"]', row).value;
       const date = $('[data-cf="date"]', row).value;
       const ch = $('[data-cf="ch"]', row).value || defCh;
@@ -9875,7 +10195,15 @@ function openActConsentModal(gid) {
       if (st === 'agree') nA++;
       if (st === 'disagree') nD++;
       if (rm && st === 'disagree') nRm++;
-      setActConsent(g, stu, { st, date, ch, no, note }, { removeFromMembers: rm });
+      if (stu) {
+        setActConsent(g, stu, { st, date, ch, no, note }, { removeFromMembers: rm });
+      } else {
+        g.consent = g.consent || {};
+        g.consent[sid] = { st, date, ch, no, at: Date.now() + Math.floor(Math.random() * 10), by: S.me ? S.me.u : '' };
+        g.updatedAt = nowStr();
+        if (S.me) g.updatedBy = S.me.u;
+        if (rm && st === 'disagree') g.members = (g.members || []).filter(id => id !== sid);
+      }
     });
     await audit('更新活動家長回條', `${g.name} · 同意 ${nA} / 不同意 ${nD}${nRm ? ' / 移出 ' + nRm : ''}`);
     await save();
@@ -10514,6 +10842,105 @@ const TPL = t => ({
   teacher:   { stu:'view', profile:'none', log:'edit', lamk:'view', sup:'view', act:'view', visit:'view', att:'none', p1:'none', p6:'none', sum:'view', schrev:'none', lsg:'none', bat:'none', exp:'none', cfg:'none' },
   ta:        { stu:'view', profile:'none', log:'edit', lamk:'none', sup:'view', act:'view', visit:'view', att:'edit', p1:'none', p6:'none', sum:'none', schrev:'none', lsg:'none', bat:'none', exp:'none', cfg:'none' }
 }[t] || {});
+const TPL_PRIVACY = {
+  senco:     { senScope: 'all',      crossClassRoster: true  },
+  principal: { senScope: 'all',      crossClassRoster: true  },
+  vp:        { senScope: 'all',      crossClassRoster: true  },
+  support:   { senScope: 'all',      crossClassRoster: true  },
+  head:      { senScope: 'assigned', crossClassRoster: false },
+  teacher:   { senScope: 'assigned', crossClassRoster: false },
+  ta:        { senScope: 'assigned', crossClassRoster: true  }
+};
+const TPL_NEXT_YEAR = new Set(['senco', 'vp', 'support']);
+function defaultYearsForTemplate(tplKey, liveYr) {
+  const ly = liveYr || S.liveYear || acYear();
+  if (TPL_NEXT_YEAR.has(tplKey)) return [ly, nextYear(ly)].filter(Boolean);
+  return [ly].filter(Boolean);
+}
+function matchUserTemplate(rec) {
+  if (!rec || !rec.perm) return '';
+  return Object.keys(TPL_NAME).find(t => {
+    const m = TPL(t);
+    return PERM_MODS.every(([k]) => permCellValue(rec, k) === (m[k] || (PERM_RESTRICTED_DEFAULT_NONE.has(k) ? 'none' : (k === 'profile' ? 'view' : 'edit'))));
+  }) || '';
+}
+function staffTemplateKeyForRec(rec) {
+  if (!rec) return '';
+  const st = (S.vault && S.vault.staff) || [];
+  let sr = rec.staffId ? st.find(x => String(x.id) === String(rec.staffId)) : null;
+  if (!sr) sr = st.find(x => String(x.name || '').trim() === String(rec.name || '').trim()) || null;
+  if (!sr) return '';
+  if (typeof staffIsSenco === 'function' && staffIsSenco(sr)) return 'senco';
+  const k = (typeof staffKind === 'function') ? staffKind(sr) : '';
+  if (k === '校長') return 'principal';
+  if (k === '副校長') return 'vp';
+  if (k === '支援老師') return 'support';
+  if (k === '主任') return 'head';
+  if (k === '教學助理／助理教師') return 'ta';
+  if (k === '一般老師') return 'teacher';
+  return '';
+}
+function resolveUserRec(u) {
+  const users = (S.vault && S.vault.users) || [];
+  if (!u) return meRec() || S.me || null;
+  if (typeof u === 'string') return users.find(x => x.u === u) || null;
+  if (u.u) return users.find(x => x.u === u.u) || u;
+  return u;
+}
+function userSenScope(u) {
+  const rec = resolveUserRec(u);
+  if (!rec) return 'assigned';
+  if (rec.role === 'admin') return 'all';
+  if (rec.senScope === 'all' || rec.senScope === 'assigned') return rec.senScope;
+  return rec.scope === 'all' ? 'all' : 'assigned';
+}
+function userCrossClassRoster(u) {
+  const rec = resolveUserRec(u);
+  if (!rec) return false;
+  if (rec.role === 'admin' || userSenScope(rec) === 'all') return true;
+  if (typeof rec.crossClassRoster === 'boolean') return rec.crossClassRoster;
+  const tpl = matchUserTemplate(rec) || staffTemplateKeyForRec(rec);
+  return tpl === 'ta';
+}
+function canUseCrossClassDirectory(u) {
+  const rec = resolveUserRec(u);
+  if (!rec) return false;
+  if (rec.role === 'admin' || userSenScope(rec) === 'all') return true;
+  const hasActOrAtt = permCellValue(rec, 'act') !== 'none' || permCellValue(rec, 'att') !== 'none';
+  return hasActOrAtt && userCrossClassRoster(rec) === true;
+}
+function canViewStudentSenDetails(currentUser, studentOrId) {
+  const rec = resolveUserRec(currentUser);
+  if (!rec || !S.data) return false;
+  if (rec.role !== 'admin' && permCellValue(rec, 'stu') === 'none') return false;
+  const sid = typeof studentOrId === 'string' ? studentOrId : (studentOrId && studentOrId.id) || '';
+  if (!sid) return false;
+  const stu = (S.data.students || []).find(x => x && x.id === sid);
+  if (!stu) return false;
+  const bk = BK(stu.year, stu.cls);
+  if (S.me && rec.u === S.me.u && !(S.keys && S.keys.cls && S.keys.cls[bk])) return false;
+  if (rec.role === 'admin' || userSenScope(rec) === 'all') return true;
+  if (Array.isArray(rec.scope)) return scopeHit(rec.scope, bk);
+  // 若 rec.scope 暫時為 'all' 但 senScope === 'assigned'，退回教職員任教班別檢查
+  const st = (S.vault && S.vault.staff) || [];
+  const sr = (rec.staffId && st.find(x => String(x.id) === String(rec.staffId)))
+    || st.find(x => String(x.name || '').trim() === String(rec.name || '').trim()) || null;
+  if (sr && typeof staffClasses === 'function') {
+    const clsList = [...new Set([...(staffClasses(sr) || []), ...(sr.homeroom ? [staffClassKey(sr.homeroom)] : [])])];
+    return clsList.indexOf(stu.cls) > -1;
+  }
+  return false;
+}
+window.canViewStudentSenDetails = canViewStudentSenDetails;
+function defaultYearsForRec(rec) {
+  if (rec && Array.isArray(rec.years)) return rec.years;
+  const ly = S.liveYear || acYear();
+  if (!rec) return [ly].filter(Boolean);
+  if (rec.role === 'admin') return defaultYearsForTemplate('senco', ly);
+  const tpl = matchUserTemplate(rec) || staffTemplateKeyForRec(rec);
+  if (tpl) return defaultYearsForTemplate(tpl, ly);
+  return [ly].filter(Boolean);
+}
 function meRec(){ return ((S.vault && S.vault.users) || []).find(x => x.u === (S.me && S.me.u)) || null; }
 function profilePermission(rec){
   if (rec?.role==='admin') return 'view';
@@ -10568,9 +10995,8 @@ function canSee(m){ return pmod(m) !== 'none'; }
 function prevYear(y){ return validSchoolYear(y) ? schoolYear(Number(y.slice(0,4)) - 1) : ''; }
 function yearWritable(y){
   if (!S.me) return false;
-  if (S.me.role === 'admin') return true;
-  const ys = (meRec() || {}).years;
-  return (ys || [S.liveYear]).indexOf(y) > -1;
+  const rec = meRec() || S.me;
+  return defaultYearsForRec(rec).indexOf(y) > -1;
 }
 function permSummary(rec){
   if (rec.role === 'admin') return '<span class="b ok">全校權限</span>';
@@ -10586,14 +11012,17 @@ function permModal(u){
   const editable = rec.role === 'editor';
   const viewerAct = rec.role === 'viewer';
   const p = rec.perm || {};
-  const yrs = rec.years || [S.liveYear];
+  const yrs = defaultYearsForRec(rec);
+  const initSenScope = userSenScope(rec);
+  const initCross = userCrossClassRoster(rec);
+  const isAdminRec = rec.role === 'admin';
   const totalMods = PERM_MODS.length;
   const editableMods = totalMods - 1;
   openModal(`<h3>欄位權限 · ${esc(rec.name || u)}</h3><div class="mb">
     <div class="call ${rec.role === 'admin' ? 'info' : rec.role === 'viewer' ? 'warn' : 'info'}">
       ${rec.role === 'admin' ? `管理員除「1.2 全校概覽與統計儀表板」為系統統計唯讀頁外，其餘 ${editableMods} 項模組（共 ${totalMods} 項）均固定可改，不受此表限制。（「使用者與權限」因涉及班別加密主匙，固定只限管理員操作。）`
         : rec.role === 'viewer' ? '唯讀角色不能修改學生或點名資料，且系統管理／年終彙總／LSG／BAT 等高權限模組固定不可見；可獨立設定是否顯示「1.2 全校概覽」，以及是否可修改「2.2 活動時間表與小組管理」（如需使用 iPad 點名，請將角色改為「編輯」）。'
-        : `可先點選下方 7 個職位範本（亮起為目前符合之範本），再利用各分類列的「整組快設」或點擊表格逐項微調。以下 4 大分類共 ${totalMods} 個系統模組均與左側導覽列及功能開關即時對應，並與「限任教班別／獲派學生」資料範圍過濾並存。`}
+        : `可先點選下方 7 個職位範本（亮起為目前符合之範本），再利用各分類列的「整組快設」或點擊表格逐項微調。套用範本會同步預設「學生資料範圍與私隱設定」及「可修改的學年」，仍可逐項調整。`}
     </div>
     ${editable ? `<div class="f"><label>職位範本（套用後仍可逐項微調）</label>
       <div class="row" style="gap:6px;flex-wrap:wrap">
@@ -10611,9 +11040,21 @@ function permModal(u){
         }).join('')}
       </tr>`).join('')}`).join('')}
     </tbody></table></div>
+    <div class="pm-priv-box" id="pmPrivacySec">
+      <div class="pm-priv-title">學生資料範圍與私隱設定（按需要知道 Need-to-Know）</div>
+      <div class="pm-priv-sub">SEN 敏感檔案查閱範圍</div>
+      <div class="pm-priv-opts">
+        <label class="pm-radio-card"><input type="radio" name="pmSenScope" value="all"${initSenScope === 'all' ? ' checked' : ''}${isAdminRec ? ' disabled' : ''}><span><b>全校學生</b><small>預設套用於：統籌主任、校長、副校長、支援老師</small></span></label>
+        <label class="pm-radio-card"><input type="radio" name="pmSenScope" value="assigned"${initSenScope === 'assigned' ? ' checked' : ''}${isAdminRec ? ' disabled' : ''}><span><b>只限任教班別／獲派小組</b><small>預設套用於：科主任、一般科任、教學助理</small></span></label>
+      </div>
+      <div class="pm-cross-wrap" id="pmCrossWrap">
+        <label><input type="checkbox" id="pmCrossClass"${initCross ? ' checked' : ''}><span><b>跨班活動與點名名冊</b>：允許從全校基本名冊選取跨班學生加入活動／點名（僅顯示班別及姓名，自動隱藏所有 SEN 標籤與詳情）</span></label>
+        <div class="hint" id="pmCrossHint" style="margin:4px 0 0 23px">一般科任及科主任預設不勾選（按需要為課外活動主任／跨班小組負責老師手動勾選）；教學助理預設勾選（方便協助跨班小組 iPad 點名）。</div>
+      </div>
+    </div>
     <div class="f" style="margin-top:12px"><label>可修改的學年</label>
       <div class="sc-grid">${[S.liveYear, prevYear(S.liveYear), nextYear(S.liveYear)].filter(Boolean).map(y => `<label class="sc-it"><input type="checkbox" name="pmYear" value="${esc(y)}" ${yrs.indexOf(y) > -1 ? 'checked' : ''}> <span>${esc(y)}${compareSchoolYear(y, S.liveYear) === 0 ? '（本年度）' : compareSchoolYear(y, S.liveYear) < 0 ? '（往年）' : '（下學年）'}</span></label>`).join('')}</div>
-      <div class="hint">未勾選的學年：可查、可列印，不能修改。這確保升年後舊年記錄不被改寫。</div></div>
+      <div class="hint">未勾選的學年：可查、可列印，不能修改。統籌主任、副校長及支援老師預設勾選「本年度」及「下學年」（不勾「往年」）；其餘角色預設只勾選「本年度」。</div></div>
     <div class="call">此表已對應左側全部頁面；未授權的頁面會自動隱藏或改為唯讀，確保介面與權限一致。</div>
   </div><div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存權限</button></div>`, async () => {
     if (editable) {
@@ -10624,17 +11065,74 @@ function permModal(u){
       const av = $('#mbox input[name=pm_act]:checked')?.value === 'edit' ? 'edit' : 'view';
       rec.perm = { ...p, profile: pv, act: av };
     }
+    if (!isAdminRec) {
+      const nextSenScope = ($('#mbox input[name=pmSenScope]:checked')?.value === 'all') ? 'all' : 'assigned';
+      const actV = permCellValue(rec, 'act'), attV = permCellValue(rec, 'att');
+      const hasActOrAtt = actV !== 'none' || attV !== 'none';
+      const cb = $('#pmCrossClass');
+      const savedCross = cb ? (cb.dataset.savedVal === '1') : false;
+      const nextCross = nextSenScope === 'all' ? true : (hasActOrAtt ? !!(cb && cb.checked) : savedCross);
+      rec.senScope = nextSenScope;
+      rec.crossClassRoster = nextCross;
+      if (nextSenScope === 'all' && rec.scope !== 'all') {
+        rec.savedAssignedScope = Array.isArray(rec.scope) ? rec.scope.slice() : [];
+        rec.scope = 'all';
+        await applyScope(rec);
+      } else if (nextSenScope === 'assigned' && rec.scope === 'all') {
+        let restored = Array.isArray(rec.savedAssignedScope) ? rec.savedAssignedScope.slice() : [];
+        if (!restored.length) {
+          const st = (S.vault && S.vault.staff) || [];
+          const sr = (rec.staffId && st.find(x => String(x.id) === String(rec.staffId)))
+            || st.find(x => String(x.name || '').trim() === String(rec.name || '').trim()) || null;
+          if (sr && typeof staffClasses === 'function') {
+            const cl = [...new Set([...(staffClasses(sr) || []), ...(sr.homeroom ? [staffClassKey(sr.homeroom)] : [])])];
+            restored = cl.map(c => BK(S.liveYear, c)).filter(bk => S.vault.classes && S.vault.classes[bk] !== undefined);
+          }
+        }
+        rec.scope = restored;
+        await applyScope(rec);
+      }
+    } else {
+      rec.senScope = 'all';
+      rec.crossClassRoster = true;
+    }
     rec.years = $$('#mbox input[name=pmYear]:checked').map(x => x.value);
-    audit('更改欄位權限', rec.u + ' · ' + PERM_MODS.map(([k, l]) => l + ':' + permCellValue(rec, k)).join(' ') + ' · 學年 ' + rec.years.join(','));
-    await save(); renderUsers(); closeModal(); toast('已更新權限設定。');
+    audit('更改欄位權限', rec.u + ' · SEN範圍:' + (rec.senScope === 'all' ? '全校' : '限班別') + ' · 跨班名冊:' + (rec.crossClassRoster ? '開' : '關') + ' · ' + PERM_MODS.map(([k, l]) => l + ':' + permCellValue(rec, k)).join(' ') + ' · 學年 ' + rec.years.join(','));
+    await save();
+    if (S.me && rec.u === S.me.u) { S.me.scope = rec.scope; applyRole(); renderAll(); }
+    renderUsers(); closeModal(); toast('已更新權限與私隱設定。');
   });
   $('#mbg .modal').classList.add('wide');
+  const crossCb = $('#pmCrossClass'), crossWrap = $('#pmCrossWrap'), crossHint = $('#pmCrossHint');
+  if (crossCb) crossCb.dataset.savedVal = initCross ? '1' : '0';
   const syncPermUI = () => {
     $$('#permMatrix td', $('#mbox')).forEach(td => {
       const inp = $('input[type="radio"]', td);
       if (!inp) return;
       td.style.background = inp.checked ? '#e8f5ef' : (inp.disabled ? '#f8fafb' : '');
     });
+    const senScope = isAdminRec ? 'all' : ($('#mbox input[name=pmSenScope]:checked')?.value || initSenScope);
+    const actV = $('#mbox input[name=pm_act]:checked')?.value || permCellValue(rec, 'act');
+    const attV = $('#mbox input[name=pm_att]:checked')?.value || permCellValue(rec, 'att');
+    const hasActOrAtt = actV !== 'none' || attV !== 'none';
+    if (crossCb && crossWrap && crossHint) {
+      if (isAdminRec || senScope === 'all') {
+        crossCb.checked = true;
+        crossCb.disabled = true;
+        crossWrap.classList.add('is-disabled');
+        crossHint.textContent = '已選擇「全校學生」，系統已涵蓋全校基本名冊與 SEN 詳情。';
+      } else if (!hasActOrAtt) {
+        crossCb.disabled = true;
+        crossCb.checked = false;
+        crossWrap.classList.add('is-disabled');
+        crossHint.textContent = '由於「2.2 活動管理」及「2.4 點名出席管理」皆設為「不可見」，此項目已自動停用。';
+      } else {
+        crossCb.disabled = false;
+        crossCb.checked = crossCb.dataset.savedVal === '1';
+        crossWrap.classList.remove('is-disabled');
+        crossHint.textContent = '一般科任及科主任預設不勾選（按需要為課外活動主任／跨班小組負責老師手動勾選）；教學助理預設勾選（方便協助跨班小組 iPad 點名）。';
+      }
+    }
     if (editable) {
       const cur = {};
       PERM_MODS.forEach(([k]) => { const el = $('#mbox input[name=pm_' + k + ']:checked'); if (el) cur[k] = el.value; });
@@ -10645,6 +11143,8 @@ function permModal(u){
       });
     }
   };
+  $$('#mbox input[name=pmSenScope]').forEach(el => el.addEventListener('change', syncPermUI));
+  if (crossCb) crossCb.addEventListener('change', () => { if (!crossCb.disabled) crossCb.dataset.savedVal = crossCb.checked ? '1' : '0'; });
   $$('#permMatrix td', $('#mbox')).forEach(td => {
     const inp = $('input[type="radio"]', td);
     if (!inp || inp.disabled) return;
@@ -10662,11 +11162,20 @@ function permModal(u){
     syncPermUI();
   }));
   $$('#mbox [data-tpl]').forEach(b => b.addEventListener('click', () => {
-    const t = TPL(b.dataset.tpl);
+    const key = b.dataset.tpl;
+    const t = TPL(key);
     PERM_MODS.forEach(([k]) => {
       const v = t[k] || (PERM_RESTRICTED_DEFAULT_NONE.has(k) ? 'none' : (k === 'profile' ? 'view' : 'edit'));
       $$('#mbox input[name="pm_' + k + '"]').forEach(el => { if (el.value === v) el.checked = true; });
     });
+    const priv = TPL_PRIVACY[key] || { senScope: 'assigned', crossClassRoster: false };
+    $$('#mbox input[name=pmSenScope]').forEach(el => { if (!el.disabled) el.checked = (el.value === priv.senScope); });
+    if (crossCb) {
+      crossCb.dataset.savedVal = priv.crossClassRoster ? '1' : '0';
+      crossCb.checked = !!priv.crossClassRoster;
+    }
+    const defYrs = defaultYearsForTemplate(key, S.liveYear);
+    $$('#mbox input[name=pmYear]').forEach(el => { el.checked = defYrs.indexOf(el.value) > -1; });
     syncPermUI();
   }));
   syncPermUI();
@@ -10809,8 +11318,30 @@ function userForm(prefillStaff) {
       const rec = { u, name, role, active: true, scope: role === 'admin' ? 'all' : picks, mustChange: true,
         salt: b64(salt), it: ITER, uKey: await aesEnc(kek, uRaw), mWrap: await aesEnc(imp(uRaw), S.mRaw), uEsc: await aesEnc(imp(S.mRaw), uRaw),
         shKey: await wrapTo(uRaw, S.keys.sharedRaw), cls: {}, created: nowStr(), lastLogin: '' };
-      if (roleRaw === 'teacher') rec.perm = Object.assign({}, TPL('teacher'));
-      else if (actEdit) rec.perm = { act: 'edit' };
+      if (roleRaw === 'teacher') {
+        rec.perm = Object.assign({}, TPL('teacher'));
+        rec.senScope = picks === 'all' ? 'all' : 'assigned';
+        rec.crossClassRoster = picks === 'all';
+        rec.years = defaultYearsForTemplate('teacher', S.liveYear);
+      } else if (role === 'admin') {
+        rec.senScope = 'all'; rec.crossClassRoster = true;
+        rec.years = defaultYearsForTemplate('senco', S.liveYear);
+      } else {
+        const srTpl = sr ? staffTemplateKeyForRec({ staffId: sr.id, name: sr.name }) : '';
+        if (role === 'editor' && srTpl) {
+          rec.perm = Object.assign({}, TPL(srTpl));
+          const pr = TPL_PRIVACY[srTpl] || { senScope: picks === 'all' ? 'all' : 'assigned', crossClassRoster: false };
+          rec.senScope = pr.senScope;
+          rec.crossClassRoster = pr.crossClassRoster;
+          rec.years = defaultYearsForTemplate(srTpl, S.liveYear);
+          if (rec.senScope === 'all') rec.scope = 'all';
+        } else {
+          if (actEdit) rec.perm = { act: 'edit' };
+          rec.senScope = picks === 'all' ? 'all' : 'assigned';
+          rec.crossClassRoster = (srTpl === 'ta') || picks === 'all';
+          rec.years = defaultYearsForTemplate(srTpl || 'teacher', S.liveYear);
+        }
+      }
       if (sr) rec.staffId = String(sr.id);
       S.vault.users.push(rec);
       await applyScope(rec);
@@ -10871,7 +11402,8 @@ function staffRolePreset(r){
   if(staffIsSenco(r))return 'admin';                                  // 統籌主任：ADMIN，全部可改
   if(k==='校長'||k==='副校長')return 'editor';                        // 校長／副校：EDITOR
   if(k==='主任')return 'viewer';                                     // 其他主任：VIEWER，只可改課外活動
-  if(k==='教學助理／助理教師'||k==='社工'||k==='校本教育心理學家'||k==='校本言語治療師'||k==='其他')return 'viewer';
+  if(k==='教學助理／助理教師')return 'editor';
+  if(k==='社工'||k==='校本教育心理學家'||k==='校本言語治療師'||k==='其他')return 'viewer';
   if(k==='一般老師')return 'teacher';                                // 一般老師／班主任：只看自己班＋寫跟進＋年終問卷
   return 'editor';                                                   // 支援老師
 }
@@ -10890,6 +11422,8 @@ function scopeModal(u) {
   </div>
   <div class="mf"><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存</button></div>`, async () => {
     rec.scope = readScopePicker($('#mbox'));
+    if (rec.scope === 'all') rec.senScope = 'all';
+    else { rec.senScope = 'assigned'; rec.savedAssignedScope = rec.scope.slice(); }
     await applyScope(rec); audit('設定可查看班別', rec.u + ' → ' + scopeText(rec));
     await save(); renderUsers(); closeModal(); toast('已套用。對方需重新登入。');
   });
@@ -11040,9 +11574,11 @@ function isSenAct(g){ return kindOf(g) !== 'dept'; }
 function canEditAct(g){
   if (pmod('act') !== 'edit') return false;
   if (!S.me) return false;
+  const gy = g ? actYear(g) : ((S.gv && S.gv.actYear) ? S.gv.actYear : S.year);
+  if (!yearWritable(gy)) return false;
   if (S.me.role === 'admin') return true;
-  if (g && actArchived(g)) return false;      // 往年活動：老師只可查看、列印、複製
-  if (!g) return true;                         // 新增：有 act=edit 即可
+  if (g && actArchived(g)) return false;      // 往年活動：非管理員只可查看、列印、複製
+  if (!g) return true;                         // 新增：有 act=edit 且該學年可寫即可
   const own = actOwner(g);
   if (!own) return false;                      // 舊活動無建立者 → 只有管理員
   return own === S.me.u;                       // 只可改自己建立的
@@ -11050,14 +11586,20 @@ function canEditAct(g){
 function canEditAtt(g){
   if (pmod('att') !== 'edit') return false;
   if (!S.me) return false;
-  if (S.me.role === 'admin') return true;
-  if (g && actArchived(g)) return false;
   if (!g) return false;
-  if (isSenAct(g)) return actOwner(g) === S.me.u;   // 支援組活動：只有建立者
-  return true;                                       // 科組／課後班：有出席權限即可代記
+  if (!yearWritable(actYear(g))) return false;
+  if (S.me.role === 'admin') return true;
+  if (actArchived(g)) return false;
+  if (!isSenAct(g)) return true;               // 科組／課後班：有出席權限即可代記
+  // 支援組活動：建立者、具跨班名冊權限之教職員／教學助理，或列為負責人均可協助點名
+  if (actOwner(g) === S.me.u) return true;
+  if (userCrossClassRoster(meRec())) return true;
+  if (S.me.name && String(g.staff || '').indexOf(S.me.name) > -1) return true;
+  return false;
 }
 function actLockNote(g){
   if (canEditAct(g)) return '';
+  if (g && !yearWritable(actYear(g))) return '你沒有修改 ' + actYear(g) + ' 學年活動的權限（可由管理員於「欄位權限 → 可修改的學年」開啟）。';
   if (g && actArchived(g)) return '此活動屬 ' + actYear(g) + ' 學年，已封存：只可查看、列印或複製到本年。';
   const own = actOwner(g);
   if (!own) return '此活動在舊版本建立，未記錄建立者，只有管理員可修改。';
@@ -11101,6 +11643,10 @@ function stripActButtons(g){
   groupForm = function(rec, preset){
     if (rec && !canEditAct(rec)) { toast(actLockNote(rec)); return; }
     if (!rec && pmod('act') !== 'edit') { toast('你的權限是「' + (pmod('act') === 'none' ? '不可見' : '只檢視') + ' 活動與時間表」，不能新增。'); return; }
+    if (!rec) {
+      const targetYr = (preset && preset.year) || (preset && preset.date ? syOfDate(preset.date) : S.year);
+      if (!yearWritable(targetYr)) { toast('你沒有在 ' + targetYr + ' 學年新增活動的權限（可由管理員於「欄位權限 → 可修改的學年」開啟）。'); return; }
+    }
     if (rec && S.me && S.me.role === 'admin' && actArchived(rec)) {
       toast('注意：這是往年封存活動，修改會改寫歷史紀錄。', 5000);
     }
@@ -11127,6 +11673,7 @@ function applyStuLock(){
   if (!canEdit('stu')) {
     Array.from(box.querySelectorAll('input,select,textarea')).forEach(el => {
       if (supFieldIds().some(id => el.closest('#' + id))) return;
+      if (el.id === 'stActCareNote' && canEdit('sup')) return;
       el.disabled = true;
     });
   }
@@ -23756,6 +24303,17 @@ function mergeShared(remoteS, localS) {
     const dt = gDelMap.get(g.id);
     return !(dt && dt > String(g.updatedAt || ''));
   });
+  const dirMap = new Map();
+  [...(a.directory || []), ...(b.directory || [])].forEach(e => {
+    const clean = toDirectoryEntry(e);
+    if (!clean) return;
+    const prev = dirMap.get(clean.id);
+    if (!prev || String(clean.updatedAt || '') >= String(prev.updatedAt || '')) dirMap.set(clean.id, clean);
+  });
+  out.directory = [...dirMap.values()].filter(e => {
+    const dt = sDelMap.get(e.id);
+    return !(dt && dt > String(e.updatedAt || ''));
+  }).sort(byClsName);
   const auMap = new Map();
   const addAu = item => {
     if (!item) return;
@@ -24169,6 +24727,7 @@ const LAN = window.LAN = {
     S.keys.shared = shKey; S.keys.sharedRaw = shRaw; S.keys.cls = cls;
     S.data = Object.assign({ students: [] }, shared);
     S.data.students = allStudents;
+    try { syncDirectoryFromStudents(); } catch (e) {}
     S.liveYear = [S.data.settings?.liveYear, S.vault.settings?.liveYear].find(validSchoolYear) || acYear();
     S.year = S.liveYear;
     S.sum = { scope: 'all', year: S.year, pick: '', override: '' };
@@ -24237,7 +24796,7 @@ const LAN = window.LAN = {
 
         // 2. Shared changes (excluding pure audit additions)
         const curShHash = this.sharedHash();
-        if (curShHash !== this.hashes.shared && (can('admin') || canEdit('act') || canEdit('att') || canEdit('cfg') || canEdit('visit') || canEdit('bat') || canEdit('schrev'))) {
+        if (curShHash !== this.hashes.shared && (can('admin') || canEdit('stu') || canEdit('sup') || canEdit('act') || canEdit('att') || canEdit('cfg') || canEdit('visit') || canEdit('bat') || canEdit('schrev'))) {
           let payload = sharedPayload();
           let encSh = await encJ(S.keys.shared, payload);
           let supAudit = can('admin') ? [...this.revs.auditSlipIds] : [];
@@ -24246,7 +24805,7 @@ const LAN = window.LAN = {
             let remShared = emptyShared();
             try { remShared = await decJ(S.keys.shared, res.data.current.data); } catch (e) {}
             const merged = mergeShared(remShared, payload);
-            ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
+            ['settings', 'groups', 'directory', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
               if (merged[k] !== undefined) S.data[k] = merged[k];
             });
             encSh = await encJ(S.keys.shared, sharedPayload());
@@ -24419,7 +24978,7 @@ const LAN = window.LAN = {
               return false;
             }
             S.me.role = meNow.role; S.me.scope = meNow.scope;
-            // Unwrap any newly granted class keys!
+            // Unwrap any newly granted class keys
             for (const bk of Object.keys(meNow.cls || {})) {
               if (!S.keys.cls[bk] && S.vault.classes[bk] && S.uRaw) {
                 try {
@@ -24429,6 +24988,23 @@ const LAN = window.LAN = {
                 } catch (e) {}
               }
             }
+            // Revoke class keys removed by admin immediately
+            if (meNow.role !== 'admin') {
+              const allowed = meNow.cls || {};
+              let revoked = false;
+              for (const bk of Object.keys(S.keys.cls)) {
+                if (!allowed[bk]) {
+                  delete S.keys.cls[bk];
+                  delete this.revs.classes[bk];
+                  delete this.hashes.classes[bk];
+                  revoked = true;
+                }
+              }
+              if (revoked && S.data && Array.isArray(S.data.students)) {
+                S.data.students = S.data.students.filter(s => !!S.keys.cls[BK(s.year, s.cls)]);
+              }
+            }
+            try { applyRole(); } catch (e) {}
             changed = true;
           }
         }
@@ -24440,7 +25016,7 @@ const LAN = window.LAN = {
             try {
               const remShared = await decJ(S.keys.shared, sRes.data.data);
               const merged = mergeShared(remShared, sharedPayload());
-              ['settings', 'groups', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
+              ['settings', 'groups', 'directory', 'audit', 'handovers', 'handoverDel', 'studentDel', 'groupDel', 'trash', 'exports', 'cal', 'visitDays', 'visitBusy', 'phLib', 'phMeta'].forEach(k => {
                 if (merged[k] !== undefined) S.data[k] = merged[k];
               });
               this.revs.shared = sRes.data.rev || poll.sharedRev;
@@ -24814,10 +25390,10 @@ function purgeLegacyDemoLsgStorage() {
 purgeLegacyDemoLsgStorage();
 const DEMO_PW = 'DemoPass1234!';
 const DEMO_ROLES = [
-  { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 管理員', sub: '管理員 · 全校＋1A 班主任' },
+  { u: 'senco', name: '陳主任', label: '陳主任（管理員）', short: '陳主任 管理員', sub: '管理員 · 全校 SEN＋下學年預排' },
   { u: 'lee',   name: '李老師', label: '李老師（1A 中文）', short: '李老師 1A',   sub: '編輯（一般科任） · 僅限 1A 班' },
-  { u: 'sup1',  name: '張支援', label: '張支援（支援老師）', short: '張支援',     sub: '編輯（支援老師） · 1A＋3B＋點名' },
-  { u: 'ta01',  name: '何助教', label: '何助教（教學助理）', short: '何助教',     sub: '唯讀 · 檢視班級及摘要' }
+  { u: 'sup1',  name: '張支援', label: '張支援（支援老師）', short: '張支援',     sub: '編輯（支援老師） · 全校 SEN＋下學年預排' },
+  { u: 'ta01',  name: '何助教', label: '何助教（教學助理）', short: '何助教',     sub: '編輯（教學助理） · 1A＋跨班 iPad 點名' }
 ];
 const _enc = new TextEncoder(), _dec = new TextDecoder();
 const _clone = x => x === undefined ? undefined : JSON.parse(JSON.stringify(x));
@@ -24861,8 +25437,12 @@ const DemoServer = {
     const bk1A = BK(yr, '1A'), bk3B = BK(yr, '3B'), bk6A = BK(yr, '6A');
 
     // Create initial vault + senco admin cleanly
+    const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
     const v0 = await newVault('香城小學', 'senco', '陳主任', DEMO_PW);
     const adminRec = v0.users[0];
+    adminRec.senScope = 'all';
+    adminRec.crossClassRoster = true;
+    adminRec.years = [yr, nxtYr];
     S.vault = v0;
     const unl = await unlockUser(adminRec, DEMO_PW);
     S.liveYear = yr; S.year = yr;
@@ -24890,11 +25470,14 @@ const DemoServer = {
     adminRec.staffId = stSenco.id;
 
     // Create remaining demo user accounts with identical DEMO_PW and no forced password reset
-    const addDemoUser = async ({ u, name, role, scope, perm, staffId }) => {
+    const addDemoUser = async ({ u, name, role, scope, perm, staffId, senScope, crossClassRoster, years }) => {
       const salt = rnd(16), kek = await deriveKEK(DEMO_PW, salt, ITER);
       const uRaw = genRaw();
       const rec = {
         u, name, role, active: true, scope,
+        senScope: senScope || (scope === 'all' ? 'all' : 'assigned'),
+        crossClassRoster: typeof crossClassRoster === 'boolean' ? crossClassRoster : (scope === 'all'),
+        years: Array.isArray(years) ? years : [yr],
         salt: b64(salt), it: ITER,
         uKey: await aesEnc(kek, uRaw),
         mWrap: await aesEnc(imp(uRaw), S.mRaw),
@@ -24907,9 +25490,9 @@ const DemoServer = {
       S.vault.users.push(rec);
       await applyScope(rec);
     };
-    await addDemoUser({ u: 'lee',  name: '李老師', role: 'editor', scope: [bk1A], perm: Object.assign({}, TPL('teacher')), staffId: stLee.id });
-    await addDemoUser({ u: 'sup1', name: '張支援', role: 'editor', scope: [bk1A, bk3B], perm: Object.assign({}, TPL('support')), staffId: stSup.id });
-    await addDemoUser({ u: 'ta01', name: '何助教', role: 'viewer', scope: [bk1A], perm: { profile: 'view', act: 'view' }, staffId: stTa.id });
+    await addDemoUser({ u: 'lee',  name: '李老師', role: 'editor', scope: [bk1A], perm: Object.assign({}, TPL('teacher')), senScope: 'assigned', crossClassRoster: false, years: [yr], staffId: stLee.id });
+    await addDemoUser({ u: 'sup1', name: '張支援', role: 'editor', scope: 'all',  perm: Object.assign({}, TPL('support')), senScope: 'all',      crossClassRoster: true,  years: [yr, nxtYr], staffId: stSup.id });
+    await addDemoUser({ u: 'ta01', name: '何助教', role: 'editor', scope: [bk1A], perm: Object.assign({}, TPL('ta')),      senScope: 'assigned', crossClassRoster: true,  years: [yr], staffId: stTa.id });
 
     // Generate RSA ticket pairs for Year-End demo
     const kChen1 = await yeKeys(), kChen2 = await yeKeys();
@@ -24925,6 +25508,7 @@ const DemoServer = {
         name: '陳小明', ename: 'CHAN Siu Ming', sex: '男', dob: '2019-05-14', strn: 'D1002381',
         tier: '3', status: '確診', edb: { s: 'done', ym: '2025-11' }, review: isoAdd(t0, 45),
         codes: ['ASD', 'ADHD'], sen: { ASD: { v: '確診' }, ADHD: { v: '確診' } },
+        actCareNote: '需要視覺提示及預告轉換活動；排隊時請給予清晰分段指示。',
         notes: '需要明確視覺時間表及正向提示；課室坐前排近老師。',
         nonAcademic: '喜歡積木建構與繪畫，任美術課堂小助手表現專注',
         followStatus: 'need',
@@ -24989,6 +25573,7 @@ const DemoServer = {
         name: '王小美', ename: 'WONG Siu Mei', sex: '女', dob: '2019-08-22', strn: 'D1002394',
         tier: '2', status: '確診', edb: { s: 'done', ym: '2026-02' },
         codes: ['SPLD'], sen: { SPLD: { v: '讀寫障礙' } },
+        actCareNote: '派發放大字體的活動工作紙，口頭讀出遊戲規則會較易投入。',
         notes: '默書減半及提供放大語文工作紙。',
         nonAcademic: '朗誦表現具自信，喜與組員合作完成視覺圖畫',
         followStatus: 'need',
@@ -25031,6 +25616,7 @@ const DemoServer = {
         name: '林樂天', ename: 'LAM Lok Tin', sex: '男', dob: '2019-11-03', strn: 'D1002402',
         tier: '1', status: '懷疑', edb: { s: 'pending', ym: '' },
         codes: ['SLI'], sen: { SLI: { v: '輕度', extra: ['語言', '發音'] } },
+        actCareNote: '回應時請給予較多思考及表達時間，鼓勵以短句表達。',
         notes: '小一新生，已安排言語治療評估觀察。',
         nonAcademic: '體育田徑表現積極，樂於協助班務',
         followStatus: 'need',
@@ -25054,6 +25640,7 @@ const DemoServer = {
         name: '張志豪', ename: 'CHEUNG Chi Ho', sex: '男', dob: '2017-03-19', strn: 'B3001120',
         tier: '3', status: '確診', edb: { s: 'done', ym: '2024-10' },
         codes: ['IDD', 'ASD'], sen: { IDD: { v: '輕度' }, ASD: { v: '確診' } },
+        actCareNote: '需要清晰的步驟圖卡提示及輪候指引；轉場時宜預早兩分鐘提醒。',
         notes: '已訂定第三層個別學習計劃（IEP），著重生活技能及課堂社交輪候。',
         nonAcademic: '校園小農夫計劃積極參加者，愛護植物',
         followStatus: 'need',
@@ -25081,6 +25668,7 @@ const DemoServer = {
         name: '黃凱晴', ename: 'WONG Hoi Ching', sex: '女', dob: '2017-09-07', strn: 'B3001148',
         tier: '2', status: '確診', edb: { s: 'done', ym: '2025-05' },
         codes: ['ADHD'], sen: { ADHD: { v: '確診' } },
+        actCareNote: '可安排協助派發物資或擔任小組計時員，有助保持活動投入度。',
         notes: '安排課間小助手工作以舒緩專注疲勞。',
         nonAcademic: '女子籃球校隊成員，課外服務熱心',
         followStatus: 'none',
@@ -25099,6 +25687,7 @@ const DemoServer = {
         name: '周思朗', ename: 'CHAU Sze Long', sex: '男', dob: '2014-07-12', strn: 'A6000811',
         tier: '2', status: '確診', edb: { s: 'done', ym: '2023-03' }, p6: true,
         codes: ['SPLD', 'MI'], sen: { SPLD: { v: '讀寫障礙' }, MI: { v: '確診', detail: '焦慮情緒適應' } },
+        actCareNote: '大型活動前可先簡單介紹流程，減少對新環境的緊張感。',
         notes: '應屆升中學生，正準備升中轉交表格及家長同意書。',
         nonAcademic: '資訊科技學會主席，協助校內簡報設計',
         followStatus: 'need',
@@ -25458,6 +26047,7 @@ const DemoServer = {
     const sharedObj = {
       settings: { school: '香城小學', org: '學生支援組', phone: '2300 0000', principal: '王校長', senco: '陳主任', contact: '陳主任（學生支援組）', liveYear: yr, lastExport: tPrev3, examTerms: 3, lsgSurplusCapPct: 30, lsgWarnPct: 25, timetable: demoTimetable, bat: demoBat, yeDispatchCfg: demoYeDispatchCfg, schoolReviews: demoSchoolReviews },
       groups,
+      directory: students.map(toDirectoryEntry).filter(Boolean),
       audit: [
         { t: t0 + ' 08:45', u: 'senco', r: 'admin', a: '載入 KEEP 示範資料庫', d: '三介面互動示範環境（8 名學生 · 4 位教職員帳戶）' },
         { t: tPrev1 + ' 16:02', u: 'lee', r: 'editor', a: '教師自行填寫觀察問卷', d: '1A 陳小明 · 中文' }
@@ -25493,7 +26083,6 @@ const DemoServer = {
     delete vmSet.bat;
     vm.settings = vmSet;
     if (typeof ENABLE_LSG_MODULE !== 'undefined' && ENABLE_LSG_MODULE === true) {
-      const nxtYr = (typeof nextYear === 'function' ? nextYear(yr) : '2027/28') || '2027/28';
       const demoLsgData = {
         settings: {
           schoolName: '香城小學',
