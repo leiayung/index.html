@@ -1684,6 +1684,11 @@ table.t th,table.t td{line-height:1.5}table.t th{letter-spacing:.02em}
 .bat-row-off{opacity:.62;background:#f8f9f8}
 .bat-tmini{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
 .bat-tmini span{font-size:10.5px;padding:1px 5px;border-radius:4px;background:#edf5f2;color:#165446}
+.bat-pill.principal{background:#f3f0f8;color:#55486b;border-color:#d4cce3}
+.bat-tmulti{display:inline-flex;align-items:center;margin-top:4px;padding:1px 6px;border-radius:4px;font-size:10.5px;font-weight:700;background:#e8f5f0;color:#0e5246;border:1px solid #b8dfd1}
+.bat-tmulti.nb{background:#f2f3f2;color:#66706c;border-color:#d6dbd9}
+.bat-rule-note{margin-top:5px;font-size:11.5px;color:var(--ink-3)}
+.bat-tc-row{display:grid;grid-template-columns:138px 1fr 112px 92px auto;gap:6px;align-items:center;margin-top:6px}
 @media print{
   .doc-edit-bar{display:none!important}
   .doc-editable-on{outline:none!important;box-shadow:none!important}
@@ -10968,8 +10973,8 @@ function staffKind(r){
   const p=r.post||'';
   if(/言語治療/.test(p))return '校本言語治療師';
   if(/教育心理/.test(p))return '校本教育心理學家';
-  if(/副校長/.test(p))return '副校長';
-  if(/校長/.test(p))return '校長';
+  if(/副校長|vice[\s-]*principal|deputy[\s-]*principal|assistant[\s-]*principal/i.test(p))return '副校長';
+  if(/校長|\b(principal|headmaster|headmistress)\b/i.test(p))return '校長';
   if(/主任|SENCO/i.test(p))return '主任';
   if(/社工|輔導/.test(p))return '社工';
   if(/教學助理|助理教師|助教|助理/.test(p))return '教學助理／助理教師';
@@ -19745,7 +19750,8 @@ function quickHighlightModal() {
    v2.4 · 全校教師培訓 (BAT) 達標追蹤與 SENCO 專業培訓備忘
    儲存於 S.data.settings.bat（隨 shared.json AES-256-GCM 加密，限管理員）
    ============================================================ */
-const BAT_BASE_KINDS = new Set(['校長', '副校長', '主任', '支援老師', '一般老師']);
+const BAT_BASE_KINDS = new Set(['副校長', '主任', '支援老師', '一般老師']);
+const BAT_RULE_NOTE = '不計校長（分母及分子均不計入）；T 按不重覆教師人數計';
 const BAT_STATES = [
   ['none', '未修讀'],
   ['studying', '已報讀／修讀中'],
@@ -19756,8 +19762,8 @@ const BAT_STATES = [
 const BAT_SHORT = { none: '未修讀', studying: '修讀中', applying: '認證中', done: '已修畢', equiv: '同等認證' };
 const BAT_STATE_LABEL = Object.fromEntries(BAT_STATES);
 const BAT_COURSES = [
-  { k: 'b', code: 'B', name: '基礎課程 (B)', hint: '可於設定頁自訂目標 % 與時數' },
-  { k: 'a', code: 'A', name: '高級課程 (A)', hint: '需先完成基礎課程（可於設定頁調整門檻）' },
+  { k: 'b', code: 'B', name: '基礎課程 (B)', hint: 'B / A / T 獨立計算，可於設定頁調整目標' },
+  { k: 'a', code: 'A', name: '高級課程 (A)', hint: '獨立計算，不因同時完成 T 而扣減' },
   { k: 't', code: 'T', name: '專題課程 (T)', hint: '三大範疇建議覆蓋 ≥2 / ≥2 / ≥1 人' }
 ];
 const BAT_T_CATS = ['認知及學習', '行為、情緒及社群', '感官、溝通及肢體'];
@@ -19767,8 +19773,67 @@ const BAT_SENCO_STATES = [['none', '未修讀'], ['studying', '修讀中'], ['do
 const BAT_SENCO_LABEL = Object.fromEntries(BAT_SENCO_STATES);
 const batIsQualified = st => st === 'done' || st === 'equiv';
 const batIsPending = st => st === 'studying' || st === 'applying';
-const batKeyOf = s => String((s && s.id) || (s && s.name) || '').trim();
-const batFmtPct = v => (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(/\.0$/, '')) + '%';
+const batKeyOf = s => String((s && (s.id || s.staffId)) || (s && s.name) || '').trim();
+const batStaffIdOf = (s, idx) => {
+  const id = String((s && (s.id || s.staffId)) || '').trim();
+  if (id) return id;
+  const nm = String((s && s.name) || '').trim();
+  return nm ? ('__name:' + nm) : ('__idx:' + (idx != null ? idx : ''));
+};
+const batFmtPct = v => {
+  if (v === null || v === undefined || v === '' || !Number.isFinite(Number(v))) return '—';
+  const n = Number(v);
+  return (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(/\.0$/, '')) + '%';
+};
+function batIsPrincipal(s) {
+  if (!s || typeof s !== 'object') return false;
+  const vpRx = /副校長|vice[\s-]*principal|deputy[\s-]*principal|assistant[\s-]*principal|^vp$/i;
+  const pRx = /校長|\b(principal|headmaster|headmistress)\b/i;
+  const rawKind = String(s.kind || '').trim();
+  const rawRole = String(s.role || '').trim();
+  const rawTpl = String(s.template || s.tpl || '').trim();
+  const post = String(s.post || '').trim();
+  if (rawKind === '副校長' || vpRx.test(rawKind) || vpRx.test(rawRole) || vpRx.test(rawTpl) || vpRx.test(post)) return false;
+  if (rawKind === '校長' || rawRole === '校長' || /^principal$/i.test(rawRole) || /^principal$/i.test(rawTpl)) return true;
+  if (typeof staffKind === 'function' && staffKind(s) === '校長') return true;
+  if (pRx.test(post)) return true;
+  if ((!rawKind || rawKind === '其他') && typeof staffAccount === 'function' && typeof matchUserTemplate === 'function') {
+    try {
+      const acct = staffAccount(s);
+      if (acct && matchUserTemplate(acct) === 'principal') return true;
+    } catch (e) {}
+  }
+  return false;
+}
+function batIsStaffActive(s, raw) {
+  if (raw && raw.active === false) return false;
+  if (s && (s.active === false || s.disabled === true || s.status === 'inactive' || s.status === '離職' || s.status === '停用')) return false;
+  return true;
+}
+function batNormalizeTCourses(raw) {
+  if (!raw || !Array.isArray(raw.tCourses)) return [];
+  const normSt = v => BAT_STATE_LABEL[v] ? v : 'none';
+  return raw.tCourses
+    .filter(tc => tc && typeof tc === 'object')
+    .map((tc, i) => ({
+      id: String(tc.id || ('tc-' + i)).trim(),
+      cat: BAT_T_CATS.includes(tc.cat) ? tc.cat : String(tc.cat || '').trim(),
+      title: String(tc.title || '').trim(),
+      status: normSt(tc.status),
+      year: String(tc.year || '').trim(),
+      note: String(tc.note || '').trim()
+    }));
+}
+function batTCoursesText(r) {
+  if (r.tCourses && r.tCourses.length > 0) {
+    return r.tCourses.map(tc => {
+      const head = [tc.cat ? `[${tc.cat}]` : '', tc.title || '專題課程'].filter(Boolean).join(' ');
+      const meta = [BAT_SHORT[tc.status] || tc.status, tc.year].filter(Boolean).join(' · ');
+      return meta ? `${head}（${meta}）` : head;
+    }).join('；');
+  }
+  return (r.tCats || []).join('、');
+}
 
 function defaultBatConfig() {
   return {
@@ -19819,13 +19884,44 @@ function batRecordOf(s, cfg) {
   const key = batKeyOf(s);
   const raw = (cfg.records && (cfg.records[key] || (s && s.name && cfg.records[s.name]))) || {};
   const normSt = v => BAT_STATE_LABEL[v] ? v : 'none';
+  const isPrincipal = batIsPrincipal(s);
+  const active = batIsStaffActive(s, raw);
+  const rawInBase = typeof raw.inBase === 'boolean' ? raw.inBase : BAT_BASE_KINDS.has(staffKind(s || {}));
+  const inBase = isPrincipal ? false : rawInBase;
+  const eligible = active && inBase && !isPrincipal;
+  const tCourses = batNormalizeTCourses(raw);
+  const legacyTCats = Array.isArray(raw.tCats) ? raw.tCats.filter(c => BAT_T_CATS.includes(c)) : [];
+  let t = normSt(raw.t);
+  let tCats = legacyTCats.slice();
+  let tQualifiedCount = 0;
+  let tQualifiedCats = [];
+  if (tCourses.length > 0) {
+    const qCourses = tCourses.filter(tc => batIsQualified(tc.status));
+    const pCourses = tCourses.filter(tc => batIsPending(tc.status));
+    if (qCourses.some(x => x.status === 'done')) t = 'done';
+    else if (qCourses.some(x => x.status === 'equiv')) t = 'equiv';
+    else if (pCourses.some(x => x.status === 'studying')) t = 'studying';
+    else if (pCourses.some(x => x.status === 'applying')) t = 'applying';
+    else t = 'none';
+    tQualifiedCount = qCourses.length;
+    tQualifiedCats = [...new Set(qCourses.map(x => x.cat).filter(c => BAT_T_CATS.includes(c)))];
+    tCats = [...new Set([...legacyTCats, ...tCourses.map(x => x.cat).filter(c => BAT_T_CATS.includes(c))])];
+  } else {
+    tQualifiedCount = batIsQualified(t) ? Math.max(1, tCats.length) : 0;
+    tQualifiedCats = batIsQualified(t) ? tCats.slice() : [];
+  }
   return {
-    inBase: typeof raw.inBase === 'boolean' ? raw.inBase : BAT_BASE_KINDS.has(staffKind(s || {})),
-    active: raw.active !== false,
+    inBase,
+    active,
+    isPrincipal,
+    eligible,
     b: normSt(raw.b), bYear: String(raw.bYear || ''), bNote: String(raw.bNote || ''),
     a: normSt(raw.a), aYear: String(raw.aYear || ''), aNote: String(raw.aNote || ''),
-    t: normSt(raw.t), tYear: String(raw.tYear || ''), tNote: String(raw.tNote || ''),
-    tCats: Array.isArray(raw.tCats) ? raw.tCats.filter(c => BAT_T_CATS.includes(c)) : [],
+    t, tYear: String(raw.tYear || ''), tNote: String(raw.tNote || ''),
+    tCats,
+    tCourses,
+    tQualifiedCount,
+    tQualifiedCats,
     sencoCourse: BAT_SENCO_LABEL[raw.sencoCourse] ? raw.sencoCourse : 'none',
     sencoYear: String(raw.sencoYear || ''),
     sencoNote: String(raw.sencoNote || ''),
@@ -19840,55 +19936,99 @@ function batSetRecord(s, patch) {
   const key = batKeyOf(s);
   if (!key) return;
   const cur = batRecordOf(s, cfg);
-  cfg.records[key] = Object.assign({}, cur, patch, { updatedAt: nowStr() });
+  const next = Object.assign({}, cur, patch, { updatedAt: nowStr() });
+  if (batIsPrincipal(s)) next.inBase = false;
+  delete next.isPrincipal;
+  delete next.eligible;
+  delete next.tQualifiedCount;
+  delete next.tQualifiedCats;
+  cfg.records[key] = next;
   cfg.updatedAt = nowStr();
 }
 function batIsSencoPerson(s, rec) {
   const p = String((s && s.post) || '');
   return /特殊教育需要統籌主任|SENCO/i.test(p) || (rec && rec.sencoCourse && rec.sencoCourse !== 'none');
 }
-function computeBatStats(cfg) {
+function getBatEligibleStaff(list, cfg) {
+  const src = Array.isArray(list) ? list : staffList();
+  const useCfg = cfg || getBatConfig();
+  const seenIds = new Set();
+  const out = [];
+  src.forEach((s, idx) => {
+    if (!s || typeof s !== 'object') return;
+    const staffId = batStaffIdOf(s, idx);
+    if (seenIds.has(staffId)) return;
+    const r = batRecordOf(s, useCfg);
+    if (!r.active || r.isPrincipal || !r.inBase) return;
+    seenIds.add(staffId);
+    out.push({ s, r, staffId });
+  });
+  return out;
+}
+function computeBatStats(cfg, staffOverride) {
   cfg = cfg || getBatConfig();
-  const st = staffList();
-  const entries = st.map(s => ({ s, r: batRecordOf(s, cfg) }));
-  const activeBase = entries.filter(x => x.r.active && x.r.inBase);
-  const activeNonBase = entries.filter(x => x.r.active && !x.r.inBase);
+  const st = Array.isArray(staffOverride) ? staffOverride : staffList();
+  const entries = st.map((s, idx) => ({ s, r: batRecordOf(s, cfg), staffId: batStaffIdOf(s, idx) }));
+  const eligibleStaff = getBatEligibleStaff(st, cfg);
+  const eligibleIdSet = new Set(eligibleStaff.map(x => x.staffId));
+  const activeBase = eligibleStaff;
+  const principals = entries.filter(x => x.r.active && x.r.isPrincipal);
+  const activeNonBase = entries.filter(x => x.r.active && !x.r.isPrincipal && !x.r.inBase);
   const inactive = entries.filter(x => !x.r.active);
-  const denom = cfg.baseOverride > 0 ? cfg.baseOverride : activeBase.length;
+  const isOverride = !Array.isArray(staffOverride) && cfg.baseOverride > 0;
+  const denom = isOverride ? cfg.baseOverride : eligibleStaff.length;
   const courses = {};
   BAT_COURSES.forEach(({ k }) => {
-    let done = 0, equiv = 0, studying = 0, applying = 0, none = 0;
-    activeBase.forEach(({ r }) => {
+    const doneIds = new Set(), equivIds = new Set(), qualifiedIds = new Set();
+    const studyingIds = new Set(), applyingIds = new Set(), pendingIds = new Set(), noneIds = new Set();
+    let completedCourseInstances = 0;
+    eligibleStaff.forEach(({ r, staffId }) => {
+      if (!eligibleIdSet.has(staffId)) return;
       const v = r[k];
-      if (v === 'done') done++;
-      else if (v === 'equiv') equiv++;
-      else if (v === 'studying') studying++;
-      else if (v === 'applying') applying++;
-      else none++;
+      if (v === 'done') { doneIds.add(staffId); qualifiedIds.add(staffId); }
+      else if (v === 'equiv') { equivIds.add(staffId); qualifiedIds.add(staffId); }
+      else if (v === 'studying') { studyingIds.add(staffId); pendingIds.add(staffId); }
+      else if (v === 'applying') { applyingIds.add(staffId); pendingIds.add(staffId); }
+      else noneIds.add(staffId);
+      if (k === 't') completedCourseInstances += (r.tQualifiedCount || 0);
+      else if (batIsQualified(v)) completedCourseInstances += 1;
     });
-    const qualified = done + equiv, pending = studying + applying;
-    const pct = denom ? Math.round((qualified / denom) * 1000) / 10 : 0;
-    const projPct = denom ? Math.round(((qualified + pending) / denom) * 1000) / 10 : 0;
+    const done = doneIds.size, equiv = equivIds.size, qualified = qualifiedIds.size;
+    const studying = studyingIds.size, applying = applyingIds.size, pending = pendingIds.size, none = noneIds.size;
+    const pct = denom > 0 ? Math.round((qualified / denom) * 1000) / 10 : null;
+    const projPct = denom > 0 ? Math.round(((qualified + pending) / denom) * 1000) / 10 : null;
     const targetPct = Number(cfg.targets[k] ?? 0);
-    const needTotal = denom ? Math.ceil((denom * targetPct) / 100) : 0;
-    const shortfall = Math.max(0, needTotal - qualified);
+    const needTotal = denom > 0 ? Math.ceil((denom * targetPct) / 100) : 0;
+    const shortfall = denom > 0 ? Math.max(0, needTotal - qualified) : 0;
     const met = denom > 0 && qualified >= needTotal;
-    courses[k] = { done, equiv, qualified, studying, applying, pending, none, pct, projPct, targetPct, needTotal, shortfall, met };
+    courses[k] = { done, equiv, qualified, studying, applying, pending, none, completedCourseInstances, pct, projPct, targetPct, needTotal, shortfall, met };
   });
-  const tCatCounts = Object.fromEntries(BAT_T_CATS.map(cat => [cat, activeBase.filter(x => batIsQualified(x.r.t) && x.r.tCats.includes(cat)).length]));
+  const tCatCounts = Object.fromEntries(BAT_T_CATS.map(cat => {
+    const ids = new Set();
+    eligibleStaff.forEach(({ r, staffId }) => {
+      if (eligibleIdSet.has(staffId) && batIsQualified(r.t) && r.tQualifiedCats.includes(cat)) ids.add(staffId);
+    });
+    return [cat, ids.size];
+  }));
   const sencoRows = entries.filter(x => x.r.active && batIsSencoPerson(x.s, x.r));
-  return { entries, activeBase, activeNonBase, inactive, denom, isOverride: cfg.baseOverride > 0, courses, tCatCounts, sencoRows };
+  return { entries, eligibleStaff, activeBase, principals, activeNonBase, inactive, denom, isOverride, courses, tCatCounts, sencoRows };
 }
 function staffBatBadgesHTML(s) {
   if (!can('admin') || !S.data) return '';
   const r = batRecordOf(s, getBatConfig());
   const parts = [];
   if (!r.active) parts.push('<span class="bat-pill nb">已離職</span>');
+  else if (r.isPrincipal) parts.push('<span class="bat-pill principal" title="校長不計入 BAT 分母及分子（保留個人進修紀錄）">不計入統計（校長）</span>');
   else if (!r.inBase) parts.push('<span class="bat-pill nb">不計基數</span>');
   [['b', 'B'], ['a', 'A'], ['t', 'T']].forEach(([k, lbl]) => {
     const v = r[k];
-    if (v === 'done') parts.push(`<span class="bat-pill done" title="${esc(lbl + ' 已修畢')}">${lbl}✓</span>`);
-    else if (v === 'equiv') parts.push(`<span class="bat-pill equiv" title="${esc(lbl + ' EDB 同等認證')}">${lbl}認</span>`);
+    const tExtra = (k === 't' && batIsQualified(v) && r.tQualifiedCount > 1);
+    const tSuffix = tExtra ? `(${r.tQualifiedCount}項)` : '';
+    const tTitle = tExtra
+      ? (r.isPrincipal ? `已修 ${r.tQualifiedCount} 項 T（校長不計入統計）` : `已修 ${r.tQualifiedCount} 項 T｜計 1 人頭`)
+      : '';
+    if (v === 'done') parts.push(`<span class="bat-pill done" title="${esc(tTitle || (lbl + ' 已修畢'))}">${lbl}✓${tSuffix}</span>`);
+    else if (v === 'equiv') parts.push(`<span class="bat-pill equiv" title="${esc(tTitle || (lbl + ' EDB 同等認證'))}">${lbl}認${tSuffix}</span>`);
     else if (v === 'studying') parts.push(`<span class="bat-pill studying" title="${esc(lbl + ' 修讀中')}">${lbl}讀</span>`);
     else if (v === 'applying') parts.push(`<span class="bat-pill applying" title="${esc(lbl + ' 認證中')}">${lbl}申</span>`);
   });
@@ -19908,16 +20048,18 @@ function renderBat() {
   if (!S.bat) S.bat = { f: 'all', q: '' };
   const cfg = getBatConfig();
   const stats = computeBatStats(cfg);
-  const f = S.bat.f || 'all', q = String(S.bat.q || '').trim().toLowerCase();
+  const f = S.bat.f || 'all';
 
   const headerHtml = `<div class="card" style="margin-bottom:14px"><div class="card-h" style="flex-wrap:wrap;gap:10px">
       <div>
         <h2 style="margin:0">全校教師培訓 (BAT) 達標統計${batWrite ? '' : ' <span class="b plain" style="font-size:11.5px;vertical-align:middle">只檢視</span>'}</h2>
         <div class="hint" style="margin-top:3px">
-          計算基數：<b>${stats.denom}</b> 人${stats.isOverride ? `（已手動指定核准編制；名單內標記編制內現職 ${stats.activeBase.length} 人）` : '（名單內編制內現職教師）'}
+          計算基數：<b>${stats.denom}</b> 人${stats.isOverride ? `（已手動指定核准編制；名單內合資格編制內現職教師 ${stats.eligibleStaff.length} 人）` : '（合資格編制內現職教師）'}
+          ${stats.principals.length ? `· 已排除校長 <b>${stats.principals.length}</b> 人` : ''}
           · 編制外／非教師 <b>${stats.activeNonBase.length}</b> 人
           ${stats.inactive.length ? `· 已離職 <b>${stats.inactive.length}</b> 人` : ''}
         </div>
+        <div class="bat-rule-note">口徑說明：${BAT_RULE_NOTE}（B / A / T 各自獨立計算，不設跨類別互斥）</div>
       </div>
       <div class="grow"></div>
       <div class="bat-head-acts">
@@ -19930,7 +20072,7 @@ function renderBat() {
     </div>${(() => {
       if (stats.denom === 0) {
         return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef6e4;border:1px solid #f0c975;color:#7a4a06;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
-          <span>⚠️ <b>基數為 0：</b>教職員名單暫無「編制內現職教師」，百分比未能計算。</span>
+          <span>⚠️ <b>基數為 0：</b>教職員名單暫無合資格計入之「編制內現職教師」${stats.principals.length ? `（已排除校長 ${stats.principals.length} 人）` : ''}，完成率顯示「—」。</span>
           <span class="grow"></span>
           ${batIsAdm ? '<button type="button" class="btn sm ghost" id="batBtnCheckStaff">前往核對名單</button>' : ''}
           ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnCheckSet">手動設定編制</button>' : ''}
@@ -19938,7 +20080,7 @@ function renderBat() {
       }
       if (!stats.isOverride && (stats.denom < 15 || stats.activeNonBase.length >= stats.denom)) {
         return `<div class="row" style="margin-top:10px;padding:9px 12px;border-radius:10px;background:#fef9ec;border:1px solid #ecd496;color:#724a0a;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px">
-          <span>💡 <b>基數核對提醒：</b>現正以名單內 <b>${stats.denom}</b> 位編制內教師計算達標率（另 ${stats.activeNonBase.length} 位為編制外／非教師）。如全校名單尚未齊全，百分比容易失真，建議先核對名單或手動指定核准編制人數。</span>
+          <span>💡 <b>基數核對提醒：</b>現正以名單內 <b>${stats.denom}</b> 位合資格編制內教師計算達標率（另已排除校長 ${stats.principals.length} 人；編制外／非教師 ${stats.activeNonBase.length} 人）。如全校名單尚未齊全，建議先核對名單或手動指定核准編制人數（請勿包含校長）。</span>
           <span class="grow"></span>
           ${batIsAdm ? '<button type="button" class="btn sm ghost" id="batBtnCheckStaff">核對教職員名單</button>' : ''}
           ${batWrite ? '<button type="button" class="btn sm ghost" id="batBtnCheckSet">指定編制人數</button>' : ''}
@@ -19949,7 +20091,9 @@ function renderBat() {
 
   const kpiCards = `<div class="bat-kpis">${BAT_COURSES.map(c => {
     const d = stats.courses[c.k];
-    const barW = Math.min(100, d.pct), projW = Math.min(100, d.projPct), tgtW = Math.min(100, d.targetPct);
+    const barW = d.pct == null ? 0 : Math.min(100, d.pct);
+    const projW = d.projPct == null ? 0 : Math.min(100, d.projPct);
+    const tgtW = Math.min(100, d.targetPct);
     const cls = stats.denom === 0 ? '' : (d.met ? 'met' : 'short');
     const quickF = c.k === 'b' ? 'needB' : c.k === 'a' ? 'canA' : 'needT';
     const quickLbl = c.k === 'b' ? '篩選未讀 B' : c.k === 'a' ? '篩選合資格報 A' : '篩選未讀 T';
@@ -19957,22 +20101,24 @@ function renderBat() {
       <div class="bat-hd"><h3>${esc(c.name)}</h3><span class="hrs">${esc(batCourseHoursLabel(c.k, cfg))}</span></div>
       <div class="bat-pct-row">
         <span class="bat-pct">${batFmtPct(d.pct)}</span>
-        <span class="small ${d.met ? 'ok' : ''}" style="font-weight:700;color:${d.met ? '#0e5246' : '#9a5b08'}">
-          ${stats.denom === 0 ? '未有編制內教師' : d.met ? `已達標 ✓（本校目標 ${d.targetPct}%）` : `尚欠 ${d.shortfall} 人（目標 ${d.targetPct}% · 需 ${d.needTotal} 人）`}
+        <span class="small ${d.met ? 'ok' : ''}" style="font-weight:700;color:${stats.denom === 0 ? '#66706c' : (d.met ? '#0e5246' : '#9a5b08')}">
+          ${stats.denom === 0 ? '暫無合資格教師（分母為 0）' : d.met ? `已達標 ✓（本校目標 ${d.targetPct}%）` : `尚欠 ${d.shortfall} 人（目標 ${d.targetPct}% · 需 ${d.needTotal} 人）`}
         </span>
       </div>
       <div class="bat-bar" title="實色：已達標 · 淡藍：完成進修／認證後預計">
-        ${d.pending > 0 ? `<div class="bat-fill proj" style="width:${projW}%"></div>` : ''}
+        ${d.pending > 0 && d.projPct != null ? `<div class="bat-fill proj" style="width:${projW}%"></div>` : ''}
         <div class="bat-fill${d.met ? '' : ' warn'}" style="width:${barW}%"></div>
         <div class="bat-target-line" style="left:${tgtW}%"></div>
       </div>
       <div class="bat-sub">
         已達標 <b>${d.qualified}</b> / ${stats.denom} 人（已修畢 ${d.done} · EDB 認證 ${d.equiv}）
+        ${c.k === 't' && d.completedCourseInstances > d.qualified ? `<br>總修畢 T 課程人次：<b>${d.completedCourseInstances}</b> 項（已按教師去重計 <b>${d.qualified}</b> 人頭）` : ''}
         ${d.pending > 0 ? `<br>進行中：修讀中 ${d.studying} · 申請認證中 ${d.applying} → <b>預計 ${batFmtPct(d.projPct)}</b>` : ''}
       </div>
+      <div class="bat-rule-note" style="margin-top:0">${BAT_RULE_NOTE}</div>
       ${c.k === 't' ? `<div class="bat-tcats">${BAT_T_CATS.map(cat => {
         const n = stats.tCatCounts[cat] || 0, min = BAT_T_MIN[cat] || 1;
-        return `<span class="bat-tcat${n < min ? ' gap' : ''}" title="建議覆蓋至少 ${min} 位編制內教師">${esc(cat)}：${n}/${min}</span>`;
+        return `<span class="bat-tcat${n < min ? ' gap' : ''}" title="建議覆蓋至少 ${min} 位合資格編制內教師（不計校長）">${esc(cat)}：${n}/${min}</span>`;
       }).join('')}</div>` : ''}
       <div class="row" style="margin-top:auto;padding-top:4px;justify-content:space-between;align-items:center">
         <span class="hint" style="margin:0">${esc(c.k === 'b' ? ('本校目標 ' + d.targetPct + '%') : c.hint)}</span>
@@ -19988,11 +20134,15 @@ function renderBat() {
     </div>
     ${stats.sencoRows.length ? stats.sencoRows.map(({ s, r }) => {
       const idx = staffList().indexOf(s);
-      const pill = (lbl, v) => v === 'done' ? `<span class="bat-pill done">${lbl}✓</span>` : v === 'equiv' ? `<span class="bat-pill equiv">${lbl}認</span>` : v === 'studying' ? `<span class="bat-pill studying">${lbl}讀</span>` : v === 'applying' ? `<span class="bat-pill applying">${lbl}申</span>` : `<span class="bat-pill nb">${lbl} 未</span>`;
+      const pill = (lbl, v, extraTitle) => {
+        const tt = extraTitle ? ` title="${esc(extraTitle)}"` : '';
+        return v === 'done' ? `<span class="bat-pill done"${tt}>${lbl}✓</span>` : v === 'equiv' ? `<span class="bat-pill equiv"${tt}>${lbl}認</span>` : v === 'studying' ? `<span class="bat-pill studying"${tt}>${lbl}讀</span>` : v === 'applying' ? `<span class="bat-pill applying"${tt}>${lbl}申</span>` : `<span class="bat-pill nb"${tt}>${lbl} 未</span>`;
+      };
+      const tTitle = r.tQualifiedCount > 1 ? `已修 ${r.tQualifiedCount} 項 T｜計 1 人頭` : '';
       const sBadge = r.sencoCourse === 'done' ? `<span class="bat-pill senco">SENCO 課程已完成${r.sencoYear ? ' (' + esc(r.sencoYear) + ')' : ''}</span>` : r.sencoCourse === 'studying' ? `<span class="bat-pill studying">SENCO 課程修讀中${r.sencoYear ? ' (' + esc(r.sencoYear) + ')' : ''}</span>` : `<span class="bat-pill applying">SENCO 課程未完成</span>`;
       return `<div class="bat-senco-row">
         <b>${esc(s.name)}</b><span class="small muted">${esc(s.post || staffKind(s))}</span>
-        ${pill('B', r.b)}${pill('A', r.a)}${pill('T', r.t)}${sBadge}
+        ${pill('B', r.b)}${pill('A', r.a)}${pill(r.tQualifiedCount > 1 && batIsQualified(r.t) ? `T(${r.tQualifiedCount}項)` : 'T', r.t, tTitle)}${sBadge}
         ${r.sencoNote ? `<span class="small muted">· ${esc(r.sencoNote)}</span>` : ''}
         <span class="grow"></span>
         <button type="button" class="btn sm ghost" data-bat-det="${idx}">${batWrite ? '更新備忘' : '查看'}</button>
@@ -20002,11 +20152,12 @@ function renderBat() {
 
   const filterDef = [
     ['all', '全部', stats.entries.length],
-    ['base', '編制內', stats.activeBase.length],
-    ['needB', '未讀 B', stats.activeBase.filter(x => x.r.b === 'none').length],
-    ['canA', '合資格報 A', stats.activeBase.filter(x => batIsQualified(x.r.b) && x.r.a === 'none').length],
-    ['needT', '未讀 T', stats.activeBase.filter(x => x.r.t === 'none').length],
-    ['pending', '修讀／認證中', stats.activeBase.filter(x => batIsPending(x.r.b) || batIsPending(x.r.a) || batIsPending(x.r.t)).length],
+    ['base', '合資格計入', stats.eligibleStaff.length],
+    ['needB', '未讀 B', stats.eligibleStaff.filter(x => x.r.b === 'none').length],
+    ['canA', '合資格報 A', stats.eligibleStaff.filter(x => batIsQualified(x.r.b) && x.r.a === 'none').length],
+    ['needT', '未讀 T', stats.eligibleStaff.filter(x => x.r.t === 'none').length],
+    ['pending', '修讀／認證中', stats.eligibleStaff.filter(x => batIsPending(x.r.b) || batIsPending(x.r.a) || batIsPending(x.r.t)).length],
+    ...(stats.principals.length ? [['principal', '校長（不計統計）', stats.principals.length]] : []),
     ['nonBase', '編制外／非教師', stats.activeNonBase.length],
     ...(stats.inactive.length ? [['inactive', '已離職', stats.inactive.length]] : [])
   ];
@@ -20019,7 +20170,7 @@ function renderBat() {
       </div>
       <div id="batTableSlot"></div>
     </section>
-    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限獲授權帳戶查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。非編制內人員（如合約老師、教學助理、社工、EP／ST）仍可記錄資歷供校內調配，但預設不計入達標百分比分母。</p>
+    <p class="small muted" style="margin:10px 0 0">註：所有進修與認證紀錄僅限獲授權帳戶查閱，並隨檔案櫃以 AES-256-GCM 加密儲存。校長本人之進修紀錄會完整保留，惟預設不計入 BAT 分母及分子（副校長仍照常計入）；B / A / T 三類互相獨立計算，T 課程先按唯一教師 ID 去重計 1 人頭。</p>
     <p class="small muted" style="margin:6px 0 0">培訓報名參考：<a href="https://tcs.edb.gov.hk" target="_blank" rel="noopener noreferrer" style="color:var(--pine);font-weight:600">教育局培訓行事曆系統（TCS · tcs.edb.gov.hk）</a>（僅供有網絡時手動查閱；KEEP 100% 離線不自動連線）。</p>`;
 
   const renderRows = () => {
@@ -20030,15 +20181,16 @@ function renderBat() {
     const allSt = staffList().map((s, idx) => ({ s, idx, r: batRecordOf(s, curCfg) }));
     const filtered = allSt.filter(({ s, r }) => {
       if (qq) {
-        const hay = [s.name, s.en, s.post, staffKind(s), r.bNote, r.aNote, r.tNote, r.note].join(' ').toLowerCase();
+        const hay = [s.name, s.en, s.post, staffKind(s), r.bNote, r.aNote, r.tNote, batTCoursesText(r), r.note].join(' ').toLowerCase();
         if (!hay.includes(qq)) return false;
       }
-      if (curF === 'base') return r.active && r.inBase;
-      if (curF === 'needB') return r.active && r.inBase && r.b === 'none';
-      if (curF === 'canA') return r.active && r.inBase && batIsQualified(r.b) && r.a === 'none';
-      if (curF === 'needT') return r.active && r.inBase && r.t === 'none';
-      if (curF === 'pending') return r.active && r.inBase && (batIsPending(r.b) || batIsPending(r.a) || batIsPending(r.t));
-      if (curF === 'nonBase') return r.active && !r.inBase;
+      if (curF === 'base') return r.eligible;
+      if (curF === 'needB') return r.eligible && r.b === 'none';
+      if (curF === 'canA') return r.eligible && batIsQualified(r.b) && r.a === 'none';
+      if (curF === 'needT') return r.eligible && r.t === 'none';
+      if (curF === 'pending') return r.eligible && (batIsPending(r.b) || batIsPending(r.a) || batIsPending(r.t));
+      if (curF === 'principal') return r.active && r.isPrincipal;
+      if (curF === 'nonBase') return r.active && !r.isPrincipal && !r.inBase;
       if (curF === 'inactive') return !r.active;
       return true;
     });
@@ -20051,27 +20203,53 @@ function renderBat() {
       slot.innerHTML = '<div class="empty"><h3>沒有符合篩選條件的教職員</h3><p>請清除搜尋字詞或切換上方篩選標籤。</p></div>';
       return;
     }
-    const selHtml = (idx, k, val) => `<select class="bat-sel" data-bat-idx="${idx}" data-bat-k="${k}" data-bst="${esc(val)}" aria-label="${k.toUpperCase()} 狀態"${batWrite ? '' : ' disabled'}>${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === val ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>`;
+    const selHtml = (idx, k, val, lockMulti) => {
+      const dis = (!batWrite || lockMulti) ? ' disabled' : '';
+      const tip = lockMulti ? ' title="已有多項專題課程明細，請按右側「詳情」編輯"' : '';
+      return `<select class="bat-sel" data-bat-idx="${idx}" data-bat-k="${k}" data-bst="${esc(val)}" aria-label="${k.toUpperCase()} 狀態"${dis}${tip}>${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === val ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>`;
+    };
+    const renderTCell = (idx, r) => {
+      const hasMulti = r.tCourses && r.tCourses.length > 0;
+      const tags = hasMulti
+        ? `<div class="bat-tmini">${r.tCourses.map(tc => {
+            const label = tc.title || BAT_T_SHORT[tc.cat] || tc.cat || '專題';
+            const st = batIsQualified(tc.status) ? '' : `（${BAT_SHORT[tc.status] || tc.status}）`;
+            return `<span title="${esc([tc.cat, tc.title, BAT_STATE_LABEL[tc.status], tc.year].filter(Boolean).join(' · '))}">${esc(label + st)}</span>`;
+          }).join('')}</div>`
+        : (r.tCats.length ? `<div class="bat-tmini">${r.tCats.map(c => `<span>${esc(BAT_T_SHORT[c] || c)}</span>`).join('')}</div>` : '');
+      const multiNote = r.tQualifiedCount > 1
+        ? (r.eligible
+          ? `<div class="bat-tmulti">已修 ${r.tQualifiedCount} 項 T｜計 1 人頭</div>`
+          : r.isPrincipal
+            ? `<div class="bat-tmulti nb">已修 ${r.tQualifiedCount} 項 T｜不計入統計（校長）</div>`
+            : `<div class="bat-tmulti nb">已修 ${r.tQualifiedCount} 項 T｜不計基數</div>`)
+        : '';
+      return `${selHtml(idx, 't', r.t, hasMulti)}${tags}${multiNote}${r.tYear ? `<div class="hint">${esc(r.tYear)}</div>` : ''}`;
+    };
     slot.innerHTML = `<div class="tw"><table class="t"><thead><tr>
-      <th style="min-width:165px">教職員／職位</th>
-      <th style="width:82px;text-align:center">編制基數</th>
+      <th style="min-width:175px">教職員／職位</th>
+      <th style="width:92px;text-align:center">編制基數</th>
       <th style="width:142px">基礎課程 (B)</th>
       <th style="width:142px">高級課程 (A)</th>
-      <th style="width:160px">專題課程 (T) 與範疇</th>
+      <th style="width:195px">專題課程 (T) 與範疇</th>
       <th style="width:110px">SENCO 課程</th>
       <th style="width:76px">詳情</th>
     </tr></thead><tbody>${filtered.map(({ s, idx, r }) => `<tr${r.active ? '' : ' class="bat-row-off"'}>
-      <td><b>${esc(s.name)}</b>${r.active ? '' : ' <span class="bat-pill nb">已離職</span>'}${s.en ? ` <span class="small muted">${esc(s.en)}</span>` : ''}<div class="small muted">${esc(s.post || staffKind(s))}</div></td>
-      <td style="text-align:center"><input type="checkbox" data-bat-base="${idx}"${r.inBase ? ' checked' : ''}${r.active && batWrite ? '' : ' disabled'} title="勾選＝計入 BAT 達標率分母"></td>
-      <td>${selHtml(idx, 'b', r.b)}${r.bYear ? `<div class="hint">${esc(r.bYear)}</div>` : ''}</td>
-      <td>${selHtml(idx, 'a', r.a)}${r.aYear ? `<div class="hint">${esc(r.aYear)}</div>` : ''}</td>
-      <td>${selHtml(idx, 't', r.t)}${r.tCats.length ? `<div class="bat-tmini">${r.tCats.map(c => `<span>${esc(BAT_T_SHORT[c] || c)}</span>`).join('')}</div>` : ''}${r.tYear ? `<div class="hint">${esc(r.tYear)}</div>` : ''}</td>
+      <td><b>${esc(s.name)}</b>${r.active ? (r.isPrincipal ? ' <span class="bat-pill principal">不計入統計（校長）</span>' : '') : ' <span class="bat-pill nb">已離職</span>'}${s.en ? ` <span class="small muted">${esc(s.en)}</span>` : ''}<div class="small muted">${esc(s.post || staffKind(s))}</div></td>
+      <td style="text-align:center">${r.isPrincipal
+        ? '<input type="checkbox" disabled title="校長不計入 BAT 分母及分子（仍保留個人紀錄）"><div class="hint" style="margin-top:2px">不計校長</div>'
+        : `<input type="checkbox" data-bat-base="${idx}"${r.inBase ? ' checked' : ''}${r.active && batWrite ? '' : ' disabled'} title="勾選＝計入 BAT 達標率分母">`
+      }</td>
+      <td>${selHtml(idx, 'b', r.b, false)}${r.bYear ? `<div class="hint">${esc(r.bYear)}</div>` : ''}</td>
+      <td>${selHtml(idx, 'a', r.a, false)}${r.aYear ? `<div class="hint">${esc(r.aYear)}</div>` : ''}</td>
+      <td>${renderTCell(idx, r)}</td>
       <td class="small">${r.sencoCourse === 'done' ? `<span class="bat-pill senco">已完成</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : r.sencoCourse === 'studying' ? `<span class="bat-pill studying">修讀中</span>${r.sencoYear ? `<div class="hint">${esc(r.sencoYear)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
       <td><button type="button" class="btn sm ghost" data-bat-det="${idx}">${batWrite ? '詳情' : '查看'}</button></td>
     </tr>`).join('')}</tbody></table></div>`;
 
     $$('[data-bat-base]', slot).forEach(cb => cb.onchange = async () => {
       const s = staffList()[Number(cb.dataset.batBase)]; if (!s || !canEdit('bat')) return;
+      if (batIsPrincipal(s)) { cb.checked = false; return toast('校長預設不計入 BAT 分母及分子。'); }
       batSetRecord(s, { inBase: cb.checked });
       await audit('更新 BAT 編制基數', `${s.name} → ${cb.checked ? '編制內' : '編制外'}`, true);
       renderBat();
@@ -20081,6 +20259,10 @@ function renderBat() {
       const s = staffList()[Number(sel.dataset.batIdx)]; if (!s || !canEdit('bat')) return;
       const k = sel.dataset.batK, v = sel.value;
       const rec = batRecordOf(s);
+      if (k === 't' && rec.tCourses && rec.tCourses.length > 0) {
+        renderBat();
+        return toast('此教職員已有多項專題課程明細，請按「詳情」逐項編輯。');
+      }
       batSetRecord(s, { [k]: v });
       await audit('更新 BAT 進修紀錄', `${s.name} · ${k.toUpperCase()} → ${BAT_SHORT[v]}`, true);
       const warn = (k === 'a' && v === 'studying' && !batIsQualified(rec.b)) ? '（提示：一般報讀高級課程前需先修畢基礎課程 B）' : '';
@@ -20109,19 +20291,31 @@ function batDetailModal(s) {
   const batWrite = canEdit('bat');
   const r = batRecordOf(s);
   const stOpts = val => BAT_STATES.map(([v, l]) => `<option value="${v}"${v === val ? ' selected' : ''}>${esc(l)}</option>`).join('');
+  const tcRowHtml = tc => `<div class="bat-tc-row" data-tc-id="${esc(tc.id || '')}">
+    <select class="bd-tc-cat" aria-label="專題範疇">${[...BAT_T_CATS, '其他'].map(cat => `<option value="${esc(cat)}"${tc.cat === cat ? ' selected' : ''}>${esc(cat)}</option>`).join('')}</select>
+    <input class="bd-tc-title" maxlength="80" placeholder="課程名稱（選填，例：讀寫障礙支援）" value="${esc(tc.title || '')}">
+    <select class="bd-tc-status" aria-label="狀態">${BAT_STATES.map(([sv, sl]) => `<option value="${sv}"${sv === (tc.status || 'done') ? ' selected' : ''}>${esc(BAT_SHORT[sv] || sl)}</option>`).join('')}</select>
+    <input class="bd-tc-year" maxlength="16" placeholder="學年" value="${esc(tc.year || '')}">
+    <button type="button" class="btn sm ghost bd-tc-del" title="移除此項">×</button>
+  </div>`;
   const cBlock = (k, title) => `<div class="p1blk" style="margin-top:8px">
     <h4 style="margin:0 0 6px">${esc(title)}</h4>
     <div class="grid2">
-      <div class="f"><label for="bd_${k}">修讀／認證狀態</label><select id="bd_${k}">${stOpts(r[k])}</select></div>
+      <div class="f"><label for="bd_${k}">修讀／認證狀態${k === 't' && r.tCourses.length ? '（由下方逐項課程自動衍生）' : ''}</label><select id="bd_${k}"${k === 't' && r.tCourses.length ? ' disabled' : ''}>${stOpts(r[k])}</select></div>
       <div class="f"><label for="bd_${k}y">完成／預計／認證學年</label><input id="bd_${k}y" maxlength="20" placeholder="例：2025/26 或 2024" value="${esc(r[k + 'Year'])}"></div>
     </div>
-    ${k === 't' ? `<div class="f"><label>專題課程 (T) 涵蓋範疇（可多選）</label><div class="sum-chips">${BAT_T_CATS.map(cat => `<label><input type="checkbox" class="bd-tcat" value="${esc(cat)}"${r.tCats.includes(cat) ? ' checked' : ''}><span>${esc(cat)}</span></label>`).join('')}</div></div>` : ''}
+    ${k === 't' ? `<div class="f"><label>專題課程 (T) 涵蓋範疇（可多選）</label><div class="sum-chips">${BAT_T_CATS.map(cat => `<label><input type="checkbox" class="bd-tcat" value="${esc(cat)}"${r.tCats.includes(cat) ? ' checked' : ''}><span>${esc(cat)}</span></label>`).join('')}</div></div>
+    <div class="f" style="margin-top:6px"><div class="row" style="justify-content:space-between;align-items:center;gap:6px"><label style="margin:0">多項專題課程 (T) 逐項紀錄（選填）</label>${batWrite ? '<button type="button" class="btn sm ghost" id="bdAddTCourse">＋ 新增一項 T 課程</button>' : ''}</div>
+      <div id="bdTCoursesList">${r.tCourses.map(tcRowHtml).join('')}</div>
+      <div class="hint" style="margin-top:4px">如填寫逐項課程，系統會保留全部紀錄並按唯一教師 ID 去重計 1 人頭；留空則沿用上方 T 狀態與勾選範疇。</div>
+    </div>` : ''}
     <div class="f" style="margin:0"><label for="bd_${k}n">認證／課程備註（選填）</label><input id="bd_${k}n" maxlength="120" placeholder="例：教大 BEd 特教主修（已交 EDB 申請認證）" value="${esc(r[k + 'Note'])}"></div>
   </div>`;
   openModal(`<h3>BAT 進修與認證紀錄 · ${esc(s.name)}</h3><div class="mb">
+    ${r.isPrincipal ? '<div class="call info" style="margin-bottom:8px">此人員為<b>校長</b>：依統計口徑不計入 BAT 分母及分子，惟個人 B / A / T 進修紀錄仍可完整記錄及保留。</div>' : ''}
     <div class="row" style="gap:16px;flex-wrap:wrap;margin-bottom:6px">
       <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdActive"${r.active ? ' checked' : ''}><span>現職（取消勾選＝已離職，不計入分母但保留歷史）</span></label>
-      <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdInBase"${r.inBase ? ' checked' : ''}><span>計入 BAT 編制內基數（分母）</span></label>
+      <label class="cfgrow" style="border:0;padding:0"><input type="checkbox" id="bdInBase"${r.inBase && !r.isPrincipal ? ' checked' : ''}${r.isPrincipal ? ' disabled' : ''}><span>${r.isPrincipal ? '不計入統計（校長預設排除於分母及分子）' : '計入 BAT 編制內基數（分母）'}</span></label>
     </div>
     ${(() => { const _bc = getBatConfig(); return `${cBlock('b', '基礎課程 (B · ' + batCourseHoursLabel('b', _bc) + ')')}
     ${cBlock('a', '高級課程 (A · ' + batCourseHoursLabel('a', _bc) + ')')}
@@ -20141,13 +20335,35 @@ function batDetailModal(s) {
     <div class="f" style="margin-top:10px"><label for="bdNote">其他備註</label><textarea id="bdNote" rows="2" maxlength="300">${esc(r.note)}</textarea></div>
   </div><div class="mf"><button class="btn ghost" data-close>${batWrite ? '取消' : '關閉'}</button>${batWrite ? '<button class="btn" id="mOk">儲存紀錄</button>' : ''}</div>`, async () => {
     if (!canEdit('bat')) return;
+    const tcRows = $$('#bdTCoursesList .bat-tc-row', $('#mbox'));
+    const tCourses = tcRows.map((row, idx) => ({
+      id: row.dataset.tcId || ('tc-' + uid().slice(0, 8) + '-' + idx),
+      cat: $('.bd-tc-cat', row)?.value || '',
+      title: ($('.bd-tc-title', row)?.value || '').trim(),
+      status: $('.bd-tc-status', row)?.value || 'none',
+      year: ($('.bd-tc-year', row)?.value || '').trim(),
+      note: ''
+    })).filter(tc => tc.title || tc.year || tc.status !== 'none');
+    let nextT = $('#bd_t').value;
+    let nextTCats = $$('.bd-tcat:checked', $('#mbox')).map(x => x.value);
+    if (tCourses.length > 0) {
+      const qCourses = tCourses.filter(tc => batIsQualified(tc.status));
+      const pCourses = tCourses.filter(tc => batIsPending(tc.status));
+      nextT = qCourses.some(x => x.status === 'done') ? 'done'
+        : qCourses.some(x => x.status === 'equiv') ? 'equiv'
+        : pCourses.some(x => x.status === 'studying') ? 'studying'
+        : pCourses.some(x => x.status === 'applying') ? 'applying'
+        : 'none';
+      nextTCats = [...new Set(tCourses.map(x => x.cat).filter(c => BAT_T_CATS.includes(c)))];
+    }
     batSetRecord(s, {
       active: $('#bdActive').checked,
-      inBase: $('#bdInBase').checked,
+      inBase: r.isPrincipal ? false : $('#bdInBase').checked,
       b: $('#bd_b').value, bYear: $('#bd_by').value.trim(), bNote: $('#bd_bn').value.trim(),
       a: $('#bd_a').value, aYear: $('#bd_ay').value.trim(), aNote: $('#bd_an').value.trim(),
-      t: $('#bd_t').value, tYear: $('#bd_ty').value.trim(), tNote: $('#bd_tn').value.trim(),
-      tCats: $$('.bd-tcat:checked', $('#mbox')).map(x => x.value),
+      t: nextT, tYear: $('#bd_ty').value.trim(), tNote: $('#bd_tn').value.trim(),
+      tCats: nextTCats,
+      tCourses,
       sencoCourse: $('#bdSenco').value, sencoYear: $('#bdSencoY').value.trim(), sencoNote: $('#bdSencoN').value.trim(),
       tcsRef: $('#bdTcsRef').value.trim(), certCheckedAt: $('#bdCertAt').value.trim(),
       note: $('#bdNote').value.trim()
@@ -20158,14 +20374,34 @@ function batDetailModal(s) {
     renderStaff();
     toast('已儲存「' + s.name + '」的 BAT 進修與 SENCO 紀錄。');
   });
-  if (!batWrite) $$('input,select,textarea', $('#mbox')).forEach(el => el.disabled = true);
+  const syncTSelectLock = () => {
+    const tSel = $('#bd_t', $('#mbox'));
+    if (!tSel) return;
+    tSel.disabled = !batWrite || $$('#bdTCoursesList .bat-tc-row', $('#mbox')).length > 0;
+  };
+  const bindTcDel = root => $$('.bd-tc-del', root).forEach(btn => btn.onclick = () => {
+    btn.closest('.bat-tc-row')?.remove();
+    syncTSelectLock();
+  });
+  bindTcDel($('#mbox'));
+  $('#bdAddTCourse', $('#mbox'))?.addEventListener('click', () => {
+    const listEl = $('#bdTCoursesList', $('#mbox'));
+    if (!listEl) return;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = tcRowHtml({ id: 'tc-' + uid().slice(0, 8), cat: BAT_T_CATS[0], title: '', status: 'done', year: '' });
+    const row = tmp.firstElementChild;
+    listEl.appendChild(row);
+    bindTcDel(row);
+    syncTSelectLock();
+  });
+  if (!batWrite) $$('input,select,textarea,.bd-tc-del', $('#mbox')).forEach(el => el.disabled = true);
   $('#mbg .modal').classList.add('wide');
 }
 
 function openBatSettingsModal() {
   if (!canEdit('bat')) return;
   const cfg = getBatConfig();
-  const autoBase = computeBatStats(cfg).activeBase.length;
+  const autoBase = computeBatStats(cfg).eligibleStaff.length;
   openModal(`<h3>⚙️ BAT 目標百分比、時數與編制基數設定</h3><div class="mb">
     <p class="hint" style="margin:0 0 10px">預設數值僅供參考，如教育局最新通告有更新，學校可隨時於此或「設定與備份 → 政策門檻與提示設定」自行調整並即時套用。</p>
     <div class="grid3">
@@ -20179,9 +20415,9 @@ function openBatSettingsModal() {
       <div class="f"><label for="bsHT">專題課程 T 時數（每科）</label><input id="bsHT" type="number" min="0" max="500" value="${cfg.hours.t}"></div>
     </div>
     <div class="f" style="margin-top:8px">
-      <label for="bsBase">核准編制總人數覆寫（選填，留 0 ＝自動按名單計算）</label>
+      <label for="bsBase">核准編制總人數覆寫（選填，留 0 ＝自動按名單計算；請勿包含校長）</label>
       <input id="bsBase" type="number" min="0" max="300" value="${cfg.baseOverride}">
-      <div class="hint">目前名單內標記「編制內且現職」共 <b>${autoBase}</b> 人。如開學初有教席空缺（例如核准 52 席、實有 50 人），可填 52 令百分比分母與核准編制對齊。</div>
+      <div class="hint">目前名單內合資格「編制內現職教師（不計校長）」共 <b>${autoBase}</b> 人。如開學初有教席空缺（請扣除校長），可手動填入核准基數令百分比分母對齊。</div>
     </div>
   </div><div class="mf"><button type="button" class="btn ghost" id="bsReset" style="margin-right:auto">還原系統預設</button><button class="btn ghost" data-close>取消</button><button class="btn" id="mOk">儲存設定</button></div>`, async () => {
     if (!canEdit('bat')) return;
@@ -20307,7 +20543,7 @@ function openBatImportDialog() {
         if (hit) matched.push({ staff: hit, rec }); else newOnes.push(rec);
       }
       openModal(`<h3>預覽匯入全校 BAT 紀錄 · ${esc(f.name)}</h3><div class="mb">
-        <div class="call info" style="margin-bottom:8px">預設採<b>「只補充空白、不覆蓋既有進修狀態」</b>保護機制；空白儲存格絕不會清空現有紀錄。</div>
+        <div class="call info" style="margin-bottom:8px">預設採<b>「只補充空白、不覆蓋既有進修狀態」</b>保護機制；空白儲存格絕不會清空現有紀錄。校長紀錄會保留於系統，但預設自動排除於統計基數之外。</div>
         <div class="imp-kpis">
           <div class="imp-kpi add"><div class="n">${matched.length}</div><div class="l">配對現有教職員</div></div>
           <div class="imp-kpi mrg"><div class="n">${newOnes.length}</div><div class="l">未在名單（可同步新增）</div></div>
@@ -20322,7 +20558,8 @@ function openBatImportDialog() {
         const applyPatch = (sObj, rec) => {
           const cur = batRecordOf(sObj);
           const patch = {};
-          if (rec.inBase !== undefined && (allowOverwrite || !cur.updatedAt)) patch.inBase = rec.inBase;
+          if (batIsPrincipal(sObj)) patch.inBase = false;
+          else if (rec.inBase !== undefined && (allowOverwrite || !cur.updatedAt)) patch.inBase = rec.inBase;
           ['b', 'a', 't'].forEach(k => {
             if (rec[k] !== undefined && (allowOverwrite || cur[k] === 'none' || rec[k] !== 'none')) {
               if (allowOverwrite || cur[k] === 'none') patch[k] = rec[k];
@@ -20339,12 +20576,13 @@ function openBatImportDialog() {
         let added = 0;
         if (can('admin') && $('#biAddNew')?.checked) {
           newOnes.forEach(rec => {
-            const kind = /校長/.test(rec.post) && !/副/.test(rec.post) ? '校長'
-              : /副校長/.test(rec.post) ? '副校長'
-              : /主任|SENCO/i.test(rec.post) ? '主任'
-              : /支援/.test(rec.post) ? '支援老師'
-              : /教學助理|助教/.test(rec.post) ? '教學助理／助理教師'
-              : /社工/.test(rec.post) ? '社工'
+            const pTxt = String(rec.post || '');
+            const kind = /副校長|vice[\s-]*principal|deputy[\s-]*principal|assistant[\s-]*principal/i.test(pTxt) ? '副校長'
+              : /校長|\b(principal|headmaster|headmistress)\b/i.test(pTxt) ? '校長'
+              : /主任|SENCO/i.test(pTxt) ? '主任'
+              : /支援/.test(pTxt) ? '支援老師'
+              : /教學助理|助教/.test(pTxt) ? '教學助理／助理教師'
+              : /社工/.test(pTxt) ? '社工'
               : '一般老師';
             const ns = { id: uid(), name: rec.name, en: '', post: rec.post, kind, homeroom: '', teach: [], classes: [], subjects: [] };
             staffList().push(ns);
@@ -20371,37 +20609,52 @@ function exportBatXlsx() {
   const sch = (S.data.settings && S.data.settings.school) || (S.vault && S.vault.school) || '';
   const s1Cells = [
     { r: 1, c: 1, v: `${sch} ${yr} 全校教師培訓 (BAT) 達標統計`, s: 1 },
-    { r: 2, c: 1, v: `匯出日期：${today()}　｜　計算基數：${stats.denom} 人${stats.isOverride ? '（手動指定核准編制）' : '（名單內編制內現職教師）'}`, s: 2 }
+    { r: 2, c: 1, v: `匯出日期：${today()}　｜　計算基數（分母）：${stats.denom} 人${stats.isOverride ? '（手動指定核准編制）' : '（合資格編制內現職教師）'}　｜　已排除校長：${stats.principals.length} 人　｜　口徑：${BAT_RULE_NOTE}`, s: 2 }
   ];
-  const s1Hdr = ['課程層級', '本校目標 %', '需達標人數', '已修畢', 'EDB 同等認證', '已達標合計', '現時達標率', '修讀中', '申請認證中', '預計達標率', '尚欠人數', '狀態'];
+  const s1Hdr = ['課程層級', '計算基數（分母）', '本校目標 %', '需達標人數', '已修畢（人頭）', 'EDB 同等認證（人頭）', '已達標合計（不重覆教師人數）', '總修畢課程人次（獨立欄位）', '現時達標率', '修讀中（人頭）', '申請認證中（人頭）', '預計達標率', '尚欠人數', '狀態'];
   s1Hdr.forEach((h, i) => s1Cells.push({ r: 4, c: i + 1, v: h, s: 3 }));
   BAT_COURSES.forEach((c, idx) => {
     const d = stats.courses[c.k], r = 5 + idx;
-    const vals = [c.name, d.targetPct + '%', d.needTotal, d.done, d.equiv, d.qualified, batFmtPct(d.pct), d.studying, d.applying, batFmtPct(d.projPct), d.shortfall, d.met ? '已達標' : '未達標'];
-    vals.forEach((v, ci) => s1Cells.push({ r, c: ci + 1, v, s: ci === 11 ? (d.met ? 10 : 11) : 7 }));
+    const statusTxt = stats.denom === 0 ? '不適用（分母為 0）' : (d.met ? '已達標' : '未達標');
+    const vals = [c.name, stats.denom, d.targetPct + '%', d.needTotal, d.done, d.equiv, d.qualified, d.completedCourseInstances, batFmtPct(d.pct), d.studying, d.applying, batFmtPct(d.projPct), d.shortfall, statusTxt];
+    vals.forEach((v, ci) => s1Cells.push({ r, c: ci + 1, v, s: ci === 13 ? (stats.denom === 0 ? 7 : (d.met ? 10 : 11)) : 7 }));
   });
-  s1Cells.push({ r: 9, c: 1, v: '專題課程 (T) 三大範疇覆蓋人數（編制內現職且已完成或獲認證）：', s: 4 });
+  s1Cells.push({ r: 9, c: 1, v: '專題課程 (T) 三大範疇覆蓋人數（合資格編制內現職教師，不計校長，按教師去重）：', s: 4 });
   BAT_T_CATS.forEach((cat, i) => {
     s1Cells.push({ r: 10 + i, c: 1, v: cat, s: 7 });
     s1Cells.push({ r: 10 + i, c: 2, v: stats.tCatCounts[cat] || 0, s: 8 });
   });
-  const s1 = { name: '全校BAT達標統計', tabSelected: true, freezeRow: 4, cols: s1Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 0 ? 22 : 14 })), merges: ['A1:L1', 'A2:L2', 'A9:D9'], rowHeights: { 1: 30, 4: 26 }, cells: s1Cells };
+  s1Cells.push({ r: 14, c: 1, v: `統計口徑說明：已排除校長 ${stats.principals.length} 人（分母及分子均不計入，惟明細表保留其個人紀錄）；B / A / T 三類互相獨立計算，不設跨類別互斥；T 達標人數按唯一教師 ID 去重計 1 人頭，總修畢課程人次另列於獨立欄位；修讀中／申請認證中未計入達標分子，但合資格在職教師仍計入分母。`, s: 2 });
+  const s1 = { name: '全校BAT達標統計', tabSelected: true, freezeRow: 4, cols: s1Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 0 ? 22 : (i === 6 || i === 7 ? 20 : 14) })), merges: ['A1:N1', 'A2:N2', 'A9:F9', 'A14:N14'], rowHeights: { 1: 30, 4: 28, 14: 28 }, cells: s1Cells };
 
-  const s2Hdr = ['姓名', '英文名', '職位', '狀態', '計入編制基數', '基礎課程 (B)', 'B年份', 'B備註', '高級課程 (A)', 'A年份', 'A備註', '專題課程 (T)', 'T範疇', 'T年份', 'T備註', 'SENCO課程', 'SENCO年份', 'TCS課程編號', '核實日期', '其他備註'];
+  const s2Hdr = ['姓名', '英文名', '職位', '在職狀態', '統計口徑／計入基數', '基礎課程 (B)', 'B年份', 'B備註', '高級課程 (A)', 'A年份', 'A備註', '專題課程 (T)', 'T已修畢項數', 'T計入人頭', 'T範疇／課程明細', 'T年份', 'T備註', 'SENCO課程', 'SENCO年份', 'TCS課程編號', '核實日期', '其他備註'];
   const s2Cells = s2Hdr.map((h, i) => ({ r: 1, c: i + 1, v: h, s: 3 }));
   stats.entries.forEach(({ s, r }, idx) => {
     const rn = idx + 2;
-    const vals = [s.name || '', s.en || '', s.post || staffKind(s), r.active ? '現職' : '已離職', r.inBase ? '是' : '否',
+    const baseLabel = !r.active ? '不計入統計（已離職）' : r.isPrincipal ? '不計入統計（校長）' : (r.inBase ? '是（合資格計入）' : '否（編制外／非教師）');
+    const tHeadcount = (r.eligible && batIsQualified(r.t)) ? 1 : 0;
+    const vals = [s.name || '', s.en || '', s.post || staffKind(s), r.active ? '現職' : '已離職', baseLabel,
       BAT_STATE_LABEL[r.b], r.bYear, r.bNote, BAT_STATE_LABEL[r.a], r.aYear, r.aNote,
-      BAT_STATE_LABEL[r.t], r.tCats.join('、'), r.tYear, r.tNote,
+      BAT_STATE_LABEL[r.t], r.tQualifiedCount, tHeadcount, batTCoursesText(r), r.tYear, r.tNote,
       BAT_SENCO_LABEL[r.sencoCourse], r.sencoYear, r.tcsRef, r.certCheckedAt, r.note];
     vals.forEach((v, ci) => s2Cells.push({ r: rn, c: ci + 1, v, s: 7 }));
   });
-  const s2 = { name: '教職員BAT明細表', freezeRow: 1, cols: s2Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 12 || i === 17 ? 24 : 15 })), merges: [], rowHeights: { 1: 26 }, cells: s2Cells };
+  const totRn = stats.entries.length + 2;
+  const totVals = [
+    `合計（僅計合資格教師 ${stats.denom} 人；已排除校長 ${stats.principals.length} 人）`, '', '', '', `${stats.eligibleStaff.length} 人合資格`,
+    `B達標 ${stats.courses.b.qualified}/${stats.denom} (${batFmtPct(stats.courses.b.pct)})`, '', '',
+    `A達標 ${stats.courses.a.qualified}/${stats.denom} (${batFmtPct(stats.courses.a.pct)})`, '', '',
+    `T達標 ${stats.courses.t.qualified}/${stats.denom} (${batFmtPct(stats.courses.t.pct)})`,
+    stats.courses.t.completedCourseInstances, stats.courses.t.qualified,
+    `總修畢 T 課程人次 ${stats.courses.t.completedCourseInstances} 項（已按教師去重計 ${stats.courses.t.qualified} 人頭）`,
+    '', '', '', '', '', '', ''
+  ];
+  totVals.forEach((v, ci) => s2Cells.push({ r: totRn, c: ci + 1, v, s: 4 }));
+  const s2 = { name: '教職員BAT明細表', freezeRow: 1, cols: s2Hdr.map((_, i) => ({ min: i + 1, max: i + 1, w: i === 0 ? 22 : (i === 4 || i === 14 || i === 19 ? 26 : 15) })), merges: [], rowHeights: { 1: 26 }, cells: s2Cells };
 
   const fn = `keep-全校BAT進修統計-${keepYearStart(yr)}-${today()}.xlsx`;
   triggerBlobDownload(assembleXlsxWorkbook([s1, s2]), fn);
-  audit('匯出 BAT 進修統計報表', `${fn} · ${stats.entries.length} 人`, true);
+  audit('匯出 BAT 進修統計報表', `${fn} · 明細 ${stats.entries.length} 人 · 合資格分母 ${stats.denom} 人（已排除校長 ${stats.principals.length} 人）`, true);
   toast(`已匯出 BAT 進修統計報表（${fn}）。`, 5500);
 }
 
@@ -26604,6 +26857,7 @@ const DemoServer = {
     for (const cls of ['1A', '3B', '6A']) await ensureClass(cls, yr);
 
     // Staff directory
+    const stPrincipal = { id: 'st-principal', name: '王校長', en: 'Wong', post: '校長', kind: '校長', homeroom: '', subjects: [], classes: [], teach: [] };
     const stSenco = { id: 'st-senco', name: '陳主任', en: 'Chan', post: '特殊教育需要統籌主任', kind: '主任', homeroom: '1A', subjects: ['班主任'], classes: ['1A'], teach: [] };
     const stLee   = { id: 'st-lee',   name: '李老師', en: 'Lee',  post: '班主任／中文科老師', kind: '一般老師', homeroom: '', subjects: ['中文'], classes: ['1A'], teach: [{ cls: '1A', subs: ['中文'], mode: 'class', groups: [] }] };
     const stSup   = { id: 'st-sup',   name: '張支援', en: 'Cheung', post: '資源教學老師', kind: '支援老師', homeroom: '', subjects: ['學習支援', '社交訓練'], classes: ['1A', '3B'], teach: [{ cls: '1A', subs: ['學習支援'], mode: 'class', groups: [] }, { cls: '3B', subs: ['社交訓練'], mode: 'class', groups: [] }] };
@@ -26614,7 +26868,7 @@ const DemoServer = {
     const stWong  = { id: 'st-wong',  name: '黃老師', en: 'Wong', post: '英文科老師', kind: '一般老師', homeroom: '', subjects: ['英文'], classes: ['1A', '6A'], teach: [{ cls: '1A', subs: ['英文'], mode: 'class', groups: [] }, { cls: '6A', subs: ['英文'], mode: 'class', groups: [] }] };
     const stHoT   = { id: 'st-ho-t',  name: '何老師', en: 'Ho', post: '人文／科學科老師', kind: '一般老師', homeroom: '', subjects: ['人文', '科學', '常識'], classes: ['1A', '3B', '6A'], teach: [{ cls: '1A', subs: ['人文', '科學'], mode: 'class', groups: [] }, { cls: '3B', subs: ['常識'], mode: 'class', groups: [] }] };
     const stChau  = { id: 'st-chau',  name: '周合約老師', en: 'Chau', post: '合約教師（非編制）', kind: '其他', homeroom: '', subjects: ['視藝'], classes: ['1A'], teach: [] };
-    S.vault.staff = [stSenco, stLee, stSup, stLin, stWong, stHoT, stChau, stTa, stEp, stSt];
+    S.vault.staff = [stPrincipal, stSenco, stLee, stSup, stLin, stWong, stHoT, stChau, stTa, stEp, stSt];
     adminRec.staffId = stSenco.id;
 
     // Create remaining demo user accounts with identical DEMO_PW and no forced password reset
@@ -27061,12 +27315,30 @@ const DemoServer = {
       baseOverride: 0,
       updatedAt: nowStr(),
       records: {
+        'st-principal': {
+          inBase: false, active: true,
+          b: 'done', bYear: '2019', bNote: '基礎課程（30小時）',
+          a: 'done', aYear: '2020', aNote: '高級課程（90小時）',
+          t: 'done', tYear: '2021', tNote: '校長個人進修紀錄（不計入統計）',
+          tCats: ['認知及學習', '行為、情緒及社群'],
+          tCourses: [
+            { id: 'tc-p-1', cat: '認知及學習', title: '融合教育領導與支援', status: 'done', year: '2020/21', note: '' },
+            { id: 'tc-p-2', cat: '行為、情緒及社群', title: '正向行為支援管理', status: 'done', year: '2021/22', note: '' }
+          ],
+          sencoCourse: 'none', sencoYear: '', sencoNote: '',
+          note: '校長個人進修紀錄（依口徑不計入分母及分子）',
+          updatedAt: nowStr()
+        },
         'st-senco': {
           inBase: true, active: true,
           b: 'done', bYear: '2021', bNote: '基礎課程（30小時）',
           a: 'done', aYear: '2022', aNote: '高級課程（90小時）',
-          t: 'done', tYear: '2023', tNote: '行為、情緒及社群專題（120小時）',
-          tCats: ['行為、情緒及社群'],
+          t: 'done', tYear: '2023', tNote: '行為、情緒及社群、認知及學習專題',
+          tCats: ['行為、情緒及社群', '認知及學習'],
+          tCourses: [
+            { id: 'tc-s-1', cat: '行為、情緒及社群', title: '情緒及行為支援專題', status: 'done', year: '2022/23', note: '' },
+            { id: 'tc-s-2', cat: '認知及學習', title: '讀寫障礙支援策略', status: 'done', year: '2023/24', note: '' }
+          ],
           sencoCourse: 'done', sencoYear: '2024', sencoNote: 'SENCO 專業培訓課程（示範備忘）',
           note: '統籌全校支援組及 BAT 培訓安排',
           updatedAt: nowStr()
